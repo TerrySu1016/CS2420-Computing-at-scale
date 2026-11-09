@@ -22,7 +22,6 @@ def shared_mask(score,pairs,count,k,cluster=False):
         while remaining.any():
             available=remaining.nonzero().flatten()
             anchor=available[0]
-            similarity=vectors[available]@vectors[anchor]
             # Anchor remains explicit even for all-zero vectors or exact ties.
             others=available[available!=anchor]
             rank=torch.argsort((vectors[others]@vectors[anchor]),descending=True,stable=True)
@@ -46,6 +45,9 @@ def shared_mask(score,pairs,count,k,cluster=False):
 @torch.no_grad()
 def shared_ls(weights,covariance,keep,order,k,eta=.01):
     """One exact anchored factorization per common row support, FP32."""
+    if k==1:
+        from ccpack.dual_ls import row_ls_dual
+        return row_ls_dual(weights,covariance,keep,eta=eta,return_diagnostics=True)
     w,h=weights.float(),covariance.float()
     damping=eta*h.diag().mean()
     if damping<=0:raise ValueError('Nonpositive covariance scale')
