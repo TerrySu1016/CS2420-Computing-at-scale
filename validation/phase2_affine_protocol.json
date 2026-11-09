@@ -1,0 +1,10 @@
+{
+  "declared_date": "2026-11-08",
+  "motivation": "Primary FLAP methodology confirms that lost means can be recovered through bias. Test mean recovery as an established control before claiming that more complex grouping is necessary.",
+  "source": "fc2_ria, seed 0, frozen supports from the already declared half-fc2 common-harness comparison",
+  "new_runs": ["mean_bias_only", "affine_ls"],
+  "controls": "All supports remain exactly fixed. Mean-only uses original retained weights plus a fitted output bias. Affine LS jointly fits retained coefficients and a free intercept, preserving the homogeneous LS absolute damping strength eta * mean(diag(H_raw)), eta=0.01.",
+  "calibration": "Same source calibration examples, sequentially recomputed moments from each compressed prefix. No labels, optimizer or gradient steps.",
+  "evaluation": "Full WikiText-2 validation only for development. Any positive candidate must be frozen and confirmed on seeds 1 and 2 and test data.",
+  "novelty": "Mean/bias recovery is prior work. Affine regression is an analytical control, not a novelty claim."
+}

@@ -1,0 +1,66 @@
+The total value before resort:  624.9052734375
+The total value after heuristic channel reallocation:  636.3952026367188
+The total value after linear sum assignment round 0: 645.80712890625, running time: 8.64s
+The total value after linear sum assignment round 1: 645.80712890625, running time: 8.62s
+Compressed 0 fc2 groups 1536 NMSE 0.00345
+The total value before resort:  466.535400390625
+The total value after heuristic channel reallocation:  491.43402099609375
+The total value after linear sum assignment round 0: 495.5815124511719, running time: 9.03s
+The total value after linear sum assignment round 1: 495.58148193359375, running time: 9.09s
+Compressed 1 fc2 groups 1536 NMSE 0.0105221
+The total value before resort:  477.5848083496094
+The total value after heuristic channel reallocation:  512.8964233398438
+The total value after linear sum assignment round 0: 516.0947265625, running time: 9.14s
+The total value after linear sum assignment round 1: 516.0947265625, running time: 9.7s
+Compressed 2 fc2 groups 1536 NMSE 0.0012679
+The total value before resort:  356.907470703125
+The total value after heuristic channel reallocation:  402.78131103515625
+The total value after linear sum assignment round 0: 403.1952819824219, running time: 7.96s
+The total value after linear sum assignment round 1: 403.1952819824219, running time: 9.55s
+Compressed 3 fc2 groups 1536 NMSE 0.0010283
+The total value before resort:  648.79248046875
+The total value after heuristic channel reallocation:  688.0975341796875
+The total value after linear sum assignment round 0: 693.5005493164062, running time: 9.58s
+The total value after linear sum assignment round 1: 693.5005493164062, running time: 9.5s
+Compressed 4 fc2 groups 1536 NMSE 0.0293061
+The total value before resort:  880.8463134765625
+The total value after heuristic channel reallocation:  917.607177734375
+The total value after linear sum assignment round 0: 927.4061279296875, running time: 9.68s
+The total value after linear sum assignment round 1: 927.4061279296875, running time: 9.6s
+Compressed 5 fc2 groups 1536 NMSE 0.092766
+The total value before resort:  1035.698486328125
+The total value after heuristic channel reallocation:  1072.72998046875
+The total value after linear sum assignment round 0: 1085.52783203125, running time: 10.11s
+The total value after linear sum assignment round 1: 1085.52783203125, running time: 9.86s
+Compressed 6 fc2 groups 1536 NMSE 0.1009928
+The total value before resort:  1209.7037353515625
+The total value after heuristic channel reallocation:  1250.307861328125
+The total value after linear sum assignment round 0: 1265.608642578125, running time: 9.71s
+The total value after linear sum assignment round 1: 1265.608642578125, running time: 9.59s
+Compressed 7 fc2 groups 1536 NMSE 0.1048282
+The total value before resort:  1574.9788818359375
+The total value after heuristic channel reallocation:  1622.980224609375
+The total value after linear sum assignment round 0: 1643.364990234375, running time: 9.78s
+The total value after linear sum assignment round 1: 1643.364990234375, running time: 9.58s
+Compressed 8 fc2 groups 1536 NMSE 0.1008335
+The total value before resort:  2063.94384765625
+The total value after heuristic channel reallocation:  2122.850830078125
+The total value after linear sum assignment round 0: 2150.06591796875, running time: 9.89s
+The total value after linear sum assignment round 1: 2150.06591796875, running time: 9.63s
+Compressed 9 fc2 groups 1536 NMSE 0.0959185
+The total value before resort:  2739.48828125
+The total value after heuristic channel reallocation:  2819.07568359375
+The total value after linear sum assignment round 0: 2853.797607421875, running time: 9.85s
+The total value after linear sum assignment round 1: 2853.797607421875, running time: 9.72s
+Compressed 10 fc2 groups 1536 NMSE 0.0931748
+The total value before resort:  2996.697265625
+The total value after heuristic channel reallocation:  3107.789794921875
+The total value after linear sum assignment round 0: 3141.98193359375, running time: 9.72s
+The total value after linear sum assignment round 1: 3141.98193359375, running time: 9.95s
+Compressed 11 fc2 groups 1536 NMSE 0.0076629
+Eval 25/122, PPL=28.937881
+Eval 50/122, PPL=30.148600
+Eval 75/122, PPL=31.427724
+Eval 100/122, PPL=31.446737
+Eval 122/122, PPL=31.741845
+RESULT {"started_utc": "2026-11-09T02:17:01.606124+00:00", "config": {"name": "fc2_ria_seed1", "budget_json": "{\"fc2\": 0.5}", "grouping": "ria_wanda", "compensation": "exact_ls", "seed": 1, "eval_split": "validation", "output": "validation/results/phase2_opt125m.jsonl", "save_weights": ".cache/proposalc/phase2/fc2_ria_seed1.pt"}, "status": "completed", "phase": "adaptive second-stage research", "eval_split": "WikiText-2 validation", "calibration_sha256": "d5910be4c927c8177e87c40951cec4b3aaae8f20e5610901418ff489c71bc98f", "evaluation_sha256": "201e09ba963f5e8e3b1727e537083e4df6d9499b5bfe47683b17cfea18295511", "device": "NVIDIA GeForce RTX 3060 Laptop GPU", "compression_seconds": 292.84013960001175, "hardware": {"array_rows": 128, "array_columns": 128, "dense_tiles": 5184, "packed_tiles": 4320, "ideal_tile_speedup": 1.2, "packed_slot_ratio": 0.8333333333333334, "claim": "Equal per-tile work only; includes uncompressed block matrices; excludes routing and other operators."}, "ppl": 31.741844645146998, "official_fp16_ce_ppl": 31.74247246876841, "nll_nats": 3.457635830773944, "windows": 122, "scored_tokens": 249734, "dropped_tail_tokens": 1193, "evaluation_seconds": 12.954071199987084, "peak_allocated_MiB": 1863.6064453125, "weight_file": ".cache\\proposalc\\phase2\\fc2_ria_seed1.pt", "weight_sha256": "510f0d7c36d371476673b8036af955d6fe1b9a039f953b6e2079ff6aab866ad3"}

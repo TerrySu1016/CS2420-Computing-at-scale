@@ -1,0 +1,28 @@
+{
+  "declared_date": "2026-11-08",
+  "purpose": "Adaptive second-stage feasibility research after the completed 34-run pilot. Preserve every result, including negative outcomes.",
+  "model": "facebook/opt-125m, existing pinned revision",
+  "calibration": "128 x 2048 C4 training tokens, existing seed 0 protocol. Seeds 1 and 2 for subsequent locked confirmation.",
+  "development_evaluation": "Full WikiText-2 validation, identical tokens and FP32 NLL convention to G2",
+  "stage_A": {
+    "design": "Six separate dense-initialized models. Compress only one operator family across all twelve blocks in each run.",
+    "families": ["fc1", "fc2", "self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.out_proj"],
+    "grouping": "contiguous pairs",
+    "compensation": "exact anchored ridge LS, eta=0.01",
+    "retained_columns_in_selected_family": 0.5,
+    "scope": "Diagnostic family interventions, not a fixed-global-mask causal attribution or a final selected frontier. Different families remove different amounts of work."
+  },
+  "stage_B": {
+    "adaptive_followups": "Record the selected allocation and rationale after stage A, before executing it. Compare fixed, existing swap, RIA and a covariance-aware pair surrogate where supported.",
+    "candidate_mechanism": "For a two-input group with no intercept and no damping, one-input LS reconstruction loss is min(w_i^2 H_ii, w_j^2 H_jj)*(1-H_ij^2/(H_ii H_jj)). Sum this over output rows as a pair-grouping proxy. Cross-group correlations and downstream nonlinear effects are not captured.",
+    "novelty": "A development heuristic, not presumed novel. Existing correlation/permutation/reconstruction work still requires comparison."
+  },
+  "decision_criteria": {
+    "quality": "Retain the existing <=10% PPL increase limit. Do not loosen it after observing results.",
+    "work": "Aim for >=1.2 ideal dense/packed tile ratio at 128x128 array geometry, including uncompressed block matrices. This remains an analytical model, not measured hardware performance.",
+    "robustness": "A selected promising recipe must run on all three pipeline seeds and a locked test evaluation before claiming a repeatable feasibility improvement.",
+    "algorithm_advantage": "A gain over fixed groups is insufficient. Compare against RIA at the same per-layer budget and compensation and report search-objective and cost differences.",
+    "stop": "Do not call unsuccessful runs a success or search indefinitely without a recorded new hypothesis. Useful progress can identify a reproducible mechanism or a credible feasibility region even if algorithmic novelty remains open."
+  },
+  "resources": "Sequential local RTX 3060 Laptop 6GB jobs. No paid GPU rental or external submission. Communicate a concrete resource need before renting."
+}

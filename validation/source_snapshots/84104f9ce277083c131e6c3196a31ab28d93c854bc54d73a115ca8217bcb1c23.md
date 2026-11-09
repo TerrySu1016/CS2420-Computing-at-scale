@@ -1,0 +1,13 @@
+# HSP-style mixed-candidate development prototype
+
+Declared before its full-model outcomes. This is a credited adaptation, not a new generic allocator: see [HSP reading](./literature/phase4_hsp_decision.md) and [novelty boundaries](./literature/phase4_novelty_boundaries.md).
+
+Use OPT-125M calibration seed 0, unchanged RIA pairs, original primal LS, original development WT/C4 evaluation. The fresh primary confirmation documents and seeds are not used here. Evaluate 87.5%, 85%, and 75% of original block tiles.
+
+Each block chooses dense, graph-consistent FFN narrowing, or alpha-2 CC on FC2 and Q/K/output projections. Widths/group counts change in multiples of 128. Graph narrowing removes the same hidden channels from FC1 and FC2 and applies LS to FC2. A block cannot simultaneously choose graph narrowing and CC. CC may distribute its local savings across the four eligible operators. This removes the prior FC2-first staging constraint, so a pure-CC control with exactly this expanded candidate space is mandatory.
+
+Reuse each method's existing half-width teacher-KL sensitivity and the same quadratic interpolation as the pure baselines. The sum of local proxies is only a search objective; it is not predicted full-model PPL or an assertion that layer errors are independent. Enumerate each block's candidates, retain the least proxy loss for a CC saving, and solve an exact multiple-choice dynamic program for total tile saving. Run pure graph, pure CC, and the combined candidate set with the same solver. Pure graph must reproduce the historical graph allocation exactly; explicitly reuse that matching outcome rather than count it as a new replicate. Six new full-model outcomes plus three reused graph references result.
+
+Hardware scope is deliberately bounded. Any selected CC block requires a globally provisioned alpha-2 input network. A graph-selected block does not refund selector area. The solver optimizes exact tile work under this architecture; additional CC traffic, a full MAC area, clock and scheduling effects are external measured/conditional terms. This is **not yet a fully calibrated routing-aware optimizer**. At equal work and before new routing costs, test whether the mixed prototype improves held-out quality over both pure restrictions. A lower optimization proxy alone is not evidence of improvement.
+
+Report every budget and both quality datasets, with paired C4 document intervals. Failure includes no held-out improvement over the better pure restriction, or a quality advantage too small to produce a cost advantage after global implementation costs. Do not search seeds or budgets after viewing these outcomes and present the winner as a confirmation.

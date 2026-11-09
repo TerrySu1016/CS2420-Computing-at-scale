@@ -1,0 +1,1163 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `/mnt/d/CS2420/Project/validation/results/hardware_frontend_v2/a8_r16/synth.ys' --
+
+1. Executing Verilog-2005 frontend: hardware/cc_frontend.sv
+Parsing SystemVerilog input from `hardware/cc_frontend.sv' to AST representation.
+Generating RTLIL representation for module `\cc_frontend'.
+Successfully finished Verilog frontend.
+Parameter \ALPHA = 8
+Parameter \ROWS = 16
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\cc_frontend'.
+Parameter \ALPHA = 8
+Parameter \ROWS = 16
+Generating RTLIL representation for module `$paramod$76010f82bb67085cc6046b9427c2d7be4db9dc72\cc_frontend'.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \cc_frontend
+
+3.2. Analyzing design hierarchy..
+Top module:  \cc_frontend
+Removed 0 unused modules.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \cc_frontend
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \cc_frontend
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:20$66 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$70 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$74 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$78 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$82 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$86 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$90 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$94 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$98 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$102 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$106 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$110 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$114 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$118 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$122 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$126 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$130 in module cc_frontend.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 0 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~33 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+     1/3: $0\enable_q[15:0]
+     2/3: $0\select_q[47:0]
+     3/3: $0\input_q[127:0]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$70'.
+     1/1: $0\output_words[15:0]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$74'.
+     1/1: $0\output_words[31:16]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$78'.
+     1/1: $0\output_words[47:32]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$82'.
+     1/1: $0\output_words[63:48]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$86'.
+     1/1: $0\output_words[79:64]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$90'.
+     1/1: $0\output_words[95:80]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$94'.
+     1/1: $0\output_words[111:96]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$98'.
+     1/1: $0\output_words[127:112]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$102'.
+     1/1: $0\output_words[143:128]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$106'.
+     1/1: $0\output_words[159:144]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$110'.
+     1/1: $0\output_words[175:160]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$114'.
+     1/1: $0\output_words[191:176]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$118'.
+     1/1: $0\output_words[207:192]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$122'.
+     1/1: $0\output_words[223:208]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$126'.
+     1/1: $0\output_words[239:224]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$130'.
+     1/1: $0\output_words[255:240]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cc_frontend.\input_q' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+  created $dff cell `$procdff$220' with positive edge clock.
+Creating register for signal `\cc_frontend.\select_q' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+  created $dff cell `$procdff$221' with positive edge clock.
+Creating register for signal `\cc_frontend.\enable_q' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+  created $dff cell `$procdff$222' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [15:0]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$70'.
+  created $dff cell `$procdff$223' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [31:16]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$74'.
+  created $dff cell `$procdff$224' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [47:32]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$78'.
+  created $dff cell `$procdff$225' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [63:48]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$82'.
+  created $dff cell `$procdff$226' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [79:64]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$86'.
+  created $dff cell `$procdff$227' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [95:80]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$90'.
+  created $dff cell `$procdff$228' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [111:96]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$94'.
+  created $dff cell `$procdff$229' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [127:112]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$98'.
+  created $dff cell `$procdff$230' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [143:128]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$102'.
+  created $dff cell `$procdff$231' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [159:144]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$106'.
+  created $dff cell `$procdff$232' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [175:160]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$110'.
+  created $dff cell `$procdff$233' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [191:176]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$114'.
+  created $dff cell `$procdff$234' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [207:192]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$118'.
+  created $dff cell `$procdff$235' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [223:208]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$122'.
+  created $dff cell `$procdff$236' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [239:224]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$126'.
+  created $dff cell `$procdff$237' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [255:240]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$130'.
+  created $dff cell `$procdff$238' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$70'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$70'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$74'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$74'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$78'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$78'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$82'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$82'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$86'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$86'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$90'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$90'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$94'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$94'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$98'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$98'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$102'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$102'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$106'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$106'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$110'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$110'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$114'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$114'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$118'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$118'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$122'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$122'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$126'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$126'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$130'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$130'.
+Cleaned up 33 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.3. Executing FLATTEN pass (flatten design).
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+<suppressed ~48 debug messages>
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+Removed 0 unused cells and 102 unused wires.
+<suppressed ~17 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module cc_frontend...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cc_frontend..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cc_frontend.
+Performed a total of 0 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.7.9. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cc_frontend..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cc_frontend.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$238 ($dff) from module cc_frontend (D = $procmux$215_Y, Q = \output_words [255:240], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$239 ($sdff) from module cc_frontend (D = \receiver[15].selected, Q = \output_words [255:240]).
+Adding SRST signal on $procdff$237 ($dff) from module cc_frontend (D = $procmux$210_Y, Q = \output_words [239:224], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$241 ($sdff) from module cc_frontend (D = \receiver[14].selected, Q = \output_words [239:224]).
+Adding SRST signal on $procdff$236 ($dff) from module cc_frontend (D = $procmux$205_Y, Q = \output_words [223:208], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$243 ($sdff) from module cc_frontend (D = \receiver[13].selected, Q = \output_words [223:208]).
+Adding SRST signal on $procdff$235 ($dff) from module cc_frontend (D = $procmux$200_Y, Q = \output_words [207:192], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$245 ($sdff) from module cc_frontend (D = \receiver[12].selected, Q = \output_words [207:192]).
+Adding SRST signal on $procdff$234 ($dff) from module cc_frontend (D = $procmux$195_Y, Q = \output_words [191:176], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$247 ($sdff) from module cc_frontend (D = \receiver[11].selected, Q = \output_words [191:176]).
+Adding SRST signal on $procdff$233 ($dff) from module cc_frontend (D = $procmux$190_Y, Q = \output_words [175:160], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$249 ($sdff) from module cc_frontend (D = \receiver[10].selected, Q = \output_words [175:160]).
+Adding SRST signal on $procdff$232 ($dff) from module cc_frontend (D = $procmux$185_Y, Q = \output_words [159:144], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$251 ($sdff) from module cc_frontend (D = \receiver[9].selected, Q = \output_words [159:144]).
+Adding SRST signal on $procdff$231 ($dff) from module cc_frontend (D = $procmux$180_Y, Q = \output_words [143:128], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$253 ($sdff) from module cc_frontend (D = \receiver[8].selected, Q = \output_words [143:128]).
+Adding SRST signal on $procdff$230 ($dff) from module cc_frontend (D = $procmux$175_Y, Q = \output_words [127:112], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$255 ($sdff) from module cc_frontend (D = \receiver[7].selected, Q = \output_words [127:112]).
+Adding SRST signal on $procdff$229 ($dff) from module cc_frontend (D = $procmux$170_Y, Q = \output_words [111:96], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$257 ($sdff) from module cc_frontend (D = \receiver[6].selected, Q = \output_words [111:96]).
+Adding SRST signal on $procdff$228 ($dff) from module cc_frontend (D = $procmux$165_Y, Q = \output_words [95:80], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$259 ($sdff) from module cc_frontend (D = \receiver[5].selected, Q = \output_words [95:80]).
+Adding SRST signal on $procdff$227 ($dff) from module cc_frontend (D = $procmux$160_Y, Q = \output_words [79:64], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$261 ($sdff) from module cc_frontend (D = \receiver[4].selected, Q = \output_words [79:64]).
+Adding SRST signal on $procdff$226 ($dff) from module cc_frontend (D = $procmux$155_Y, Q = \output_words [63:48], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$263 ($sdff) from module cc_frontend (D = \receiver[3].selected, Q = \output_words [63:48]).
+Adding SRST signal on $procdff$225 ($dff) from module cc_frontend (D = $procmux$150_Y, Q = \output_words [47:32], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$265 ($sdff) from module cc_frontend (D = \receiver[2].selected, Q = \output_words [47:32]).
+Adding SRST signal on $procdff$224 ($dff) from module cc_frontend (D = $procmux$145_Y, Q = \output_words [31:16], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$267 ($sdff) from module cc_frontend (D = \receiver[1].selected, Q = \output_words [31:16]).
+Adding SRST signal on $procdff$223 ($dff) from module cc_frontend (D = $procmux$140_Y, Q = \output_words [15:0], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$269 ($sdff) from module cc_frontend (D = \receiver[0].selected, Q = \output_words [15:0]).
+Adding SRST signal on $procdff$222 ($dff) from module cc_frontend (D = \row_enable, Q = \enable_q, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$221 ($dff) from module cc_frontend (D = \selectors, Q = \select_q, rval = 48'000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$220 ($dff) from module cc_frontend (D = \input_words, Q = \input_q, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+Removed 35 unused cells and 35 unused wires.
+<suppressed ~36 debug messages>
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cc_frontend..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cc_frontend.
+Performed a total of 0 changes.
+
+4.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.9.16. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$69 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$73 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$77 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$81 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$85 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$89 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$93 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$97 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$101 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$105 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$109 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$113 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$117 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$121 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$125 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$129 ($shiftx).
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module cc_frontend:
+  created 0 $alu and 0 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cc_frontend..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cc_frontend.
+Performed a total of 0 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.15.9. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cc_frontend..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cc_frontend.
+Performed a total of 0 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.20.10. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $sdff.
+Using template $paramod$constmap:4142d301c79182ad8ca02320cc87d31ed55e5985$paramod$9fd534a8e85f1367b697266785c6c3545dbc60d7\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~328 debug messages>
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+<suppressed ~6144 debug messages>
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+Removed 4352 unused cells and 96 unused wires.
+<suppressed ~4353 debug messages>
+
+4.22.5. Finished fast OPT passes.
+
+4.23. Executing ABC pass (technology mapping using ABC).
+
+4.23.1. Extracting gate netlist of module `\cc_frontend' to `<abc-temp-dir>/input.blif'..
+Extracted 1792 gates and 1968 wires to a netlist network with 176 inputs and 256 outputs.
+
+4.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:       32
+ABC RESULTS:               MUX cells:     1792
+ABC RESULTS:        internal signals:     1536
+ABC RESULTS:           input signals:      176
+ABC RESULTS:          output signals:      256
+Removing temp directory.
+
+4.24. Executing OPT pass (performing simple optimizations).
+
+4.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+<suppressed ~768 debug messages>
+
+4.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+Removed 32 unused cells and 496 unused wires.
+<suppressed ~33 debug messages>
+
+4.24.5. Finished fast OPT passes.
+
+4.25. Executing HIERARCHY pass (managing design hierarchy).
+
+4.25.1. Analyzing design hierarchy..
+Top module:  \cc_frontend
+
+4.25.2. Analyzing design hierarchy..
+Top module:  \cc_frontend
+Removed 0 unused modules.
+
+4.26. Printing statistics.
+
+=== cc_frontend ===
+
+   Number of wires:               1561
+   Number of wire bits:           2434
+   Number of public wires:          25
+   Number of public wire bits:     898
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2240
+     $_MUX_                       1792
+     $_SDFFE_PP0P_                 256
+     $_SDFF_PP0_                   192
+
+4.27. Executing CHECK pass (checking for obvious problems).
+Checking module cc_frontend...
+Found and reported 0 problems.
+
+5. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFF_X1 (noninv, pins=4, area=4.52) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFR_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN0_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFS_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN1_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFRS_X1 (noninv, pins=6, area=6.38) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \DFF_X1 _DFF_P_ (.CK( C), .D( D), .Q( Q), .QN(~Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \DFFR_X1 _DFF_PN0_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R));
+    \DFFS_X1 _DFF_PN1_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .SN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFRS_X1 _DFFSR_PNN_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+5.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\cc_frontend':
+  mapped 448 $_DFF_P_ cells to \DFF_X1 cells.
+
+6. Executing ABC pass (technology mapping using ABC).
+
+6.1. Extracting gate netlist of module `\cc_frontend' to `<abc-temp-dir>/input.blif'..
+Extracted 2496 gates and 3138 wires to a netlist network with 641 inputs and 448 outputs.
+
+6.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.05 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "ANTENNA_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X2".
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "TAPCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X32" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC0_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC1_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X16".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "TLAT_X1".
+ABC: Library "NangateOpenCellLibrary" from "/mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.07 sec
+ABC: Memory =   11.38 MB. Time =     0.07 sec
+ABC: Warning: Detected 2 multi-output gates (for example, "FA_X1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime -o -D 5000 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 5000 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.1.2. Re-integrating ABC results.
+ABC RESULTS:            INV_X1 cells:      224
+ABC RESULTS:          NAND2_X1 cells:      512
+ABC RESULTS:         OAI211_X1 cells:      512
+ABC RESULTS:          OAI21_X1 cells:      512
+ABC RESULTS:           MUX2_X1 cells:      768
+ABC RESULTS:           NOR2_X1 cells:      448
+ABC RESULTS:         AOI211_X1 cells:      256
+ABC RESULTS:        internal signals:     2049
+ABC RESULTS:           input signals:      641
+ABC RESULTS:          output signals:      448
+Removing temp directory.
+Removed 0 unused cells and 2897 unused wires.
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module cc_frontend...
+Warning: Wire cc_frontend.\output_words [255] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [254] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [253] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [252] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [251] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [250] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [249] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [248] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [247] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [246] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [245] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [244] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [243] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [242] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [241] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [240] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [239] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [238] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [237] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [236] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [235] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [234] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [233] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [232] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [231] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [230] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [229] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [228] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [227] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [226] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [225] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [224] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [223] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [222] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [221] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [220] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [219] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [218] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [217] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [216] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [215] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [214] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [213] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [212] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [211] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [210] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [209] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [208] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [207] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [206] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [205] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [204] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [203] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [202] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [201] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [200] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [199] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [198] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [197] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [196] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [195] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [194] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [193] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [192] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [191] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [190] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [189] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [188] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [187] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [186] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [185] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [184] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [183] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [182] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [181] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [180] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [179] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [178] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [177] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [176] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [175] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [174] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [173] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [172] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [171] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [170] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [169] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [168] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [167] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [166] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [165] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [164] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [163] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [162] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [161] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [160] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [159] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [158] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [157] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [156] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [155] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [154] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [153] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [152] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [151] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [150] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [149] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [148] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [147] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [146] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [145] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [144] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [143] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [142] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [141] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [140] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [139] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [138] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [137] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [136] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [135] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [134] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [133] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [132] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [131] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [130] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [129] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [128] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [127] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [126] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [125] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [124] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [123] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [122] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [121] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [120] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [119] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [118] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [117] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [116] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [115] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [114] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [113] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [112] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [111] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [110] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [109] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [108] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [107] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [106] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [105] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [104] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [103] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [102] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [101] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [100] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [99] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [98] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [97] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [96] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [95] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [94] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [93] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [92] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [91] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [90] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [89] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [88] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [87] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [86] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [85] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [84] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [83] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [82] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [81] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [80] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [79] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [78] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [77] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [76] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [75] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [74] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [73] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [72] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [71] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [70] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [69] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [68] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [67] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [66] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [65] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [64] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [63] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [62] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [61] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [60] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [59] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [58] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [57] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [56] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [55] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [54] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [53] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [52] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [51] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [50] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [49] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [48] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [47] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [46] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [45] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [44] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [43] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [42] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [41] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [40] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [39] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [38] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [37] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [36] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [35] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [34] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [33] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [32] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [31] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [30] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [29] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [28] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [27] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [26] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [25] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [24] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [23] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [22] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [21] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [20] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [19] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [18] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [17] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [16] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [15] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [14] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [13] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [12] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [11] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [10] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [9] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [8] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [7] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [6] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [5] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [4] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [3] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [2] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [1] is used but has no driver.
+Warning: Wire cc_frontend.\output_words [0] is used but has no driver.
+Found and reported 256 problems.
+{
+   "creator": "Yosys 0.33 (git sha1 2584903a060)",
+   "invocation": "stat -json -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib ",
+   "modules": {
+      "\\cc_frontend": {
+         "num_wires":         3689,
+         "num_wire_bits":     4322,
+         "num_pub_wires":     9,
+         "num_pub_wire_bits": 642,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3680,
+         "area":              5907.328000,
+         "num_cells_by_type": {
+            "AOI211_X1": 256,
+            "DFF_X1": 448,
+            "INV_X1": 224,
+            "MUX2_X1": 768,
+            "NAND2_X1": 512,
+            "NOR2_X1": 448,
+            "OAI211_X1": 512,
+            "OAI21_X1": 512
+         }
+      }
+   },
+      "design": {
+         "num_wires":         3689,
+         "num_wire_bits":     4322,
+         "num_pub_wires":     9,
+         "num_pub_wire_bits": 642,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3680,
+         "area":              5907.328000,
+         "num_cells_by_type": {
+            "AOI211_X1": 256,
+            "DFF_X1": 448,
+            "INV_X1": 224,
+            "MUX2_X1": 768,
+            "NAND2_X1": 512,
+            "NOR2_X1": 448,
+            "OAI211_X1": 512,
+            "OAI21_X1": 512
+         }
+      }
+}
+
+8. Executing Verilog backend.
+Dumping module `\cc_frontend'.
+
+Warnings: 264 unique messages, 328 total
+End of script. Logfile hash: 4c307a292a, CPU: user 1.24s system 0.03s, MEM: 51.83 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 39% 2x abc (0 sec), 17% 16x opt_expr (0 sec), ...

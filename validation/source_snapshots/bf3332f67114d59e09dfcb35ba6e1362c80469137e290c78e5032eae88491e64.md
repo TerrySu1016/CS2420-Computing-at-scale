@@ -1,0 +1,5 @@
+# Exploratory held-out activation audit
+
+After observing the calibration-only inactivity profile, evaluate the **pristine dense** OPT-125M and OPT-350M checkpoints on the existing 64 development C4 windows. Record which FC2 input features are exactly zero at every observed token, and compare those sets with the three existing calibration profiles. Count all 64 × 2048 activation positions, including window-final positions. Use FP16 inference, eval mode, eager attention and no cache, matching the quality pipeline.
+
+This is a descriptive activation audit: two forward-pass collections, not two new compression/PPL experiments. It uses the already inspected development data and does not establish inactivity on future inputs, pretraining-data independence, a causal architecture comparison, or a causal explanation of the allocator's gain. The results cannot change this campaign's masks, candidates or budgets. Report both checkpoints and all layers. It will test whether calibration-inactive features remain inactive on these held-out documents; if not, retain the disagreement.

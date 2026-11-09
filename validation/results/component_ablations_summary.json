@@ -1,0 +1,244 @@
+{
+  "ledger_sha256": "aac704af53fbc3b49529d11b3e1f5c7f83ec09ccba7cccd38e0f0463094d0a9e",
+  "completed_points": 9,
+  "retained_failed_attempts": 0,
+  "points": [
+    {
+      "method": "ria",
+      "ncal": 128,
+      "tiles": 4536,
+      "wt_ppl": 29.977865943022344,
+      "c4_ppl": 24.4821982455495
+    },
+    {
+      "method": "graph",
+      "ncal": 128,
+      "tiles": 4536,
+      "wt_ppl": 29.80126712260298,
+      "c4_ppl": 24.398007603511797
+    },
+    {
+      "method": "fixed",
+      "ncal": 128,
+      "tiles": 4536,
+      "wt_ppl": 29.870320687219614,
+      "c4_ppl": 24.595376023698336
+    },
+    {
+      "method": "swap",
+      "ncal": 128,
+      "tiles": 4536,
+      "wt_ppl": 29.983729680392692,
+      "c4_ppl": 24.614079207683385
+    },
+    {
+      "method": "ria_no_ls",
+      "ncal": 128,
+      "tiles": 4536,
+      "wt_ppl": 31.673860494550606,
+      "c4_ppl": 25.27128338886934
+    },
+    {
+      "method": "ria",
+      "ncal": 32,
+      "tiles": 4536,
+      "wt_ppl": 32.459203798518764,
+      "c4_ppl": 25.244647828523362
+    },
+    {
+      "method": "graph",
+      "ncal": 32,
+      "tiles": 4536,
+      "wt_ppl": 31.72803535649683,
+      "c4_ppl": 24.968481929471192
+    },
+    {
+      "method": "ria",
+      "ncal": 64,
+      "tiles": 4536,
+      "wt_ppl": 30.534335926423584,
+      "c4_ppl": 24.673791155802924
+    },
+    {
+      "method": "graph",
+      "ncal": 64,
+      "tiles": 4536,
+      "wt_ppl": 30.591195099269548,
+      "c4_ppl": 24.550278903189888
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "first": [
+        "fixed",
+        128
+      ],
+      "second": [
+        "ria",
+        128
+      ],
+      "ppl_ratio": 1.0046228601293758,
+      "paired_document_95_ci": [
+        1.0024718158528088,
+        1.0067087528658691
+      ],
+      "mean_nll_difference": 0.004612207529191954
+    },
+    {
+      "first": [
+        "swap",
+        128
+      ],
+      "second": [
+        "ria",
+        128
+      ],
+      "ppl_ratio": 1.0053868104820964,
+      "paired_document_95_ci": [
+        1.0034209703943282,
+        1.0073685014668508
+      ],
+      "mean_nll_difference": 0.005372353513239673
+    },
+    {
+      "first": [
+        "ria_no_ls",
+        128
+      ],
+      "second": [
+        "ria",
+        128
+      ],
+      "ppl_ratio": 1.0322309759689687,
+      "paired_document_95_ci": [
+        1.0280747515513482,
+        1.0366068038257625
+      ],
+      "mean_nll_difference": 0.031722455940190686
+    },
+    {
+      "first": [
+        "ria",
+        32
+      ],
+      "second": [
+        "ria",
+        128
+      ],
+      "ppl_ratio": 1.0311430197291396,
+      "paired_document_95_ci": [
+        1.017068432157398,
+        1.0507948996919494
+      ],
+      "mean_nll_difference": 0.030667914841078392
+    },
+    {
+      "first": [
+        "ria",
+        64
+      ],
+      "second": [
+        "ria",
+        128
+      ],
+      "ppl_ratio": 1.007825805033184,
+      "paired_document_95_ci": [
+        1.0028634941117138,
+        1.0150351762207201
+      ],
+      "mean_nll_difference": 0.007795342248302584
+    },
+    {
+      "first": [
+        "graph",
+        32
+      ],
+      "second": [
+        "graph",
+        128
+      ],
+      "ppl_ratio": 1.0233820045976738,
+      "paired_document_95_ci": [
+        1.0057846626327975,
+        1.0481159162386668
+      ],
+      "mean_nll_difference": 0.023112833296082123
+    },
+    {
+      "first": [
+        "graph",
+        64
+      ],
+      "second": [
+        "graph",
+        128
+      ],
+      "ppl_ratio": 1.006241136659707,
+      "paired_document_95_ci": [
+        0.9977904008232552,
+        1.0177189246993885
+      ],
+      "mean_nll_difference": 0.006221741423352974
+    },
+    {
+      "first": [
+        "ria",
+        32
+      ],
+      "second": [
+        "graph",
+        32
+      ],
+      "ppl_ratio": 1.011060580288071,
+      "paired_document_95_ci": [
+        1.0037361502540136,
+        1.0169859690597436
+      ],
+      "mean_nll_difference": 0.010999859398495678
+    },
+    {
+      "first": [
+        "ria",
+        64
+      ],
+      "second": [
+        "graph",
+        64
+      ],
+      "ppl_ratio": 1.0050309918310947,
+      "paired_document_95_ci": [
+        0.9978061566578487,
+        1.010912683801272
+      ],
+      "mean_nll_difference": 0.00501837867844902
+    },
+    {
+      "first": [
+        "ria",
+        128
+      ],
+      "second": [
+        "graph",
+        128
+      ],
+      "ppl_ratio": 1.003450717919507,
+      "paired_document_95_ci": [
+        0.9997966493277499,
+        1.0069386349523626
+      ],
+      "mean_nll_difference": 0.0034447778534994096
+    }
+  ],
+  "explicit_reuse_points": 2,
+  "launch_sha256": "271c2d24bf248bcd73123e17644d61e8c6f6eb7f090b471c4b803ec2c0c35fad",
+  "calibration_hashes": {
+    "32": "ca4966396e51aa895206017a4ae36509ab37a10c92d94339a36eb57295cb3dd4",
+    "64": "26acb3a990348d08978d28603558ced93efb2ceec8029880e4de17180f2acc4d",
+    "128": "7013d868a2a189b79d7a055d75ee1b9d31cea987db61a03dd83b26ac9b4ad8e8"
+  },
+  "same_support_without_ls_verified": true,
+  "development_only": true,
+  "complete": true,
+  "interval_scope": "10,000 paired C4 document resamples, conditional on the specified fixed calibration pipelines. These are development comparisons, without coverage over future calibration seeds or correction for multiple tests.",
+  "summary_source_sha256": "2d74825d49291255ec8bf4beac83fb096774c60f51f910e46e7fdc90af9d0aa5"
+}

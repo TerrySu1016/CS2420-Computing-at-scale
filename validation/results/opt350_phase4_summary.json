@@ -1,0 +1,171 @@
+{
+  "ledger_sha256": "34d9a33eda41c3f940cb965792c52fc39c80c845b32d8aa26a46b17e797a8ec8",
+  "completed_points": 7,
+  "retained_failed_attempts": 0,
+  "points": [
+    {
+      "method": "dense",
+      "rho": 1.0,
+      "tiles": 18432,
+      "wt_ppl": 22.788247750629278,
+      "c4_ppl": 19.651757911144486,
+      "c4_to_dense": {
+        "ppl_ratio": 1.0,
+        "paired_document_95_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_nll_difference": 0.0
+      },
+      "both_dataset_point_gates": {
+        "0.05": true,
+        "0.1": true
+      },
+      "peak_allocated_MiB": 1622.2470703125
+    },
+    {
+      "method": "cc_fixed",
+      "rho": 0.875,
+      "tiles": 16128,
+      "wt_ppl": 25.223846213845306,
+      "c4_ppl": 21.538720422554473,
+      "c4_to_dense": {
+        "ppl_ratio": 1.0960200364741868,
+        "paired_document_95_ci": [
+          1.0881156890073589,
+          1.1042086103720656
+        ],
+        "mean_nll_difference": 0.09168546981326998
+      },
+      "both_dataset_point_gates": {
+        "0.05": false,
+        "0.1": false
+      },
+      "peak_allocated_MiB": 1622.2470703125
+    },
+    {
+      "method": "cc_sensitive",
+      "rho": 0.875,
+      "tiles": 16128,
+      "wt_ppl": 24.72322988898138,
+      "c4_ppl": 21.20397068169297,
+      "c4_to_dense": {
+        "ppl_ratio": 1.0789859501407877,
+        "paired_document_95_ci": [
+          1.0711827329215489,
+          1.0871809008309723
+        ],
+        "mean_nll_difference": 0.0760216650056676
+      },
+      "both_dataset_point_gates": {
+        "0.05": false,
+        "0.1": true
+      },
+      "peak_allocated_MiB": 1693.0283203125
+    },
+    {
+      "method": "graph_sensitive",
+      "rho": 0.875,
+      "tiles": 16128,
+      "wt_ppl": 25.769775611715428,
+      "c4_ppl": 21.86353921320727,
+      "c4_to_dense": {
+        "ppl_ratio": 1.1125487761483415,
+        "paired_document_95_ci": [
+          1.0979102594941368,
+          1.1286247973130081
+        ],
+        "mean_nll_difference": 0.10665357782599633
+      },
+      "both_dataset_point_gates": {
+        "0.05": false,
+        "0.1": false
+      },
+      "peak_allocated_MiB": 1557.0908203125
+    },
+    {
+      "method": "cc_fixed",
+      "rho": 0.75,
+      "tiles": 13824,
+      "wt_ppl": 30.245867703468736,
+      "c4_ppl": 24.012024527518633,
+      "c4_to_dense": {
+        "ppl_ratio": 1.2218766705802666,
+        "paired_document_95_ci": [
+          1.2026265091588217,
+          1.2430189983538416
+        ],
+        "mean_nll_difference": 0.20038793141747546
+      },
+      "both_dataset_point_gates": {
+        "0.05": false,
+        "0.1": false
+      },
+      "peak_allocated_MiB": 1687.9033203125
+    },
+    {
+      "method": "cc_sensitive",
+      "rho": 0.75,
+      "tiles": 13824,
+      "wt_ppl": 29.728613106010126,
+      "c4_ppl": 23.91851374754047,
+      "c4_to_dense": {
+        "ppl_ratio": 1.217118277951934,
+        "paired_document_95_ci": [
+          1.1983643538967577,
+          1.2375135855603903
+        ],
+        "mean_nll_difference": 0.19648599741105982
+      },
+      "both_dataset_point_gates": {
+        "0.05": false,
+        "0.1": false
+      },
+      "peak_allocated_MiB": 1687.0283203125
+    },
+    {
+      "method": "graph_sensitive",
+      "rho": 0.75,
+      "tiles": 13824,
+      "wt_ppl": 33.77409429914621,
+      "c4_ppl": 26.995922740742166,
+      "c4_to_dense": {
+        "ppl_ratio": 1.3737154132879283,
+        "paired_document_95_ci": [
+          1.328574855933496,
+          1.424010273186263
+        ],
+        "mean_nll_difference": 0.3175190495582808
+      },
+      "both_dataset_point_gates": {
+        "0.05": false,
+        "0.1": false
+      },
+      "peak_allocated_MiB": 1481.17822265625
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "rho": 0.875,
+      "ppl_ratio": 0.9698324902897751,
+      "paired_document_95_ci": [
+        0.9624822185953895,
+        0.9765487221271439
+      ],
+      "mean_nll_difference": -0.030631912820328733
+    },
+    {
+      "rho": 0.75,
+      "ppl_ratio": 0.8860046747519664,
+      "paired_document_95_ci": [
+        0.8663676446655801,
+        0.9056224374733002
+      ],
+      "mean_nll_difference": -0.12103305214722099
+    }
+  ],
+  "model_revision": "08ab08cc4b72ff5593870b5d527cf4230323703c",
+  "interval_scope": "Paired development documents, conditional on calibration seed 0.",
+  "complete": true,
+  "summary_source_sha256": "e012e2cb5e74e05c21a9eb8cf169b2a24f429d2950f2e1291dc31f671fd2bcfe"
+}

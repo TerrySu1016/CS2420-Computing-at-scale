@@ -1,0 +1,106 @@
+{
+  "complete": true,
+  "created_utc": "2026-11-09T12:04:20.066339+00:00",
+  "matrix": [
+    {
+      "stage": "Fair OPT-125M coarse grid",
+      "complete_ledger_rows": 54,
+      "explicit_reference_rows": 12,
+      "new_ppl_evaluations": 42
+    },
+    {
+      "stage": "Initial OPT-350M",
+      "complete_ledger_rows": 7,
+      "explicit_reference_rows": 0,
+      "new_ppl_evaluations": 7
+    },
+    {
+      "stage": "Alpha 2/4/8",
+      "complete_ledger_rows": 6,
+      "explicit_reference_rows": 2,
+      "new_ppl_evaluations": 4
+    },
+    {
+      "stage": "OPT-125M fine grid",
+      "complete_ledger_rows": 42,
+      "explicit_reference_rows": 0,
+      "new_ppl_evaluations": 42
+    },
+    {
+      "stage": "Fresh OPT-125M check",
+      "complete_ledger_rows": 5,
+      "explicit_reference_rows": 0,
+      "new_ppl_evaluations": 5
+    },
+    {
+      "stage": "Mixed-candidate prototype",
+      "complete_ledger_rows": 9,
+      "explicit_reference_rows": 3,
+      "new_ppl_evaluations": 6
+    },
+    {
+      "stage": "OPT-350M robustness",
+      "complete_ledger_rows": 18,
+      "explicit_reference_rows": 2,
+      "new_ppl_evaluations": 16
+    },
+    {
+      "stage": "Component checks",
+      "complete_ledger_rows": 9,
+      "explicit_reference_rows": 2,
+      "new_ppl_evaluations": 7
+    }
+  ],
+  "new_ppl_evaluations": 129,
+  "retained_ppl_execution_failures": [
+    {
+      "ledger": "phase4_curves.jsonl",
+      "attempt": {
+        "config": {
+          "recipe": "graph_sensitive",
+          "rho": 0.75,
+          "seed": 2,
+          "tile_cap": 3888
+        },
+        "status": "failed",
+        "record_type": "external_process_failure",
+        "observed_utc": "2026-11-09T07:17:35.305957+00:00",
+        "error": "Curve-suite parent observed a nonzero child exit. The child log is empty and no Python result was written. Cause unknown.",
+        "exit_code": null,
+        "exit_code_note": "The initial suite wrapper did not preserve the numeric child return code.",
+        "empty_log": "validation/logs/phase4/graph_sensitive_seed2_rho0.75.log",
+        "parent_source_sha256": {
+          "validation\\run_phase4_curve_suite.py": "eb78167377b4a5376eb85cfb59ec94353f47f846fd13f853d4f76261f2989321"
+        }
+      }
+    }
+  ],
+  "downstream_configurations": 5,
+  "downstream_task_evaluations": 15,
+  "hardware_configurations": 20,
+  "fresh_gates": {
+    "cc_sensitive": true,
+    "graph_sensitive": true
+  },
+  "no_measured_model_latency": true,
+  "summary_sha256": {
+    "phase4_curve_summary.json": "5b3923246419c88869e19034a1ca0e975ef06ff574683428d0969f2865284d2c",
+    "opt350_phase4_summary.json": "5699e189b4309f226ef4f7e37edab6f154e5d764bfc673e6db13be31c38df5f8",
+    "alpha_ablation_summary.json": "f6b8ef5821c1ab751a39622ee2067e442950c299c607adf34c79452cb6bf6d62",
+    "phase4_refined_summary.json": "3cd96053b049ea8b20cda39428d433aae67f12bf19695cd2154988f06118402a",
+    "phase4_confirmation_summary.json": "3c8843f666087b5459b605f5f180e63bba057a9636a9b6ef22c93ea5c1cf0346",
+    "hybrid_summary.json": "a93d17f4dab721ec24974067b6f8389cabae0a15f9faa49e43243779c3ee8d93",
+    "opt350_refined_summary.json": "322182d73157e73ebc2f7833f87e9ca737dee8c1aaf47a8cd4d2e3e3492a8abb",
+    "component_ablations_summary.json": "7859302cc3f855920aac6149ebbcf855a79e07c00104e3ea87767594707836d9",
+    "lmeval_summary.json": "6b32caeaf4f30d831e776e5f261a4c383aa7f0ccff0bc4fd7275e751474d33ec",
+    "fp_broadcast_summary.json": "5f02e5c2a947ab8cd83c7316371c0b4d9723e02a0c24a062d60004d3d5edb8ec",
+    "fp_mac_summary.json": "388192e306543544cf2c91556bc02ba39eb45d475fd52f7d771700eebd9daad4",
+    "hardware_frontend_summary.json": "9f466c50f9f993c3d457cb5d003fa134ecfb0547b01edc1e72db640cd9f62d03",
+    "payoff_summary.json": "69a7ce6fbdd28bc1559e6a955d2ce5235b3c70e46fa9e13a9b59037611a2a846",
+    "input_delivery_summary.json": "a21f7dd8e7e79f8d991af4cb228cf1b47f3ef22ba79cca8cf9aac0a553526fab",
+    "input_footprint_summary.json": "c96e81fbaa726da9cbcae8c29df3ee14dc4955409fba4858670dc9fd8ad49146",
+    "linear_storage_summary.json": "ac89531918d124cee3c9f2b55df5198351297a69f0f8758fdcd001544d6a5a77"
+  },
+  "report_sha256": "73da5e808179c2570bc60dbb6fff3748a5277ea19210938fa6d4ade612ab8fb9",
+  "source_sha256": "e954d668b8ebd555aaf782ed6df9fa4cc3c9688588027601156c0308ae20ec4b"
+}

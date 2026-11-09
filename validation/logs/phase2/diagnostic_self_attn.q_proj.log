@@ -1,0 +1,18 @@
+Compressed 0 self_attn.q_proj groups 384 NMSE 0.0274555
+Compressed 1 self_attn.q_proj groups 384 NMSE 0.0189145
+Compressed 2 self_attn.q_proj groups 384 NMSE 0.0159448
+Compressed 3 self_attn.q_proj groups 384 NMSE 0.0121277
+Compressed 4 self_attn.q_proj groups 384 NMSE 0.0178742
+Compressed 5 self_attn.q_proj groups 384 NMSE 0.0198702
+Compressed 6 self_attn.q_proj groups 384 NMSE 0.0223682
+Compressed 7 self_attn.q_proj groups 384 NMSE 0.0295561
+Compressed 8 self_attn.q_proj groups 384 NMSE 0.0343841
+Compressed 9 self_attn.q_proj groups 384 NMSE 0.0448435
+Compressed 10 self_attn.q_proj groups 384 NMSE 0.0364535
+Compressed 11 self_attn.q_proj groups 384 NMSE 0.0504838
+Eval 25/122, PPL=28.056195
+Eval 50/122, PPL=29.431889
+Eval 75/122, PPL=30.562587
+Eval 100/122, PPL=30.806454
+Eval 122/122, PPL=31.035337
+RESULT {"started_utc": "2026-11-09T01:55:44.698196+00:00", "config": {"name": "diagnostic_self_attn.q_proj", "budget_json": "{\"self_attn.q_proj\": 0.5}", "grouping": "fixed", "compensation": "exact_ls", "seed": 0, "eval_split": "validation", "output": "validation/results/phase2_opt125m.jsonl", "save_weights": ""}, "status": "completed", "phase": "adaptive second-stage research", "eval_split": "WikiText-2 validation", "calibration_sha256": "7013d868a2a189b79d7a055d75ee1b9d31cea987db61a03dd83b26ac9b4ad8e8", "evaluation_sha256": "201e09ba963f5e8e3b1727e537083e4df6d9499b5bfe47683b17cfea18295511", "device": "NVIDIA GeForce RTX 3060 Laptop GPU", "compression_seconds": 24.73691740000504, "hardware": {"array_rows": 128, "array_columns": 128, "dense_tiles": 5184, "packed_tiles": 4968, "ideal_tile_speedup": 1.0434782608695652, "packed_slot_ratio": 0.9583333333333334, "claim": "Equal per-tile work only; includes uncompressed block matrices; excludes routing and other operators."}, "ppl": 31.035336770087316, "official_fp16_ce_ppl": 31.03347927555275, "nll_nats": 3.4351264511064774, "windows": 122, "scored_tokens": 249734, "dropped_tail_tokens": 1193, "evaluation_seconds": 12.598794599995017, "peak_allocated_MiB": 1830.3564453125}

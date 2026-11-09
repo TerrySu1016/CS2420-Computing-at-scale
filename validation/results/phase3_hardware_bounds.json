@@ -1,0 +1,329 @@
+{
+  "scope": "Analytical interface and work accounting, not RTL synthesis or measured latency/area.",
+  "records": [
+    {
+      "recipe": "uniform_cc",
+      "rho": 0.875,
+      "dense_tiles": 5184,
+      "tiles": 4968,
+      "ideal_block_ratio": 1.0434782608695652,
+      "ideal_decode_with_head_ratio": 1.0294840294840295,
+      "head_tiles": 2358,
+      "value_slot_ratio": 0.875,
+      "value_bits": 1189085184,
+      "selector_bits": 10616832,
+      "map_bits": 903168,
+      "group_size_flag_bits": 72576,
+      "encoding_ratio_excluding_alignment": 0.883530510796441,
+      "claim": "Conditional equal-tile work and tightly packed encoding only; excludes routing/clock/memory schedule and other operators."
+    },
+    {
+      "recipe": "uniform_channel",
+      "rho": 0.875,
+      "dense_tiles": 5184,
+      "tiles": 4968,
+      "ideal_block_ratio": 1.0434782608695652,
+      "ideal_decode_with_head_ratio": 1.0294840294840295,
+      "head_tiles": 2358,
+      "value_slot_ratio": 0.875,
+      "value_bits": 1189085184,
+      "selector_bits": 0,
+      "map_bits": 790272,
+      "group_size_flag_bits": 0,
+      "encoding_ratio_excluding_alignment": 0.8755815294053819,
+      "claim": "Conditional equal-tile work and tightly packed encoding only; excludes routing/clock/memory schedule and other operators."
+    },
+    {
+      "recipe": "tile_family_cc",
+      "rho": 0.875,
+      "dense_tiles": 5184,
+      "tiles": 4536,
+      "ideal_block_ratio": 1.1428571428571428,
+      "ideal_decode_with_head_ratio": 1.0939947780678851,
+      "head_tiles": 2358,
+      "value_slot_ratio": 0.875,
+      "value_bits": 1189085184,
+      "selector_bits": 10616832,
+      "map_bits": 442368,
+      "group_size_flag_bits": 23040,
+      "encoding_ratio_excluding_alignment": 0.8831549750434028,
+      "claim": "Conditional equal-tile work and tightly packed encoding only; excludes routing/clock/memory schedule and other operators."
+    },
+    {
+      "recipe": "uniform_cc",
+      "rho": 0.75,
+      "dense_tiles": 5184,
+      "tiles": 4176,
+      "ideal_block_ratio": 1.2413793103448276,
+      "ideal_decode_with_head_ratio": 1.1542699724517906,
+      "head_tiles": 2358,
+      "value_slot_ratio": 0.75,
+      "value_bits": 1019215872,
+      "selector_bits": 21233664,
+      "map_bits": 903168,
+      "group_size_flag_bits": 62208,
+      "encoding_ratio_excluding_alignment": 0.7663353814019097,
+      "claim": "Conditional equal-tile work and tightly packed encoding only; excludes routing/clock/memory schedule and other operators."
+    },
+    {
+      "recipe": "uniform_channel",
+      "rho": 0.75,
+      "dense_tiles": 5184,
+      "tiles": 4176,
+      "ideal_block_ratio": 1.2413793103448276,
+      "ideal_decode_with_head_ratio": 1.1542699724517906,
+      "head_tiles": 2358,
+      "value_slot_ratio": 0.75,
+      "value_bits": 1019215872,
+      "selector_bits": 0,
+      "map_bits": 677376,
+      "group_size_flag_bits": 0,
+      "encoding_ratio_excluding_alignment": 0.7504984537760416,
+      "claim": "Conditional equal-tile work and tightly packed encoding only; excludes routing/clock/memory schedule and other operators."
+    },
+    {
+      "recipe": "tile_family_cc",
+      "rho": 0.75,
+      "dense_tiles": 5184,
+      "tiles": 3888,
+      "ideal_block_ratio": 1.3333333333333333,
+      "ideal_decode_with_head_ratio": 1.207492795389049,
+      "head_tiles": 2358,
+      "value_slot_ratio": 0.75,
+      "value_bits": 1019215872,
+      "selector_bits": 21233664,
+      "map_bits": 718848,
+      "group_size_flag_bits": 36864,
+      "encoding_ratio_excluding_alignment": 0.7661810980902778,
+      "claim": "Conditional equal-tile work and tightly packed encoding only; excludes routing/clock/memory schedule and other operators."
+    }
+  ],
+  "mux_interface": [
+    {
+      "alpha": 2,
+      "data_width_bits": 16,
+      "input_bits_at_one_cell_if_all_streams_parallel": 32,
+      "selector_bits_per_full_group_cell": 1,
+      "two_input_one_bit_mux_equivalents_per_16bit_cell": 16,
+      "balanced_mux_logic_levels": 1
+    },
+    {
+      "alpha": 4,
+      "data_width_bits": 16,
+      "input_bits_at_one_cell_if_all_streams_parallel": 64,
+      "selector_bits_per_full_group_cell": 2,
+      "two_input_one_bit_mux_equivalents_per_16bit_cell": 48,
+      "balanced_mux_logic_levels": 2
+    },
+    {
+      "alpha": 8,
+      "data_width_bits": 16,
+      "input_bits_at_one_cell_if_all_streams_parallel": 128,
+      "selector_bits_per_full_group_cell": 3,
+      "two_input_one_bit_mux_equivalents_per_16bit_cell": 112,
+      "balanced_mux_logic_levels": 3
+    }
+  ],
+  "hypothetical_area_clock_sensitivity": [
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0,
+      "clock_ratio_assumed": 1.0,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 1.1428571428571428
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0,
+      "clock_ratio_assumed": 0.95,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 1.0857142857142856
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0,
+      "clock_ratio_assumed": 0.9,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 1.0285714285714285
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0.05,
+      "clock_ratio_assumed": 1.0,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 1.0884353741496597
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0.05,
+      "clock_ratio_assumed": 0.95,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 1.0340136054421767
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0.05,
+      "clock_ratio_assumed": 0.9,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 0.9795918367346937
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0.1,
+      "clock_ratio_assumed": 1.0,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 1.0389610389610389
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0.1,
+      "clock_ratio_assumed": 0.95,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 0.9870129870129869
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0.1,
+      "clock_ratio_assumed": 0.9,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 0.9350649350649349
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0.2,
+      "clock_ratio_assumed": 1.0,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 0.9523809523809523
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0.2,
+      "clock_ratio_assumed": 0.95,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 0.9047619047619048
+    },
+    {
+      "rho": 0.875,
+      "extra_area_per_mac_fraction_assumed": 0.2,
+      "clock_ratio_assumed": 0.9,
+      "ideal_block_ratio": 1.1428571428571428,
+      "continuous_equal_area_throughput_proxy": 0.8571428571428571
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0,
+      "clock_ratio_assumed": 1.0,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.3333333333333333
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0,
+      "clock_ratio_assumed": 0.95,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.2666666666666666
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0,
+      "clock_ratio_assumed": 0.9,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.2
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0.05,
+      "clock_ratio_assumed": 1.0,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.2698412698412698
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0.05,
+      "clock_ratio_assumed": 0.95,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.2063492063492063
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0.05,
+      "clock_ratio_assumed": 0.9,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.1428571428571428
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0.1,
+      "clock_ratio_assumed": 1.0,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.212121212121212
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0.1,
+      "clock_ratio_assumed": 0.95,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.1515151515151514
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0.1,
+      "clock_ratio_assumed": 0.9,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.0909090909090908
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0.2,
+      "clock_ratio_assumed": 1.0,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.1111111111111112
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0.2,
+      "clock_ratio_assumed": 0.95,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.0555555555555556
+    },
+    {
+      "rho": 0.75,
+      "extra_area_per_mac_fraction_assumed": 0.2,
+      "clock_ratio_assumed": 0.9,
+      "ideal_block_ratio": 1.3333333333333333,
+      "continuous_equal_area_throughput_proxy": 1.0
+    }
+  ],
+  "decode_target_overhead_margins": [
+    {
+      "rho": 0.875,
+      "dense_linear_tiles_with_head": 7542,
+      "compressed_linear_tiles_with_head": 6894,
+      "incremental_overhead_fraction_for_any_speedup_if_other_work_zero": 0.09399477806788514,
+      "target_speedup": 1.2,
+      "routing_allowance_tile_time_units_if_other_work_zero": -609.0,
+      "routing_allowance_fraction_of_compressed_linear_time": -0.08833768494342907,
+      "max_unchanged_other_work_tile_time_units_at_target_with_zero_routing": -3654.000000000001,
+      "formula": "R <= D/target - C - A*(1-1/target), where D/C include the head; negative allowance means impossible in this model."
+    },
+    {
+      "rho": 0.75,
+      "dense_linear_tiles_with_head": 7542,
+      "compressed_linear_tiles_with_head": 6246,
+      "incremental_overhead_fraction_for_any_speedup_if_other_work_zero": 0.20749279538904908,
+      "target_speedup": 1.2,
+      "routing_allowance_tile_time_units_if_other_work_zero": 39.0,
+      "routing_allowance_fraction_of_compressed_linear_time": 0.006243996157540826,
+      "max_unchanged_other_work_tile_time_units_at_target_with_zero_routing": 234.00000000000006,
+      "formula": "R <= D/target - C - A*(1-1/target), where D/C include the head; negative allowance means impossible in this model."
+    }
+  ],
+  "limits": [
+    "The mux equivalents describe a binary selection tree only, excluding MACs, registers, buffers and wiring.",
+    "Maximum fan-in provisions physical mux/routing resources even when a runtime group is a singleton. Compressed metadata bytes do not measure fabricated mux area.",
+    "Per-cell parallel input width does not imply alpha times DRAM traffic. Broadcast, forwarding and temporal serialization change the schedule.",
+    "The continuous equal-area proxy ignores integer array geometry and non-MAC area. Assumed area/clock penalties are not estimates from a technology library.",
+    "Alpha 4 and 8 have not been validated for model quality in phase 3. The 2019 bit-serial interface is not a parallel FP16 implementation.",
+    "Quality comparisons at the same ideal tile count require additional area, clock, bandwidth and schedule evidence before claiming the same hardware."
+  ]
+}

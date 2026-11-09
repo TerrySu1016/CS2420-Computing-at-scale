@@ -1,0 +1,379 @@
+Device: NVIDIA GeForce RTX 3060 Laptop GPU torch: 2.3.1+cu121
+Starting method wanda
+loading calibdation data
+dataset loading complete
+pruning layer 0 name self_attn.k_proj
+pruning layer 0 name self_attn.v_proj
+pruning layer 0 name self_attn.q_proj
+pruning layer 0 name self_attn.out_proj
+pruning layer 0 name fc1
+pruning layer 0 name fc2
+pruning layer 1 name self_attn.k_proj
+pruning layer 1 name self_attn.v_proj
+pruning layer 1 name self_attn.q_proj
+pruning layer 1 name self_attn.out_proj
+pruning layer 1 name fc1
+pruning layer 1 name fc2
+pruning layer 2 name self_attn.k_proj
+pruning layer 2 name self_attn.v_proj
+pruning layer 2 name self_attn.q_proj
+pruning layer 2 name self_attn.out_proj
+pruning layer 2 name fc1
+pruning layer 2 name fc2
+pruning layer 3 name self_attn.k_proj
+pruning layer 3 name self_attn.v_proj
+pruning layer 3 name self_attn.q_proj
+pruning layer 3 name self_attn.out_proj
+pruning layer 3 name fc1
+pruning layer 3 name fc2
+pruning layer 4 name self_attn.k_proj
+pruning layer 4 name self_attn.v_proj
+pruning layer 4 name self_attn.q_proj
+pruning layer 4 name self_attn.out_proj
+pruning layer 4 name fc1
+pruning layer 4 name fc2
+pruning layer 5 name self_attn.k_proj
+pruning layer 5 name self_attn.v_proj
+pruning layer 5 name self_attn.q_proj
+pruning layer 5 name self_attn.out_proj
+pruning layer 5 name fc1
+pruning layer 5 name fc2
+pruning layer 6 name self_attn.k_proj
+pruning layer 6 name self_attn.v_proj
+pruning layer 6 name self_attn.q_proj
+pruning layer 6 name self_attn.out_proj
+pruning layer 6 name fc1
+pruning layer 6 name fc2
+pruning layer 7 name self_attn.k_proj
+pruning layer 7 name self_attn.v_proj
+pruning layer 7 name self_attn.q_proj
+pruning layer 7 name self_attn.out_proj
+pruning layer 7 name fc1
+pruning layer 7 name fc2
+pruning layer 8 name self_attn.k_proj
+pruning layer 8 name self_attn.v_proj
+pruning layer 8 name self_attn.q_proj
+pruning layer 8 name self_attn.out_proj
+pruning layer 8 name fc1
+pruning layer 8 name fc2
+pruning layer 9 name self_attn.k_proj
+pruning layer 9 name self_attn.v_proj
+pruning layer 9 name self_attn.q_proj
+pruning layer 9 name self_attn.out_proj
+pruning layer 9 name fc1
+pruning layer 9 name fc2
+pruning layer 10 name self_attn.k_proj
+pruning layer 10 name self_attn.v_proj
+pruning layer 10 name self_attn.q_proj
+pruning layer 10 name self_attn.out_proj
+pruning layer 10 name fc1
+pruning layer 10 name fc2
+pruning layer 11 name self_attn.k_proj
+pruning layer 11 name self_attn.v_proj
+pruning layer 11 name self_attn.q_proj
+pruning layer 11 name self_attn.out_proj
+pruning layer 11 name fc1
+pruning layer 11 name fc2
+Eval 25/122, PPL=37.481198
+Eval 50/122, PPL=38.774011
+Eval 75/122, PPL=40.226264
+Eval 100/122, PPL=40.394948
+Eval 122/122, PPL=40.863181
+RESULT {"started_utc": "2026-11-09T00:00:58.277117+00:00", "method": "wanda", "config": {"methods": ["wanda", "sparsegpt-original"], "seed": 0, "nsamples": 128, "seqlen": 2048, "sparsity": 0.5, "max_windows": 0, "eval_split": "validation", "output": "validation/results/opt125m_unstructured_dev.jsonl"}, "model": "facebook/opt-125m", "model_revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6", "c4_revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2", "wikitext_revision": "b08601e04326c79dfdd32d625aee71d232d685c3", "calibration_sha256": "7013d868a2a189b79d7a055d75ee1b9d31cea987db61a03dd83b26ac9b4ad8e8", "evaluation_sha256": "201e09ba963f5e8e3b1727e537083e4df6d9499b5bfe47683b17cfea18295511", "eval_split": "WikiText-2 validation", "phase": "development comparison", "device": "NVIDIA GeForce RTX 3060 Laptop GPU", "precision": "float16, FP32 covariance, TF32 disabled", "scope": "all 72 block nn.Linear weights; embedding/head/bias/norm untouched", "code_sha256": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3", "compression_seconds": 25.38078839998343, "pruned_matrix_count": 72, "block_weight_sparsity": 0.5, "ppl": 40.86318077951249, "official_fp16_ce_ppl": 40.862676239960685, "nll_nats": 3.7102294321626954, "windows": 122, "scored_tokens": 249734, "dropped_tail_tokens": 1193, "evaluation_seconds": 13.03108620000421, "peak_allocated_MiB": 1627.740234375, "peak_reserved_MiB": 2162.0, "status": "completed"}
+Starting method sparsegpt-original
+Starting ...
+Ready.
+0 self_attn.k_proj
+Pruning ...
+time 0.76
+error 13941.1787109375
+0 self_attn.v_proj
+Pruning ...
+time 0.61
+error 547.5177001953125
+0 self_attn.q_proj
+Pruning ...
+time 0.60
+error 14149.169921875
+0 self_attn.out_proj
+Pruning ...
+time 0.68
+error 6.3902812004089355
+0 fc1
+Pruning ...
+time 0.61
+error 2260.54736328125
+0 fc2
+Pruning ...
+time 2.44
+error 36.478370666503906
+1 self_attn.k_proj
+Pruning ...
+time 0.67
+error 9681.685546875
+1 self_attn.v_proj
+Pruning ...
+time 0.61
+error 641.2786254882812
+1 self_attn.q_proj
+Pruning ...
+time 0.55
+error 4022.826416015625
+1 self_attn.out_proj
+Pruning ...
+time 0.59
+error 4.0261688232421875
+1 fc1
+Pruning ...
+time 0.59
+error 6267.5927734375
+1 fc2
+Pruning ...
+time 2.42
+error 14.221976280212402
+2 self_attn.k_proj
+Pruning ...
+time 0.61
+error 15795.705078125
+2 self_attn.v_proj
+Pruning ...
+time 0.61
+error 1677.271240234375
+2 self_attn.q_proj
+Pruning ...
+time 0.54
+error 14263.271484375
+2 self_attn.out_proj
+Pruning ...
+time 0.56
+error 9.774073600769043
+2 fc1
+Pruning ...
+time 0.55
+error 5068.6416015625
+2 fc2
+Pruning ...
+time 2.53
+error 10.6996488571167
+3 self_attn.k_proj
+Pruning ...
+time 0.53
+error 14284.06640625
+3 self_attn.v_proj
+Pruning ...
+time 0.51
+error 2322.248046875
+3 self_attn.q_proj
+Pruning ...
+time 0.57
+error 14314.552734375
+3 self_attn.out_proj
+Pruning ...
+time 0.58
+error 15.992341041564941
+3 fc1
+Pruning ...
+time 0.53
+error 3087.287109375
+3 fc2
+Pruning ...
+time 2.28
+error 0.4830290377140045
+4 self_attn.k_proj
+Pruning ...
+time 0.49
+error 27301.259765625
+4 self_attn.v_proj
+Pruning ...
+time 0.47
+error 3168.621337890625
+4 self_attn.q_proj
+Pruning ...
+time 0.51
+error 29191.525390625
+4 self_attn.out_proj
+Pruning ...
+time 0.47
+error 24.31170082092285
+4 fc1
+Pruning ...
+time 0.47
+error 7956.7919921875
+4 fc2
+Pruning ...
+time 1.90
+error 29.87066650390625
+5 self_attn.k_proj
+Pruning ...
+time 0.48
+error 29609.384765625
+5 self_attn.v_proj
+Pruning ...
+time 0.49
+error 2875.468017578125
+5 self_attn.q_proj
+Pruning ...
+time 0.47
+error 34849.8203125
+5 self_attn.out_proj
+Pruning ...
+time 0.49
+error 38.46650314331055
+5 fc1
+Pruning ...
+time 0.62
+error 8121.451171875
+5 fc2
+Pruning ...
+time 2.81
+error 71.24758911132812
+6 self_attn.k_proj
+Pruning ...
+time 0.62
+error 31935.1953125
+6 self_attn.v_proj
+Pruning ...
+time 0.51
+error 3904.994140625
+6 self_attn.q_proj
+Pruning ...
+time 0.57
+error 33766.3046875
+6 self_attn.out_proj
+Pruning ...
+time 0.53
+error 48.378746032714844
+6 fc1
+Pruning ...
+time 0.47
+error 8040.00732421875
+6 fc2
+Pruning ...
+time 2.00
+error 101.49600982666016
+7 self_attn.k_proj
+Pruning ...
+time 0.50
+error 39217.171875
+7 self_attn.v_proj
+Pruning ...
+time 0.51
+error 4538.134765625
+7 self_attn.q_proj
+Pruning ...
+time 0.47
+error 38997.0078125
+7 self_attn.out_proj
+Pruning ...
+time 0.45
+error 82.25555419921875
+7 fc1
+Pruning ...
+time 0.48
+error 10323.2841796875
+7 fc2
+Pruning ...
+time 2.00
+error 137.54180908203125
+8 self_attn.k_proj
+Pruning ...
+time 0.48
+error 40013.09375
+8 self_attn.v_proj
+Pruning ...
+time 0.47
+error 6433.4267578125
+8 self_attn.q_proj
+Pruning ...
+time 0.47
+error 44636.1640625
+8 self_attn.out_proj
+Pruning ...
+time 0.68
+error 161.14187622070312
+8 fc1
+Pruning ...
+time 0.60
+error 14341.4453125
+8 fc2
+Pruning ...
+time 2.39
+error 228.39053344726562
+9 self_attn.k_proj
+Pruning ...
+time 0.66
+error 47164.375
+9 self_attn.v_proj
+Pruning ...
+time 0.53
+error 7611.3408203125
+9 self_attn.q_proj
+Pruning ...
+time 0.54
+error 51198.11328125
+9 self_attn.out_proj
+Pruning ...
+time 0.57
+error 269.73046875
+9 fc1
+Pruning ...
+time 0.58
+error 19691.5859375
+9 fc2
+Pruning ...
+time 2.13
+error 372.4181823730469
+10 self_attn.k_proj
+Pruning ...
+time 0.54
+error 44684.34375
+10 self_attn.v_proj
+Pruning ...
+time 0.72
+error 9516.76171875
+10 self_attn.q_proj
+Pruning ...
+time 0.62
+error 43804.6328125
+10 self_attn.out_proj
+Pruning ...
+time 0.66
+error 261.5226135253906
+10 fc1
+Pruning ...
+time 0.84
+error 24762.673828125
+10 fc2
+Pruning ...
+time 2.24
+error 579.9617309570312
+11 self_attn.k_proj
+Pruning ...
+time 0.55
+error 43886.9453125
+11 self_attn.v_proj
+Pruning ...
+time 0.48
+error 11824.7548828125
+11 self_attn.q_proj
+Pruning ...
+time 0.46
+error 46687.734375
+11 self_attn.out_proj
+Pruning ...
+time 0.44
+error 435.05224609375
+11 fc1
+Pruning ...
+time 0.51
+error 27311.845703125
+11 fc2
+Pruning ...
+time 2.15
+error 610.6896362304688
+Eval 25/122, PPL=34.944881
+Eval 50/122, PPL=36.433480
+Eval 75/122, PPL=37.904598
+Eval 100/122, PPL=38.003887
+Eval 122/122, PPL=38.366315
+RESULT {"started_utc": "2026-11-09T00:01:37.346857+00:00", "method": "sparsegpt-original", "config": {"methods": ["wanda", "sparsegpt-original"], "seed": 0, "nsamples": 128, "seqlen": 2048, "sparsity": 0.5, "max_windows": 0, "eval_split": "validation", "output": "validation/results/opt125m_unstructured_dev.jsonl"}, "model": "facebook/opt-125m", "model_revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6", "c4_revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2", "wikitext_revision": "b08601e04326c79dfdd32d625aee71d232d685c3", "calibration_sha256": "7013d868a2a189b79d7a055d75ee1b9d31cea987db61a03dd83b26ac9b4ad8e8", "evaluation_sha256": "201e09ba963f5e8e3b1727e537083e4df6d9499b5bfe47683b17cfea18295511", "eval_split": "WikiText-2 validation", "phase": "development comparison", "device": "NVIDIA GeForce RTX 3060 Laptop GPU", "precision": "float16, FP32 covariance, TF32 disabled", "scope": "all 72 block nn.Linear weights; embedding/head/bias/norm untouched", "code_sha256": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3", "compression_seconds": 96.13737879999098, "pruned_matrix_count": 72, "block_weight_sparsity": 0.5000077235845872, "ppl": 38.36631522565168, "official_fp16_ce_ppl": 38.36420041355132, "nll_nats": 3.6471798669565665, "windows": 122, "scored_tokens": 249734, "dropped_tail_tokens": 1193, "evaluation_seconds": 12.620828000013717, "peak_allocated_MiB": 1621.630859375, "peak_reserved_MiB": 2470.0, "status": "completed"}

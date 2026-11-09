@@ -1,0 +1,11 @@
+read_verilog -sv -I/mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source -I/mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/RISCV /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_primitives.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_rawFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/isSigNaNRecFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/fNToRecFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToRecFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulAddRecFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/RISCV/HardFloat_specialize.v /mnt/d/CS2420/Project/hardware/fp16_fma_pe.sv /mnt/d/CS2420/Project/hardware/fp16_broadcast.sv
+chparam -set ALPHA 1 -set ROWS 16 fp16_broadcast
+hierarchy -check -top fp16_broadcast
+synth -top fp16_broadcast -flatten
+dfflibmap -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+abc -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib -D 10000
+read_liberty -lib /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+clean
+check -assert
+tee -o /mnt/d/CS2420/Project/validation/results/fp_broadcast/a1/synth_stat.json stat -json -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+write_verilog -noattr -noexpr /mnt/d/CS2420/Project/validation/results/fp_broadcast/a1/mapped.v

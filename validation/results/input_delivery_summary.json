@@ -1,0 +1,4818 @@
+{
+  "complete": true,
+  "cpu_only": true,
+  "new_model_evaluations": 0,
+  "configurations": [
+    {
+      "alpha": 2,
+      "rho": 0.875,
+      "compressed_operators": 12,
+      "group_services": 138240,
+      "input_words": 207125,
+      "mean_input_words_per_packed_group_service": 1.4983000578703705,
+      "input_dimensions_used": 34544,
+      "original_input_dimensions": 36864,
+      "input_dimension_fraction_used": 0.9370659722222222,
+      "isolated_modulo_bank_mean_service_cycles": {
+        "1": 1.4983000578703705,
+        "2": 1.2480107060185186,
+        "4": 1.127611400462963,
+        "8": 1.0625795717592592
+      },
+      "layers": [
+        {
+          "key": "0.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2176,
+          "mask_sha256": "76dd056b586e32f5b4b4950cd6d772f36faa193c00b990ad83e0f1acd558788a",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 13056,
+          "distinct_input_count_histogram": {
+            "1": 7683,
+            "2": 5373
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18429,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18429,
+            "2": 15791,
+            "4": 14423,
+            "8": 13710
+          }
+        },
+        {
+          "key": "1.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "28a446e66ed1b34051d0529ed42e2465791debb2283ccf533dd1b30b1b96341a",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 1773,
+            "2": 7443
+          },
+          "input_words_without_reuse_across_receiver_tiles": 16659,
+          "full_matrix_used_input_dimensions": 2782,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 16659,
+            "2": 12848,
+            "4": 11146,
+            "8": 10243
+          }
+        },
+        {
+          "key": "2.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "609e4b9d93b7425cd1a7bd7dc14f8d88df294cee24bf6e8cb7add8d16c49e375",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 3116,
+            "2": 6100
+          },
+          "input_words_without_reuse_across_receiver_tiles": 15316,
+          "full_matrix_used_input_dimensions": 2558,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 15316,
+            "2": 12110,
+            "4": 10535,
+            "8": 9880
+          }
+        },
+        {
+          "key": "3.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "d638862af6588e1bd8de71358e74e9fd187017783cb355f106395cac816a890a",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7498,
+            "2": 1718
+          },
+          "input_words_without_reuse_across_receiver_tiles": 10934,
+          "full_matrix_used_input_dimensions": 1825,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 10934,
+            "2": 10104,
+            "4": 9679,
+            "8": 9493
+          }
+        },
+        {
+          "key": "4.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "d20dac37617462c865643a7e6536904db064162d7c54d0027567236d08087eb7",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 1424,
+            "2": 7792
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17008,
+          "full_matrix_used_input_dimensions": 2837,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17008,
+            "2": 13235,
+            "4": 11322,
+            "8": 10233
+          }
+        },
+        {
+          "key": "5.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1792,
+          "mask_sha256": "fe9f371733c82f5a4c34f155186fa4c9978e3728154ec55b571a89066098c305",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 10752,
+          "distinct_input_count_histogram": {
+            "1": 3263,
+            "2": 7489
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18241,
+          "full_matrix_used_input_dimensions": 3042,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18241,
+            "2": 14564,
+            "4": 12682,
+            "8": 11640
+          }
+        },
+        {
+          "key": "6.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1920,
+          "mask_sha256": "fa55215934cf3ea79b23787010c12758e16531646c427b1a8898ff6af64539f8",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 11520,
+          "distinct_input_count_histogram": {
+            "1": 4634,
+            "2": 6886
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18406,
+          "full_matrix_used_input_dimensions": 3069,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18406,
+            "2": 14864,
+            "4": 13293,
+            "8": 12279
+          }
+        },
+        {
+          "key": "7.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1920,
+          "mask_sha256": "08a5189d5fcd140a6c6a998c5df62084ff56c38da230e4223f1edcb6521ee1bd",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 11520,
+          "distinct_input_count_histogram": {
+            "1": 4620,
+            "2": 6900
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18420,
+          "full_matrix_used_input_dimensions": 3071,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18420,
+            "2": 15008,
+            "4": 13318,
+            "8": 12384
+          }
+        },
+        {
+          "key": "8.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2048,
+          "mask_sha256": "8716c09c897a889228f7bb35b7d2ead8fb924e60a694a1496633126a3541a141",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 12288,
+          "distinct_input_count_histogram": {
+            "1": 6148,
+            "2": 6140
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18428,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18428,
+            "2": 15377,
+            "4": 13872,
+            "8": 13038
+          }
+        },
+        {
+          "key": "9.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2176,
+          "mask_sha256": "68e707b743ba9647a869fb01bbb7cc7f3c205e92e0408c0472ea7e020ee6c6f1",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 13056,
+          "distinct_input_count_histogram": {
+            "1": 7685,
+            "2": 5371
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18427,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18427,
+            "2": 15708,
+            "4": 14484,
+            "8": 13794
+          }
+        },
+        {
+          "key": "10.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2304,
+          "mask_sha256": "4fd29b9a7490273d81611caaffa0abe3bda7a970ac95c85700f61b050f281865",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 13824,
+          "distinct_input_count_histogram": {
+            "1": 9220,
+            "2": 4604
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18428,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18428,
+            "2": 16028,
+            "4": 14885,
+            "8": 14441
+          }
+        },
+        {
+          "key": "11.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2560,
+          "mask_sha256": "4616f37c31b782174dd46d56d65139df9abc9dce79e2cb89810d57ac8fe29ad5",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 15360,
+          "distinct_input_count_histogram": {
+            "1": 12291,
+            "2": 3069
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18429,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18429,
+            "2": 16888,
+            "4": 16242,
+            "8": 15756
+          }
+        }
+      ]
+    },
+    {
+      "alpha": 4,
+      "rho": 0.875,
+      "compressed_operators": 12,
+      "group_services": 138240,
+      "input_words": 206711,
+      "mean_input_words_per_packed_group_service": 1.4953052662037036,
+      "input_dimensions_used": 34808,
+      "original_input_dimensions": 36864,
+      "input_dimension_fraction_used": 0.9442274305555556,
+      "isolated_modulo_bank_mean_service_cycles": {
+        "1": 1.4953052662037036,
+        "2": 1.2932291666666667,
+        "4": 1.1772641782407407,
+        "8": 1.0989945023148149
+      },
+      "layers": [
+        {
+          "key": "0.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2176,
+          "mask_sha256": "58a38988d2637adcc865c9fc4a37d3de7a06b94951b8bad245c409c367d7534d",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 13056,
+          "distinct_input_count_histogram": {
+            "1": 11262,
+            "3": 49,
+            "4": 1745
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18389,
+          "full_matrix_used_input_dimensions": 3070,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18389,
+            "2": 16188,
+            "4": 15085,
+            "8": 14217
+          }
+        },
+        {
+          "key": "1.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "417fbdb41a84af8561b6f34b5d892bda940206a56cc7c165baedebfb1bcdc484",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 2084,
+            "4": 988
+          },
+          "input_words_without_reuse_across_receiver_tiles": 16348,
+          "full_matrix_used_input_dimensions": 2766,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 16348,
+            "2": 13547,
+            "4": 11727,
+            "8": 10637
+          }
+        },
+        {
+          "key": "2.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "9ec947e15a424917d4f1147edd4e2ae21ee23da0803cc86666847fb9d83c2d74",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "2": 7,
+            "3": 2815,
+            "4": 250
+          },
+          "input_words_without_reuse_across_receiver_tiles": 15603,
+          "full_matrix_used_input_dimensions": 2632,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 15603,
+            "2": 13272,
+            "4": 11334,
+            "8": 10276
+          }
+        },
+        {
+          "key": "3.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "3bb2d24f140f8f51747f4ee4f7a6ad026096d3c1e8eb45c7e3a61ac9a547f5da",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6145,
+            "2": 2596,
+            "3": 475
+          },
+          "input_words_without_reuse_across_receiver_tiles": 12762,
+          "full_matrix_used_input_dimensions": 2150,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 12762,
+            "2": 11088,
+            "4": 10113,
+            "8": 9730
+          }
+        },
+        {
+          "key": "4.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "62b466404782c10ee85beddcd192faafe29730ccf3be15d9462aa3033778d056",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 2268,
+            "4": 804
+          },
+          "input_words_without_reuse_across_receiver_tiles": 16164,
+          "full_matrix_used_input_dimensions": 2780,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 16164,
+            "2": 13392,
+            "4": 11649,
+            "8": 10577
+          }
+        },
+        {
+          "key": "5.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1792,
+          "mask_sha256": "a6e5c078459e5bc8ca1fa2a017011f74543d86453b5e5e0747091c7f639d988a",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 10752,
+          "distinct_input_count_histogram": {
+            "1": 8190,
+            "3": 616,
+            "4": 1946
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17822,
+          "full_matrix_used_input_dimensions": 3020,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17822,
+            "2": 14851,
+            "4": 13242,
+            "8": 12028
+          }
+        },
+        {
+          "key": "6.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1920,
+          "mask_sha256": "c733ef6a7e45525636e2892810b960fc9810915f29f08604a56a76886b7c139d",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 11520,
+          "distinct_input_count_histogram": {
+            "1": 9216,
+            "3": 275,
+            "4": 2029
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18157,
+          "full_matrix_used_input_dimensions": 3056,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18157,
+            "2": 15495,
+            "4": 14033,
+            "8": 13021
+          }
+        },
+        {
+          "key": "7.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1920,
+          "mask_sha256": "968d3713d703182a99acaaacbf74092a6e3665bc904ba323558f8ad4f0a4c270",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 11520,
+          "distinct_input_count_histogram": {
+            "1": 9216,
+            "3": 218,
+            "4": 2086
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18214,
+          "full_matrix_used_input_dimensions": 3060,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18214,
+            "2": 15392,
+            "4": 14026,
+            "8": 12896
+          }
+        },
+        {
+          "key": "8.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2048,
+          "mask_sha256": "918f7851c3fc3fe229fdaba45393caa923aba2c8c1f3de87a08d336a2fa2cec2",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 12288,
+          "distinct_input_count_histogram": {
+            "1": 10236,
+            "2": 6,
+            "3": 154,
+            "4": 1892
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18278,
+          "full_matrix_used_input_dimensions": 3068,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18278,
+            "2": 15734,
+            "4": 14562,
+            "8": 13542
+          }
+        },
+        {
+          "key": "9.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2176,
+          "mask_sha256": "72867bcf558a047b987118c5cadaeacba5da9748df1ab22df42f1dcb0f861ff8",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 13056,
+          "distinct_input_count_histogram": {
+            "1": 11262,
+            "2": 1,
+            "3": 141,
+            "4": 1652
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18295,
+          "full_matrix_used_input_dimensions": 3068,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18295,
+            "2": 16156,
+            "4": 15040,
+            "8": 14210
+          }
+        },
+        {
+          "key": "10.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2304,
+          "mask_sha256": "d7c370d030ae2fbdc39f6ed939bc9a81c3265768083d3077a369c4f5bd422ed3",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 13824,
+          "distinct_input_count_histogram": {
+            "1": 12288,
+            "3": 100,
+            "4": 1436
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18332,
+          "full_matrix_used_input_dimensions": 3070,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18332,
+            "2": 16479,
+            "4": 15444,
+            "8": 14809
+          }
+        },
+        {
+          "key": "11.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2560,
+          "mask_sha256": "7abce723e97f256ff350a7ff776f1aea4866e9db5e2b1b32a368ebd8b7d52d69",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 15360,
+          "distinct_input_count_histogram": {
+            "1": 14334,
+            "3": 91,
+            "4": 935
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18347,
+          "full_matrix_used_input_dimensions": 3068,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18347,
+            "2": 17182,
+            "4": 16490,
+            "8": 15982
+          }
+        }
+      ]
+    },
+    {
+      "alpha": 8,
+      "rho": 0.875,
+      "compressed_operators": 12,
+      "group_services": 138240,
+      "input_words": 206386,
+      "mean_input_words_per_packed_group_service": 1.4929542824074074,
+      "input_dimensions_used": 34954,
+      "original_input_dimensions": 36864,
+      "input_dimension_fraction_used": 0.9481879340277778,
+      "isolated_modulo_bank_mean_service_cycles": {
+        "1": 1.4929542824074074,
+        "2": 1.2915798611111111,
+        "4": 1.179615162037037,
+        "8": 1.1131293402777778
+      },
+      "layers": [
+        {
+          "key": "0.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2176,
+          "mask_sha256": "e2acae0cb089cdd2e59bcdd28fcd5cb37c807f8e3e0e1d9491c22fc0ad9e2c21",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 13056,
+          "distinct_input_count_histogram": {
+            "1": 12288,
+            "7": 49,
+            "8": 719
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18383,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18383,
+            "2": 16159,
+            "4": 14912,
+            "8": 14228
+          }
+        },
+        {
+          "key": "1.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "c4d6f9ec9ddc6623076c68b15cce8b5a5f358f9dc04dd964aac822fe9d7283c8",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 6,
+            "5": 9,
+            "6": 367,
+            "7": 913,
+            "8": 25
+          },
+          "input_words_without_reuse_across_receiver_tiles": 16752,
+          "full_matrix_used_input_dimensions": 2857,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 16752,
+            "2": 13725,
+            "4": 11972,
+            "8": 10980
+          }
+        },
+        {
+          "key": "2.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "1c8fbd29249c084c67689d938dfde74a897e86ed7a5c10743df2b2b18f9f431d",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 6,
+            "4": 9,
+            "5": 176,
+            "6": 1031,
+            "7": 98
+          },
+          "input_words_without_reuse_across_receiver_tiles": 15702,
+          "full_matrix_used_input_dimensions": 2681,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 15702,
+            "2": 13012,
+            "4": 11612,
+            "8": 10688
+          }
+        },
+        {
+          "key": "3.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "e47b2c884b253265edd7efbea76a4ea5b6fa5bbca33d3c8a32b32007dae17d6a",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7902,
+            "2": 1,
+            "3": 18,
+            "4": 1097,
+            "5": 198
+          },
+          "input_words_without_reuse_across_receiver_tiles": 13336,
+          "full_matrix_used_input_dimensions": 2268,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 13336,
+            "2": 11640,
+            "4": 10709,
+            "8": 10109
+          }
+        },
+        {
+          "key": "4.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "1c3063bd58610e9c57e57c649f179846287e45d918b576b0f1d6cc9ae5653245",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 6,
+            "5": 42,
+            "6": 759,
+            "7": 513
+          },
+          "input_words_without_reuse_across_receiver_tiles": 16269,
+          "full_matrix_used_input_dimensions": 2797,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 16269,
+            "2": 13373,
+            "4": 11742,
+            "8": 10859
+          }
+        },
+        {
+          "key": "5.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1792,
+          "mask_sha256": "e57ec6382cf71506bbfd780c25820ee404ba59118c8c7e550663240fa9eba256",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 10752,
+          "distinct_input_count_histogram": {
+            "1": 9654,
+            "5": 2,
+            "6": 82,
+            "7": 792,
+            "8": 222
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17476,
+          "full_matrix_used_input_dimensions": 2974,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17476,
+            "2": 14758,
+            "4": 13258,
+            "8": 12374
+          }
+        },
+        {
+          "key": "6.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1920,
+          "mask_sha256": "778adfe840f329d6ff1b157eb9fb23246d02af5df0ddf0011a12e411bb71b424",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 11520,
+          "distinct_input_count_histogram": {
+            "1": 10530,
+            "4": 6,
+            "6": 23,
+            "7": 483,
+            "8": 478
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17897,
+          "full_matrix_used_input_dimensions": 3037,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17897,
+            "2": 15391,
+            "4": 13879,
+            "8": 13021
+          }
+        },
+        {
+          "key": "7.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1920,
+          "mask_sha256": "888ca50258cd183a476d19cd52d1dd0612aacc7ee2e205181c4b48fa8f685e71",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 11520,
+          "distinct_input_count_histogram": {
+            "1": 10530,
+            "4": 3,
+            "5": 3,
+            "6": 17,
+            "7": 494,
+            "8": 473
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17901,
+          "full_matrix_used_input_dimensions": 3032,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17901,
+            "2": 15211,
+            "4": 13862,
+            "8": 13028
+          }
+        },
+        {
+          "key": "8.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2048,
+          "mask_sha256": "b5dbe0315edf1764371f1ab9eb899f8e2b969e698981456b399d79aea3f5d01b",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 12288,
+          "distinct_input_count_histogram": {
+            "1": 11406,
+            "2": 1,
+            "3": 5,
+            "6": 3,
+            "7": 377,
+            "8": 496
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18048,
+          "full_matrix_used_input_dimensions": 3049,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18048,
+            "2": 15695,
+            "4": 14339,
+            "8": 13529
+          }
+        },
+        {
+          "key": "9.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2176,
+          "mask_sha256": "81c163af8ab4ecbece97eba5b9e43c0ab18b48f5c102a5e6d0e08781cbf8b201",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 13056,
+          "distinct_input_count_histogram": {
+            "1": 12288,
+            "6": 2,
+            "7": 253,
+            "8": 513
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18175,
+          "full_matrix_used_input_dimensions": 3056,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18175,
+            "2": 16072,
+            "4": 14894,
+            "8": 14191
+          }
+        },
+        {
+          "key": "10.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2304,
+          "mask_sha256": "c3626ca4e824a60cc6b7e8a9eb16076631200fffcddc4f83e6e314a74c345a95",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 13824,
+          "distinct_input_count_histogram": {
+            "1": 13164,
+            "5": 4,
+            "6": 6,
+            "7": 226,
+            "8": 424
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18194,
+          "full_matrix_used_input_dimensions": 3063,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18194,
+            "2": 16404,
+            "4": 15500,
+            "8": 14843
+          }
+        },
+        {
+          "key": "11.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 2560,
+          "mask_sha256": "dc865be45059fc0a2d980b46148435ab331ed9f5d767d45d5a7e9983f537eda9",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 15360,
+          "distinct_input_count_histogram": {
+            "1": 14916,
+            "2": 6,
+            "6": 7,
+            "7": 165,
+            "8": 266
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18253,
+          "full_matrix_used_input_dimensions": 3068,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18253,
+            "2": 17108,
+            "4": 16391,
+            "8": 16029
+          }
+        }
+      ]
+    },
+    {
+      "alpha": 2,
+      "rho": 0.75,
+      "compressed_operators": 48,
+      "group_services": 221184,
+      "input_words": 372957,
+      "mean_input_words_per_packed_group_service": 1.6861843532986112,
+      "input_dimensions_used": 62192,
+      "original_input_dimensions": 64512,
+      "input_dimension_fraction_used": 0.9640376984126984,
+      "isolated_modulo_bank_mean_service_cycles": {
+        "1": 1.6861843532986112,
+        "2": 1.3411639178240742,
+        "4": 1.1702473958333333,
+        "8": 1.0838035300925926
+      },
+      "layers": [
+        {
+          "key": "0.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "05980457d2880706aab302df0ed9d4915975846c895ff3196c2112beccf2a835",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3073,
+            "2": 767
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4607,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4607,
+            "2": 4235,
+            "4": 4019,
+            "8": 3947
+          }
+        },
+        {
+          "key": "0.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "d37fcb6e7bc6d1285c9246cfa9ca35a15a725210475ae8b67500244208ae43c5",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3072,
+            "2": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4212,
+            "4": 4026,
+            "8": 3924
+          }
+        },
+        {
+          "key": "0.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "23bd8df6248066fc03797387ae8d9d95ecfed713aeffa63a0eb9cdbe44670147",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 19,
+            "2": 2285
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4589,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4589,
+            "2": 3449,
+            "4": 2899,
+            "8": 2585
+          }
+        },
+        {
+          "key": "0.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "fcc7755b902e20988fc70140d66105ac868ec8651123ada7d6e3bedc15cc6fcb",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 3,
+            "2": 9213
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18429,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18429,
+            "2": 13871,
+            "4": 11501,
+            "8": 10260
+          }
+        },
+        {
+          "key": "1.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "6b1505b297cd9298cb5ad5bf355f01760db2f3a18ad78a6898cb01979b20f02d",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1,
+            "2": 2303
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4607,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4607,
+            "2": 3384,
+            "4": 2808,
+            "8": 2550
+          }
+        },
+        {
+          "key": "1.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "e5e1c2a50a396f181fa2e402943f5fce096e1c26d7d1eafb83cc483246e9995d",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "2": 2304
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3468,
+            "4": 2934,
+            "8": 2592
+          }
+        },
+        {
+          "key": "1.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "3ad44e577138145f153ea33cb5a0c1cc4ecb93fc5ad506b1973176279f0277fe",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 23,
+            "2": 2281
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4585,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4585,
+            "2": 3358,
+            "4": 2813,
+            "8": 2561
+          }
+        },
+        {
+          "key": "1.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "28a446e66ed1b34051d0529ed42e2465791debb2283ccf533dd1b30b1b96341a",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 1773,
+            "2": 7443
+          },
+          "input_words_without_reuse_across_receiver_tiles": 16659,
+          "full_matrix_used_input_dimensions": 2782,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 16659,
+            "2": 12848,
+            "4": 11146,
+            "8": 10243
+          }
+        },
+        {
+          "key": "2.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "d3974002668c61efda685b15d0abed90488210d4d9ecdf0d80f8a58593966658",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3073,
+            "2": 767
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4607,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4607,
+            "2": 4241,
+            "4": 4008,
+            "8": 3924
+          }
+        },
+        {
+          "key": "2.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "70d388110959060512324150d972c9e2e1ad295c4c01d834c8e25885860ae5b4",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3852,
+            "4": 3438,
+            "8": 3246
+          }
+        },
+        {
+          "key": "2.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "f81f8374c52e4aa881d07dfd7c903fdcfa35bcbcc0f45047eab344ef9486b98f",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 2,
+            "2": 2302
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4606,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4606,
+            "2": 3442,
+            "4": 2862,
+            "8": 2604
+          }
+        },
+        {
+          "key": "2.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "609e4b9d93b7425cd1a7bd7dc14f8d88df294cee24bf6e8cb7add8d16c49e375",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 3116,
+            "2": 6100
+          },
+          "input_words_without_reuse_across_receiver_tiles": 15316,
+          "full_matrix_used_input_dimensions": 2558,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 15316,
+            "2": 12110,
+            "4": 10535,
+            "8": 9880
+          }
+        },
+        {
+          "key": "3.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "03f13d1216f574e3ef6d948c8cacd87c0b9c7c35d9fc55e51f85a139cd9d26c5",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 5,
+            "2": 2299
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4603,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4603,
+            "2": 3443,
+            "4": 2814,
+            "8": 2544
+          }
+        },
+        {
+          "key": "3.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "b4feb33b9bc5e788708953fd4824b9b47a25120e689732e39459e7f155022f76",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 3,
+            "2": 2301
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4605,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4605,
+            "2": 3396,
+            "4": 2832,
+            "8": 2574
+          }
+        },
+        {
+          "key": "3.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "ff2bd5d7469dd3777fc7059abe448396965a085e421fc497fc92ddcd5a92ede8",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "2": 2304
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3588,
+            "4": 2910,
+            "8": 2634
+          }
+        },
+        {
+          "key": "3.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "d638862af6588e1bd8de71358e74e9fd187017783cb355f106395cac816a890a",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7498,
+            "2": 1718
+          },
+          "input_words_without_reuse_across_receiver_tiles": 10934,
+          "full_matrix_used_input_dimensions": 1825,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 10934,
+            "2": 10104,
+            "4": 9679,
+            "8": 9493
+          }
+        },
+        {
+          "key": "4.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "096631058cdf3ec1871876dff1a978e9e96520cf58a1777c6702f3159e000a31",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3828,
+            "4": 3378,
+            "8": 3198
+          }
+        },
+        {
+          "key": "4.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "41c4b5e1240adb7425c924ebb03643ed97f19b1a3e39826a84d468820b1e4208",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "2": 2304
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3540,
+            "4": 2826,
+            "8": 2490
+          }
+        },
+        {
+          "key": "4.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "35dea01793a990192e034e0f340b819f4bd044584fbbe7919466427d97f05c96",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3858,
+            "4": 3444,
+            "8": 3270
+          }
+        },
+        {
+          "key": "4.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "d20dac37617462c865643a7e6536904db064162d7c54d0027567236d08087eb7",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 1424,
+            "2": 7792
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17008,
+          "full_matrix_used_input_dimensions": 2837,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17008,
+            "2": 13235,
+            "4": 11322,
+            "8": 10233
+          }
+        },
+        {
+          "key": "5.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "5eee8dbbcba5a771a2b53dd1ae82aba284eaab0895d7d17444ccefa4e10bcf5e",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3072,
+            "2": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4182,
+            "4": 3990,
+            "8": 3906
+          }
+        },
+        {
+          "key": "5.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "abd99e5ff6cee9baf8a7e3cc87e230ada478d157c75cea4428e696d0f3ad9f88",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1,
+            "2": 2303
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4607,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4607,
+            "2": 3467,
+            "4": 2820,
+            "8": 2550
+          }
+        },
+        {
+          "key": "5.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "fb620e849cd13ba3318a790a5eb6f2f977bc422a4a87463fa46e57f085fd70e8",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3942,
+            "4": 3510,
+            "8": 3330
+          }
+        },
+        {
+          "key": "5.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "1dac9c36bf9d05857aa512f8e4c62fd6e645614c6c2ae8cac090d7b0c24ed292",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 191,
+            "2": 9025
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18241,
+          "full_matrix_used_input_dimensions": 3042,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18241,
+            "2": 13820,
+            "4": 11536,
+            "8": 10266
+          }
+        },
+        {
+          "key": "6.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "cb206a3533c959935c958629f3b59110819a8c7d89b14524942f9a07ff0c2121",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3816,
+            "4": 3432,
+            "8": 3264
+          }
+        },
+        {
+          "key": "6.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "e68d7441933dfe73ebaf034b5b849094d8a11448233b153c875aace4173a5f7e",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "2": 2304
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3492,
+            "4": 2898,
+            "8": 2604
+          }
+        },
+        {
+          "key": "6.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "46304580da56039985b172e5f6c72fe0548e55963a80e473894a23c0c73b4680",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3852,
+            "4": 3396,
+            "8": 3228
+          }
+        },
+        {
+          "key": "6.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "82fc48797492d35785dd54aea88cede82853df5147e1a1ab049bddfe406b830b",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 26,
+            "2": 9190
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18406,
+          "full_matrix_used_input_dimensions": 3069,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18406,
+            "2": 13700,
+            "4": 11517,
+            "8": 10245
+          }
+        },
+        {
+          "key": "7.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "54bb63383f67acb66fe87a87037a7898200c4a2d690bda6653f9e3fea7cb35c3",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3072,
+            "2": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4260,
+            "4": 4032,
+            "8": 3930
+          }
+        },
+        {
+          "key": "7.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "727a93ea6cfd5a7c67ee825df77919f6d76ba9d3716a82ff7c95184df6a6ac02",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3072,
+            "2": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4206,
+            "4": 4044,
+            "8": 3942
+          }
+        },
+        {
+          "key": "7.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "dd052ff2626c26ac393d769a89c50819b11a1bf8f42c4e6b02c8586a36bf822e",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3846,
+            "4": 3480,
+            "8": 3324
+          }
+        },
+        {
+          "key": "7.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "d5f32cdbc4406d6fe4ce38c62ae643385d6a6eff8d068553a554fa265438bbbe",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 12,
+            "2": 9204
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18420,
+          "full_matrix_used_input_dimensions": 3071,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18420,
+            "2": 13898,
+            "4": 11590,
+            "8": 10356
+          }
+        },
+        {
+          "key": "8.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "ebd6b05991aed83ad7cb867a06a9081b344c644daf4d9ed24f2733b574aff061",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3072,
+            "2": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4224,
+            "4": 4026,
+            "8": 3936
+          }
+        },
+        {
+          "key": "8.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "e02782a481595f902b55b7ede25db8c6bea6dc94352805f5aa2473c19ebdae23",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3858,
+            "4": 3450,
+            "8": 3252
+          }
+        },
+        {
+          "key": "8.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "735353822ceb7c87a5f14b86a5bbc8dcc01fac7ac2962731b6b8f10fb4d95c81",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3072,
+            "2": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4260,
+            "4": 4050,
+            "8": 3930
+          }
+        },
+        {
+          "key": "8.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "8aa0b80f6cbad3825dbaa286e4cdf6116567b20291165cd326b48389a4d42570",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 4,
+            "2": 9212
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18428,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18428,
+            "2": 13847,
+            "4": 11598,
+            "8": 10434
+          }
+        },
+        {
+          "key": "9.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "7493a21888f91c81fa47d98343c0b8df8927c077be16fafc9b38097dd071d404",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3072,
+            "2": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4224,
+            "4": 4020,
+            "8": 3924
+          }
+        },
+        {
+          "key": "9.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "ce114bbca0489eccc2e516bb721662c8e53cc911da8c63594ca22ff2ff5971a7",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3816,
+            "4": 3414,
+            "8": 3264
+          }
+        },
+        {
+          "key": "9.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "87622911ca8aafd4a5b9d41a07d60f040cbe83c1e2918a257ebab9acf20020c8",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3072,
+            "2": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4212,
+            "4": 4068,
+            "8": 3960
+          }
+        },
+        {
+          "key": "9.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "1a97d426e5df22fe8cb6be0239a063ebeaa848927b7807af344c0dfaa0e98e21",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 5,
+            "2": 9211
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18427,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18427,
+            "2": 13716,
+            "4": 11562,
+            "8": 10446
+          }
+        },
+        {
+          "key": "10.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "ac9b74a77982f775677c6c65dba54c1608618c54092655e74a9f707e3142c9db",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3822,
+            "4": 3444,
+            "8": 3228
+          }
+        },
+        {
+          "key": "10.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "76db51c29b4d017c1d036e481b877498575db511d9da33225665d4aba2d59cbd",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3762,
+            "4": 3426,
+            "8": 3246
+          }
+        },
+        {
+          "key": "10.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "90d07cb530bfc5e02349a0ce89a536edbe1d8926e428ebe0a5f5bfa305a52ce0",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3846,
+            "4": 3480,
+            "8": 3282
+          }
+        },
+        {
+          "key": "10.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "2a6c3502c767864fde0b0c39ecd31feae3ea4b8046d70fdb6f0597c74b56996b",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 4,
+            "2": 9212
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18428,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18428,
+            "2": 13556,
+            "4": 11423,
+            "8": 10337
+          }
+        },
+        {
+          "key": "11.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "415b841f45306f9c5c00a1022456e51e39f2271f2561250bfb615d82856ba43c",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3072,
+            "2": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4188,
+            "4": 4062,
+            "8": 3942
+          }
+        },
+        {
+          "key": "11.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "976cbb02588b21938cf448884b9d6ce35594b04314fe9fdd44ec6a9d15c83048",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3768,
+            "4": 3378,
+            "8": 3210
+          }
+        },
+        {
+          "key": "11.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "0f33a3c076838f564ab01da3f8f2cfae3cf70bf3f889e584086f1ee5b431d64d",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 1536
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3792,
+            "4": 3474,
+            "8": 3258
+          }
+        },
+        {
+          "key": "11.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "82065bc83eeed46256908c50b64cec2b1f12c4e0214e861f2c594cdf1bc518a9",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 3,
+            "2": 9213
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18429,
+          "full_matrix_used_input_dimensions": 3072,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18429,
+            "2": 13810,
+            "4": 11526,
+            "8": 10374
+          }
+        }
+      ]
+    },
+    {
+      "alpha": 4,
+      "rho": 0.75,
+      "compressed_operators": 48,
+      "group_services": 221184,
+      "input_words": 371354,
+      "mean_input_words_per_packed_group_service": 1.6789369936342593,
+      "input_dimensions_used": 62377,
+      "original_input_dimensions": 64512,
+      "input_dimension_fraction_used": 0.9669053819444444,
+      "isolated_modulo_bank_mean_service_cycles": {
+        "1": 1.6789369936342593,
+        "2": 1.3998435691550926,
+        "4": 1.2476038049768519,
+        "8": 1.1396891276041667
+      },
+      "layers": [
+        {
+          "key": "0.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "46303b9ce86981f9716ece484ad5b9cf4a6f8d9dad69a187a8c34cc0fe217f99",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4320,
+            "4": 4104,
+            "8": 3978
+          }
+        },
+        {
+          "key": "0.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "4af49bae928d046980444ad2ee5404249bb9fb92311269c99c256b1f5455a6e2",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4254,
+            "4": 4116,
+            "8": 4008
+          }
+        },
+        {
+          "key": "0.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "8712a930a295d844a4ff1995c426c318195127d15e2e2cf8e1ce1e82e07af841",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "3": 473,
+            "4": 295
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4135,
+          "full_matrix_used_input_dimensions": 742,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4135,
+            "2": 3426,
+            "4": 2968,
+            "8": 2662
+          }
+        },
+        {
+          "key": "0.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "42bcae97aa430648448c6a5493cf48058dff1ce7bffae94a410c5841fcb0acc4",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 62,
+            "4": 3010
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18370,
+          "full_matrix_used_input_dimensions": 3069,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18370,
+            "2": 14644,
+            "4": 12733,
+            "8": 11241
+          }
+        },
+        {
+          "key": "1.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "0e79d56a0c5ddc005183537044af67888a3f7d43414d7e17783b95d4324b5ddc",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "4": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3738,
+            "4": 3234,
+            "8": 2838
+          }
+        },
+        {
+          "key": "1.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "4bf159fcc5703867154c3532c11ecd30d86b6e512b800eca9203c37e1261d135",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "4": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3648,
+            "4": 3120,
+            "8": 2802
+          }
+        },
+        {
+          "key": "1.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "4a932c6260d7e2e83305e9ab6b9721aaaefd31b1184610d5081e752dce3534ef",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "2": 20,
+            "3": 570,
+            "4": 178
+          },
+          "input_words_without_reuse_across_receiver_tiles": 3998,
+          "full_matrix_used_input_dimensions": 721,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 3998,
+            "2": 3338,
+            "4": 2887,
+            "8": 2579
+          }
+        },
+        {
+          "key": "1.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "417fbdb41a84af8561b6f34b5d892bda940206a56cc7c165baedebfb1bcdc484",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 2084,
+            "4": 988
+          },
+          "input_words_without_reuse_across_receiver_tiles": 16348,
+          "full_matrix_used_input_dimensions": 2766,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 16348,
+            "2": 13547,
+            "4": 11727,
+            "8": 10637
+          }
+        },
+        {
+          "key": "2.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "734c8f186e6af1aec816e5f6623dc8265bce12f4e1d78a78c02c3e158650c5a2",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4284,
+            "4": 4116,
+            "8": 4008
+          }
+        },
+        {
+          "key": "2.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "27f181012091b40e54bb3956ccc0fa18e3dd87fe32f94c59675fc2cf6746c2e7",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3954,
+            "4": 3630,
+            "8": 3408
+          }
+        },
+        {
+          "key": "2.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "cc2db369837edb282f48aeb83731c91eb44df3088ad205d922c865e8c743aa50",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "3": 59,
+            "4": 709
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4549,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4549,
+            "2": 3584,
+            "4": 3066,
+            "8": 2696
+          }
+        },
+        {
+          "key": "2.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "9ec947e15a424917d4f1147edd4e2ae21ee23da0803cc86666847fb9d83c2d74",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "2": 7,
+            "3": 2815,
+            "4": 250
+          },
+          "input_words_without_reuse_across_receiver_tiles": 15603,
+          "full_matrix_used_input_dimensions": 2632,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 15603,
+            "2": 13272,
+            "4": 11334,
+            "8": 10276
+          }
+        },
+        {
+          "key": "3.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "669f1efcabbbc3f2385a75818bbad556810273b1b815bd2d43728aff0e03f2c7",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "4": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3660,
+            "4": 3126,
+            "8": 2730
+          }
+        },
+        {
+          "key": "3.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "3391716fcba944bd3bdf6822d079f42e124d82ebddcb171d37a16925d61c1a38",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "4": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3606,
+            "4": 3138,
+            "8": 2814
+          }
+        },
+        {
+          "key": "3.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "d3f6f6925ddfa6e7fbb39d0cc2049abe8a224d59b7190d1f8de46bfaf18328cd",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "4": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3648,
+            "4": 3192,
+            "8": 2820
+          }
+        },
+        {
+          "key": "3.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "3bb2d24f140f8f51747f4ee4f7a6ad026096d3c1e8eb45c7e3a61ac9a547f5da",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6145,
+            "2": 2596,
+            "3": 475
+          },
+          "input_words_without_reuse_across_receiver_tiles": 12762,
+          "full_matrix_used_input_dimensions": 2150,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 12762,
+            "2": 11088,
+            "4": 10113,
+            "8": 9730
+          }
+        },
+        {
+          "key": "4.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "0d8486c593df2a1fe8f85e4f356fa796e5babee2bfbd5281a38aacba3e4fad22",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3918,
+            "4": 3618,
+            "8": 3360
+          }
+        },
+        {
+          "key": "4.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "37d1070bf5023c31e468faaaf595d6c78225b60af1988c82d9bc651a86f97628",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "4": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3684,
+            "4": 3198,
+            "8": 2826
+          }
+        },
+        {
+          "key": "4.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "5b101785626ddc0f7df293657efe7680047a6a4c7222a73d1d5afa0b93bcf94f",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "3": 6,
+            "4": 504
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4602,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4602,
+            "2": 3970,
+            "4": 3640,
+            "8": 3382
+          }
+        },
+        {
+          "key": "4.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "62b466404782c10ee85beddcd192faafe29730ccf3be15d9462aa3033778d056",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 2268,
+            "4": 804
+          },
+          "input_words_without_reuse_across_receiver_tiles": 16164,
+          "full_matrix_used_input_dimensions": 2780,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 16164,
+            "2": 13392,
+            "4": 11649,
+            "8": 10577
+          }
+        },
+        {
+          "key": "5.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "ef61cb08dd10cd7f4acbf107f3793101b51ff6f14eec272d0aa17c42f19a873b",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4320,
+            "4": 4152,
+            "8": 4032
+          }
+        },
+        {
+          "key": "5.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "c5897a1fc1f6ab38764ef5ce1b9f220445324582fc51b737b0d8b3aae99aa260",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "4": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3684,
+            "4": 3246,
+            "8": 2874
+          }
+        },
+        {
+          "key": "5.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "84196670d089e8741e0895c93282264d33b458bfcd2d6fd2f953bd5198f182fd",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3996,
+            "4": 3690,
+            "8": 3438
+          }
+        },
+        {
+          "key": "5.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "2b86158c5ecc4d857fba6598ce7d70ca7519ffa3ee510255696ff97e5e55bff3",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 614,
+            "4": 2458
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17818,
+          "full_matrix_used_input_dimensions": 3020,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17818,
+            "2": 14266,
+            "4": 12302,
+            "8": 10839
+          }
+        },
+        {
+          "key": "6.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "e838f652ee58605e8188a63a1d88359ef89e528584a9644669a2f87635336ad6",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3984,
+            "4": 3588,
+            "8": 3336
+          }
+        },
+        {
+          "key": "6.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "202d1ac585608e33d6c56701b59aee75f860aa181d5dbd948da682ee03e52c3e",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1536,
+            "4": 768
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3624,
+            "4": 3162,
+            "8": 2826
+          }
+        },
+        {
+          "key": "6.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "1fef9c83154af40466df4dae36f220fbfb777819fa28727fdf7af66973f2ecf1",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3918,
+            "4": 3636,
+            "8": 3378
+          }
+        },
+        {
+          "key": "6.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "7f76c35fe70123ffcf7be792eb73dd7da5562f31f3072934d16a8ac6b7851f5c",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 280,
+            "4": 2792
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18152,
+          "full_matrix_used_input_dimensions": 3056,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18152,
+            "2": 14565,
+            "4": 12605,
+            "8": 11239
+          }
+        },
+        {
+          "key": "7.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "506a9d6f37547e3c8f51e67ef9d87bce43f644d5f5ce6e23471945d77c7b2dd8",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4260,
+            "4": 4092,
+            "8": 3990
+          }
+        },
+        {
+          "key": "7.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "2969dab5fa131ba596b8f10e60c7dfd978936e3ba677e85f830ade07b15673cc",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4260,
+            "4": 4104,
+            "8": 4026
+          }
+        },
+        {
+          "key": "7.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "1f57c1c19cdcaaefdaaebebc55ead1ba12a1f61955beea65f762ec4e4b6bf27b",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3954,
+            "4": 3624,
+            "8": 3408
+          }
+        },
+        {
+          "key": "7.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "0fbb0e224f843b932862a4c2d65ed5a5d944a0342e79176549d3c48c7c1f8722",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 231,
+            "4": 2841
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18201,
+          "full_matrix_used_input_dimensions": 3058,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18201,
+            "2": 14371,
+            "4": 12579,
+            "8": 11059
+          }
+        },
+        {
+          "key": "8.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "b3fe9fbd0de0518639e52ce3e5a0b80d276eaaebe4ddd49c03bdefc697fe27e9",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4320,
+            "4": 4134,
+            "8": 4020
+          }
+        },
+        {
+          "key": "8.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "2629639947e31df0011bf333f5cd474eca2cd5c515929e1efc56813855c64d32",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3924,
+            "4": 3594,
+            "8": 3360
+          }
+        },
+        {
+          "key": "8.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "050e38559bc1cb4cf818e3761fad9add97b5fa70de0faf64d8e9a9c977316b41",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4290,
+            "4": 4110,
+            "8": 3960
+          }
+        },
+        {
+          "key": "8.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "8284d87b5b870e67ba86c4de81c19d6908b38525c59539c8a121395c2e0b5ecb",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 165,
+            "4": 2907
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18267,
+          "full_matrix_used_input_dimensions": 3067,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18267,
+            "2": 14429,
+            "4": 12625,
+            "8": 11134
+          }
+        },
+        {
+          "key": "9.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "9ee7d9d597b1cb158f06f00957d7cf0303f64947bf5052a49658887ee75449f5",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4272,
+            "4": 4116,
+            "8": 3966
+          }
+        },
+        {
+          "key": "9.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "27f4b7db1f01c864b6560fc9495e19ef05d16108ab2a9273ae5f108af1720e82",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4038,
+            "4": 3702,
+            "8": 3408
+          }
+        },
+        {
+          "key": "9.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "200f7cd6dcc1c12fbd2423d0a8ab9d767c751b2447e344f88af822d01ac8dad9",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4320,
+            "4": 4152,
+            "8": 4014
+          }
+        },
+        {
+          "key": "9.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "2eab9364d8e35e18b4347ee9bd4e6a05c6826014d01eee258c51c02b0d83f785",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 143,
+            "4": 2929
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18289,
+          "full_matrix_used_input_dimensions": 3067,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18289,
+            "2": 14584,
+            "4": 12706,
+            "8": 11288
+          }
+        },
+        {
+          "key": "10.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "9762f7224ecc976c86c6f2bda0d6eb153d7253f10ef4671a67d6b408b21a895a",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3972,
+            "4": 3618,
+            "8": 3390
+          }
+        },
+        {
+          "key": "10.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "0b949e42d049bccb5dfabbf0c25eb2a219e16eddbd382cd89fb04b0fd1169e6e",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3978,
+            "4": 3636,
+            "8": 3354
+          }
+        },
+        {
+          "key": "10.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "9120109965e8adf346e190035a5ee1e21cb20392f4ee5a642fe56858c6976278",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4032,
+            "4": 3660,
+            "8": 3414
+          }
+        },
+        {
+          "key": "10.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "e6a9d067f0b18c70f310158b65f4a8b6328fb8c1e5e841e4cea6c0446a349961",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 112,
+            "4": 2960
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18320,
+          "full_matrix_used_input_dimensions": 3069,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18320,
+            "2": 14536,
+            "4": 12424,
+            "8": 11185
+          }
+        },
+        {
+          "key": "11.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "33ab8e1963a50550649a843e238bf65c8740c6940384cbd9ce029cc60e2d7646",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3582,
+            "3": 6,
+            "4": 252
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4230,
+            "4": 4086,
+            "8": 3966
+          }
+        },
+        {
+          "key": "11.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "c525141eae9e320f1a54e066fd94c0d53d1f60bcf0812a334c897b2a34e605a0",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3966,
+            "4": 3642,
+            "8": 3402
+          }
+        },
+        {
+          "key": "11.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "875d8d7c1ce96937a981bf2ee469ac2259ca0c70db4b74b776f38096d7f5ce22",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2556,
+            "2": 6,
+            "4": 510
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3996,
+            "4": 3636,
+            "8": 3378
+          }
+        },
+        {
+          "key": "11.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "05ffb0ab7db3108dbc62bdaad1a7bda5cc09009451d76c01fbc5a813bdaf9c95",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 6144,
+            "3": 112,
+            "4": 2960
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18320,
+          "full_matrix_used_input_dimensions": 3068,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18320,
+            "2": 14559,
+            "4": 12620,
+            "8": 11025
+          }
+        }
+      ]
+    },
+    {
+      "alpha": 8,
+      "rho": 0.75,
+      "compressed_operators": 48,
+      "group_services": 221184,
+      "input_words": 369211,
+      "mean_input_words_per_packed_group_service": 1.6692482277199074,
+      "input_dimensions_used": 62361,
+      "original_input_dimensions": 64512,
+      "input_dimension_fraction_used": 0.9666573660714286,
+      "isolated_modulo_bank_mean_service_cycles": {
+        "1": 1.6692482277199074,
+        "2": 1.3942238136574074,
+        "4": 1.2421694155092593,
+        "8": 1.1522668909143519
+      },
+      "layers": [
+        {
+          "key": "0.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "2c5431d01918d9bfb6ab003e5d74c8a3c0831178dce7c8a7d4ff2aca3819cab5",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "7": 1,
+            "8": 107
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4607,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4607,
+            "2": 4295,
+            "4": 4115,
+            "8": 4032
+          }
+        },
+        {
+          "key": "0.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "eee12051321e3383ae29b1f160ee201bb3c0731b8a592ffb76abb2f19b07ef5a",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "8": 108
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4272,
+            "4": 4116,
+            "8": 4032
+          }
+        },
+        {
+          "key": "0.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "25d6892df547c28aa2f912a310c1b834bcf6d6f4c4b1fc3a9a871605ec7758b9",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "5": 9,
+            "6": 249,
+            "7": 70,
+            "8": 2
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4019,
+          "full_matrix_used_input_dimensions": 699,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4019,
+            "2": 3279,
+            "4": 2891,
+            "8": 2678
+          }
+        },
+        {
+          "key": "0.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "3480e4b8becda173aa31896b58e22f51652b81e15e867bdc2cf90fd4445e4f00",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 6,
+            "7": 77,
+            "8": 1237
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18349,
+          "full_matrix_used_input_dimensions": 3071,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18349,
+            "2": 14559,
+            "4": 12464,
+            "8": 11236
+          }
+        },
+        {
+          "key": "1.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "c8bbcc1fb9e27b3cc024ed55a12caa8817ce1d47beb62a87090fdfdd7d76ded5",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "7": 10,
+            "8": 320
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4604,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4604,
+            "2": 3627,
+            "4": 3137,
+            "8": 2855
+          }
+        },
+        {
+          "key": "1.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "2eb1967887158375386f91c65092ddbc1a89193ab4dbef0f13567cfb72885968",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "7": 9,
+            "8": 321
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4605,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4605,
+            "2": 3641,
+            "4": 3070,
+            "8": 2778
+          }
+        },
+        {
+          "key": "1.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "de1809d6880e2f2f2959b946eeb59e0a13073254c5c85d7c533078dd2f3d15be",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "4": 18,
+            "5": 161,
+            "6": 141,
+            "7": 10
+          },
+          "input_words_without_reuse_across_receiver_tiles": 3767,
+          "full_matrix_used_input_dimensions": 667,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 3767,
+            "2": 3173,
+            "4": 2800,
+            "8": 2635
+          }
+        },
+        {
+          "key": "1.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "c4d6f9ec9ddc6623076c68b15cce8b5a5f358f9dc04dd964aac822fe9d7283c8",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 6,
+            "5": 9,
+            "6": 367,
+            "7": 913,
+            "8": 25
+          },
+          "input_words_without_reuse_across_receiver_tiles": 16752,
+          "full_matrix_used_input_dimensions": 2857,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 16752,
+            "2": 13725,
+            "4": 11972,
+            "8": 10980
+          }
+        },
+        {
+          "key": "2.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "75042d2ac86571f24ddbb49c587bbb8ead414767345611eb0055e0da4731683e",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "8": 108
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4248,
+            "4": 4074,
+            "8": 3990
+          }
+        },
+        {
+          "key": "2.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "6ce08c0e3d51771be24c52237e79a92f772a60564835bfbaa546d019030922bd",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "8": 216
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3990,
+            "4": 3642,
+            "8": 3414
+          }
+        },
+        {
+          "key": "2.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "0b9026a6770f9bb7e1443f4c13125dbe3aa4b9163d6ffb5ae485515c532a86ab",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "5": 1,
+            "6": 22,
+            "7": 204,
+            "8": 103
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4363,
+          "full_matrix_used_input_dimensions": 761,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4363,
+            "2": 3549,
+            "4": 3061,
+            "8": 2794
+          }
+        },
+        {
+          "key": "2.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "1c8fbd29249c084c67689d938dfde74a897e86ed7a5c10743df2b2b18f9f431d",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 6,
+            "4": 9,
+            "5": 176,
+            "6": 1031,
+            "7": 98
+          },
+          "input_words_without_reuse_across_receiver_tiles": 15702,
+          "full_matrix_used_input_dimensions": 2681,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 15702,
+            "2": 13012,
+            "4": 11612,
+            "8": 10688
+          }
+        },
+        {
+          "key": "3.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "00ce334433c80ce9628d02fa2cf431b536ab2573441ebf43e04407676eca2519",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "6": 1,
+            "7": 5,
+            "8": 324
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4607,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4607,
+            "2": 3599,
+            "4": 3114,
+            "8": 2832
+          }
+        },
+        {
+          "key": "3.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "c729e77cdafa4bb9914b2ce288001acc06fcfeeea163531924a8fc4a406d4f07",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "6": 2,
+            "7": 4,
+            "8": 324
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4606,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4606,
+            "2": 3678,
+            "4": 3180,
+            "8": 2880
+          }
+        },
+        {
+          "key": "3.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "71e5ead606718597bd86932e402ab01adc7aa2f3a6e44552fe949fd90ff2f07b",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "7": 10,
+            "8": 320
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4604,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4604,
+            "2": 3633,
+            "4": 3166,
+            "8": 2806
+          }
+        },
+        {
+          "key": "3.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "e47b2c884b253265edd7efbea76a4ea5b6fa5bbca33d3c8a32b32007dae17d6a",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7902,
+            "2": 1,
+            "3": 18,
+            "4": 1097,
+            "5": 198
+          },
+          "input_words_without_reuse_across_receiver_tiles": 13336,
+          "full_matrix_used_input_dimensions": 2268,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 13336,
+            "2": 11640,
+            "4": 10709,
+            "8": 10109
+          }
+        },
+        {
+          "key": "4.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "9eaf3bcfc8ef7ba6b09699b1d23afc945031837c3b3b93d77076b6c566174137",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "8": 216
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4008,
+            "4": 3612,
+            "8": 3402
+          }
+        },
+        {
+          "key": "4.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "ae3135ff35f0db7673e39afdba7bb80775cc621e925fba26b937821828838365",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "7": 6,
+            "8": 324
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3600,
+            "4": 3156,
+            "8": 2838
+          }
+        },
+        {
+          "key": "4.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "195d3f4da74a54ed5fb686e81a9b68f2d5a46569902059276db90e065725c7d9",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "4": 1,
+            "5": 5,
+            "7": 1,
+            "8": 215
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4606,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4606,
+            "2": 3990,
+            "4": 3642,
+            "8": 3431
+          }
+        },
+        {
+          "key": "4.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "1c3063bd58610e9c57e57c649f179846287e45d918b576b0f1d6cc9ae5653245",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 6,
+            "5": 42,
+            "6": 759,
+            "7": 513
+          },
+          "input_words_without_reuse_across_receiver_tiles": 16269,
+          "full_matrix_used_input_dimensions": 2797,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 16269,
+            "2": 13373,
+            "4": 11742,
+            "8": 10859
+          }
+        },
+        {
+          "key": "5.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "6dfd5234f8ffe44994842caea9185833dd96f402e14a6d705051bff1cbb35e8f",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "8": 108
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4332,
+            "4": 4128,
+            "8": 4008
+          }
+        },
+        {
+          "key": "5.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "31baa0aee806acdae8c75072ebbb845d01899f6198701d8a84577f661839e3a2",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "7": 6,
+            "8": 324
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3654,
+            "4": 3096,
+            "8": 2760
+          }
+        },
+        {
+          "key": "5.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "b1817e181de0ddfdbf8ce679e164acc9ba329c476f505d2983987c1a3c97424b",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "8": 216
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3984,
+            "4": 3618,
+            "8": 3402
+          }
+        },
+        {
+          "key": "5.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "07f873f1e37772757d9c757abd40dcc17b954a3bc6e160d6e358ec0d2718f27e",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 6,
+            "5": 3,
+            "6": 83,
+            "7": 931,
+            "8": 297
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17320,
+          "full_matrix_used_input_dimensions": 2959,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17320,
+            "2": 14025,
+            "4": 12252,
+            "8": 11177
+          }
+        },
+        {
+          "key": "6.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "07098d8d077ae79e65edc0efe01597d852939acd6e1f55d74a3489c01c31391d",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "8": 216
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4014,
+            "4": 3630,
+            "8": 3426
+          }
+        },
+        {
+          "key": "6.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 384,
+          "mask_sha256": "155462f4f35b863aaf926048c8bd49e4cf4ac6ffd016b80371358448ff9993ae",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 2304,
+          "distinct_input_count_histogram": {
+            "1": 1974,
+            "7": 6,
+            "8": 324
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3672,
+            "4": 3144,
+            "8": 2874
+          }
+        },
+        {
+          "key": "6.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "a2ee082a5b32f4a9d79480dde2e47262a153de9459436b549ff61a9ff3886c5e",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "8": 216
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3960,
+            "4": 3606,
+            "8": 3414
+          }
+        },
+        {
+          "key": "6.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "4dd270f73b735c190063329fb3510b6098cb4783d5ef64cecc165942cd70c2db",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 4,
+            "4": 2,
+            "6": 33,
+            "7": 626,
+            "8": 655
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17736,
+          "full_matrix_used_input_dimensions": 3025,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17736,
+            "2": 14417,
+            "4": 12391,
+            "8": 11223
+          }
+        },
+        {
+          "key": "7.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "af89475dad9301fcdc19817becf359e84d2cd574d0ab6ae28e3f5cf9c39c44a5",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "8": 108
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4290,
+            "4": 4134,
+            "8": 4026
+          }
+        },
+        {
+          "key": "7.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "9cc21141d2a537852cc090374d77069ed63524e387e5f01d710e826e6811d64f",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "8": 108
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4284,
+            "4": 4122,
+            "8": 3996
+          }
+        },
+        {
+          "key": "7.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "357882ccad0737d09f0cad370a921c35c5fccc84ad4b3513cb47b31ca8479bff",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "7": 4,
+            "8": 212
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4604,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4604,
+            "2": 3970,
+            "4": 3694,
+            "8": 3442
+          }
+        },
+        {
+          "key": "7.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "65b2b07a3911a60907f8d05481a5aa4ac65aefb0aec92f97eaf42e24c375a64e",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 5,
+            "4": 1,
+            "6": 23,
+            "7": 617,
+            "8": 674
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17764,
+          "full_matrix_used_input_dimensions": 3028,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17764,
+            "2": 14191,
+            "4": 12314,
+            "8": 11234
+          }
+        },
+        {
+          "key": "8.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "4b17da2f38ccf02f04886f99102cab5345a45b2a1f51849742c19ef809032bee",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "8": 108
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4284,
+            "4": 4104,
+            "8": 3990
+          }
+        },
+        {
+          "key": "8.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "234ae59ce853bcf187b2ff74a0642fbb780e4b6a56710b9749c312e4bc094845",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "8": 216
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3930,
+            "4": 3576,
+            "8": 3372
+          }
+        },
+        {
+          "key": "8.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "b16e155890d903a691fa6abcbccfc6e564a84acdaf3e31e40e4e4ffd9becfa35",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "8": 108
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4230,
+            "4": 4110,
+            "8": 4038
+          }
+        },
+        {
+          "key": "8.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "0304036bd936ac09bec06581744bd079d19997ec447d379104e367b9465c16c8",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 4,
+            "4": 2,
+            "6": 7,
+            "7": 512,
+            "8": 795
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17902,
+          "full_matrix_used_input_dimensions": 3042,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17902,
+            "2": 14384,
+            "4": 12317,
+            "8": 11054
+          }
+        },
+        {
+          "key": "9.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "ef2c486ace5f3ec3cd483e080a681f73c40fa33da3c89cb87f320180f08cd81c",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "8": 108
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4320,
+            "4": 4116,
+            "8": 4020
+          }
+        },
+        {
+          "key": "9.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "96f2d51b37bb415f3860cc7fcfbbdf5d97a72cca8304647e4d9d5868ffdfb694",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "8": 216
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3972,
+            "4": 3582,
+            "8": 3396
+          }
+        },
+        {
+          "key": "9.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "005d9849bff84fee6b3ba26d5979fc7ed8ec0e240eafba3dfd6a7bf7834ff7c3",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "7": 2,
+            "8": 106
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4606,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4606,
+            "2": 4282,
+            "4": 4090,
+            "8": 4014
+          }
+        },
+        {
+          "key": "9.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "da21bf55346f08d31e0c4d2e72a72b89e3f0a7d0e8c4765a939306142c434a41",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 3,
+            "4": 3,
+            "6": 4,
+            "7": 393,
+            "8": 917
+          },
+          "input_words_without_reuse_across_receiver_tiles": 18028,
+          "full_matrix_used_input_dimensions": 3049,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 18028,
+            "2": 14399,
+            "4": 12378,
+            "8": 11198
+          }
+        },
+        {
+          "key": "10.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "f0d094a04dfe09126f447856d9a902a9331b301baa077172f91e6b57b4773041",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "8": 216
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4026,
+            "4": 3702,
+            "8": 3444
+          }
+        },
+        {
+          "key": "10.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "280b07ddc9fc570602c8fc094c4b4442f38b652ac7880f82ac9975b95888b7b2",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "8": 216
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3912,
+            "4": 3624,
+            "8": 3438
+          }
+        },
+        {
+          "key": "10.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "13e6f3867eb24530868a1af8c11eccccb06f606e06f0e7532e73f1f01fd2985d",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "7": 5,
+            "8": 211
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4603,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4603,
+            "2": 3967,
+            "4": 3622,
+            "8": 3414
+          }
+        },
+        {
+          "key": "10.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "0953394f81e186a967c48d0f0ea8d195cf74105d67101382edd046493c7a1eee",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 1,
+            "4": 5,
+            "6": 13,
+            "7": 426,
+            "8": 875
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17979,
+          "full_matrix_used_input_dimensions": 3056,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17979,
+            "2": 14443,
+            "4": 12482,
+            "8": 11254
+          }
+        },
+        {
+          "key": "11.self_attn.k_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 640,
+          "mask_sha256": "5239e8f3323fe476e358454d49f8f3d6878a2000b6c1f183450edfee2cfa54ef",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3840,
+          "distinct_input_count_histogram": {
+            "1": 3726,
+            "3": 6,
+            "8": 108
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 4290,
+            "4": 4098,
+            "8": 4008
+          }
+        },
+        {
+          "key": "11.self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "6007e9bec485b2357e9d026922fb24302131596430ced28ab03ee65fb21e440b",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "8": 216
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4608,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4608,
+            "2": 3942,
+            "4": 3582,
+            "8": 3396
+          }
+        },
+        {
+          "key": "11.self_attn.out_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "groups": 512,
+          "mask_sha256": "9cb373f855d7ab4108315a8e0f9206e7fa4bcfc36ceaf97a4595a78f9052b5cf",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 3072,
+          "distinct_input_count_histogram": {
+            "1": 2850,
+            "5": 6,
+            "7": 2,
+            "8": 214
+          },
+          "input_words_without_reuse_across_receiver_tiles": 4606,
+          "full_matrix_used_input_dimensions": 768,
+          "original_input_dimensions": 768,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 4606,
+            "2": 3947,
+            "4": 3647,
+            "8": 3431
+          }
+        },
+        {
+          "key": "11.fc2",
+          "shape": [
+            768,
+            3072
+          ],
+          "groups": 1536,
+          "mask_sha256": "ce4628bebe2e0698c1a563459a52d26013fb8fcc712670d348a27a814d504b83",
+          "cpu_mask_exactly_matches_evaluated_mask": true,
+          "receiver_tile_rows": 128,
+          "group_services": 9216,
+          "distinct_input_count_histogram": {
+            "1": 7896,
+            "3": 3,
+            "4": 3,
+            "6": 22,
+            "7": 494,
+            "8": 798
+          },
+          "input_words_without_reuse_across_receiver_tiles": 17891,
+          "full_matrix_used_input_dimensions": 3057,
+          "original_input_dimensions": 3072,
+          "isolated_group_modulo_bank_cycles": {
+            "1": 17891,
+            "2": 14368,
+            "4": 12314,
+            "8": 11145
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": "Actual mask-derived input demand under stated isolated-group service assumptions; not array latency, DRAM traffic or a bandwidth measurement.",
+  "receiver_rows": 128,
+  "bank_model": "One group in isolation, original column index modulo p banks, one word per bank per cycle, no inter-group overlap, no receiver-tile reuse.",
+  "alpha_ledger_sha256": "6031637298357a0293b993902615babb25b7b9c26712a2cb9260a92d7233a741",
+  "calibration_sha256": "7013d868a2a189b79d7a055d75ee1b9d31cea987db61a03dd83b26ac9b4ad8e8",
+  "moment_sha256": "c1d774942146629efabc2952117c2058e38ac6ed835431fa584fda9a2b32f99b",
+  "source_sha256": {
+    "validation\\audit_input_delivery.py": "cb2418a1779129e05c510a75afac245831b567785a7b3acb2b9b9d7b0d3beaba",
+    "ccpack\\moderate.py": "317246b3cf4606f0f2c89548d5051698e707dc1e8e865ee0e4ef64887b7e10a7",
+    "ccpack\\mway.py": "399d3421e4a9e4b68656a94c7081400dfc8e952a061860e2f256d138bf74f230"
+  }
+}

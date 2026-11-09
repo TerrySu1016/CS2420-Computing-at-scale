@@ -1,0 +1,2021 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `/mnt/d/CS2420/Project/validation/results/hardware_frontend_v2/a4_r128/synth.ys' --
+
+1. Executing Verilog-2005 frontend: hardware/cc_frontend.sv
+Parsing SystemVerilog input from `hardware/cc_frontend.sv' to AST representation.
+Generating RTLIL representation for module `\cc_frontend'.
+Successfully finished Verilog frontend.
+Parameter \ALPHA = 4
+Parameter \ROWS = 128
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\cc_frontend'.
+Parameter \ALPHA = 4
+Parameter \ROWS = 128
+Generating RTLIL representation for module `$paramod$632797f12641a4c3245b23bd6e5d890e8280feaa\cc_frontend'.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \cc_frontend
+
+3.2. Analyzing design hierarchy..
+Top module:  \cc_frontend
+Removed 0 unused modules.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \cc_frontend
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \cc_frontend
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:20$66 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$70 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$74 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$78 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$82 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$86 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$90 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$94 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$98 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$102 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$106 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$110 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$114 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$118 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$122 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$126 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$130 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$134 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$138 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$142 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$146 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$150 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$154 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$158 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$162 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$166 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$170 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$174 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$178 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$182 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$186 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$190 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$194 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$198 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$202 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$206 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$210 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$214 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$218 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$222 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$226 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$230 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$234 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$238 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$242 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$246 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$250 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$254 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$258 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$262 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$266 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$270 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$274 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$278 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$282 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$286 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$290 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$294 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$298 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$302 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$306 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$310 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$314 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$318 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$322 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$326 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$330 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$334 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$338 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$342 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$346 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$350 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$354 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$358 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$362 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$366 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$370 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$374 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$378 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$382 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$386 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$390 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$394 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$398 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$402 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$406 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$410 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$414 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$418 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$422 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$426 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$430 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$434 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$438 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$442 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$446 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$450 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$454 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$458 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$462 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$466 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$470 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$474 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$478 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$482 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$486 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$490 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$494 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$498 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$502 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$506 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$510 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$514 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$518 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$522 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$526 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$530 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$534 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$538 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$542 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$546 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$550 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$554 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$558 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$562 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$566 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$570 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$574 in module cc_frontend.
+Marked 1 switch rules as full_case in process $proc$hardware/cc_frontend.sv:32$578 in module cc_frontend.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 0 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~257 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+     1/3: $0\enable_q[127:0]
+     2/3: $0\select_q[255:0]
+     3/3: $0\input_q[63:0]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$70'.
+     1/1: $0\output_words[15:0]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$74'.
+     1/1: $0\output_words[31:16]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$78'.
+     1/1: $0\output_words[47:32]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$82'.
+     1/1: $0\output_words[63:48]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$86'.
+     1/1: $0\output_words[79:64]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$90'.
+     1/1: $0\output_words[95:80]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$94'.
+     1/1: $0\output_words[111:96]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$98'.
+     1/1: $0\output_words[127:112]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$102'.
+     1/1: $0\output_words[143:128]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$106'.
+     1/1: $0\output_words[159:144]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$110'.
+     1/1: $0\output_words[175:160]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$114'.
+     1/1: $0\output_words[191:176]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$118'.
+     1/1: $0\output_words[207:192]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$122'.
+     1/1: $0\output_words[223:208]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$126'.
+     1/1: $0\output_words[239:224]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$130'.
+     1/1: $0\output_words[255:240]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$134'.
+     1/1: $0\output_words[271:256]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$138'.
+     1/1: $0\output_words[287:272]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$142'.
+     1/1: $0\output_words[303:288]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$146'.
+     1/1: $0\output_words[319:304]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$150'.
+     1/1: $0\output_words[335:320]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$154'.
+     1/1: $0\output_words[351:336]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$158'.
+     1/1: $0\output_words[367:352]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$162'.
+     1/1: $0\output_words[383:368]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$166'.
+     1/1: $0\output_words[399:384]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$170'.
+     1/1: $0\output_words[415:400]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$174'.
+     1/1: $0\output_words[431:416]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$178'.
+     1/1: $0\output_words[447:432]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$182'.
+     1/1: $0\output_words[463:448]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$186'.
+     1/1: $0\output_words[479:464]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$190'.
+     1/1: $0\output_words[495:480]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$194'.
+     1/1: $0\output_words[511:496]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$198'.
+     1/1: $0\output_words[527:512]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$202'.
+     1/1: $0\output_words[543:528]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$206'.
+     1/1: $0\output_words[559:544]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$210'.
+     1/1: $0\output_words[575:560]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$214'.
+     1/1: $0\output_words[591:576]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$218'.
+     1/1: $0\output_words[607:592]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$222'.
+     1/1: $0\output_words[623:608]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$226'.
+     1/1: $0\output_words[639:624]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$230'.
+     1/1: $0\output_words[655:640]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$234'.
+     1/1: $0\output_words[671:656]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$238'.
+     1/1: $0\output_words[687:672]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$242'.
+     1/1: $0\output_words[703:688]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$246'.
+     1/1: $0\output_words[719:704]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$250'.
+     1/1: $0\output_words[735:720]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$254'.
+     1/1: $0\output_words[751:736]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$258'.
+     1/1: $0\output_words[767:752]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$262'.
+     1/1: $0\output_words[783:768]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$266'.
+     1/1: $0\output_words[799:784]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$270'.
+     1/1: $0\output_words[815:800]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$274'.
+     1/1: $0\output_words[831:816]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$278'.
+     1/1: $0\output_words[847:832]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$282'.
+     1/1: $0\output_words[863:848]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$286'.
+     1/1: $0\output_words[879:864]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$290'.
+     1/1: $0\output_words[895:880]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$294'.
+     1/1: $0\output_words[911:896]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$298'.
+     1/1: $0\output_words[927:912]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$302'.
+     1/1: $0\output_words[943:928]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$306'.
+     1/1: $0\output_words[959:944]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$310'.
+     1/1: $0\output_words[975:960]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$314'.
+     1/1: $0\output_words[991:976]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$318'.
+     1/1: $0\output_words[1007:992]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$322'.
+     1/1: $0\output_words[1023:1008]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$326'.
+     1/1: $0\output_words[1039:1024]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$330'.
+     1/1: $0\output_words[1055:1040]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$334'.
+     1/1: $0\output_words[1071:1056]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$338'.
+     1/1: $0\output_words[1087:1072]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$342'.
+     1/1: $0\output_words[1103:1088]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$346'.
+     1/1: $0\output_words[1119:1104]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$350'.
+     1/1: $0\output_words[1135:1120]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$354'.
+     1/1: $0\output_words[1151:1136]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$358'.
+     1/1: $0\output_words[1167:1152]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$362'.
+     1/1: $0\output_words[1183:1168]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$366'.
+     1/1: $0\output_words[1199:1184]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$370'.
+     1/1: $0\output_words[1215:1200]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$374'.
+     1/1: $0\output_words[1231:1216]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$378'.
+     1/1: $0\output_words[1247:1232]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$382'.
+     1/1: $0\output_words[1263:1248]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$386'.
+     1/1: $0\output_words[1279:1264]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$390'.
+     1/1: $0\output_words[1295:1280]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$394'.
+     1/1: $0\output_words[1311:1296]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$398'.
+     1/1: $0\output_words[1327:1312]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$402'.
+     1/1: $0\output_words[1343:1328]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$406'.
+     1/1: $0\output_words[1359:1344]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$410'.
+     1/1: $0\output_words[1375:1360]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$414'.
+     1/1: $0\output_words[1391:1376]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$418'.
+     1/1: $0\output_words[1407:1392]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$422'.
+     1/1: $0\output_words[1423:1408]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$426'.
+     1/1: $0\output_words[1439:1424]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$430'.
+     1/1: $0\output_words[1455:1440]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$434'.
+     1/1: $0\output_words[1471:1456]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$438'.
+     1/1: $0\output_words[1487:1472]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$442'.
+     1/1: $0\output_words[1503:1488]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$446'.
+     1/1: $0\output_words[1519:1504]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$450'.
+     1/1: $0\output_words[1535:1520]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$454'.
+     1/1: $0\output_words[1551:1536]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$458'.
+     1/1: $0\output_words[1567:1552]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$462'.
+     1/1: $0\output_words[1583:1568]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$466'.
+     1/1: $0\output_words[1599:1584]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$470'.
+     1/1: $0\output_words[1615:1600]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$474'.
+     1/1: $0\output_words[1631:1616]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$478'.
+     1/1: $0\output_words[1647:1632]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$482'.
+     1/1: $0\output_words[1663:1648]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$486'.
+     1/1: $0\output_words[1679:1664]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$490'.
+     1/1: $0\output_words[1695:1680]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$494'.
+     1/1: $0\output_words[1711:1696]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$498'.
+     1/1: $0\output_words[1727:1712]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$502'.
+     1/1: $0\output_words[1743:1728]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$506'.
+     1/1: $0\output_words[1759:1744]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$510'.
+     1/1: $0\output_words[1775:1760]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$514'.
+     1/1: $0\output_words[1791:1776]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$518'.
+     1/1: $0\output_words[1807:1792]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$522'.
+     1/1: $0\output_words[1823:1808]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$526'.
+     1/1: $0\output_words[1839:1824]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$530'.
+     1/1: $0\output_words[1855:1840]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$534'.
+     1/1: $0\output_words[1871:1856]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$538'.
+     1/1: $0\output_words[1887:1872]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$542'.
+     1/1: $0\output_words[1903:1888]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$546'.
+     1/1: $0\output_words[1919:1904]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$550'.
+     1/1: $0\output_words[1935:1920]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$554'.
+     1/1: $0\output_words[1951:1936]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$558'.
+     1/1: $0\output_words[1967:1952]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$562'.
+     1/1: $0\output_words[1983:1968]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$566'.
+     1/1: $0\output_words[1999:1984]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$570'.
+     1/1: $0\output_words[2015:2000]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$574'.
+     1/1: $0\output_words[2031:2016]
+Creating decoders for process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$578'.
+     1/1: $0\output_words[2047:2032]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cc_frontend.\input_q' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+  created $dff cell `$procdff$1228' with positive edge clock.
+Creating register for signal `\cc_frontend.\select_q' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+  created $dff cell `$procdff$1229' with positive edge clock.
+Creating register for signal `\cc_frontend.\enable_q' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+  created $dff cell `$procdff$1230' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [15:0]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$70'.
+  created $dff cell `$procdff$1231' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [31:16]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$74'.
+  created $dff cell `$procdff$1232' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [47:32]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$78'.
+  created $dff cell `$procdff$1233' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [63:48]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$82'.
+  created $dff cell `$procdff$1234' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [79:64]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$86'.
+  created $dff cell `$procdff$1235' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [95:80]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$90'.
+  created $dff cell `$procdff$1236' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [111:96]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$94'.
+  created $dff cell `$procdff$1237' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [127:112]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$98'.
+  created $dff cell `$procdff$1238' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [143:128]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$102'.
+  created $dff cell `$procdff$1239' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [159:144]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$106'.
+  created $dff cell `$procdff$1240' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [175:160]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$110'.
+  created $dff cell `$procdff$1241' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [191:176]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$114'.
+  created $dff cell `$procdff$1242' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [207:192]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$118'.
+  created $dff cell `$procdff$1243' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [223:208]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$122'.
+  created $dff cell `$procdff$1244' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [239:224]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$126'.
+  created $dff cell `$procdff$1245' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [255:240]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$130'.
+  created $dff cell `$procdff$1246' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [271:256]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$134'.
+  created $dff cell `$procdff$1247' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [287:272]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$138'.
+  created $dff cell `$procdff$1248' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [303:288]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$142'.
+  created $dff cell `$procdff$1249' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [319:304]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$146'.
+  created $dff cell `$procdff$1250' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [335:320]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$150'.
+  created $dff cell `$procdff$1251' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [351:336]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$154'.
+  created $dff cell `$procdff$1252' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [367:352]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$158'.
+  created $dff cell `$procdff$1253' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [383:368]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$162'.
+  created $dff cell `$procdff$1254' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [399:384]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$166'.
+  created $dff cell `$procdff$1255' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [415:400]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$170'.
+  created $dff cell `$procdff$1256' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [431:416]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$174'.
+  created $dff cell `$procdff$1257' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [447:432]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$178'.
+  created $dff cell `$procdff$1258' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [463:448]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$182'.
+  created $dff cell `$procdff$1259' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [479:464]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$186'.
+  created $dff cell `$procdff$1260' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [495:480]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$190'.
+  created $dff cell `$procdff$1261' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [511:496]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$194'.
+  created $dff cell `$procdff$1262' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [527:512]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$198'.
+  created $dff cell `$procdff$1263' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [543:528]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$202'.
+  created $dff cell `$procdff$1264' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [559:544]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$206'.
+  created $dff cell `$procdff$1265' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [575:560]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$210'.
+  created $dff cell `$procdff$1266' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [591:576]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$214'.
+  created $dff cell `$procdff$1267' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [607:592]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$218'.
+  created $dff cell `$procdff$1268' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [623:608]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$222'.
+  created $dff cell `$procdff$1269' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [639:624]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$226'.
+  created $dff cell `$procdff$1270' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [655:640]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$230'.
+  created $dff cell `$procdff$1271' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [671:656]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$234'.
+  created $dff cell `$procdff$1272' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [687:672]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$238'.
+  created $dff cell `$procdff$1273' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [703:688]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$242'.
+  created $dff cell `$procdff$1274' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [719:704]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$246'.
+  created $dff cell `$procdff$1275' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [735:720]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$250'.
+  created $dff cell `$procdff$1276' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [751:736]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$254'.
+  created $dff cell `$procdff$1277' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [767:752]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$258'.
+  created $dff cell `$procdff$1278' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [783:768]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$262'.
+  created $dff cell `$procdff$1279' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [799:784]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$266'.
+  created $dff cell `$procdff$1280' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [815:800]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$270'.
+  created $dff cell `$procdff$1281' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [831:816]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$274'.
+  created $dff cell `$procdff$1282' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [847:832]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$278'.
+  created $dff cell `$procdff$1283' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [863:848]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$282'.
+  created $dff cell `$procdff$1284' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [879:864]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$286'.
+  created $dff cell `$procdff$1285' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [895:880]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$290'.
+  created $dff cell `$procdff$1286' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [911:896]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$294'.
+  created $dff cell `$procdff$1287' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [927:912]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$298'.
+  created $dff cell `$procdff$1288' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [943:928]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$302'.
+  created $dff cell `$procdff$1289' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [959:944]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$306'.
+  created $dff cell `$procdff$1290' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [975:960]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$310'.
+  created $dff cell `$procdff$1291' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [991:976]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$314'.
+  created $dff cell `$procdff$1292' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1007:992]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$318'.
+  created $dff cell `$procdff$1293' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1023:1008]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$322'.
+  created $dff cell `$procdff$1294' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1039:1024]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$326'.
+  created $dff cell `$procdff$1295' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1055:1040]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$330'.
+  created $dff cell `$procdff$1296' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1071:1056]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$334'.
+  created $dff cell `$procdff$1297' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1087:1072]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$338'.
+  created $dff cell `$procdff$1298' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1103:1088]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$342'.
+  created $dff cell `$procdff$1299' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1119:1104]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$346'.
+  created $dff cell `$procdff$1300' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1135:1120]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$350'.
+  created $dff cell `$procdff$1301' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1151:1136]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$354'.
+  created $dff cell `$procdff$1302' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1167:1152]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$358'.
+  created $dff cell `$procdff$1303' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1183:1168]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$362'.
+  created $dff cell `$procdff$1304' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1199:1184]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$366'.
+  created $dff cell `$procdff$1305' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1215:1200]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$370'.
+  created $dff cell `$procdff$1306' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1231:1216]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$374'.
+  created $dff cell `$procdff$1307' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1247:1232]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$378'.
+  created $dff cell `$procdff$1308' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1263:1248]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$382'.
+  created $dff cell `$procdff$1309' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1279:1264]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$386'.
+  created $dff cell `$procdff$1310' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1295:1280]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$390'.
+  created $dff cell `$procdff$1311' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1311:1296]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$394'.
+  created $dff cell `$procdff$1312' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1327:1312]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$398'.
+  created $dff cell `$procdff$1313' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1343:1328]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$402'.
+  created $dff cell `$procdff$1314' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1359:1344]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$406'.
+  created $dff cell `$procdff$1315' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1375:1360]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$410'.
+  created $dff cell `$procdff$1316' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1391:1376]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$414'.
+  created $dff cell `$procdff$1317' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1407:1392]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$418'.
+  created $dff cell `$procdff$1318' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1423:1408]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$422'.
+  created $dff cell `$procdff$1319' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1439:1424]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$426'.
+  created $dff cell `$procdff$1320' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1455:1440]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$430'.
+  created $dff cell `$procdff$1321' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1471:1456]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$434'.
+  created $dff cell `$procdff$1322' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1487:1472]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$438'.
+  created $dff cell `$procdff$1323' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1503:1488]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$442'.
+  created $dff cell `$procdff$1324' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1519:1504]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$446'.
+  created $dff cell `$procdff$1325' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1535:1520]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$450'.
+  created $dff cell `$procdff$1326' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1551:1536]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$454'.
+  created $dff cell `$procdff$1327' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1567:1552]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$458'.
+  created $dff cell `$procdff$1328' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1583:1568]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$462'.
+  created $dff cell `$procdff$1329' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1599:1584]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$466'.
+  created $dff cell `$procdff$1330' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1615:1600]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$470'.
+  created $dff cell `$procdff$1331' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1631:1616]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$474'.
+  created $dff cell `$procdff$1332' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1647:1632]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$478'.
+  created $dff cell `$procdff$1333' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1663:1648]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$482'.
+  created $dff cell `$procdff$1334' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1679:1664]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$486'.
+  created $dff cell `$procdff$1335' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1695:1680]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$490'.
+  created $dff cell `$procdff$1336' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1711:1696]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$494'.
+  created $dff cell `$procdff$1337' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1727:1712]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$498'.
+  created $dff cell `$procdff$1338' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1743:1728]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$502'.
+  created $dff cell `$procdff$1339' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1759:1744]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$506'.
+  created $dff cell `$procdff$1340' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1775:1760]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$510'.
+  created $dff cell `$procdff$1341' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1791:1776]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$514'.
+  created $dff cell `$procdff$1342' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1807:1792]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$518'.
+  created $dff cell `$procdff$1343' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1823:1808]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$522'.
+  created $dff cell `$procdff$1344' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1839:1824]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$526'.
+  created $dff cell `$procdff$1345' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1855:1840]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$530'.
+  created $dff cell `$procdff$1346' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1871:1856]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$534'.
+  created $dff cell `$procdff$1347' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1887:1872]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$538'.
+  created $dff cell `$procdff$1348' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1903:1888]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$542'.
+  created $dff cell `$procdff$1349' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1919:1904]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$546'.
+  created $dff cell `$procdff$1350' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1935:1920]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$550'.
+  created $dff cell `$procdff$1351' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1951:1936]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$554'.
+  created $dff cell `$procdff$1352' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1967:1952]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$558'.
+  created $dff cell `$procdff$1353' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1983:1968]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$562'.
+  created $dff cell `$procdff$1354' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [1999:1984]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$566'.
+  created $dff cell `$procdff$1355' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [2015:2000]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$570'.
+  created $dff cell `$procdff$1356' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [2031:2016]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$574'.
+  created $dff cell `$procdff$1357' with positive edge clock.
+Creating register for signal `\cc_frontend.\output_words [2047:2032]' using process `\cc_frontend.$proc$hardware/cc_frontend.sv:32$578'.
+  created $dff cell `$procdff$1358' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:20$66'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$70'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$70'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$74'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$74'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$78'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$78'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$82'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$82'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$86'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$86'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$90'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$90'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$94'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$94'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$98'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$98'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$102'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$102'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$106'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$106'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$110'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$110'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$114'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$114'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$118'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$118'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$122'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$122'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$126'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$126'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$130'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$130'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$134'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$134'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$138'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$138'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$142'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$142'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$146'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$146'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$150'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$150'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$154'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$154'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$158'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$158'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$162'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$162'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$166'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$166'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$170'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$170'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$174'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$174'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$178'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$178'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$182'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$182'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$186'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$186'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$190'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$190'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$194'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$194'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$198'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$198'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$202'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$202'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$206'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$206'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$210'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$210'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$214'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$214'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$218'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$218'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$222'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$222'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$226'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$226'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$230'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$230'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$234'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$234'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$238'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$238'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$242'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$242'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$246'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$246'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$250'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$250'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$254'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$254'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$258'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$258'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$262'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$262'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$266'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$266'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$270'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$270'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$274'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$274'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$278'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$278'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$282'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$282'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$286'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$286'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$290'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$290'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$294'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$294'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$298'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$298'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$302'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$302'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$306'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$306'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$310'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$310'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$314'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$314'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$318'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$318'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$322'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$322'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$326'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$326'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$330'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$330'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$334'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$334'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$338'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$338'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$342'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$342'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$346'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$346'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$350'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$350'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$354'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$354'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$358'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$358'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$362'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$362'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$366'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$366'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$370'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$370'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$374'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$374'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$378'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$378'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$382'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$382'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$386'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$386'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$390'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$390'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$394'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$394'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$398'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$398'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$402'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$402'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$406'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$406'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$410'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$410'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$414'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$414'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$418'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$418'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$422'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$422'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$426'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$426'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$430'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$430'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$434'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$434'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$438'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$438'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$442'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$442'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$446'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$446'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$450'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$450'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$454'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$454'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$458'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$458'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$462'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$462'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$466'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$466'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$470'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$470'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$474'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$474'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$478'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$478'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$482'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$482'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$486'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$486'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$490'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$490'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$494'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$494'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$498'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$498'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$502'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$502'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$506'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$506'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$510'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$510'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$514'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$514'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$518'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$518'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$522'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$522'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$526'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$526'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$530'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$530'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$534'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$534'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$538'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$538'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$542'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$542'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$546'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$546'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$550'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$550'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$554'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$554'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$558'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$558'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$562'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$562'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$566'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$566'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$570'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$570'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$574'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$574'.
+Found and cleaned up 2 empty switches in `\cc_frontend.$proc$hardware/cc_frontend.sv:32$578'.
+Removing empty process `cc_frontend.$proc$hardware/cc_frontend.sv:32$578'.
+Cleaned up 257 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.3. Executing FLATTEN pass (flatten design).
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+<suppressed ~384 debug messages>
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+Removed 0 unused cells and 774 unused wires.
+<suppressed ~129 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module cc_frontend...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cc_frontend..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~131 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cc_frontend.
+Performed a total of 0 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.7.9. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cc_frontend..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~131 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cc_frontend.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1358 ($dff) from module cc_frontend (D = $procmux$1223_Y, Q = \output_words [2047:2032], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1359 ($sdff) from module cc_frontend (D = \receiver[127].selected, Q = \output_words [2047:2032]).
+Adding SRST signal on $procdff$1357 ($dff) from module cc_frontend (D = $procmux$1218_Y, Q = \output_words [2031:2016], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1361 ($sdff) from module cc_frontend (D = \receiver[126].selected, Q = \output_words [2031:2016]).
+Adding SRST signal on $procdff$1356 ($dff) from module cc_frontend (D = $procmux$1213_Y, Q = \output_words [2015:2000], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1363 ($sdff) from module cc_frontend (D = \receiver[125].selected, Q = \output_words [2015:2000]).
+Adding SRST signal on $procdff$1355 ($dff) from module cc_frontend (D = $procmux$1208_Y, Q = \output_words [1999:1984], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1365 ($sdff) from module cc_frontend (D = \receiver[124].selected, Q = \output_words [1999:1984]).
+Adding SRST signal on $procdff$1354 ($dff) from module cc_frontend (D = $procmux$1203_Y, Q = \output_words [1983:1968], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1367 ($sdff) from module cc_frontend (D = \receiver[123].selected, Q = \output_words [1983:1968]).
+Adding SRST signal on $procdff$1353 ($dff) from module cc_frontend (D = $procmux$1198_Y, Q = \output_words [1967:1952], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1369 ($sdff) from module cc_frontend (D = \receiver[122].selected, Q = \output_words [1967:1952]).
+Adding SRST signal on $procdff$1352 ($dff) from module cc_frontend (D = $procmux$1193_Y, Q = \output_words [1951:1936], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1371 ($sdff) from module cc_frontend (D = \receiver[121].selected, Q = \output_words [1951:1936]).
+Adding SRST signal on $procdff$1351 ($dff) from module cc_frontend (D = $procmux$1188_Y, Q = \output_words [1935:1920], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1373 ($sdff) from module cc_frontend (D = \receiver[120].selected, Q = \output_words [1935:1920]).
+Adding SRST signal on $procdff$1350 ($dff) from module cc_frontend (D = $procmux$1183_Y, Q = \output_words [1919:1904], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1375 ($sdff) from module cc_frontend (D = \receiver[119].selected, Q = \output_words [1919:1904]).
+Adding SRST signal on $procdff$1349 ($dff) from module cc_frontend (D = $procmux$1178_Y, Q = \output_words [1903:1888], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1377 ($sdff) from module cc_frontend (D = \receiver[118].selected, Q = \output_words [1903:1888]).
+Adding SRST signal on $procdff$1348 ($dff) from module cc_frontend (D = $procmux$1173_Y, Q = \output_words [1887:1872], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1379 ($sdff) from module cc_frontend (D = \receiver[117].selected, Q = \output_words [1887:1872]).
+Adding SRST signal on $procdff$1347 ($dff) from module cc_frontend (D = $procmux$1168_Y, Q = \output_words [1871:1856], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1381 ($sdff) from module cc_frontend (D = \receiver[116].selected, Q = \output_words [1871:1856]).
+Adding SRST signal on $procdff$1346 ($dff) from module cc_frontend (D = $procmux$1163_Y, Q = \output_words [1855:1840], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1383 ($sdff) from module cc_frontend (D = \receiver[115].selected, Q = \output_words [1855:1840]).
+Adding SRST signal on $procdff$1345 ($dff) from module cc_frontend (D = $procmux$1158_Y, Q = \output_words [1839:1824], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1385 ($sdff) from module cc_frontend (D = \receiver[114].selected, Q = \output_words [1839:1824]).
+Adding SRST signal on $procdff$1344 ($dff) from module cc_frontend (D = $procmux$1153_Y, Q = \output_words [1823:1808], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1387 ($sdff) from module cc_frontend (D = \receiver[113].selected, Q = \output_words [1823:1808]).
+Adding SRST signal on $procdff$1343 ($dff) from module cc_frontend (D = $procmux$1148_Y, Q = \output_words [1807:1792], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1389 ($sdff) from module cc_frontend (D = \receiver[112].selected, Q = \output_words [1807:1792]).
+Adding SRST signal on $procdff$1342 ($dff) from module cc_frontend (D = $procmux$1143_Y, Q = \output_words [1791:1776], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1391 ($sdff) from module cc_frontend (D = \receiver[111].selected, Q = \output_words [1791:1776]).
+Adding SRST signal on $procdff$1341 ($dff) from module cc_frontend (D = $procmux$1138_Y, Q = \output_words [1775:1760], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1393 ($sdff) from module cc_frontend (D = \receiver[110].selected, Q = \output_words [1775:1760]).
+Adding SRST signal on $procdff$1340 ($dff) from module cc_frontend (D = $procmux$1133_Y, Q = \output_words [1759:1744], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1395 ($sdff) from module cc_frontend (D = \receiver[109].selected, Q = \output_words [1759:1744]).
+Adding SRST signal on $procdff$1339 ($dff) from module cc_frontend (D = $procmux$1128_Y, Q = \output_words [1743:1728], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1397 ($sdff) from module cc_frontend (D = \receiver[108].selected, Q = \output_words [1743:1728]).
+Adding SRST signal on $procdff$1338 ($dff) from module cc_frontend (D = $procmux$1123_Y, Q = \output_words [1727:1712], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1399 ($sdff) from module cc_frontend (D = \receiver[107].selected, Q = \output_words [1727:1712]).
+Adding SRST signal on $procdff$1337 ($dff) from module cc_frontend (D = $procmux$1118_Y, Q = \output_words [1711:1696], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1401 ($sdff) from module cc_frontend (D = \receiver[106].selected, Q = \output_words [1711:1696]).
+Adding SRST signal on $procdff$1336 ($dff) from module cc_frontend (D = $procmux$1113_Y, Q = \output_words [1695:1680], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1403 ($sdff) from module cc_frontend (D = \receiver[105].selected, Q = \output_words [1695:1680]).
+Adding SRST signal on $procdff$1335 ($dff) from module cc_frontend (D = $procmux$1108_Y, Q = \output_words [1679:1664], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1405 ($sdff) from module cc_frontend (D = \receiver[104].selected, Q = \output_words [1679:1664]).
+Adding SRST signal on $procdff$1334 ($dff) from module cc_frontend (D = $procmux$1103_Y, Q = \output_words [1663:1648], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1407 ($sdff) from module cc_frontend (D = \receiver[103].selected, Q = \output_words [1663:1648]).
+Adding SRST signal on $procdff$1333 ($dff) from module cc_frontend (D = $procmux$1098_Y, Q = \output_words [1647:1632], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1409 ($sdff) from module cc_frontend (D = \receiver[102].selected, Q = \output_words [1647:1632]).
+Adding SRST signal on $procdff$1332 ($dff) from module cc_frontend (D = $procmux$1093_Y, Q = \output_words [1631:1616], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1411 ($sdff) from module cc_frontend (D = \receiver[101].selected, Q = \output_words [1631:1616]).
+Adding SRST signal on $procdff$1331 ($dff) from module cc_frontend (D = $procmux$1088_Y, Q = \output_words [1615:1600], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1413 ($sdff) from module cc_frontend (D = \receiver[100].selected, Q = \output_words [1615:1600]).
+Adding SRST signal on $procdff$1330 ($dff) from module cc_frontend (D = $procmux$1083_Y, Q = \output_words [1599:1584], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1415 ($sdff) from module cc_frontend (D = \receiver[99].selected, Q = \output_words [1599:1584]).
+Adding SRST signal on $procdff$1329 ($dff) from module cc_frontend (D = $procmux$1078_Y, Q = \output_words [1583:1568], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1417 ($sdff) from module cc_frontend (D = \receiver[98].selected, Q = \output_words [1583:1568]).
+Adding SRST signal on $procdff$1328 ($dff) from module cc_frontend (D = $procmux$1073_Y, Q = \output_words [1567:1552], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1419 ($sdff) from module cc_frontend (D = \receiver[97].selected, Q = \output_words [1567:1552]).
+Adding SRST signal on $procdff$1327 ($dff) from module cc_frontend (D = $procmux$1068_Y, Q = \output_words [1551:1536], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1421 ($sdff) from module cc_frontend (D = \receiver[96].selected, Q = \output_words [1551:1536]).
+Adding SRST signal on $procdff$1326 ($dff) from module cc_frontend (D = $procmux$1063_Y, Q = \output_words [1535:1520], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1423 ($sdff) from module cc_frontend (D = \receiver[95].selected, Q = \output_words [1535:1520]).
+Adding SRST signal on $procdff$1325 ($dff) from module cc_frontend (D = $procmux$1058_Y, Q = \output_words [1519:1504], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1425 ($sdff) from module cc_frontend (D = \receiver[94].selected, Q = \output_words [1519:1504]).
+Adding SRST signal on $procdff$1324 ($dff) from module cc_frontend (D = $procmux$1053_Y, Q = \output_words [1503:1488], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1427 ($sdff) from module cc_frontend (D = \receiver[93].selected, Q = \output_words [1503:1488]).
+Adding SRST signal on $procdff$1323 ($dff) from module cc_frontend (D = $procmux$1048_Y, Q = \output_words [1487:1472], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1429 ($sdff) from module cc_frontend (D = \receiver[92].selected, Q = \output_words [1487:1472]).
+Adding SRST signal on $procdff$1322 ($dff) from module cc_frontend (D = $procmux$1043_Y, Q = \output_words [1471:1456], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1431 ($sdff) from module cc_frontend (D = \receiver[91].selected, Q = \output_words [1471:1456]).
+Adding SRST signal on $procdff$1321 ($dff) from module cc_frontend (D = $procmux$1038_Y, Q = \output_words [1455:1440], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1433 ($sdff) from module cc_frontend (D = \receiver[90].selected, Q = \output_words [1455:1440]).
+Adding SRST signal on $procdff$1320 ($dff) from module cc_frontend (D = $procmux$1033_Y, Q = \output_words [1439:1424], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1435 ($sdff) from module cc_frontend (D = \receiver[89].selected, Q = \output_words [1439:1424]).
+Adding SRST signal on $procdff$1319 ($dff) from module cc_frontend (D = $procmux$1028_Y, Q = \output_words [1423:1408], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1437 ($sdff) from module cc_frontend (D = \receiver[88].selected, Q = \output_words [1423:1408]).
+Adding SRST signal on $procdff$1318 ($dff) from module cc_frontend (D = $procmux$1023_Y, Q = \output_words [1407:1392], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1439 ($sdff) from module cc_frontend (D = \receiver[87].selected, Q = \output_words [1407:1392]).
+Adding SRST signal on $procdff$1317 ($dff) from module cc_frontend (D = $procmux$1018_Y, Q = \output_words [1391:1376], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1441 ($sdff) from module cc_frontend (D = \receiver[86].selected, Q = \output_words [1391:1376]).
+Adding SRST signal on $procdff$1316 ($dff) from module cc_frontend (D = $procmux$1013_Y, Q = \output_words [1375:1360], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1443 ($sdff) from module cc_frontend (D = \receiver[85].selected, Q = \output_words [1375:1360]).
+Adding SRST signal on $procdff$1315 ($dff) from module cc_frontend (D = $procmux$1008_Y, Q = \output_words [1359:1344], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1445 ($sdff) from module cc_frontend (D = \receiver[84].selected, Q = \output_words [1359:1344]).
+Adding SRST signal on $procdff$1314 ($dff) from module cc_frontend (D = $procmux$1003_Y, Q = \output_words [1343:1328], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1447 ($sdff) from module cc_frontend (D = \receiver[83].selected, Q = \output_words [1343:1328]).
+Adding SRST signal on $procdff$1313 ($dff) from module cc_frontend (D = $procmux$998_Y, Q = \output_words [1327:1312], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1449 ($sdff) from module cc_frontend (D = \receiver[82].selected, Q = \output_words [1327:1312]).
+Adding SRST signal on $procdff$1312 ($dff) from module cc_frontend (D = $procmux$993_Y, Q = \output_words [1311:1296], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1451 ($sdff) from module cc_frontend (D = \receiver[81].selected, Q = \output_words [1311:1296]).
+Adding SRST signal on $procdff$1311 ($dff) from module cc_frontend (D = $procmux$988_Y, Q = \output_words [1295:1280], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1453 ($sdff) from module cc_frontend (D = \receiver[80].selected, Q = \output_words [1295:1280]).
+Adding SRST signal on $procdff$1310 ($dff) from module cc_frontend (D = $procmux$983_Y, Q = \output_words [1279:1264], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1455 ($sdff) from module cc_frontend (D = \receiver[79].selected, Q = \output_words [1279:1264]).
+Adding SRST signal on $procdff$1309 ($dff) from module cc_frontend (D = $procmux$978_Y, Q = \output_words [1263:1248], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1457 ($sdff) from module cc_frontend (D = \receiver[78].selected, Q = \output_words [1263:1248]).
+Adding SRST signal on $procdff$1308 ($dff) from module cc_frontend (D = $procmux$973_Y, Q = \output_words [1247:1232], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1459 ($sdff) from module cc_frontend (D = \receiver[77].selected, Q = \output_words [1247:1232]).
+Adding SRST signal on $procdff$1307 ($dff) from module cc_frontend (D = $procmux$968_Y, Q = \output_words [1231:1216], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1461 ($sdff) from module cc_frontend (D = \receiver[76].selected, Q = \output_words [1231:1216]).
+Adding SRST signal on $procdff$1306 ($dff) from module cc_frontend (D = $procmux$963_Y, Q = \output_words [1215:1200], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1463 ($sdff) from module cc_frontend (D = \receiver[75].selected, Q = \output_words [1215:1200]).
+Adding SRST signal on $procdff$1305 ($dff) from module cc_frontend (D = $procmux$958_Y, Q = \output_words [1199:1184], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1465 ($sdff) from module cc_frontend (D = \receiver[74].selected, Q = \output_words [1199:1184]).
+Adding SRST signal on $procdff$1304 ($dff) from module cc_frontend (D = $procmux$953_Y, Q = \output_words [1183:1168], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1467 ($sdff) from module cc_frontend (D = \receiver[73].selected, Q = \output_words [1183:1168]).
+Adding SRST signal on $procdff$1303 ($dff) from module cc_frontend (D = $procmux$948_Y, Q = \output_words [1167:1152], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1469 ($sdff) from module cc_frontend (D = \receiver[72].selected, Q = \output_words [1167:1152]).
+Adding SRST signal on $procdff$1302 ($dff) from module cc_frontend (D = $procmux$943_Y, Q = \output_words [1151:1136], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1471 ($sdff) from module cc_frontend (D = \receiver[71].selected, Q = \output_words [1151:1136]).
+Adding SRST signal on $procdff$1301 ($dff) from module cc_frontend (D = $procmux$938_Y, Q = \output_words [1135:1120], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1473 ($sdff) from module cc_frontend (D = \receiver[70].selected, Q = \output_words [1135:1120]).
+Adding SRST signal on $procdff$1300 ($dff) from module cc_frontend (D = $procmux$933_Y, Q = \output_words [1119:1104], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1475 ($sdff) from module cc_frontend (D = \receiver[69].selected, Q = \output_words [1119:1104]).
+Adding SRST signal on $procdff$1299 ($dff) from module cc_frontend (D = $procmux$928_Y, Q = \output_words [1103:1088], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1477 ($sdff) from module cc_frontend (D = \receiver[68].selected, Q = \output_words [1103:1088]).
+Adding SRST signal on $procdff$1298 ($dff) from module cc_frontend (D = $procmux$923_Y, Q = \output_words [1087:1072], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1479 ($sdff) from module cc_frontend (D = \receiver[67].selected, Q = \output_words [1087:1072]).
+Adding SRST signal on $procdff$1297 ($dff) from module cc_frontend (D = $procmux$918_Y, Q = \output_words [1071:1056], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1481 ($sdff) from module cc_frontend (D = \receiver[66].selected, Q = \output_words [1071:1056]).
+Adding SRST signal on $procdff$1296 ($dff) from module cc_frontend (D = $procmux$913_Y, Q = \output_words [1055:1040], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1483 ($sdff) from module cc_frontend (D = \receiver[65].selected, Q = \output_words [1055:1040]).
+Adding SRST signal on $procdff$1295 ($dff) from module cc_frontend (D = $procmux$908_Y, Q = \output_words [1039:1024], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1485 ($sdff) from module cc_frontend (D = \receiver[64].selected, Q = \output_words [1039:1024]).
+Adding SRST signal on $procdff$1294 ($dff) from module cc_frontend (D = $procmux$903_Y, Q = \output_words [1023:1008], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1487 ($sdff) from module cc_frontend (D = \receiver[63].selected, Q = \output_words [1023:1008]).
+Adding SRST signal on $procdff$1293 ($dff) from module cc_frontend (D = $procmux$898_Y, Q = \output_words [1007:992], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1489 ($sdff) from module cc_frontend (D = \receiver[62].selected, Q = \output_words [1007:992]).
+Adding SRST signal on $procdff$1292 ($dff) from module cc_frontend (D = $procmux$893_Y, Q = \output_words [991:976], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1491 ($sdff) from module cc_frontend (D = \receiver[61].selected, Q = \output_words [991:976]).
+Adding SRST signal on $procdff$1291 ($dff) from module cc_frontend (D = $procmux$888_Y, Q = \output_words [975:960], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1493 ($sdff) from module cc_frontend (D = \receiver[60].selected, Q = \output_words [975:960]).
+Adding SRST signal on $procdff$1290 ($dff) from module cc_frontend (D = $procmux$883_Y, Q = \output_words [959:944], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1495 ($sdff) from module cc_frontend (D = \receiver[59].selected, Q = \output_words [959:944]).
+Adding SRST signal on $procdff$1289 ($dff) from module cc_frontend (D = $procmux$878_Y, Q = \output_words [943:928], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1497 ($sdff) from module cc_frontend (D = \receiver[58].selected, Q = \output_words [943:928]).
+Adding SRST signal on $procdff$1288 ($dff) from module cc_frontend (D = $procmux$873_Y, Q = \output_words [927:912], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1499 ($sdff) from module cc_frontend (D = \receiver[57].selected, Q = \output_words [927:912]).
+Adding SRST signal on $procdff$1287 ($dff) from module cc_frontend (D = $procmux$868_Y, Q = \output_words [911:896], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1501 ($sdff) from module cc_frontend (D = \receiver[56].selected, Q = \output_words [911:896]).
+Adding SRST signal on $procdff$1286 ($dff) from module cc_frontend (D = $procmux$863_Y, Q = \output_words [895:880], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1503 ($sdff) from module cc_frontend (D = \receiver[55].selected, Q = \output_words [895:880]).
+Adding SRST signal on $procdff$1285 ($dff) from module cc_frontend (D = $procmux$858_Y, Q = \output_words [879:864], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1505 ($sdff) from module cc_frontend (D = \receiver[54].selected, Q = \output_words [879:864]).
+Adding SRST signal on $procdff$1284 ($dff) from module cc_frontend (D = $procmux$853_Y, Q = \output_words [863:848], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1507 ($sdff) from module cc_frontend (D = \receiver[53].selected, Q = \output_words [863:848]).
+Adding SRST signal on $procdff$1283 ($dff) from module cc_frontend (D = $procmux$848_Y, Q = \output_words [847:832], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1509 ($sdff) from module cc_frontend (D = \receiver[52].selected, Q = \output_words [847:832]).
+Adding SRST signal on $procdff$1282 ($dff) from module cc_frontend (D = $procmux$843_Y, Q = \output_words [831:816], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1511 ($sdff) from module cc_frontend (D = \receiver[51].selected, Q = \output_words [831:816]).
+Adding SRST signal on $procdff$1281 ($dff) from module cc_frontend (D = $procmux$838_Y, Q = \output_words [815:800], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1513 ($sdff) from module cc_frontend (D = \receiver[50].selected, Q = \output_words [815:800]).
+Adding SRST signal on $procdff$1280 ($dff) from module cc_frontend (D = $procmux$833_Y, Q = \output_words [799:784], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1515 ($sdff) from module cc_frontend (D = \receiver[49].selected, Q = \output_words [799:784]).
+Adding SRST signal on $procdff$1279 ($dff) from module cc_frontend (D = $procmux$828_Y, Q = \output_words [783:768], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1517 ($sdff) from module cc_frontend (D = \receiver[48].selected, Q = \output_words [783:768]).
+Adding SRST signal on $procdff$1278 ($dff) from module cc_frontend (D = $procmux$823_Y, Q = \output_words [767:752], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1519 ($sdff) from module cc_frontend (D = \receiver[47].selected, Q = \output_words [767:752]).
+Adding SRST signal on $procdff$1277 ($dff) from module cc_frontend (D = $procmux$818_Y, Q = \output_words [751:736], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1521 ($sdff) from module cc_frontend (D = \receiver[46].selected, Q = \output_words [751:736]).
+Adding SRST signal on $procdff$1276 ($dff) from module cc_frontend (D = $procmux$813_Y, Q = \output_words [735:720], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1523 ($sdff) from module cc_frontend (D = \receiver[45].selected, Q = \output_words [735:720]).
+Adding SRST signal on $procdff$1275 ($dff) from module cc_frontend (D = $procmux$808_Y, Q = \output_words [719:704], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1525 ($sdff) from module cc_frontend (D = \receiver[44].selected, Q = \output_words [719:704]).
+Adding SRST signal on $procdff$1274 ($dff) from module cc_frontend (D = $procmux$803_Y, Q = \output_words [703:688], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1527 ($sdff) from module cc_frontend (D = \receiver[43].selected, Q = \output_words [703:688]).
+Adding SRST signal on $procdff$1273 ($dff) from module cc_frontend (D = $procmux$798_Y, Q = \output_words [687:672], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1529 ($sdff) from module cc_frontend (D = \receiver[42].selected, Q = \output_words [687:672]).
+Adding SRST signal on $procdff$1272 ($dff) from module cc_frontend (D = $procmux$793_Y, Q = \output_words [671:656], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1531 ($sdff) from module cc_frontend (D = \receiver[41].selected, Q = \output_words [671:656]).
+Adding SRST signal on $procdff$1271 ($dff) from module cc_frontend (D = $procmux$788_Y, Q = \output_words [655:640], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1533 ($sdff) from module cc_frontend (D = \receiver[40].selected, Q = \output_words [655:640]).
+Adding SRST signal on $procdff$1270 ($dff) from module cc_frontend (D = $procmux$783_Y, Q = \output_words [639:624], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1535 ($sdff) from module cc_frontend (D = \receiver[39].selected, Q = \output_words [639:624]).
+Adding SRST signal on $procdff$1269 ($dff) from module cc_frontend (D = $procmux$778_Y, Q = \output_words [623:608], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1537 ($sdff) from module cc_frontend (D = \receiver[38].selected, Q = \output_words [623:608]).
+Adding SRST signal on $procdff$1268 ($dff) from module cc_frontend (D = $procmux$773_Y, Q = \output_words [607:592], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1539 ($sdff) from module cc_frontend (D = \receiver[37].selected, Q = \output_words [607:592]).
+Adding SRST signal on $procdff$1267 ($dff) from module cc_frontend (D = $procmux$768_Y, Q = \output_words [591:576], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1541 ($sdff) from module cc_frontend (D = \receiver[36].selected, Q = \output_words [591:576]).
+Adding SRST signal on $procdff$1266 ($dff) from module cc_frontend (D = $procmux$763_Y, Q = \output_words [575:560], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1543 ($sdff) from module cc_frontend (D = \receiver[35].selected, Q = \output_words [575:560]).
+Adding SRST signal on $procdff$1265 ($dff) from module cc_frontend (D = $procmux$758_Y, Q = \output_words [559:544], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1545 ($sdff) from module cc_frontend (D = \receiver[34].selected, Q = \output_words [559:544]).
+Adding SRST signal on $procdff$1264 ($dff) from module cc_frontend (D = $procmux$753_Y, Q = \output_words [543:528], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1547 ($sdff) from module cc_frontend (D = \receiver[33].selected, Q = \output_words [543:528]).
+Adding SRST signal on $procdff$1263 ($dff) from module cc_frontend (D = $procmux$748_Y, Q = \output_words [527:512], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1549 ($sdff) from module cc_frontend (D = \receiver[32].selected, Q = \output_words [527:512]).
+Adding SRST signal on $procdff$1262 ($dff) from module cc_frontend (D = $procmux$743_Y, Q = \output_words [511:496], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1551 ($sdff) from module cc_frontend (D = \receiver[31].selected, Q = \output_words [511:496]).
+Adding SRST signal on $procdff$1261 ($dff) from module cc_frontend (D = $procmux$738_Y, Q = \output_words [495:480], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1553 ($sdff) from module cc_frontend (D = \receiver[30].selected, Q = \output_words [495:480]).
+Adding SRST signal on $procdff$1260 ($dff) from module cc_frontend (D = $procmux$733_Y, Q = \output_words [479:464], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1555 ($sdff) from module cc_frontend (D = \receiver[29].selected, Q = \output_words [479:464]).
+Adding SRST signal on $procdff$1259 ($dff) from module cc_frontend (D = $procmux$728_Y, Q = \output_words [463:448], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1557 ($sdff) from module cc_frontend (D = \receiver[28].selected, Q = \output_words [463:448]).
+Adding SRST signal on $procdff$1258 ($dff) from module cc_frontend (D = $procmux$723_Y, Q = \output_words [447:432], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1559 ($sdff) from module cc_frontend (D = \receiver[27].selected, Q = \output_words [447:432]).
+Adding SRST signal on $procdff$1257 ($dff) from module cc_frontend (D = $procmux$718_Y, Q = \output_words [431:416], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1561 ($sdff) from module cc_frontend (D = \receiver[26].selected, Q = \output_words [431:416]).
+Adding SRST signal on $procdff$1256 ($dff) from module cc_frontend (D = $procmux$713_Y, Q = \output_words [415:400], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1563 ($sdff) from module cc_frontend (D = \receiver[25].selected, Q = \output_words [415:400]).
+Adding SRST signal on $procdff$1255 ($dff) from module cc_frontend (D = $procmux$708_Y, Q = \output_words [399:384], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1565 ($sdff) from module cc_frontend (D = \receiver[24].selected, Q = \output_words [399:384]).
+Adding SRST signal on $procdff$1254 ($dff) from module cc_frontend (D = $procmux$703_Y, Q = \output_words [383:368], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1567 ($sdff) from module cc_frontend (D = \receiver[23].selected, Q = \output_words [383:368]).
+Adding SRST signal on $procdff$1253 ($dff) from module cc_frontend (D = $procmux$698_Y, Q = \output_words [367:352], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1569 ($sdff) from module cc_frontend (D = \receiver[22].selected, Q = \output_words [367:352]).
+Adding SRST signal on $procdff$1252 ($dff) from module cc_frontend (D = $procmux$693_Y, Q = \output_words [351:336], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1571 ($sdff) from module cc_frontend (D = \receiver[21].selected, Q = \output_words [351:336]).
+Adding SRST signal on $procdff$1251 ($dff) from module cc_frontend (D = $procmux$688_Y, Q = \output_words [335:320], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1573 ($sdff) from module cc_frontend (D = \receiver[20].selected, Q = \output_words [335:320]).
+Adding SRST signal on $procdff$1250 ($dff) from module cc_frontend (D = $procmux$683_Y, Q = \output_words [319:304], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1575 ($sdff) from module cc_frontend (D = \receiver[19].selected, Q = \output_words [319:304]).
+Adding SRST signal on $procdff$1249 ($dff) from module cc_frontend (D = $procmux$678_Y, Q = \output_words [303:288], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1577 ($sdff) from module cc_frontend (D = \receiver[18].selected, Q = \output_words [303:288]).
+Adding SRST signal on $procdff$1248 ($dff) from module cc_frontend (D = $procmux$673_Y, Q = \output_words [287:272], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1579 ($sdff) from module cc_frontend (D = \receiver[17].selected, Q = \output_words [287:272]).
+Adding SRST signal on $procdff$1247 ($dff) from module cc_frontend (D = $procmux$668_Y, Q = \output_words [271:256], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1581 ($sdff) from module cc_frontend (D = \receiver[16].selected, Q = \output_words [271:256]).
+Adding SRST signal on $procdff$1246 ($dff) from module cc_frontend (D = $procmux$663_Y, Q = \output_words [255:240], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1583 ($sdff) from module cc_frontend (D = \receiver[15].selected, Q = \output_words [255:240]).
+Adding SRST signal on $procdff$1245 ($dff) from module cc_frontend (D = $procmux$658_Y, Q = \output_words [239:224], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1585 ($sdff) from module cc_frontend (D = \receiver[14].selected, Q = \output_words [239:224]).
+Adding SRST signal on $procdff$1244 ($dff) from module cc_frontend (D = $procmux$653_Y, Q = \output_words [223:208], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1587 ($sdff) from module cc_frontend (D = \receiver[13].selected, Q = \output_words [223:208]).
+Adding SRST signal on $procdff$1243 ($dff) from module cc_frontend (D = $procmux$648_Y, Q = \output_words [207:192], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1589 ($sdff) from module cc_frontend (D = \receiver[12].selected, Q = \output_words [207:192]).
+Adding SRST signal on $procdff$1242 ($dff) from module cc_frontend (D = $procmux$643_Y, Q = \output_words [191:176], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1591 ($sdff) from module cc_frontend (D = \receiver[11].selected, Q = \output_words [191:176]).
+Adding SRST signal on $procdff$1241 ($dff) from module cc_frontend (D = $procmux$638_Y, Q = \output_words [175:160], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1593 ($sdff) from module cc_frontend (D = \receiver[10].selected, Q = \output_words [175:160]).
+Adding SRST signal on $procdff$1240 ($dff) from module cc_frontend (D = $procmux$633_Y, Q = \output_words [159:144], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1595 ($sdff) from module cc_frontend (D = \receiver[9].selected, Q = \output_words [159:144]).
+Adding SRST signal on $procdff$1239 ($dff) from module cc_frontend (D = $procmux$628_Y, Q = \output_words [143:128], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1597 ($sdff) from module cc_frontend (D = \receiver[8].selected, Q = \output_words [143:128]).
+Adding SRST signal on $procdff$1238 ($dff) from module cc_frontend (D = $procmux$623_Y, Q = \output_words [127:112], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1599 ($sdff) from module cc_frontend (D = \receiver[7].selected, Q = \output_words [127:112]).
+Adding SRST signal on $procdff$1237 ($dff) from module cc_frontend (D = $procmux$618_Y, Q = \output_words [111:96], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1601 ($sdff) from module cc_frontend (D = \receiver[6].selected, Q = \output_words [111:96]).
+Adding SRST signal on $procdff$1236 ($dff) from module cc_frontend (D = $procmux$613_Y, Q = \output_words [95:80], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1603 ($sdff) from module cc_frontend (D = \receiver[5].selected, Q = \output_words [95:80]).
+Adding SRST signal on $procdff$1235 ($dff) from module cc_frontend (D = $procmux$608_Y, Q = \output_words [79:64], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1605 ($sdff) from module cc_frontend (D = \receiver[4].selected, Q = \output_words [79:64]).
+Adding SRST signal on $procdff$1234 ($dff) from module cc_frontend (D = $procmux$603_Y, Q = \output_words [63:48], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1607 ($sdff) from module cc_frontend (D = \receiver[3].selected, Q = \output_words [63:48]).
+Adding SRST signal on $procdff$1233 ($dff) from module cc_frontend (D = $procmux$598_Y, Q = \output_words [47:32], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1609 ($sdff) from module cc_frontend (D = \receiver[2].selected, Q = \output_words [47:32]).
+Adding SRST signal on $procdff$1232 ($dff) from module cc_frontend (D = $procmux$593_Y, Q = \output_words [31:16], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1611 ($sdff) from module cc_frontend (D = \receiver[1].selected, Q = \output_words [31:16]).
+Adding SRST signal on $procdff$1231 ($dff) from module cc_frontend (D = $procmux$588_Y, Q = \output_words [15:0], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1613 ($sdff) from module cc_frontend (D = \receiver[0].selected, Q = \output_words [15:0]).
+Adding SRST signal on $procdff$1230 ($dff) from module cc_frontend (D = \row_enable, Q = \enable_q, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$1229 ($dff) from module cc_frontend (D = \selectors, Q = \select_q, rval = 256'0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$1228 ($dff) from module cc_frontend (D = \input_words, Q = \input_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+Removed 259 unused cells and 259 unused wires.
+<suppressed ~260 debug messages>
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cc_frontend..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cc_frontend.
+Performed a total of 0 changes.
+
+4.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.9.16. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$69 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$73 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$77 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$81 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$85 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$89 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$93 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$97 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$101 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$105 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$109 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$113 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$117 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$121 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$125 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$129 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$133 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$137 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$141 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$145 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$149 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$153 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$157 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$161 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$165 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$169 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$173 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$177 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$181 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$185 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$189 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$193 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$197 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$201 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$205 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$209 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$213 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$217 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$221 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$225 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$229 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$233 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$237 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$241 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$245 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$249 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$253 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$257 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$261 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$265 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$269 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$273 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$277 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$281 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$285 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$289 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$293 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$297 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$301 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$305 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$309 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$313 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$317 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$321 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$325 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$329 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$333 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$337 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$341 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$345 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$349 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$353 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$357 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$361 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$365 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$369 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$373 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$377 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$381 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$385 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$389 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$393 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$397 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$401 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$405 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$409 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$413 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$417 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$421 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$425 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$429 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$433 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$437 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$441 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$445 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$449 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$453 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$457 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$461 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$465 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$469 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$473 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$477 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$481 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$485 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$489 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$493 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$497 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$501 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$505 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$509 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$513 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$517 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$521 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$525 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$529 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$533 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$537 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$541 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$545 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$549 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$553 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$557 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$561 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$565 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$569 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$573 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell cc_frontend.$shiftx$hardware/cc_frontend.sv:0$577 ($shiftx).
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module cc_frontend:
+  created 0 $alu and 0 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cc_frontend..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cc_frontend.
+Performed a total of 0 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.15.9. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cc_frontend..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cc_frontend.
+Performed a total of 0 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+
+4.20.10. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using template $paramod$constmap:1db19fc90c5c187562552ddcd06077898235dca9$paramod$59548de4fa0d06d34fef05b96271e1cc2cf17c30\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~753 debug messages>
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+<suppressed ~16384 debug messages>
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+Removed 10240 unused cells and 768 unused wires.
+<suppressed ~10241 debug messages>
+
+4.22.5. Finished fast OPT passes.
+
+4.23. Executing ABC pass (technology mapping using ABC).
+
+4.23.1. Extracting gate netlist of module `\cc_frontend' to `<abc-temp-dir>/input.blif'..
+Extracted 6144 gates and 6464 wires to a netlist network with 320 inputs and 2048 outputs.
+
+4.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:      128
+ABC RESULTS:               MUX cells:     6144
+ABC RESULTS:        internal signals:     4096
+ABC RESULTS:           input signals:      320
+ABC RESULTS:          output signals:     2048
+Removing temp directory.
+
+4.24. Executing OPT pass (performing simple optimizations).
+
+4.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cc_frontend.
+<suppressed ~2048 debug messages>
+
+4.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cc_frontend'.
+Removed a total of 0 cells.
+
+4.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cc_frontend..
+Removed 128 unused cells and 2624 unused wires.
+<suppressed ~129 debug messages>
+
+4.24.5. Finished fast OPT passes.
+
+4.25. Executing HIERARCHY pass (managing design hierarchy).
+
+4.25.1. Analyzing design hierarchy..
+Top module:  \cc_frontend
+
+4.25.2. Analyzing design hierarchy..
+Top module:  \cc_frontend
+Removed 0 unused modules.
+
+4.26. Printing statistics.
+
+=== cc_frontend ===
+
+   Number of wires:               4233
+   Number of wire bits:           9090
+   Number of public wires:         137
+   Number of public wire bits:    4994
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8640
+     $_MUX_                       6144
+     $_SDFFE_PP0P_                2048
+     $_SDFF_PP0_                   448
+
+4.27. Executing CHECK pass (checking for obvious problems).
+Checking module cc_frontend...
+Found and reported 0 problems.
+
+5. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFF_X1 (noninv, pins=4, area=4.52) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFR_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN0_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFS_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN1_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFRS_X1 (noninv, pins=6, area=6.38) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \DFF_X1 _DFF_P_ (.CK( C), .D( D), .Q( Q), .QN(~Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \DFFR_X1 _DFF_PN0_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R));
+    \DFFS_X1 _DFF_PN1_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .SN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFRS_X1 _DFFSR_PNN_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+5.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\cc_frontend':
+  mapped 2496 $_DFF_P_ cells to \DFF_X1 cells.
+
+6. Executing ABC pass (technology mapping using ABC).
+
+6.1. Extracting gate netlist of module `\cc_frontend' to `<abc-temp-dir>/input.blif'..
+Extracted 10688 gates and 13634 wires to a netlist network with 2945 inputs and 2496 outputs.
+
+6.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.05 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "ANTENNA_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X2".
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "TAPCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X32" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC0_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC1_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X16".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "TLAT_X1".
+ABC: Library "NangateOpenCellLibrary" from "/mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.07 sec
+ABC: Memory =   11.38 MB. Time =     0.07 sec
+ABC: Warning: Detected 2 multi-output gates (for example, "FA_X1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime -o -D 5000 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 5000 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.1.2. Re-integrating ABC results.
+ABC RESULTS:           MUX2_X1 cells:     6144
+ABC RESULTS:            INV_X1 cells:     2496
+ABC RESULTS:           NOR2_X1 cells:     2496
+ABC RESULTS:         AOI211_X1 cells:     2048
+ABC RESULTS:        internal signals:     8193
+ABC RESULTS:           input signals:     2945
+ABC RESULTS:          output signals:     2496
+Removing temp directory.
+
+7. Executing Liberty frontend: /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+Imported 135 cell types from liberty file.
+Removed 0 unused cells and 11713 unused wires.
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module cc_frontend...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.33 (git sha1 2584903a060)",
+   "invocation": "stat -json -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib ",
+   "modules": {
+      "\\cc_frontend": {
+         "num_wires":         15689,
+         "num_wire_bits":     18626,
+         "num_pub_wires":     9,
+         "num_pub_wire_bits": 2946,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         15680,
+         "area":              28770.560000,
+         "num_cells_by_type": {
+            "AOI211_X1": 2048,
+            "DFF_X1": 2496,
+            "INV_X1": 2496,
+            "MUX2_X1": 6144,
+            "NOR2_X1": 2496
+         }
+      }
+   },
+      "design": {
+         "num_wires":         15689,
+         "num_wire_bits":     18626,
+         "num_pub_wires":     9,
+         "num_pub_wire_bits": 2946,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         15680,
+         "area":              28770.560000,
+         "num_cells_by_type": {
+            "AOI211_X1": 2048,
+            "DFF_X1": 2496,
+            "INV_X1": 2496,
+            "MUX2_X1": 6144,
+            "NOR2_X1": 2496
+         }
+      }
+}
+
+9. Executing Verilog backend.
+Dumping module `\cc_frontend'.
+
+Warnings: 8 unique messages, 72 total
+End of script. Logfile hash: dde908526d, CPU: user 5.14s system 0.13s, MEM: 152.05 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 32% 2x abc (2 sec), 18% 16x opt_expr (1 sec), ...

@@ -1,0 +1,13 @@
+{
+  "phase": "exploratory matched-task comparison; not the standard ImageNet protocol",
+  "dataset": "ImageNet-V2 MatchedFrequency, pinned public author-linked archive",
+  "models": ["convnext_base.fb_in1k", "deit_base_patch16_224.fb_in1k"],
+  "seed": 42,
+  "calibration_per_class": 2,
+  "evaluation_per_class": 8,
+  "preprocessing": "shared bicubic resize 256, center crop 224, ImageNet mean/std",
+  "methods": ["dense", "magnitude_row50", "wanda_row50", "cc_fixed_1of2"],
+  "scope": "block linear layers and equivalent ungrouped 1x1 convolution; classifier excluded",
+  "statistics": "dense-model calibration, no weight update or gradient optimization; paired per-image outcomes; no architecture-causal claim",
+  "constraints": "Single calibration split; preprocessing/training recipe and model architecture confounds remain. Do not compare these accuracies with original ImageNet validation numbers."
+}

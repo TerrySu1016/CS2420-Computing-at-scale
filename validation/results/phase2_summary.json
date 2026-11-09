@@ -1,0 +1,92 @@
+{
+  "completed_counts": {
+    "phase2_opt125m.jsonl": 14,
+    "phase2_saved.jsonl": 7,
+    "phase2_channel.jsonl": 6,
+    "phase2_vision.jsonl": 4
+  },
+  "failed_attempt_counts": {
+    "phase2_opt125m.jsonl": 0,
+    "phase2_saved.jsonl": 0,
+    "phase2_channel.jsonl": 1,
+    "phase2_vision.jsonl": 0
+  },
+  "dense_validation_ppl": 28.802829755098283,
+  "dense_test_ppl": 27.655868793323037,
+  "ria_validation_ppl": [
+    31.542675753582202,
+    31.741844645146998,
+    32.710526418666184
+  ],
+  "ria_test_ppl": [
+    30.190242252146227,
+    30.577989293486684,
+    31.169877297977212
+  ],
+  "ria_validation_relative_increases": [
+    0.09512419514957382,
+    0.10203910223537993,
+    0.1356705815641679
+  ],
+  "ria_test_relative_increases": [
+    0.09163962549008997,
+    0.10566005074731688,
+    0.12706194590793563
+  ],
+  "quality_gate_passes_validation": 1,
+  "quality_gate_passes_test": 1,
+  "channel_validation_ppl": [
+    33.74907197194503,
+    33.490979324014226,
+    35.27236983574461
+  ],
+  "channel_test_ppl": [
+    32.16435316241421,
+    32.24675211164457,
+    33.441886813229715
+  ],
+  "frozen_mask_without_compensation_ppl": 34.27560799114646,
+  "local_pooled_error_reduction": {
+    "fc2_ria": 0.31954573632278693,
+    "fc2_ria_affine": 0.319710146310642,
+    "fc2_ria_mean": 0.03431863977133098
+  },
+  "vision": [
+    {
+      "model": "convnext_base.fb_in1k",
+      "dense_accuracy": 0.739,
+      "masked_accuracy": 0.701625,
+      "ls_accuracy": 0.721875,
+      "ls_gain_pp": 2.024999999999999,
+      "ls_gain_ci_pp": [
+        1.55,
+        2.4875000000000003
+      ],
+      "parameter_fraction_removed": 0.2363518002140703
+    },
+    {
+      "model": "deit_base_patch16_224.fb_in1k",
+      "dense_accuracy": 0.70925,
+      "masked_accuracy": 0.673625,
+      "ls_accuracy": 0.690625,
+      "ls_gain_pp": 1.7000000000000015,
+      "ls_gain_ci_pp": [
+        1.2,
+        2.225
+      ],
+      "parameter_fraction_removed": 0.1635226902759155
+    }
+  ],
+  "peak_allocated_MiB": 2339.28857421875,
+  "language_head_tiles": 2358,
+  "block_dense_tiles": 5184,
+  "block_compressed_tiles": 4320,
+  "ideal_block_linear_speedup": 1.2,
+  "ideal_decode_with_head_speedup": 1.1293800539083558,
+  "ledger_sha256": {
+    "phase2_opt125m.jsonl": "34d2bcd19b2266b484c07f153953e54cbe03647564c558e373d5081740dcc2c5",
+    "phase2_saved.jsonl": "9f6ad79acea906244c20b9af905f011e3cead4a208a5cad35c4901f6affb6b8b",
+    "phase2_channel.jsonl": "54e97fa63f8073f07eca7b9c3474697c04c712f343e56ac8ea51e611c9d1d10d",
+    "phase2_vision.jsonl": "cb46795006cd0fd4295e7385b16b058076a82ece82cfe441b045aed29407add7"
+  }
+}

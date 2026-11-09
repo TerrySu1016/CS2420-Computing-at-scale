@@ -1,0 +1,26 @@
+{
+  "declared_local_date": "2026-11-08",
+  "purpose": "User-directed moderate-budget comparison and tile-aware allocation. Mechanism is secondary and vision remains an appendix.",
+  "model": "Existing pinned OPT-125M checkpoint, FP16 weights, FP32 moments/solves, TF32 disabled",
+  "calibration": "Same 128 C4 sequences of 2048 tokens for each seed 0, 1, 2. Cache dense-trajectory second moments and RIA pair partitions once per seed. This changes the earlier compressed-prefix calibration convention and is disclosed.",
+  "budgets": [0.875, 0.75],
+  "budget_definition": "Uniform controls retain this fraction of input columns in each of all 72 block matrices. Aligned policies retain exactly the same total number of weight-value slots, weighted by output rows. Other operators and the language head are dense.",
+  "grouping": "Reuse official full RIA/Wanda pair partitions. To reach moderate budgets, split unneeded pairs into singletons, retaining as combined pairs those with the smallest sum of per-row discarded squared Wanda score. Label this RIA-derived partial-pair adaptation, not an official RIA reproduction at these densities or a claimed new grouping algorithm.",
+  "recovery": "Exact anchored row LS, eta 0.01, unchanged biases. Same dense calibration moments and absolute damping rule for CC and channel controls.",
+  "recipes": ["uniform_cc", "uniform_channel", "tile_family_cc", "tile_sensitive_cc"],
+  "channel_control": "Per-operator shared input support selected by column L2 norm times activation RMS. Physically store a compact Linear weight and explicitly gather selected input channels. Outputs retain original widths. This is input-channel pruning, not whole-network residual/FFN-width slicing.",
+  "tile_family_cc": {
+    "0.875": "FC2 retained columns 1920/3072, all other matrices dense, exactly 4536/5184 block tiles",
+    "0.75": "FC2 retained columns 1536/3072; Q, K and attention output retain 512/768; V and FC1 dense, exactly 3888/5184 block tiles",
+    "selection_basis": "Previous validation-only operator screen, not a new outcome search"
+  },
+  "tile_sensitive_cc": "Use single-operator half-column LS interventions on the first four calibration sequences to measure mean KL(dense predictive distribution || perturbed). Predict each operator's cost by KL * (removed fraction / 0.5)^2. Solve an exact finite multiple-choice budget problem over 128-column steps. At 0.875 allocate 108 removal units among twelve FC2 matrices (0..12 each). At 0.75 keep FC2 half and allocate 72 units among 36 Q/K/output matrices (0..3 each). This is a declared quadratic sensitivity approximation; interactions and novelty remain unproven.",
+  "slicegpt": "Pinned official 2024 implementation, same C4 examples, residual widths 672, 576 and 512, seeds 0/1/2. Include all learned shortcut matrices and final width restoration in tile counts. Width 512 brackets tile budgets. Nominal width retention is not equal CC cost, and common-data evaluation is not original-paper reproduction.",
+  "evaluation": "Full WikiText-2 validation plus a newly frozen 64-sequence C4 document sample, starting with seed 29 and choosing the first sample set disjoint by document index and text hash from all three calibration sets and the old seed17 mechanism set. New C4 outcomes do not tune recipes. Do not reuse WikiText-2 test for this development round.",
+  "confirmation": "Run every declared recipe/budget and all three SliceGPT widths on all three calibration seeds. Report all outcomes and resource costs. Dense evaluation supplies the new C4 reference.",
+  "quality_gate": "Unchanged <=10% PPL increase relative to the dense reference on the same evaluation data; report every seed, not just the best.",
+  "hardware": "128x128 tile model with separately reported language head, selector/group-map bits, input widths and SliceGPT shortcuts. Same tile count is not equal area, clock, traffic or measured speed. Alpha 4/8 routing is an explicit analytical sensitivity study only, pending an execution/technology contract.",
+  "secondary_analysis": "Spearman association between calibration local NMSE and C4 excess mean token NLL across the six CC recipe/budget points, separately per seed. Small n, adaptive role selection and allocation confounding prohibit a causal or predictive-generalization claim.",
+  "optional_lora": "Not part of the core comparison. A later declared light-LoRA recovery run may be a recovery reference, never a certified upper bound.",
+  "resources": "Sequential local 6GB GPU jobs, no paid rental. Preserve all prior files and append-only ledgers. Record preparation and sensitivity cost separately from per-recipe solve time."
+}

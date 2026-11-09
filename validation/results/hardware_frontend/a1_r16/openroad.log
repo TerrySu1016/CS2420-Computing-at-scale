@@ -1,0 +1,303 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+[WARNING IFP-0028] Core area lower left (2.000, 2.000) snapped to (2.090, 2.800).
+[INFO IFP-0001] Added 47 rows of 352 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 71.000 71.000 ) um
+[INFO IFP-0101] Core BBox: (  2.090  2.800 ) ( 68.970 68.600 ) um
+[INFO IFP-0102] Core area:                         4400.704 um^2
+[INFO IFP-0103] Total instances area:              2085.972 um^2
+[INFO IFP-0104] Effective utilization:                0.474
+[INFO IFP-0105] Number of instances:                    833
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 492
+[INFO PPL-0002] Number of I/O             306
+[INFO PPL-0003] Number of I/O w/sink      290
+[INFO PPL-0004] Number of I/O w/o sink    16
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 14802.13 um.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  2.090  2.800 ) ( 68.970 68.600 ) um
+[INFO GPL-0036] Movable instances area:       2085.972 um^2
+[INFO GPL-0037] Total instances area:         2085.972 um^2
+[INFO GPL-0035] Pin density area adjust:       217.396 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               833
+[INFO GPL-0007] Movable instances:                 833
+[INFO GPL-0008] Fixed instances:                     0
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                   1171
+[INFO GPL-0011] Number of pins:                   3348
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 71.000 71.000 ) um
+[INFO GPL-0013] Core BBox: (  2.090  2.800 ) ( 68.970 68.600 ) um
+[INFO GPL-0016] Core area:                    4400.704 um^2
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  4400.704 um^2
+[INFO GPL-0017] Fixed instances area:            0.000 um^2
+[INFO GPL-0018] Movable instances area:       2303.368 um^2
+[INFO GPL-0019] Utilization:                    52.341 %
+[INFO GPL-0020] Standard cells area:          2303.368 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 833	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000011 HPWL: 51692790
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000011 HPWL: 34468579
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000010 HPWL: 26962812
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000009 HPWL: 20387078
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000010 HPWL: 17921823
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[WARNING GPL-0302] Target density 0.3000 is too low for the available free area.
+Automatically adjusting to uniform density 0.5300.
+[INFO GPL-0023] Placement target density:       0.5300
+[INFO GPL-0024] Movable insts average area:      2.765 um^2
+[INFO GPL-0025] Ideal bin area:                  5.217 um^2
+[INFO GPL-0026] Ideal bin count:                   843
+[INFO GPL-0027] Total bin area:               4400.704 um^2
+[INFO GPL-0028] Bin count (X, Y):          16 ,     16
+[INFO GPL-0029] Bin size (W * H):       4.180 *  4.112 um
+[INFO GPL-0030] Number of bins:                    256
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.6762 |  6.776770e+03 |   +0.00% |  2.79e-13 |      
+       10 |   0.6553 |  7.630331e+03 |  +12.60% |  4.54e-13 |      
+       20 |   0.6569 |  7.586639e+03 |   -0.57% |  7.40e-13 |      
+       30 |   0.6570 |  7.595194e+03 |   +0.11% |  1.21e-12 |      
+       40 |   0.6568 |  7.591792e+03 |   -0.04% |  1.96e-12 |      
+       50 |   0.6568 |  7.592604e+03 |   +0.01% |  3.20e-12 |      
+       60 |   0.6567 |  7.592542e+03 |   -0.00% |  5.21e-12 |      
+       70 |   0.6565 |  7.592314e+03 |   -0.00% |  8.49e-12 |      
+       80 |   0.6563 |  7.592541e+03 |   +0.00% |  1.38e-11 |      
+       90 |   0.6558 |  7.592708e+03 |   +0.00% |  2.25e-11 |      
+      100 |   0.6551 |  7.592773e+03 |   +0.00% |  3.67e-11 |      
+      110 |   0.6539 |  7.591815e+03 |   -0.01% |  5.98e-11 |      
+      120 |   0.6520 |  7.589053e+03 |   -0.04% |  9.74e-11 |      
+      130 |   0.6488 |  7.584638e+03 |   -0.06% |  1.59e-10 |      
+      140 |   0.6439 |  7.578060e+03 |   -0.09% |  2.58e-10 |      
+      150 |   0.6361 |  7.558444e+03 |   -0.26% |  4.21e-10 |      
+      160 |   0.6237 |  7.535467e+03 |   -0.30% |  6.85e-10 |      
+      170 |   0.6062 |  7.494442e+03 |   -0.54% |  1.12e-09 |      
+      180 |   0.5820 |  7.432980e+03 |   -0.82% |  1.82e-09 |      
+      190 |   0.5518 |  7.357373e+03 |   -1.02% |  2.96e-09 |      
+      200 |   0.5128 |  7.337508e+03 |   -0.27% |  4.82e-09 |      
+      210 |   0.4630 |  7.372606e+03 |   +0.48% |  7.86e-09 |      
+      220 |   0.3968 |  7.455055e+03 |   +1.12% |  1.28e-08 |      
+      230 |   0.3100 |  7.740606e+03 |   +3.83% |  2.02e-08 |      
+      240 |   0.2587 |  8.028480e+03 |   +3.72% |  2.98e-08 |      
+      250 |   0.2068 |  8.270004e+03 |   +3.01% |  4.39e-08 |      
+      260 |   0.1646 |  8.451461e+03 |   +2.19% |  6.47e-08 |      
+      270 |   0.1297 |  8.616001e+03 |   +1.95% |  9.53e-08 |      
+      280 |   0.1130 |  8.748961e+03 |   +1.54% |  1.40e-07 |      
+      287 |   0.0999 |  8.818848e+03 |          |  1.91e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 287
+[INFO GPL-1002] Placed Cell Area             2303.3685
+[INFO GPL-1003] Available Free Area          4400.7040
+[INFO GPL-1004] Minimum Feasible Density        0.5300 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.5816
+[INFO GPL-1008]     - For 80% usage of free space: 0.6543
+[INFO GPL-1014] Final placement area: 2303.37 (+0.00%)
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1171
+    final |     +0.4% |       1 |       4 |             1 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 1 slew violations.
+[INFO RSZ-0036] Found 1 capacitance violations.
+[INFO RSZ-0039] Resized 1 instances.
+[INFO RSZ-0038] Inserted 4 buffers in 1 nets.
+[INFO DPL-0006] Core area: 4400.70 um^2, Instances area: 2093.69 um^2, Utilization: 47.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                     837
+Diamond Move Success:            837 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement       1222.8 u
+average displacement        1.5 u
+max displacement            3.9 u
+original HPWL            9086.2 u
+legalized HPWL          10285.6 u
+delta HPWL                   13 %
+
+Design area 2094 um^2 48% utilization.
+worst slack max 4.51
+tns max 0.00
+Startpoint: rst (input port clocked by core_clk)
+Endpoint: _1411_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10 v input external delay
+   0.01    0.11 v rst (in)
+   0.09    0.19 ^ _0833_/ZN (INV_X2)
+   0.07    0.26 ^ max_cap4/Z (BUF_X4)
+   0.08    0.34 ^ max_cap1/Z (BUF_X4)
+   0.06    0.41 ^ _0901_/ZN (AND2_X1)
+   0.00    0.41 ^ _1411_/D (DFF_X1)
+           0.41   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _1411_/CK (DFF_X1)
+  -0.03    4.92   library setup time
+           4.92   data required time
+---------------------------------------------------------
+           4.92   data required time
+          -0.41   data arrival time
+---------------------------------------------------------
+           4.51   slack (MET)
+
+
+Startpoint: rst (input port clocked by core_clk)
+Endpoint: _1415_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10 v input external delay
+   0.01    0.11 v rst (in)
+   0.09    0.19 ^ _0833_/ZN (INV_X2)
+   0.07    0.26 ^ max_cap4/Z (BUF_X4)
+   0.08    0.34 ^ max_cap1/Z (BUF_X4)
+   0.06    0.41 ^ _0909_/ZN (AND2_X1)
+   0.00    0.41 ^ _1415_/D (DFF_X1)
+           0.41   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _1415_/CK (DFF_X1)
+  -0.03    4.92   library setup time
+           4.92   data required time
+---------------------------------------------------------
+           4.92   data required time
+          -0.41   data arrival time
+---------------------------------------------------------
+           4.51   slack (MET)
+
+
+Startpoint: rst (input port clocked by core_clk)
+Endpoint: _1410_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10 v input external delay
+   0.01    0.11 v rst (in)
+   0.09    0.19 ^ _0833_/ZN (INV_X2)
+   0.07    0.26 ^ max_cap4/Z (BUF_X4)
+   0.08    0.34 ^ max_cap1/Z (BUF_X4)
+   0.06    0.41 ^ _0899_/ZN (AND2_X1)
+   0.00    0.41 ^ _1410_/D (DFF_X1)
+           0.41   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _1410_/CK (DFF_X1)
+  -0.03    4.92   library setup time
+           4.92   data required time
+---------------------------------------------------------
+           4.92   data required time
+          -0.41   data arrival time
+---------------------------------------------------------
+           4.51   slack (MET)
+
+
+Startpoint: rst (input port clocked by core_clk)
+Endpoint: _1439_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10 v input external delay
+   0.01    0.11 v rst (in)
+   0.09    0.19 ^ _0833_/ZN (INV_X2)
+   0.07    0.26 ^ max_cap4/Z (BUF_X4)
+   0.08    0.34 ^ max_cap1/Z (BUF_X4)
+   0.06    0.41 ^ _0957_/ZN (AND2_X1)
+   0.00    0.41 ^ _1439_/D (DFF_X1)
+           0.41   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _1439_/CK (DFF_X1)
+  -0.03    4.92   library setup time
+           4.92   data required time
+---------------------------------------------------------
+           4.92   data required time
+          -0.41   data arrival time
+---------------------------------------------------------
+           4.51   slack (MET)
+
+
+Startpoint: rst (input port clocked by core_clk)
+Endpoint: _1480_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10 v input external delay
+   0.01    0.11 v rst (in)
+   0.09    0.19 ^ _0833_/ZN (INV_X2)
+   0.07    0.26 ^ max_cap4/Z (BUF_X4)
+   0.08    0.34 ^ max_cap1/Z (BUF_X4)
+   0.06    0.41 ^ _1039_/ZN (AND2_X1)
+   0.00    0.41 ^ _1480_/D (DFF_X1)
+           0.41   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _1480_/CK (DFF_X1)
+  -0.03    4.92   library setup time
+           4.92   data required time
+---------------------------------------------------------
+           4.92   data required time
+          -0.41   data arrival time
+---------------------------------------------------------
+           4.51   slack (MET)
+
+

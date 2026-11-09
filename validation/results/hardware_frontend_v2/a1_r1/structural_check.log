@@ -1,0 +1,50 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_liberty -lib /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib; read_verilog /mnt/d/CS2420/Project/validation/results/hardware_frontend_v2/a1_r1/mapped.v; hierarchy -check -top cc_frontend; check -assert' --
+
+1. Executing Liberty frontend: /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+Imported 135 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: /mnt/d/CS2420/Project/validation/results/hardware_frontend_v2/a1_r1/mapped.v
+Parsing Verilog input from `/mnt/d/CS2420/Project/validation/results/hardware_frontend_v2/a1_r1/mapped.v' to AST representation.
+Generating RTLIL representation for module `\cc_frontend'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \cc_frontend
+
+3.2. Analyzing design hierarchy..
+Top module:  \cc_frontend
+Removed 0 unused modules.
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module cc_frontend...
+Found and reported 0 problems.
+
+End of script. Logfile hash: 99d7f499a7, CPU: user 0.11s system 0.02s, MEM: 25.00 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 88% 2x read_liberty (0 sec), 11% 2x read_verilog (0 sec), ...

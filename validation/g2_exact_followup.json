@@ -1,0 +1,17 @@
+{
+  "phase": "adaptive development follow-up; not confirmatory",
+  "reason": "Fixed-group OBS compensation still gave high development PPL; verify the originally proposed exact LS estimator before judging feasibility.",
+  "calibration": "unchanged C4 train seed 0, 128 x 2048",
+  "evaluation": "unchanged WikiText-2 validation; no new test-set tuning",
+  "rho": 0.5,
+  "configurations": [
+    {"grouping": "fixed", "compensation": "exact_ls"},
+    {"grouping": "swap", "compensation": "exact_ls"},
+    {"grouping": "swap", "compensation": "obs", "rho": 0.875},
+    {"grouping": "fixed", "compensation": "obs", "rho": 0.875},
+    {"grouping": "channel", "compensation": "exact_ls", "rho": 0.875}
+  ],
+  "solver": "anchored exact LS, eta 0.01, batch 8 output rows; measure runtime and peak memory",
+  "light_budget_reason": "At 0.5 the development quality loss is large; screen the previously missing high-retention operating region without mandatory 50% prepruning. Include fixed groups to isolate the value of swapping under the same budget.",
+  "additional_baselines": "Evaluate official Wanda and SparseGPT on WikiText-2 validation at 50% and 12.5% weight sparsity. G1 test-set values cannot substitute for same-split G2 baselines."
+}

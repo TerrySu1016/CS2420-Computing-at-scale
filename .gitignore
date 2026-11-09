@@ -1,0 +1,23 @@
+# Local Python environments and caches
+.venv*/
+venv/
+.cache/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Temporary slide builds (final presentations are kept)
+.slide-build*/
+
+# Generated hardware simulator and physical-design artifacts
+verilator_obj/
+*.vvp
+*.odb
+validation/results/**/route.guide
+validation/results/**/mapped.v
+validation/results/**/physical.v

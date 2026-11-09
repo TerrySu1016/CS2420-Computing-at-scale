@@ -1,0 +1,53 @@
+{
+  "scope": "Analytical lower-cost encoding / conditional equal-tile-work model; no measured speedup.",
+  "source_name": "fc2_ria",
+  "source_weight_sha256": "531532e6b3f04937fb88140cbc6f261eed817f2252f68077be3a31a73867fe7c",
+  "array_shape": [
+    128,
+    128
+  ],
+  "weight_bits": 16,
+  "language_head_shape": [
+    50272,
+    768
+  ],
+  "block_dense_tiles": 5184,
+  "block_packed_tiles": 4320,
+  "head_tiles": 2358,
+  "ideal_block_ratio": 1.2,
+  "ideal_decode_with_head_ratio": 1.1293800539083558,
+  "prefill_last_token_head": [
+    {
+      "prompt_tokens": 1,
+      "ideal_ratio": 1.1293800539083558
+    },
+    {
+      "prompt_tokens": 128,
+      "ideal_ratio": 1.1991507568636348
+    },
+    {
+      "prompt_tokens": 2048,
+      "ideal_ratio": 1.199946710166358
+    }
+  ],
+  "block_weight_encoding": {
+    "dense_bits": 1358954496,
+    "value_bits": 1132462080,
+    "selector_bits": 14155776,
+    "permutation_map_bits": 442368,
+    "packed_to_dense_ratio": 0.8440755208333334,
+    "assumptions": "One selector bit per nonempty pair slot; all slots valid, no valid bit; 12-bit original-channel IDs; tight unaligned packing. Biases, normalization, embeddings, alignment and buffers excluded."
+  },
+  "fc2_input_channels_dense_and_cc": 3072,
+  "fc2_input_channels_sliced_baseline": 2304,
+  "input_delivery_statement": "CC retains the original activation channels. It must not inherit the sliced baseline input-bandwidth reduction.",
+  "unmodeled": [
+    "attention and KV cache",
+    "nonlinear and normalization operators",
+    "routing, mux and clock effects",
+    "weight/activation memory schedule",
+    "array fill/drain and mapping",
+    "end-to-end workload and technology"
+  ],
+  "prefill_caveat": "Assumes only the final prompt position is projected through the vocabulary head. Full-logit perplexity evaluation projects every position and does not have this cost profile."
+}

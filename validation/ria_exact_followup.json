@@ -1,0 +1,8 @@
+{
+  "phase": "adaptive development fairness follow-up",
+  "reason": "Fixed-group exact anchored LS improved over OBS (91.12 versus 133.92 PPL). RIA must receive the same compensation before comparing the best grouped pipelines.",
+  "configuration": {"grouping": "ria_wanda", "compensation": "exact_ls", "rho": 0.5, "seed": 0},
+  "choice": "RIA with Wanda scores was the better of the two already completed RIA+OBS pipelines (107.53 versus 119.30). This is development-set selection, not an untouched confirmatory comparison.",
+  "calibration": "same C4 seed 0, 128 x 2048",
+  "evaluation": "same WikiText-2 validation; no final-test tuning"
+}

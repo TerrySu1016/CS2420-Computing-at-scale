@@ -1,0 +1,18 @@
+Compressed 0 fc1 groups 384 NMSE 0.0201412
+Compressed 1 fc1 groups 384 NMSE 0.0097352
+Compressed 2 fc1 groups 384 NMSE 0.009128
+Compressed 3 fc1 groups 384 NMSE 0.0094531
+Compressed 4 fc1 groups 384 NMSE 0.0104657
+Compressed 5 fc1 groups 384 NMSE 0.0151833
+Compressed 6 fc1 groups 384 NMSE 0.0178707
+Compressed 7 fc1 groups 384 NMSE 0.018037
+Compressed 8 fc1 groups 384 NMSE 0.0181639
+Compressed 9 fc1 groups 384 NMSE 0.019556
+Compressed 10 fc1 groups 384 NMSE 0.0203163
+Compressed 11 fc1 groups 384 NMSE 0.0182923
+Eval 25/122, PPL=36.971904
+Eval 50/122, PPL=38.464843
+Eval 75/122, PPL=39.975094
+Eval 100/122, PPL=40.010017
+Eval 122/122, PPL=40.390707
+RESULT {"started_utc": "2026-11-09T01:53:40.811327+00:00", "config": {"name": "diagnostic_fc1", "budget_json": "{\"fc1\": 0.5}", "grouping": "fixed", "compensation": "exact_ls", "seed": 0, "eval_split": "validation", "output": "validation/results/phase2_opt125m.jsonl", "save_weights": ""}, "status": "completed", "phase": "adaptive second-stage research", "eval_split": "WikiText-2 validation", "calibration_sha256": "7013d868a2a189b79d7a055d75ee1b9d31cea987db61a03dd83b26ac9b4ad8e8", "evaluation_sha256": "201e09ba963f5e8e3b1727e537083e4df6d9499b5bfe47683b17cfea18295511", "device": "NVIDIA GeForce RTX 3060 Laptop GPU", "compression_seconds": 30.019527299999027, "hardware": {"array_rows": 128, "array_columns": 128, "dense_tiles": 5184, "packed_tiles": 4320, "ideal_tile_speedup": 1.2, "packed_slot_ratio": 0.8333333333333334, "claim": "Equal per-tile work only; includes uncompressed block matrices; excludes routing and other operators."}, "ppl": 40.39070669179238, "official_fp16_ce_ppl": 40.38790477900205, "nll_nats": 3.6985997261242214, "windows": 122, "scored_tokens": 249734, "dropped_tail_tokens": 1193, "evaluation_seconds": 12.052144899993436, "peak_allocated_MiB": 1830.3564453125}

@@ -1,0 +1,8 @@
+{
+  "declared_date": "2026-11-08",
+  "design": "After the fc2 scope comparison, freeze saved supports. Compare the saved compensated weights with original weights masked by those exact supports. Do not rerun grouping for the no-compensation ablation.",
+  "local_inputs": "16 x 2048 C4 training-shard sequences, seed 17, with explicit document-index and content-hash disjointness from each source run's calibration. Fresh dense model trajectories. Labels unused.",
+  "local_metrics": "For each fc2, direct FP32 squared output error and dense output energy on the same held-out inputs. Compare masked-only vs compensated local NMSE. This is dense-trajectory local error, not accumulated downstream error.",
+  "global_metrics": "Full WikiText-2 validation PPL for frozen-mask, no-compensation ablation. Reuse the source compensated validation run. For locked confirmation, evaluate saved compensated weights on WikiText-2 test.",
+  "scope": "Evidence that analytic compensation can exploit real-model redundancy for a fixed support, if errors improve. It does not prove that Transformers are more redundant than CNNs or establish algorithmic novelty."
+}

@@ -1,0 +1,4442 @@
+{
+  "scope": "Analytical tiling of actual OPT-125M linear shapes; not an implemented accelerator or cycle model.",
+  "assumptions": [
+    "Same 128-row physical array, same per-tile work/time, all rows/columns padded to physical dimensions.",
+    "Same numeric precision, clock and token dimension; ignore input routing, selector delay, partial-sum and pipeline overhead.",
+    "Only pruned block linear operators counted; other model operators can only reduce an Amdahl gain if their cost stays unchanged.",
+    "Do not use as a universal speedup bound for unrelated schedules or microarchitectures."
+  ],
+  "unrounded_slot_work_speedup_at_rho_0_875": 1.1428571428571428,
+  "records": [
+    {
+      "retained_column_ratio": 0.5,
+      "array_rows": 128,
+      "array_columns": 16,
+      "dense_tiles": 41472,
+      "packed_tiles": 20736,
+      "tile_work_ratio": 0.5,
+      "ideal_speedup_if_time_proportional_to_tile_count": 2.0,
+      "layers": [
+        {
+          "block": 0,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 0,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 0,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 1,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 1,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 2,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 2,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 3,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 3,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 4,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 4,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 5,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 5,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 6,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 6,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 7,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 7,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 8,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 8,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 9,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 9,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 10,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 10,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 11,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        },
+        {
+          "block": 11,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 576
+        }
+      ]
+    },
+    {
+      "retained_column_ratio": 0.5,
+      "array_rows": 128,
+      "array_columns": 32,
+      "dense_tiles": 20736,
+      "packed_tiles": 10368,
+      "tile_work_ratio": 0.5,
+      "ideal_speedup_if_time_proportional_to_tile_count": 2.0,
+      "layers": [
+        {
+          "block": 0,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 0,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 0,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 1,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 1,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 2,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 2,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 3,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 3,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 4,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 4,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 5,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 5,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 6,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 6,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 7,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 7,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 8,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 8,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 9,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 9,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 10,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 10,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 11,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        },
+        {
+          "block": 11,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 288
+        }
+      ]
+    },
+    {
+      "retained_column_ratio": 0.5,
+      "array_rows": 128,
+      "array_columns": 64,
+      "dense_tiles": 10368,
+      "packed_tiles": 5184,
+      "tile_work_ratio": 0.5,
+      "ideal_speedup_if_time_proportional_to_tile_count": 2.0,
+      "layers": [
+        {
+          "block": 0,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 0,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 0,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 1,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 1,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 2,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 2,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 3,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 3,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 4,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 4,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 5,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 5,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 6,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 6,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 7,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 7,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 8,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 8,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 9,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 9,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 10,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 10,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 11,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        },
+        {
+          "block": 11,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 144
+        }
+      ]
+    },
+    {
+      "retained_column_ratio": 0.5,
+      "array_rows": 128,
+      "array_columns": 128,
+      "dense_tiles": 5184,
+      "packed_tiles": 2592,
+      "tile_work_ratio": 0.5,
+      "ideal_speedup_if_time_proportional_to_tile_count": 2.0,
+      "layers": [
+        {
+          "block": 0,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 0,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 0,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 1,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 1,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 2,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 2,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 3,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 3,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 4,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 4,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 5,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 5,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 6,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 6,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 7,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 7,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 8,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 8,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 9,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 9,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 10,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 10,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 18
+        },
+        {
+          "block": 11,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        },
+        {
+          "block": 11,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 72
+        }
+      ]
+    },
+    {
+      "retained_column_ratio": 0.5,
+      "array_rows": 128,
+      "array_columns": 256,
+      "dense_tiles": 2592,
+      "packed_tiles": 1584,
+      "tile_work_ratio": 0.6111111111111112,
+      "ideal_speedup_if_time_proportional_to_tile_count": 1.6363636363636365,
+      "layers": [
+        {
+          "block": 0,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 0,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 0,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 1,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 1,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 2,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 2,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 3,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 3,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 4,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 4,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 5,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 5,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 6,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 6,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 7,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 7,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 8,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 8,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 9,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 9,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 10,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 10,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 12
+        },
+        {
+          "block": 11,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 48
+        },
+        {
+          "block": 11,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 36
+        }
+      ]
+    },
+    {
+      "retained_column_ratio": 0.875,
+      "array_rows": 128,
+      "array_columns": 16,
+      "dense_tiles": 41472,
+      "packed_tiles": 36288,
+      "tile_work_ratio": 0.875,
+      "ideal_speedup_if_time_proportional_to_tile_count": 1.1428571428571428,
+      "layers": [
+        {
+          "block": 0,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 0,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 0,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 1,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 1,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 2,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 2,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 3,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 3,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 4,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 4,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 5,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 5,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 6,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 6,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 7,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 7,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 8,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 8,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 9,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 9,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 10,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 10,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 11,
+          "matrix": "fc1",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        },
+        {
+          "block": 11,
+          "matrix": "fc2",
+          "dense_tiles": 1152,
+          "packed_tiles": 1008
+        }
+      ]
+    },
+    {
+      "retained_column_ratio": 0.875,
+      "array_rows": 128,
+      "array_columns": 32,
+      "dense_tiles": 20736,
+      "packed_tiles": 18144,
+      "tile_work_ratio": 0.875,
+      "ideal_speedup_if_time_proportional_to_tile_count": 1.1428571428571428,
+      "layers": [
+        {
+          "block": 0,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 0,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 0,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 1,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 1,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 2,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 2,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 3,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 3,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 4,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 4,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 5,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 5,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 6,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 6,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 7,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 7,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 8,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 8,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 9,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 9,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 10,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 10,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 11,
+          "matrix": "fc1",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        },
+        {
+          "block": 11,
+          "matrix": "fc2",
+          "dense_tiles": 576,
+          "packed_tiles": 504
+        }
+      ]
+    },
+    {
+      "retained_column_ratio": 0.875,
+      "array_rows": 128,
+      "array_columns": 64,
+      "dense_tiles": 10368,
+      "packed_tiles": 9360,
+      "tile_work_ratio": 0.9027777777777778,
+      "ideal_speedup_if_time_proportional_to_tile_count": 1.1076923076923078,
+      "layers": [
+        {
+          "block": 0,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 0,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 0,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 1,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 1,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 2,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 2,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 3,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 3,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 4,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 4,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 5,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 5,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 6,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 6,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 7,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 7,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 8,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 8,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 9,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 9,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 10,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 10,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 11,
+          "matrix": "fc1",
+          "dense_tiles": 288,
+          "packed_tiles": 264
+        },
+        {
+          "block": 11,
+          "matrix": "fc2",
+          "dense_tiles": 288,
+          "packed_tiles": 252
+        }
+      ]
+    },
+    {
+      "retained_column_ratio": 0.875,
+      "array_rows": 128,
+      "array_columns": 128,
+      "dense_tiles": 5184,
+      "packed_tiles": 4968,
+      "tile_work_ratio": 0.9583333333333334,
+      "ideal_speedup_if_time_proportional_to_tile_count": 1.0434782608695652,
+      "layers": [
+        {
+          "block": 0,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 0,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 0,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 1,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 1,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 2,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 2,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 3,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 3,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 4,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 4,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 5,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 5,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 6,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 6,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 7,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 7,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 8,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 8,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 9,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 9,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 10,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 10,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 36,
+          "packed_tiles": 36
+        },
+        {
+          "block": 11,
+          "matrix": "fc1",
+          "dense_tiles": 144,
+          "packed_tiles": 144
+        },
+        {
+          "block": 11,
+          "matrix": "fc2",
+          "dense_tiles": 144,
+          "packed_tiles": 126
+        }
+      ]
+    },
+    {
+      "retained_column_ratio": 0.875,
+      "array_rows": 128,
+      "array_columns": 256,
+      "dense_tiles": 2592,
+      "packed_tiles": 2520,
+      "tile_work_ratio": 0.9722222222222222,
+      "ideal_speedup_if_time_proportional_to_tile_count": 1.0285714285714285,
+      "layers": [
+        {
+          "block": 0,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 0,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 0,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 0,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 1,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 1,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 1,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 2,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 2,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 2,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 3,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 3,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 3,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 4,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 4,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 4,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 5,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 5,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 5,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 6,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 6,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 6,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 7,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 7,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 7,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 8,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 8,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 8,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 9,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 9,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 9,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 10,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 10,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 10,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.k_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.v_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.q_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 11,
+          "matrix": "self_attn.out_proj",
+          "dense_tiles": 18,
+          "packed_tiles": 18
+        },
+        {
+          "block": 11,
+          "matrix": "fc1",
+          "dense_tiles": 72,
+          "packed_tiles": 72
+        },
+        {
+          "block": 11,
+          "matrix": "fc2",
+          "dense_tiles": 72,
+          "packed_tiles": 66
+        }
+      ]
+    }
+  ]
+}

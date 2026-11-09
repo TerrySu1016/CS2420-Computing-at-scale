@@ -1,0 +1,10 @@
+read_verilog -sv hardware/cc_frontend.sv
+chparam -set ALPHA 8 -set ROWS 16 cc_frontend
+hierarchy -top cc_frontend
+synth -top cc_frontend -flatten
+dfflibmap -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+abc -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib -D 5000
+clean
+check
+tee -o /mnt/d/CS2420/Project/validation/results/hardware_frontend/a8_r16/synth_stat.json stat -json -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+write_verilog -noattr -noexpr /mnt/d/CS2420/Project/validation/results/hardware_frontend/a8_r16/mapped.v

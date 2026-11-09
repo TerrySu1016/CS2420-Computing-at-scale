@@ -1,0 +1,812 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+[WARNING IFP-0028] Core area lower left (2.000, 2.000) snapped to (2.090, 2.800).
+[INFO IFP-0001] Added 150 rows of 1115 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 216.000 216.000 ) um
+[INFO IFP-0101] Core BBox: (  2.090  2.800 ) ( 213.940 212.800 ) um
+[INFO IFP-0102] Core area:                        44488.500 um^2
+[INFO IFP-0103] Total instances area:              5907.328 um^2
+[INFO IFP-0104] Effective utilization:                0.133
+[INFO IFP-0105] Number of instances:                   3680
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 1528
+[INFO PPL-0002] Number of I/O             450
+[INFO PPL-0003] Number of I/O w/sink      450
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 69528.67 um.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  2.090  2.800 ) ( 213.940 212.800 ) um
+[INFO GPL-0036] Movable instances area:       5907.328 um^2
+[INFO GPL-0037] Total instances area:         5907.328 um^2
+[INFO GPL-0035] Pin density area adjust:       688.451 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:              3680
+[INFO GPL-0007] Movable instances:                3680
+[INFO GPL-0008] Fixed instances:                     0
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                   4322
+[INFO GPL-0011] Number of pins:                  14530
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 216.000 216.000 ) um
+[INFO GPL-0013] Core BBox: (  2.090  2.800 ) ( 213.940 212.800 ) um
+[INFO GPL-0016] Core area:                   44488.500 um^2
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                 44488.500 um^2
+[INFO GPL-0017] Fixed instances area:            0.000 um^2
+[INFO GPL-0018] Movable instances area:       6595.779 um^2
+[INFO GPL-0019] Utilization:                    14.826 %
+[INFO GPL-0020] Standard cells area:          6595.779 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 3680	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000011 HPWL: 248119460
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00001621 HPWL: 149770874
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00001059 HPWL: 143297926
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000536 HPWL: 138941869
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000660 HPWL: 135719993
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.3000
+[INFO GPL-0024] Movable insts average area:      1.792 um^2
+[INFO GPL-0025] Ideal bin area:                  5.974 um^2
+[INFO GPL-0026] Ideal bin count:                  7446
+[INFO GPL-0027] Total bin area:              44488.500 um^2
+[INFO GPL-0028] Bin count (X, Y):          64 ,     64
+[INFO GPL-0029] Bin size (W * H):       3.310 *  3.281 um
+[INFO GPL-0030] Number of bins:                   4096
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9161 |  6.044004e+04 |   +0.00% |  1.64e-14 |      
+       10 |   0.7965 |  6.943120e+04 |  +14.88% |  2.66e-14 |      
+       20 |   0.7833 |  6.925780e+04 |   -0.25% |  4.33e-14 |      
+       30 |   0.7877 |  6.953350e+04 |   +0.40% |  7.06e-14 |      
+       40 |   0.7863 |  6.964659e+04 |   +0.16% |  1.15e-13 |      
+       50 |   0.7905 |  6.970381e+04 |   +0.08% |  1.87e-13 |      
+       60 |   0.7855 |  6.960874e+04 |   -0.14% |  3.05e-13 |      
+       70 |   0.7850 |  6.956934e+04 |   -0.06% |  4.97e-13 |      
+       80 |   0.7841 |  6.957545e+04 |   +0.01% |  8.09e-13 |      
+       90 |   0.7841 |  6.960995e+04 |   +0.05% |  1.32e-12 |      
+      100 |   0.7836 |  6.966276e+04 |   +0.08% |  2.15e-12 |      
+      110 |   0.7834 |  6.970178e+04 |   +0.06% |  3.50e-12 |      
+      120 |   0.7821 |  6.974466e+04 |   +0.06% |  5.70e-12 |      
+      130 |   0.7805 |  6.985093e+04 |   +0.15% |  9.28e-12 |      
+      140 |   0.7790 |  7.008672e+04 |   +0.34% |  1.51e-11 |      
+      150 |   0.7747 |  7.044971e+04 |   +0.52% |  2.46e-11 |      
+      160 |   0.7693 |  7.090949e+04 |   +0.65% |  4.01e-11 |      
+      170 |   0.7603 |  7.137880e+04 |   +0.66% |  6.53e-11 |      
+      180 |   0.7461 |  7.174367e+04 |   +0.51% |  1.06e-10 |      
+      190 |   0.7270 |  7.236230e+04 |   +0.86% |  1.73e-10 |      
+      200 |   0.7015 |  7.314595e+04 |   +1.08% |  2.82e-10 |      
+      210 |   0.6674 |  7.344554e+04 |   +0.41% |  4.60e-10 |      
+      220 |   0.6347 |  7.369831e+04 |   +0.34% |  7.49e-10 |      
+      230 |   0.5880 |  7.296004e+04 |   -1.00% |  1.22e-09 |      
+      240 |   0.5347 |  7.097824e+04 |   -2.72% |  1.99e-09 |      
+      250 |   0.4843 |  6.888520e+04 |   -2.95% |  3.23e-09 |      
+      260 |   0.4405 |  6.793133e+04 |   -1.38% |  5.27e-09 |      
+      270 |   0.3867 |  6.709431e+04 |   -1.23% |  8.58e-09 |      
+      280 |   0.3506 |  6.673441e+04 |   -0.54% |  1.40e-08 |      
+      290 |   0.3128 |  6.676979e+04 |   +0.05% |  2.10e-08 |      
+      300 |   0.2882 |  6.666860e+04 |   -0.15% |  3.10e-08 |      
+      310 |   0.2556 |  6.646037e+04 |   -0.31% |  4.56e-08 |      
+      320 |   0.2321 |  6.615142e+04 |   -0.46% |  6.72e-08 |      
+      330 |   0.2053 |  6.584182e+04 |   -0.47% |  9.90e-08 |      
+      340 |   0.1838 |  6.572266e+04 |   -0.18% |  1.46e-07 |      
+      350 |   0.1577 |  6.558791e+04 |   -0.21% |  2.15e-07 |      
+      360 |   0.1382 |  6.552193e+04 |   -0.10% |  3.16e-07 |      
+      370 |   0.1235 |  6.551232e+04 |   -0.01% |  4.66e-07 |      
+      380 |   0.1037 |  6.550809e+04 |   -0.01% |  6.87e-07 |      
+      383 |   0.0984 |  6.549603e+04 |          |  8.02e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 383
+[INFO GPL-1002] Placed Cell Area             6595.7786
+[INFO GPL-1003] Available Free Area         44488.5000
+[INFO GPL-1004] Minimum Feasible Density        0.1500 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.1647
+[INFO GPL-1008]     - For 80% usage of free space: 0.1853
+[INFO GPL-1009]     - For 50% usage of free space: 0.2965
+[INFO GPL-1014] Final placement area: 6595.78 (+0.00%)
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      4322
+    final |     +3.9% |      37 |     113 |            76 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 38 slew violations.
+[INFO RSZ-0036] Found 76 capacitance violations.
+[INFO RSZ-0039] Resized 37 instances.
+[INFO RSZ-0038] Inserted 113 buffers in 76 nets.
+[INFO DPL-0006] Core area: 44488.50 um^2, Instances area: 6137.42 um^2, Utilization: 13.8%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                    3793
+Diamond Move Success:           3793 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement       3228.5 u
+average displacement        0.9 u
+max displacement            2.8 u
+original HPWL           70826.7 u
+legalized HPWL          73560.1 u
+delta HPWL                    4 %
+
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      4435
+[WARNING RSZ-0104] Net _3232_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3233_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3234_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3235_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3236_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3237_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3238_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3239_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3240_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3241_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3242_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3243_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3244_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3245_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3246_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3247_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3248_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3249_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3250_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3251_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3252_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3253_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3254_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3255_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3256_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3257_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3258_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3259_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3260_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3261_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3262_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3263_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3264_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3265_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3266_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3267_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3268_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3269_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3270_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3271_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3272_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3273_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3274_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3275_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3276_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3277_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3278_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3279_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3280_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3281_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3282_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3283_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3284_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3285_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3286_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3287_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3288_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3289_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3290_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3291_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3292_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3293_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3294_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3295_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3296_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3297_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3298_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3299_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3300_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3301_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3302_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3303_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3304_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3305_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3306_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3307_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3308_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3309_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3310_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3311_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3312_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3313_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3314_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3315_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3316_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3317_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3318_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3319_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3320_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3321_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3322_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3323_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3324_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3325_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3326_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3327_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3328_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3329_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3330_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3331_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3332_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3333_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3334_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3335_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3336_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3337_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3338_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3339_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3340_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3341_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3342_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3343_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3344_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3345_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3346_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3347_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3348_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3349_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3350_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3351_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3352_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3353_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3354_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3355_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3356_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3357_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3358_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3359_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3360_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3361_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3362_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3363_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3364_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3365_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3366_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3367_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3368_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3369_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3370_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3371_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3372_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3373_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3374_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3375_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3376_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3377_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3378_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3379_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3380_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3381_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3382_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3383_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3384_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3385_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3386_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3387_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3388_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3389_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3390_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3391_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3392_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3393_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3394_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3395_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3396_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3397_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3398_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3399_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3400_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3401_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3402_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3403_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3404_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3405_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3406_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3407_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3408_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3409_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3410_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3411_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3412_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3413_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3414_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3415_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3416_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3417_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3418_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3419_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3420_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3421_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3422_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3423_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3424_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3425_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3426_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3427_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3428_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3429_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3430_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3431_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3432_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3433_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3434_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3435_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3436_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3437_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3438_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3439_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3440_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3441_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3442_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3443_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3444_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3445_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3446_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3447_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3448_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3449_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3450_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3451_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3452_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3453_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3454_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3455_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3456_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3457_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3458_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3459_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3460_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3461_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3462_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3463_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3464_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3465_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3466_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3467_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3468_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3469_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3470_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3471_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3472_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3473_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3474_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3475_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3476_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3477_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3478_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3479_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3480_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3481_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3482_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3483_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3484_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3485_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3486_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3487_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3488_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3489_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3490_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3491_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3492_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3493_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3494_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3495_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3496_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3497_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3498_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3499_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3500_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3501_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3502_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3503_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3504_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3505_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3506_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3507_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3508_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3509_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3510_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3511_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3512_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3513_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3514_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3515_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3516_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3517_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3518_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3519_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3520_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3521_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3522_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3523_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3524_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3525_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3526_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3527_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3528_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3529_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3530_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3531_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3532_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3533_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3534_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3535_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3536_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3537_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3538_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3539_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3540_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3541_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3542_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3543_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3544_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3545_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3546_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3547_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3548_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3549_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3550_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3551_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3552_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3553_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3554_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3555_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3556_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3557_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3558_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3559_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3560_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3561_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3562_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3563_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3564_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3565_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3566_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3567_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3568_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3569_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3570_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3571_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3572_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3573_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3574_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3575_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3576_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3577_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3578_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3579_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3580_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3581_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3582_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3583_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3584_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3585_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3586_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3587_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3588_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3589_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3590_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3591_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3592_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3593_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3594_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3595_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3596_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3597_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3598_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3599_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3600_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3601_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3602_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3603_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3604_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3605_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3606_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3607_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3608_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3609_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3610_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3611_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3612_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3613_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3614_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3615_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3616_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3617_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3618_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3619_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3620_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3621_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3622_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3623_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3624_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3625_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3626_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3627_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3628_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3629_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3630_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3631_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3632_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3633_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3634_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3635_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3636_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3637_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3638_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3639_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3640_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3641_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3642_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3643_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3644_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3645_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3646_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3647_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3648_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3649_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3650_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3651_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3652_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3653_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3654_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3655_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3656_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3657_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3658_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3659_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3660_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3661_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3662_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3663_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3664_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3665_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3666_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3667_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3668_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3669_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3670_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3671_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3672_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3673_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3674_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3675_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3676_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3677_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3678_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _3679_ only has one pin. Check if it is intended to be dangling.
+    final |     +0.0% |       0 |       0 |             5 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0036] Found 5 capacitance violations.
+[INFO DPL-0006] Core area: 44488.50 um^2, Instances area: 6137.42 um^2, Utilization: 13.8%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                    3793
+Diamond Move Success:           3793 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL           73560.1 u
+legalized HPWL          73560.1 u
+delta HPWL                    0 %
+
+Design area 6137 um^2 14% utilization.
+worst slack max 4.34
+tns max 0.00
+Startpoint: rst (input port clocked by core_clk)
+Endpoint: _7215_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10 ^ input external delay
+   0.05    0.15 ^ rst (in)
+   0.05    0.19 ^ max_cap113/Z (BUF_X4)
+   0.04    0.24 ^ wire111/Z (BUF_X4)
+   0.05    0.28 ^ max_cap110/Z (BUF_X4)
+   0.05    0.33 ^ max_cap97/Z (BUF_X4)
+   0.04    0.38 ^ max_cap96/Z (BUF_X4)
+   0.05    0.43 ^ max_cap93/Z (BUF_X4)
+   0.05    0.48 ^ max_cap92/Z (BUF_X4)
+   0.05    0.53 ^ max_cap91/Z (BUF_X4)
+   0.03    0.57 v _5487_/ZN (NOR2_X1)
+   0.00    0.57 v _7215_/D (DFF_X1)
+           0.57   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _7215_/CK (DFF_X1)
+  -0.04    4.91   library setup time
+           4.91   data required time
+---------------------------------------------------------
+           4.91   data required time
+          -0.57   data arrival time
+---------------------------------------------------------
+           4.34   slack (MET)
+
+
+Startpoint: rst (input port clocked by core_clk)
+Endpoint: _7103_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10 ^ input external delay
+   0.05    0.15 ^ rst (in)
+   0.05    0.19 ^ max_cap113/Z (BUF_X4)
+   0.04    0.24 ^ wire111/Z (BUF_X4)
+   0.05    0.28 ^ max_cap110/Z (BUF_X4)
+   0.05    0.33 ^ max_cap97/Z (BUF_X4)
+   0.04    0.38 ^ max_cap96/Z (BUF_X4)
+   0.05    0.43 ^ max_cap93/Z (BUF_X4)
+   0.05    0.48 ^ max_cap92/Z (BUF_X4)
+   0.05    0.53 ^ max_cap91/Z (BUF_X4)
+   0.03    0.57 v _5375_/ZN (NOR2_X1)
+   0.00    0.57 v _7103_/D (DFF_X1)
+           0.57   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _7103_/CK (DFF_X1)
+  -0.04    4.91   library setup time
+           4.91   data required time
+---------------------------------------------------------
+           4.91   data required time
+          -0.57   data arrival time
+---------------------------------------------------------
+           4.34   slack (MET)
+
+
+Startpoint: rst (input port clocked by core_clk)
+Endpoint: _7105_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10 ^ input external delay
+   0.05    0.15 ^ rst (in)
+   0.05    0.19 ^ max_cap113/Z (BUF_X4)
+   0.04    0.24 ^ wire111/Z (BUF_X4)
+   0.05    0.28 ^ max_cap110/Z (BUF_X4)
+   0.05    0.33 ^ max_cap97/Z (BUF_X4)
+   0.04    0.38 ^ max_cap96/Z (BUF_X4)
+   0.05    0.43 ^ max_cap93/Z (BUF_X4)
+   0.05    0.48 ^ max_cap92/Z (BUF_X4)
+   0.05    0.53 ^ max_cap91/Z (BUF_X4)
+   0.03    0.56 v _5377_/ZN (NOR2_X1)
+   0.00    0.56 v _7105_/D (DFF_X1)
+           0.56   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _7105_/CK (DFF_X1)
+  -0.04    4.91   library setup time
+           4.91   data required time
+---------------------------------------------------------
+           4.91   data required time
+          -0.56   data arrival time
+---------------------------------------------------------
+           4.34   slack (MET)
+
+
+Startpoint: rst (input port clocked by core_clk)
+Endpoint: _7213_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10 ^ input external delay
+   0.05    0.15 ^ rst (in)
+   0.05    0.19 ^ max_cap113/Z (BUF_X4)
+   0.04    0.24 ^ wire111/Z (BUF_X4)
+   0.05    0.28 ^ max_cap110/Z (BUF_X4)
+   0.05    0.33 ^ max_cap97/Z (BUF_X4)
+   0.04    0.38 ^ max_cap96/Z (BUF_X4)
+   0.05    0.43 ^ max_cap93/Z (BUF_X4)
+   0.05    0.48 ^ max_cap92/Z (BUF_X4)
+   0.05    0.53 ^ max_cap91/Z (BUF_X4)
+   0.03    0.56 v _5485_/ZN (NOR2_X1)
+   0.00    0.56 v _7213_/D (DFF_X1)
+           0.56   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _7213_/CK (DFF_X1)
+  -0.04    4.91   library setup time
+           4.91   data required time
+---------------------------------------------------------
+           4.91   data required time
+          -0.56   data arrival time
+---------------------------------------------------------
+           4.35   slack (MET)
+
+
+Startpoint: rst (input port clocked by core_clk)
+Endpoint: _7101_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.10    0.10 ^ input external delay
+   0.05    0.15 ^ rst (in)
+   0.05    0.19 ^ max_cap113/Z (BUF_X4)
+   0.04    0.24 ^ wire111/Z (BUF_X4)
+   0.05    0.28 ^ max_cap110/Z (BUF_X4)
+   0.05    0.33 ^ max_cap97/Z (BUF_X4)
+   0.04    0.38 ^ max_cap96/Z (BUF_X4)
+   0.05    0.43 ^ max_cap93/Z (BUF_X4)
+   0.05    0.48 ^ max_cap92/Z (BUF_X4)
+   0.05    0.53 ^ max_cap91/Z (BUF_X4)
+   0.03    0.56 v _5373_/ZN (NOR2_X1)
+   0.00    0.56 v _7101_/D (DFF_X1)
+           0.56   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _7101_/CK (DFF_X1)
+  -0.04    4.91   library setup time
+           4.91   data required time
+---------------------------------------------------------
+           4.91   data required time
+          -0.56   data arrival time
+---------------------------------------------------------
+           4.35   slack (MET)
+
+
