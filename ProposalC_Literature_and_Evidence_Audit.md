@@ -6,13 +6,13 @@
 **Subsequent experiments:** [executed validation report](./validation/VALIDATION_REPORT.md), with pinned official source, raw ledgers and measured local GPU costs.  
 **Scope:** primary-source checks, source-code inspection, recalculation of existing records and one synthetic algorithm check. This is not a reproduction of the original model experiment, a completed systematic review, or evidence of an implemented accelerator.
 
-## 0. 中文结论
+## 0. Summary
 
-1. **不能把“Transformer 更好、CNN 必须重训”当作事实。** Wanda 附录已有 ConvNeXt 和 DeiT 的无需重训剪枝实验；2019 年采用重训不代表重训是必要条件。
-2. **最近的算法对手不止 Pool & Yu。** RIA 已有激活相关评分和无需梯度的通道重分配；PermLLM 已学习 LLM 的 N:M 排列。需要逐项证明新增贡献。
-3. **硬件输入问题已有原文答案。** 2019 年使用能够选择并转发多路输入的 MX cell 和 bit-serial 运算；它不是没有带宽代价的普通阵列。应向教授确认本项目继承哪种设计及其约束。
-4. **31 条结果还有进一步修正。** CC Pareto 前沿利用率是 50.15%–86.60%，全部 CC 配置才是 30.69%–99.16%；3.95 与 4.10 的对照没有隔离分组效果。
-5. **执行计划要改。** γ 到列数不单调，二分法无保证；补偿公式的两种阻尼目标要区分；原始脚本和数据尚不足以从零复现。
+1. **Do not treat Transformer superiority or mandatory CNN retraining as established facts.** The Wanda appendix already reports pruning without retraining on ConvNeXt and DeiT; using retraining in 2019 does not establish that retraining is necessary.
+2. **Pool & Yu is not the only close algorithmic baseline.** RIA already uses activation-related scoring and gradient-free channel reallocation; PermLLM learns N:M permutations for LLMs. Each proposed contribution needs a separate novelty check.
+3. **The original paper answers the hardware input question.** The 2019 design uses MX cells that select and forward multiple inputs, with bit-serial arithmetic. This is not an ordinary array with free input bandwidth. Confirm with the professor which design and constraints this project should inherit.
+4. **The 31 records require further corrections.** Utilization on the CC Pareto frontier is 50.15%-86.60%; the range over all CC configurations is 30.69%-99.16%. The 3.95 versus 4.10 comparison does not isolate grouping.
+5. **Revise the execution plan.** Column count is not monotone in gamma, so bisection has no guarantee. Distinguish the two damping objectives in the compensation formulas. The original scripts and data are not yet sufficient for reproduction from scratch.
 
 ## 1. Verification levels
 

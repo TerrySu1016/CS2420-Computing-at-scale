@@ -1,0 +1,97 @@
+{
+  "complete": true,
+  "finalist": "obs_parallel",
+  "launch_sha256": "23888369f6a971999aba34f1099f72ce16644f5fb8ee3c0f43bb54a03767dbbd",
+  "counts": {
+    "development_full_models": 7,
+    "followup_builds": 3,
+    "fresh_endpoint_evaluations": 12,
+    "transfer_models": 2
+  },
+  "comparisons": [
+    {
+      "rho": 0.875,
+      "geometric_mean_ppl": {
+        "score_ls": 24.909850358601677,
+        "select_ls": 24.802521452565312,
+        "obs_parallel": 24.54715647261103
+      },
+      "candidate_baseline_ratio": 0.985439740473374,
+      "candidate_baseline_ci97_5": [
+        0.9817075121768652,
+        0.988531979527651
+      ],
+      "seed_ratios": [
+        0.9868768908634807,
+        0.984004682949422
+      ],
+      "positive": true,
+      "retained_expensive_nll_gain": 3.3967790467131347,
+      "mean_compression_seconds": {
+        "score_ls": 18.571628099976806,
+        "select_ls": 330.0144845500181,
+        "obs_parallel": 35.07606695001596
+      },
+      "compression_vs_baseline": 1.888691005505315,
+      "speedup_vs_expensive_stage": 9.408537308937596,
+      "practical_target_passed": true,
+      "candidate_vs_expensive_seed_ratios": [
+        0.99047016821749,
+        0.9889385679412186
+      ]
+    },
+    {
+      "rho": 0.75,
+      "geometric_mean_ppl": {
+        "score_ls": 27.56481685568211,
+        "select_ls": 27.19430098346258,
+        "obs_parallel": 26.7088353984732
+      },
+      "candidate_baseline_ratio": 0.9689465937070989,
+      "candidate_baseline_ci97_5": [
+        0.9639823308230862,
+        0.9733161486611707
+      ],
+      "seed_ratios": [
+        0.9685878487865006,
+        0.9693054714994013
+      ],
+      "positive": true,
+      "retained_expensive_nll_gain": 2.331064660481247,
+      "mean_compression_seconds": {
+        "score_ls": 35.2584176499804,
+        "select_ls": 772.2480038000213,
+        "obs_parallel": 71.7777918500069
+      },
+      "compression_vs_baseline": 2.035763276802832,
+      "speedup_vs_expensive_stage": 10.758871008650944,
+      "practical_target_passed": true,
+      "candidate_vs_expensive_seed_ratios": [
+        0.9813554399772922,
+        0.9829417209440415
+      ]
+    }
+  ],
+  "transfer": {
+    "model": "OPT-350M",
+    "rho": 0.9,
+    "seed": 0,
+    "baseline_ppl": 21.118798483031462,
+    "candidate_ppl": 20.882736669135966,
+    "ratio": 0.9888221948760406,
+    "exploratory_ci95": [
+      0.9871251993732525,
+      0.9904277094118238
+    ],
+    "baseline_compression_seconds": 67.28610899997875,
+    "candidate_compression_seconds": 130.2603664000053,
+    "tiles": 16576,
+    "full_static_linear_tiles": 18212
+  },
+  "all_primary_budgets_positive": true,
+  "all_practical_targets_passed": true,
+  "all_successes_and_failures_reported": true,
+  "algorithmic_novelty_established": false,
+  "peak_MiB": 2095.07470703125,
+  "source_and_endpoint_hash_audits_passed": true
+}

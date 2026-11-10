@@ -13,23 +13,23 @@ This plan supersedes the original dossier's proposed experiments, novelty claims
 
 **Phase 3 additions:** [six graph-consistent FFN controls](./validation/phase3_graph_addendum.json) strengthen the channel baseline without changing CC recipes. The [hardware-allocation literature check](./validation/literature/phase3_hardware_prior_notes.md) identifies direct overlap with HSP, PATCH, SASP and tile-wise sparsity. Tile alignment and nonuniform allocation are components to credit and compare, not established contributions of this project.
 
-## 0. 中文速览：现在应该研究什么
+## 0. Overview: the research question
 
-**核心问题应当改成：在什么条件下，预训练模型可以不经过梯度重训，就被压缩成适合 column combining 的结构；这些条件是否在 Transformer 中更常见；计算收益能否覆盖输入路由和选择器的代价？**
+**The central question should be: under what conditions can pretrained models be compressed into a column-combining-compatible structure without gradient-based retraining; are these conditions more common in Transformers; and can the computational savings cover input routing and selector costs?**
 
-我们现在不能先写“Transformer 比 CNN 更好”，再寻找理由。2019 年的 CNN 工作采用了重训，但这不证明 CNN 必须重训。Wanda 的附录已经在 ConvNeXt 和 DeiT 上做了无需重训的剪枝。因此，要先在同一视觉任务上比较 CNN 与 Transformer，再用语言模型研究规模、激活统计和补偿的作用。模型架构、训练规模和任务不同造成的差异不能混为一谈。
+We cannot assume Transformers outperform CNNs and then search for an explanation. The 2019 CNN work used retraining, but that does not prove retraining is necessary. The Wanda appendix already reports pruning without retraining on ConvNeXt and DeiT. First compare CNNs and Transformers on the same vision task, then use language models to study scale, activation statistics, and compensation. Differences in architecture, training scale, and task must not be conflated.
 
-本计划中“zero-shot”统一改写为 **calibration-based post-training compression without gradient-based weight retraining**：允许少量无标签校准数据，允许解析补偿修改保留权重；不等于无需数据，也不等于权重完全不变。下游任务的 zero-shot evaluation 是另一件事。
+In this plan, zero-shot compression is replaced by **calibration-based post-training compression without gradient-based weight retraining**: a small amount of unlabeled calibration data is allowed, and analytical compensation may change retained weights. This does not mean data-free compression or unchanged weights. Zero-shot downstream evaluation is a separate concept.
 
-**论文新意需要重新建立。** Pool & Yu 2021 已研究 N:M 的通道重排；RIA 2024 已有激活相关打分和无需梯度的通道重分配；PermLLM 2025 已在 LLM 上优化排列。简单组合“Wanda + 分组 + LS”不足以成为可靠的新意。候选贡献应落在：可验证的机制解释、在真实路由/容量约束下优于强基线的分组，以及经过验证的执行与成本模型。
+**Novelty needs to be established again.** Pool & Yu 2021 studies channel permutation for N:M sparsity; RIA 2024 uses activation-related scoring and gradient-free channel reallocation; PermLLM 2025 optimizes LLM permutations. Combining Wanda, grouping, and LS is insufficient to establish novelty. Candidate contributions are a testable mechanism, grouping that beats strong baselines under real routing and capacity constraints, and validated execution and cost models.
 
-**初步数据还需要两项更正：** 真正 CC Pareto 前沿的利用率为 **50.15%–86.60%**；3.95 对 4.10 不能单独证明优化分组有效，因为两边打分、列数、密度和最大组大小不同。现有贪心算法的列数对 γ 不单调，不能靠二分搜索保证列数预算。
+**Two further corrections to the preliminary data:** utilization on the actual CC Pareto frontier is **50.15%-86.60%**. The 3.95 versus 4.10 comparison does not independently demonstrate better grouping because scoring, column count, density, and maximum group size differ. Column count in the current greedy algorithm is not monotone in gamma, so bisection cannot guarantee a column budget.
 
-**先做两周有明确退出条件的验证。** 第 1 周复现 OPT-125M 的官方基线、实现精确列数约束和真正的 packed reference executor，同时与教授确认硬件目标。第 2 周加入 RIA、补偿后的删通道和 SliceGPT，并检验输入带宽是否已经抵消潜在收益。通过这些关卡后再扩大模型和种子数。
+**Start with two weeks of validation with explicit stopping criteria.** Week 1 reproduces official OPT-125M baselines, implements exact column constraints and a genuine packed reference executor, and confirms the hardware target with the professor. Week 2 adds RIA, compensated channel pruning, and SliceGPT, and checks whether input bandwidth already erases the potential savings. Expand model sizes and seed counts only after these gates pass.
 
-**资源更新：** 已为本机 RTX 3060 Laptop 6 GB 建立独立 CUDA 环境，并运行 OPT-125M 官方复现、分组与补偿实验；当前阶段不需要另租 GPU。原全局 CPU 环境保留。24–48 GB GPU 是后续较大模型研究的候选资源，待本轮科学结论和实测成本确定后再申请；不把原先的时数估计当成已测需求。详见[执行报告](./validation/VALIDATION_REPORT.md)。
+**Resource update:** a separate CUDA environment has been set up for the local RTX 3060 Laptop 6 GB, and official OPT-125M reproduction, grouping, and compensation experiments have run. No additional GPU rental is needed at this stage. The original global CPU environment is preserved. A 24-48 GB GPU remains a candidate for later, larger-model studies; request it after the current scientific findings and measured costs are clear. Earlier hour estimates are not measured requirements. See the [execution report](./validation/VALIDATION_REPORT.md).
 
-发表是目标，不能预先保证。若强基线已覆盖方法优势，或硬件开销抵消加速，应据实收缩或调整论文主张，而不是继续扩大实验来寻找有利结果。
+Publication is a goal, not a guarantee. If strong baselines account for the apparent method advantage, or hardware overhead erases acceleration, narrow or revise the paper claims honestly rather than expanding experiments solely to obtain favorable results.
 
 ## 1. Research questions and the intended paper
 

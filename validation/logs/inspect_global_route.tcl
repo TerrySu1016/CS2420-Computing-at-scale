@@ -1,0 +1,4 @@
+help global_route
+help set_nets_to_route
+help set_global_routing_random
+exit

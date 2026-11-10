@@ -1,0 +1,166 @@
+{
+  "complete": true,
+  "selected_direction": "C: fixed-mask limited recovery, hybrid packing recipe",
+  "selection_reason": "A loses too much quality; B shows no robust larger-model quality or net cost advantage; D chooses pure graph at every screened cost. C retains the clearest quality advantage after matched recovery and the stronger area-budget graph control. One-pass hybrid has the best worst-dataset development ratio among the tested recovery candidates. It remains a candidate research direction, not a successful +10% deployment result.",
+  "all_primary_criteria_pass": false,
+  "development_quality_gate_both_within_10pct": false,
+  "usable_75pct_result_demonstrated": false,
+  "launch_sha256": "aac91d8181ab0c1f2c297083887e5746810edd6d088542e4813f09e48c97cfca",
+  "ledger_sha256": "4458cef2f5c38d84f0704f5e028a9ae1848e607b3815496bbe67b2bc008075c9",
+  "comparisons": [
+    {
+      "label": "hybrid vs area-budget graph, both 1M",
+      "candidate_ids": [
+        "hybrid_1m"
+      ],
+      "baseline_ids": [
+        "graph_area_1m"
+      ],
+      "primary": true,
+      "ratio_margin": 1.0,
+      "paired_ppl_ratio": 0.96254064711602,
+      "conditional_document_ci95": [
+        0.9561441522272892,
+        0.9686655774634526
+      ],
+      "per_pipeline_ppl_ratios": [
+        0.96254064711602
+      ],
+      "candidate_wins_all_pipelines": true,
+      "interval_upper_below_one": true,
+      "interval_upper_below_margin": true,
+      "all_pipeline_point_ratios_below_margin": true,
+      "scope": "20,000 paired document resamples of pipeline-averaged NLL differences. Conditional on these fixed calibration/training pipelines; no future-seed or across-model population coverage."
+    },
+    {
+      "label": "hybrid vs original dense, +10% fresh-C4 tolerance",
+      "candidate_ids": [
+        "hybrid_1m"
+      ],
+      "baseline_ids": [
+        "dense"
+      ],
+      "primary": true,
+      "ratio_margin": 1.1,
+      "paired_ppl_ratio": 1.1001869448478288,
+      "conditional_document_ci95": [
+        1.0893149702299023,
+        1.1122299655598018
+      ],
+      "per_pipeline_ppl_ratios": [
+        1.1001869448478288
+      ],
+      "candidate_wins_all_pipelines": false,
+      "interval_upper_below_one": false,
+      "interval_upper_below_margin": false,
+      "all_pipeline_point_ratios_below_margin": false,
+      "scope": "20,000 paired document resamples of pipeline-averaged NLL differences. Conditional on these fixed calibration/training pipelines; no future-seed or across-model population coverage."
+    },
+    {
+      "label": "hybrid vs equal-tile graph, both 1M",
+      "candidate_ids": [
+        "hybrid_1m"
+      ],
+      "baseline_ids": [
+        "graph_tiles_1m"
+      ],
+      "primary": false,
+      "ratio_margin": 1.0,
+      "paired_ppl_ratio": 0.9343378892965248,
+      "conditional_document_ci95": [
+        0.924189331278994,
+        0.9436501472407919
+      ],
+      "per_pipeline_ppl_ratios": [
+        0.9343378892965248
+      ],
+      "candidate_wins_all_pipelines": true,
+      "interval_upper_below_one": true,
+      "interval_upper_below_margin": true,
+      "all_pipeline_point_ratios_below_margin": true,
+      "scope": "20,000 paired document resamples of pipeline-averaged NLL differences. Conditional on these fixed calibration/training pipelines; no future-seed or across-model population coverage."
+    },
+    {
+      "label": "pure CC vs area-budget graph, both 1M",
+      "candidate_ids": [
+        "cc_1m"
+      ],
+      "baseline_ids": [
+        "graph_area_1m"
+      ],
+      "primary": false,
+      "ratio_margin": 1.0,
+      "paired_ppl_ratio": 0.9683817738918363,
+      "conditional_document_ci95": [
+        0.9604878897769406,
+        0.9759425330933491
+      ],
+      "per_pipeline_ppl_ratios": [
+        0.9683817738918363
+      ],
+      "candidate_wins_all_pipelines": true,
+      "interval_upper_below_one": true,
+      "interval_upper_below_margin": true,
+      "all_pipeline_point_ratios_below_margin": true,
+      "scope": "20,000 paired document resamples of pipeline-averaged NLL differences. Conditional on these fixed calibration/training pipelines; no future-seed or across-model population coverage."
+    },
+    {
+      "label": "hybrid vs pure CC, both 1M",
+      "candidate_ids": [
+        "hybrid_1m"
+      ],
+      "baseline_ids": [
+        "cc_1m"
+      ],
+      "primary": false,
+      "ratio_margin": 1.0,
+      "paired_ppl_ratio": 0.9939681570499398,
+      "conditional_document_ci95": [
+        0.9914038805694649,
+        0.9966960001099782
+      ],
+      "per_pipeline_ppl_ratios": [
+        0.9939681570499398
+      ],
+      "candidate_wins_all_pipelines": true,
+      "interval_upper_below_one": true,
+      "interval_upper_below_margin": true,
+      "all_pipeline_point_ratios_below_margin": true,
+      "scope": "20,000 paired document resamples of pipeline-averaged NLL differences. Conditional on these fixed calibration/training pipelines; no future-seed or across-model population coverage."
+    },
+    {
+      "label": "hybrid vs alternate area-budget graph, both 1M",
+      "candidate_ids": [
+        "hybrid_1m"
+      ],
+      "baseline_ids": [
+        "graph_area_alternate_1m"
+      ],
+      "primary": true,
+      "ratio_margin": 1.0,
+      "paired_ppl_ratio": 0.9631513822218557,
+      "conditional_document_ci95": [
+        0.9548055266923328,
+        0.970775752581938
+      ],
+      "per_pipeline_ppl_ratios": [
+        0.9631513822218557
+      ],
+      "candidate_wins_all_pipelines": true,
+      "interval_upper_below_one": true,
+      "interval_upper_below_margin": true,
+      "all_pipeline_point_ratios_below_margin": true,
+      "scope": "20,000 paired document resamples of pipeline-averaged NLL differences. Conditional on these fixed calibration/training pipelines; no future-seed or across-model population coverage."
+    }
+  ],
+  "ppl": {
+    "dense": 29.38442480253822,
+    "hybrid_1m": 32.328360549615276,
+    "graph_area_1m": 33.58648868126042,
+    "graph_area_alternate_1m": 33.565191460389414,
+    "graph_tiles_1m": 34.60028852512416,
+    "cc_1m": 32.52454348795704
+  },
+  "retained_failures": [],
+  "analysis_source_sha256": "0a2d9b7dcf922d57448a86a6bd7fff57b6e883048e711a4bea0c888104a75172"
+}

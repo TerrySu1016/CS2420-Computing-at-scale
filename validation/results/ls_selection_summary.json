@@ -1,0 +1,90 @@
+{
+  "complete": true,
+  "launch_sha256": "c333b5bb1a6e4913cb36270d33b43a067540859841a9db8ef398e1254b1b33f4",
+  "ledger_sha256": "f3f24313f7fecbb286d9aae4736d4c050a3419b192b5265ddc89cecf5e5efb6e",
+  "all_8_completed": true,
+  "positive_budgets": [
+    0.875,
+    0.75
+  ],
+  "comparisons": [
+    {
+      "rho": 0.875,
+      "decoder_tiles": 4536,
+      "full_static_linear_tiles": 6894,
+      "fresh_ppl_ratio": 0.9957037944378123,
+      "fresh_ratio_ci97_5": [
+        0.9940648675476139,
+        0.9969001771197485
+      ],
+      "per_seed_fresh_ppl_ratio": [
+        0.9963935459157521,
+        0.9950145204389803
+      ],
+      "positive": true,
+      "per_seed_reconstruction_ratio": [
+        0.9717476043784254,
+        0.9708793010857384
+      ],
+      "per_seed_anchored_ratio": [
+        0.9706525305132621,
+        0.9694467547311014
+      ],
+      "changed_choices_both_seeds": 824589,
+      "attempted_swaps_both_seeds": 1179648,
+      "numerical_rollback_rows": 0,
+      "mean_baseline_compression_seconds": 18.571628099976806,
+      "mean_search_compression_seconds": 330.0144845500181,
+      "peak_MiB": 2409.8349609375,
+      "per_seed_validation_ppl_ratio": [
+        0.9946300748607527,
+        0.9959554322081665
+      ],
+      "per_seed_development_c4_ppl_ratio": [
+        0.9961666109107361,
+        0.9949261000627523
+      ]
+    },
+    {
+      "rho": 0.75,
+      "decoder_tiles": 3888,
+      "full_static_linear_tiles": 6246,
+      "fresh_ppl_ratio": 0.9870547275716377,
+      "fresh_ratio_ci97_5": [
+        0.985295917545587,
+        0.9886593302051181
+      ],
+      "per_seed_fresh_ppl_ratio": [
+        0.9870524301251673,
+        0.9870570250234555
+      ],
+      "positive": true,
+      "per_seed_reconstruction_ratio": [
+        0.9266339662783076,
+        0.9282478254964298
+      ],
+      "per_seed_anchored_ratio": [
+        0.9310619462472879,
+        0.9325534694623119
+      ],
+      "changed_choices_both_seeds": 2340472,
+      "attempted_swaps_both_seeds": 4718592,
+      "numerical_rollback_rows": 0,
+      "mean_baseline_compression_seconds": 35.2584176499804,
+      "mean_search_compression_seconds": 772.2480038000213,
+      "peak_MiB": 2410.3349609375,
+      "per_seed_validation_ppl_ratio": [
+        0.9833442607847125,
+        0.9913324760449311
+      ],
+      "per_seed_development_c4_ppl_ratio": [
+        0.9876653425315276,
+        0.9867663064923898
+      ]
+    }
+  ],
+  "no_gradient_retraining": true,
+  "failed_attempts": [],
+  "inference_scope": "20,000 paired document bootstrap resamples, NLL averaged over two fixed calibration seeds. 97.5% per-budget intervals for two prespecified budgets. Conditional evidence, not future-seed or model-family coverage.",
+  "analysis_source_sha256": "bc9a4e6de8c1e0ba07ae4843cd0fe84d60e59c122e045dc71d21d09951e64a79"
+}

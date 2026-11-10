@@ -6,18 +6,18 @@
 
 **Later evidence:** this report preserves the first pilot. The [phase 2 report](./PHASE2_REPORT.md) adds operator-role allocation, three-seed frozen-recipe confirmation, physically sliced channel controls, fixed-support recovery measurements and a narrower CNN/ViT comparison.
 
-## 中文速览
+## Overview
 
-**目前不需要额外租用或购买 GPU。** 本机 RTX 3060 Laptop 6 GB 已完成这轮验证；PyTorch 记录的单次显存分配峰值为 1,877.6 MiB。全局 CPU 环境保留，没有使用付费远程 GPU。原始代码和 31 条历史结果未改动。
+**No additional GPU rental or purchase is currently needed.** The local RTX 3060 Laptop 6 GB completed this validation; the recorded peak PyTorch allocation was 1,877.6 MiB. The global CPU environment was preserved, and no paid remote GPU was used. The original code and 31 historical records are unchanged.
 
-- **G1 通过：** OPT-125M 的 dense / Wanda / SparseGPT 测试集 PPL 为 **27.6559 / 39.0026 / 36.9019**，与相应论文数值接近。不能再用小字符模型上 Wanda 输给 magnitude 的现象判断真实模型实现有误。
-- **当前分组方法没有赢过关键已有工作。** 同一验证集、同样一半列数和精确补偿，RIA/Wanda 为 **77.9642**，我们的交换分组为 **80.8619**，固定分组为 **91.1192**；原模型是 **28.8028**。提升优于固定分组，但不足以建立算法新意，且质量损失很大。
-- **轻度压缩只有脆弱的可行信号。** 保留 87.5% 列数，三个种子的 PPL 增幅为 **9.91%、10.82%、8.38%**，只有 2/3 落在事先设定的 10% 门槛内。没有通过放宽阈值来“判成功”。
-- **“Transformer 比 CNN 更适合”不能作为前提。** 在同一公开 ImageNet-V2 子集、同一固定两列一组协议下，ConvNeXt 损失 **13.24 pp**，DeiT 损失 **23.33 pp**。这限于两个检查点和当前协议；优化分组的跨架构机制尚未验证。
-- **免重训的条件解释得到了数学和合成数据支持。** 保留输入能预测被删贡献时，解析补偿可降低未见样本误差；改变评估相关性可使补偿失效。这种机制也适用于 CNN，尚不能当成真实 Transformer 的因果解释。
-- **硬件收益没有被证实。** 按实际 OPT 形状、128 列阵列和相同每块耗时计算，87.5% 列数只对应约 **1.043×** 的理想块数收益，未计路由开销。当前结果不支持原定 **1.2×** 端到端目标，也不足以声称论文已经具备可发表结论。
+- **G1 passed:** OPT-125M test PPL for dense / Wanda / SparseGPT is **27.6559 / 39.0026 / 36.9019**, close to the corresponding paper values. Wanda losing to magnitude pruning on the small character model is no longer grounds for declaring the pretrained-model implementation incorrect.
+- **The current grouping method did not beat the key prior method.** On the same validation set, at half the columns with exact compensation, RIA/Wanda gives **77.9642**, our swap grouping **80.8619**, and fixed grouping **91.1192**; the original model gives **28.8028**. The gain over fixed grouping is insufficient to establish algorithmic novelty, and quality loss remains large.
+- **Mild compression provides only fragile feasibility evidence.** At 87.5% retained columns, PPL increases are **9.91%, 10.82%, 8.38%** across three seeds; only 2/3 fall within the predefined 10% gate. The threshold was not relaxed to declare success.
+- **Transformer superiority to CNNs cannot be assumed.** On the same public ImageNet-V2 subset and fixed two-column grouping protocol, ConvNeXt loses **13.24 pp** and DeiT **23.33 pp**. This is limited to two checkpoints and the current protocol; a cross-architecture mechanism for optimized grouping remains unverified.
+- **Mathematics and synthetic data support a conditional explanation for recovery without retraining.** When retained inputs predict removed contributions, analytical compensation can reduce unseen-sample error; changing evaluation correlations can make compensation fail. This mechanism also applies to CNNs and is not yet a causal explanation for real Transformers.
+- **Hardware benefits have not been established.** With actual OPT shapes, a 128-column array, and equal time per tile, 87.5% retained columns yields only about **1.043x** ideal tile-work benefit before routing overhead. These results do not support the original **1.2x** end-to-end target or establish a publication-ready conclusion.
 
-全部方法、失败的质量门槛、协议差异、原始记录、统计范围和运行命令均保留在下文及配套文件中。这轮完成的是本地可行性验证，后续大模型、真实机制干预与硬件验证没有被冒充为已完成。
+All methods, failed quality gates, protocol differences, raw records, statistical scope, and commands are retained below and in the supporting files. This round completed local feasibility validation; larger models, real-model causal interventions, and hardware validation remain future work.
 
 ## 1. What was executed
 

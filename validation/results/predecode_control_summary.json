@@ -1,0 +1,436 @@
+{
+  "complete": true,
+  "functional_audit_passed": true,
+  "control_records": [
+    {
+      "alpha": 1,
+      "k": 1,
+      "rows": 32,
+      "started_unix": 1794243508.983921,
+      "source_sha256": {
+        "hardware/run_predecode_control.py": "3bc00ac6914ead82fd9e12f29e37bf50aeb6158a7af40caeb9fba0fed91cb548",
+        "hardware/fp16_predecoded_selection.sv": "3f3921bfe0496b2cb653279bce81ae533e3369489fdd8d3a8e34a898d8fff5cf",
+        "hardware/fp16_fma_pe.sv": "5f9f6f05738ad77d12475d76d712978954867720ba57f559c4d2c1bdefcde829",
+        "hardware/tb_fp16_shared_selection.sv": "81c6368d82dd55bb00cb0975b46c4c0d4b415212cf718242ecd352109ee022d4",
+        "hardware/shared_selection_vectors.py": "5fc0ec820b766876bc36091f1872cac3d61526bbfa0d7a6e30cc560d3fac8b17",
+        "hardware/fma_vectors.py": "c916220a7895ab860d870dd82f0f5ebf6285c860659b8ec227a14f9604ae395e",
+        "hardware/run_fp_mac.py": "cbbf11bea376329ec21affe04cb6195d27f09a3c15bcd5b061cf4252d61a2349",
+        "hardware/frontend_flow.tcl": "e7832d8a867086a3edce3b26bb7c8a98fb8f58ad50f49bb462d6b0afb02681de",
+        "hardware/SHARED_SELECTION_PROTOCOL.md": "393f1163993525d4b2c4eca1e3414bd42df25fee410896a9ac0444e1ebf1d000",
+        "hardware/PREDECODE_CONTROL_PROTOCOL.md": "d8b8e176f29df15ecdf16835b07902cf64f673a5da0a82170e1f1f9bc322e89c",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_primitives.v": "5a1d0823a066395eda8191b3a556c414e6120b8085ff43ce383980d84af47f9f",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_rawFN.v": "353cad0b733c601f5c2449dc75f1ddefa34dc5c2466ac82540302303899fe355",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/isSigNaNRecFN.v": "77e37250ec9c18c4484c23eda48bfcf7df8dec1a3d3b2c1a1e5804386a25de8b",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/fNToRecFN.v": "7aca940370a4ecf1b52774cec62e90252d090f20a4acd5f577cf88565266426c",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToFN.v": "62d42a8f004f00f9a688c5e45302ceff22148313b3602840e5d05a13e9391e96",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToRecFN.v": "3ec9a39057e64d7fb42893c12f0e19b36af7226669ba53671d6abe19db0722fc",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulAddRecFN.v": "268c38c2433e66337900a4ad67daf393ffa6f4aaa43552728bc786a83604008b",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/RISCV/HardFloat_specialize.v": "de4442606d2c51bf30c0476d289fa7f955273c8bb58c1484f0e745b76bc8d316"
+      },
+      "launch_sha256": "581f9bb602bfc800ff8154a1f5c106d52fb20f531c878e630935ddc8dfd5fc30",
+      "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "target_period_ns": 10.0,
+      "hardfloat_manifest_sha256": "ac82c3b4ef4ce145c2d095e5344c0bfd933b0e285c8bdbe9bf3cce9e29cbb89a",
+      "vector_sha256": "cd1080aaecda656af63634a99eb052586f6eb8103f10fb986b65678e0eb3220d",
+      "cycles": 2112,
+      "checked_outputs": 67584,
+      "rtl_simulation": "passed",
+      "synthesis": {
+        "num_wires": 126548,
+        "num_wire_bits": 228982,
+        "num_pub_wires": 8568,
+        "num_pub_wire_bits": 111002,
+        "num_memories": 0,
+        "num_memory_bits": 0,
+        "num_processes": 0,
+        "num_cells": 117980,
+        "area": 147236.32,
+        "num_cells_by_type": {
+          "AND2_X1": 5901,
+          "AND3_X1": 1468,
+          "AND4_X1": 560,
+          "AOI211_X1": 1847,
+          "AOI21_X1": 12351,
+          "AOI221_X1": 282,
+          "AOI222_X1": 50,
+          "AOI22_X1": 1171,
+          "DFF_X1": 2576,
+          "INV_X1": 6635,
+          "MUX2_X1": 14874,
+          "NAND2_X1": 13759,
+          "NAND3_X1": 2476,
+          "NAND4_X1": 1667,
+          "NOR2_X1": 13701,
+          "NOR3_X1": 2340,
+          "NOR4_X1": 1518,
+          "OAI211_X1": 1526,
+          "OAI21_X1": 11636,
+          "OAI221_X1": 366,
+          "OAI222_X1": 176,
+          "OAI22_X1": 1316,
+          "OAI33_X1": 244,
+          "OR2_X1": 3942,
+          "OR3_X1": 1541,
+          "OR4_X1": 487,
+          "XNOR2_X1": 8763,
+          "XOR2_X1": 4807
+        }
+      },
+      "expected_flops": 2576,
+      "shared_activation_bank_verified": true,
+      "mapped_simulation": "passed",
+      "status": "physical_failed",
+      "error": "RuntimeError('Exit 1; inspect /mnt/d/CS2420/Project/validation/results/predecode_control_hw/a1_k1/openroad.log')",
+      "raw_sha256": {
+        "record.json": "e0f3295dc022c2e2ce91ec08aae58d37dfbaff4c64b50730a7132a5505e97e06",
+        "mapped.v": "447f709ee5385527183f8ff67cdc6134d78c7e863210b2517fbe4666209113ec",
+        "rtl_sim.log": "03c49cf43618553ed8df836f8f42979bc69ca04fb007d6447c9d9cc13b7db456",
+        "gate_sim.log": "144f805433f9a90963fff0d5f858b6ab51e772c17694166bb1f3f5aaf8866262",
+        "openroad.log": "f64896390b4974ffd82f9f65d0b816819634ae9b4e68ba1f7482249959a3d3a7",
+        "failure_review.json": "99a287eeac70ad54dd894f515da61d6cc1a297d1649040e7d76a105db012181d"
+      }
+    },
+    {
+      "alpha": 2,
+      "k": 1,
+      "rows": 32,
+      "started_unix": 1794245108.562397,
+      "source_sha256": {
+        "hardware/run_predecode_control.py": "3bc00ac6914ead82fd9e12f29e37bf50aeb6158a7af40caeb9fba0fed91cb548",
+        "hardware/fp16_predecoded_selection.sv": "3f3921bfe0496b2cb653279bce81ae533e3369489fdd8d3a8e34a898d8fff5cf",
+        "hardware/fp16_fma_pe.sv": "5f9f6f05738ad77d12475d76d712978954867720ba57f559c4d2c1bdefcde829",
+        "hardware/tb_fp16_shared_selection.sv": "81c6368d82dd55bb00cb0975b46c4c0d4b415212cf718242ecd352109ee022d4",
+        "hardware/shared_selection_vectors.py": "5fc0ec820b766876bc36091f1872cac3d61526bbfa0d7a6e30cc560d3fac8b17",
+        "hardware/fma_vectors.py": "c916220a7895ab860d870dd82f0f5ebf6285c860659b8ec227a14f9604ae395e",
+        "hardware/run_fp_mac.py": "cbbf11bea376329ec21affe04cb6195d27f09a3c15bcd5b061cf4252d61a2349",
+        "hardware/frontend_flow.tcl": "e7832d8a867086a3edce3b26bb7c8a98fb8f58ad50f49bb462d6b0afb02681de",
+        "hardware/SHARED_SELECTION_PROTOCOL.md": "393f1163993525d4b2c4eca1e3414bd42df25fee410896a9ac0444e1ebf1d000",
+        "hardware/PREDECODE_CONTROL_PROTOCOL.md": "d8b8e176f29df15ecdf16835b07902cf64f673a5da0a82170e1f1f9bc322e89c",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_primitives.v": "5a1d0823a066395eda8191b3a556c414e6120b8085ff43ce383980d84af47f9f",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_rawFN.v": "353cad0b733c601f5c2449dc75f1ddefa34dc5c2466ac82540302303899fe355",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/isSigNaNRecFN.v": "77e37250ec9c18c4484c23eda48bfcf7df8dec1a3d3b2c1a1e5804386a25de8b",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/fNToRecFN.v": "7aca940370a4ecf1b52774cec62e90252d090f20a4acd5f577cf88565266426c",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToFN.v": "62d42a8f004f00f9a688c5e45302ceff22148313b3602840e5d05a13e9391e96",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToRecFN.v": "3ec9a39057e64d7fb42893c12f0e19b36af7226669ba53671d6abe19db0722fc",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulAddRecFN.v": "268c38c2433e66337900a4ad67daf393ffa6f4aaa43552728bc786a83604008b",
+        ".cache/proposalc/hardware/hardfloat/HardFloat-1/source/RISCV/HardFloat_specialize.v": "de4442606d2c51bf30c0476d289fa7f955273c8bb58c1484f0e745b76bc8d316"
+      },
+      "launch_sha256": "581f9bb602bfc800ff8154a1f5c106d52fb20f531c878e630935ddc8dfd5fc30",
+      "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "target_period_ns": 10.0,
+      "hardfloat_manifest_sha256": "ac82c3b4ef4ce145c2d095e5344c0bfd933b0e285c8bdbe9bf3cce9e29cbb89a",
+      "vector_sha256": "8fd487b8025d8660f9d95c036091d4867ed9a77e024fba36f3c9067536bcab99",
+      "cycles": 2112,
+      "checked_outputs": 67584,
+      "rtl_simulation": "passed",
+      "synthesis": {
+        "num_wires": 127453,
+        "num_wire_bits": 230433,
+        "num_pub_wires": 8646,
+        "num_pub_wire_bits": 111626,
+        "num_memories": 0,
+        "num_memory_bits": 0,
+        "num_processes": 0,
+        "num_cells": 118807,
+        "area": 148792.154,
+        "num_cells_by_type": {
+          "AND2_X1": 5944,
+          "AND3_X1": 1271,
+          "AND4_X1": 530,
+          "AOI211_X1": 1412,
+          "AOI21_X1": 11783,
+          "AOI221_X1": 333,
+          "AOI222_X1": 51,
+          "AOI22_X1": 923,
+          "DFF_X1": 2624,
+          "INV_X1": 6824,
+          "MUX2_X1": 15571,
+          "NAND2_X1": 13673,
+          "NAND3_X1": 2533,
+          "NAND4_X1": 1975,
+          "NOR2_X1": 14086,
+          "NOR3_X1": 2522,
+          "NOR4_X1": 1729,
+          "OAI211_X1": 1553,
+          "OAI21_X1": 11622,
+          "OAI221_X1": 340,
+          "OAI222_X1": 150,
+          "OAI22_X1": 1553,
+          "OAI33_X1": 309,
+          "OR2_X1": 3768,
+          "OR3_X1": 1286,
+          "OR4_X1": 505,
+          "XNOR2_X1": 9247,
+          "XOR2_X1": 4690
+        }
+      },
+      "expected_flops": 2624,
+      "shared_activation_bank_verified": true,
+      "mapped_simulation": "passed",
+      "status": "completed",
+      "physical": {
+        "cell_area_um2": 160078.00199992105,
+        "cell_count": 124455,
+        "clock_period_ns": 10.0,
+        "worst_slack_ns": "0.031389",
+        "register_slack_ns": "0.031389",
+        "die_width_um": 284,
+        "die_height_um": 2216,
+        "clock_tree": "ideal; no CTS",
+        "parasitics": "global-route estimate"
+      },
+      "finished_unix": 1794251658.2936928,
+      "physical_flow_sha256": "422172404aeab6856ec5231d93f11bf49f453e1a1909d53e17e16caea19b5032",
+      "physical_launch_sha256": "bba1c62e338889323a48cb347fd15b40f6cf7a9a49018345b7184246e1f90394",
+      "physical_protocol_sha256": "95ead849f4da1b1d1f99370926fdda8a7c6443a75be13ac6a86514282c7040c6",
+      "physical_experiment_version": "bank_aspect8",
+      "physical_clock_route": "excluded ideal clk only; CTS and physical clock costs unmeasured",
+      "raw_sha256": {
+        "record.json": "55bee1d7d8bfd7e2ff443e8ed6f30c167566f54c5f0ce06ef075cd814a248817",
+        "mapped.v": "ea1e1042185fee4dc99a74b1ba34d4a856cced85bf4287d1519846d0191da6bc",
+        "rtl_sim.log": "84ac351c4e58b93ebae3f4615e82fcfe21340213a274478bde16953bb4520b9e",
+        "gate_sim.log": "cf4ec6d0a2405bc59a848c8a46da75152412c990fd166ed1ea9f0e71d4b24157",
+        "openroad.log": "7b9734c26712228c06d1be598cf0f12bf3d34ecca519566babe7cd0bb3256aa3",
+        "physical.v": "070d0cda0aed0a9d60f96db2884e1beedbc0e6751442f88bf99237d1311ddbbd",
+        "physical_metrics.json": "d0ca6e47f89d98984dcf7d0e6db71be45200219757e464dfacb08c2393e3b825",
+        "constraints.sdc": "e374805d1ba444f2f9e4e6bbcef4ce5523fa6586d6e36c9350957e3937fd4e38"
+      }
+    }
+  ],
+  "profiles": {
+    "area_ratios": {
+      "0": 1.0,
+      "1": 1.0210592397160816,
+      "16": 1.0198902245561792,
+      "32": 1.016737785997332,
+      "4": 1.0406762981753557
+    },
+    "selected_implementations": {
+      "0": {
+        "family": "original",
+        "alpha": 1,
+        "k": 1,
+        "area_um2": 156776.40999990632,
+        "eligible": true,
+        "slack_ns": 0.063262,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\shared_selection_hw\\a1_k1\\record.json",
+        "record_sha256": "5ecbbfc1cbf5e46b79fb88e61f3f0aa1b1be5733feb8306df777c6d6ba9a8553",
+        "physical_log_sha256": "8f97c11206cd1c5a0f706024545386f08240b7a3f30276989c4242244b2566e6"
+      },
+      "1": {
+        "family": "predecoded",
+        "alpha": 2,
+        "k": 1,
+        "area_um2": 160078.00199992105,
+        "eligible": true,
+        "slack_ns": 0.031389,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\predecode_control_hw\\a2_k1\\record.json",
+        "record_sha256": "55bee1d7d8bfd7e2ff443e8ed6f30c167566f54c5f0ce06ef075cd814a248817",
+        "physical_log_sha256": "7b9734c26712228c06d1be598cf0f12bf3d34ecca519566babe7cd0bb3256aa3"
+      },
+      "16": {
+        "family": "original",
+        "alpha": 2,
+        "k": 16,
+        "area_um2": 159894.72799991607,
+        "eligible": true,
+        "slack_ns": 1.183868,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\shared_selection_hw\\a2_k16\\record.json",
+        "record_sha256": "bac6f31e9aedf033c3e868e481134e21ce14ae917c3cf7879231052d47dc2416",
+        "physical_log_sha256": "48bdcda1e16150470a6e34b4b4160be626a2cc844069ff67395b7a5465137ae0"
+      },
+      "32": {
+        "family": "original",
+        "alpha": 2,
+        "k": 32,
+        "area_um2": 159400.49999991475,
+        "eligible": true,
+        "slack_ns": 0.973134,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\shared_selection_hw\\a2_k32\\record.json",
+        "record_sha256": "14146a6771227fc8bfe8d5bb75135377eb684c5616c1e43ea2560b437fdfcd20",
+        "physical_log_sha256": "dfa643307e1d925097607be9de0e2a64a7a2a4a563a7c1cbea1f5f58cbdf87ff"
+      },
+      "4": {
+        "family": "original",
+        "alpha": 2,
+        "k": 4,
+        "area_um2": 163153.49399992434,
+        "eligible": true,
+        "slack_ns": 0.538137,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\shared_selection_hw\\a2_k4\\record.json",
+        "record_sha256": "8f588e2c7a21825041e0f4fd92e9f2309c58e524b33d86a61b9d8b9643cb15b8",
+        "physical_log_sha256": "962f9931ed95a056408a68346f2d2d345c6d9847451291be5db087136109364f"
+      }
+    },
+    "all_measurements": [
+      {
+        "family": "original",
+        "alpha": 1,
+        "k": 1,
+        "area_um2": 156776.40999990632,
+        "eligible": true,
+        "slack_ns": 0.063262,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\shared_selection_hw\\a1_k1\\record.json",
+        "record_sha256": "5ecbbfc1cbf5e46b79fb88e61f3f0aa1b1be5733feb8306df777c6d6ba9a8553",
+        "physical_log_sha256": "8f97c11206cd1c5a0f706024545386f08240b7a3f30276989c4242244b2566e6"
+      },
+      {
+        "family": "original",
+        "alpha": 2,
+        "k": 1,
+        "area_um2": 160632.8779999297,
+        "eligible": true,
+        "slack_ns": 2.539007,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\shared_selection_hw\\a2_k1\\record.json",
+        "record_sha256": "b0a199e28cf51a865d5376e5ad59b8b69ced256d2e5a5f92ebda22d657adbfe8",
+        "physical_log_sha256": "1f6b88cb20456aa9b12687acf7c56298a4f78cba3fad3cbb464db079e8c30372"
+      },
+      {
+        "family": "original",
+        "alpha": 2,
+        "k": 16,
+        "area_um2": 159894.72799991607,
+        "eligible": true,
+        "slack_ns": 1.183868,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\shared_selection_hw\\a2_k16\\record.json",
+        "record_sha256": "bac6f31e9aedf033c3e868e481134e21ce14ae917c3cf7879231052d47dc2416",
+        "physical_log_sha256": "48bdcda1e16150470a6e34b4b4160be626a2cc844069ff67395b7a5465137ae0"
+      },
+      {
+        "family": "original",
+        "alpha": 2,
+        "k": 32,
+        "area_um2": 159400.49999991475,
+        "eligible": true,
+        "slack_ns": 0.973134,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\shared_selection_hw\\a2_k32\\record.json",
+        "record_sha256": "14146a6771227fc8bfe8d5bb75135377eb684c5616c1e43ea2560b437fdfcd20",
+        "physical_log_sha256": "dfa643307e1d925097607be9de0e2a64a7a2a4a563a7c1cbea1f5f58cbdf87ff"
+      },
+      {
+        "family": "original",
+        "alpha": 2,
+        "k": 4,
+        "area_um2": 163153.49399992434,
+        "eligible": true,
+        "slack_ns": 0.538137,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\shared_selection_hw\\a2_k4\\record.json",
+        "record_sha256": "8f588e2c7a21825041e0f4fd92e9f2309c58e524b33d86a61b9d8b9643cb15b8",
+        "physical_log_sha256": "962f9931ed95a056408a68346f2d2d345c6d9847451291be5db087136109364f"
+      },
+      {
+        "family": "original",
+        "alpha": 2,
+        "k": 8,
+        "area_um2": 163103.48599991453,
+        "eligible": false,
+        "slack_ns": -0.042811,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\shared_selection_hw\\a2_k8\\record.json",
+        "record_sha256": "6dbab29b918ebea9c1a6fac116fac0302c3537ac95cbbedb049d6c3b4c2d2c03",
+        "physical_log_sha256": "7b83a010e444713a3a23bdd501fa0ec1fc06a36fe7d124c36c4022ff8c455001"
+      },
+      {
+        "family": "predecoded",
+        "alpha": 1,
+        "k": 1,
+        "area_um2": null,
+        "slack_ns": null,
+        "eligible": false,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "failure": "routing_infeasible_in_declared_flow",
+        "record_path": "validation\\results\\predecode_control_hw\\a1_k1\\record.json",
+        "record_sha256": "e0f3295dc022c2e2ce91ec08aae58d37dfbaff4c64b50730a7132a5505e97e06",
+        "physical_log_sha256": "f64896390b4974ffd82f9f65d0b816819634ae9b4e68ba1f7482249959a3d3a7",
+        "failure_review_sha256": "99a287eeac70ad54dd894f515da61d6cc1a297d1649040e7d76a105db012181d"
+      },
+      {
+        "family": "predecoded",
+        "alpha": 2,
+        "k": 1,
+        "area_um2": 160078.00199992105,
+        "eligible": true,
+        "slack_ns": 0.031389,
+        "electrical_violations": [],
+        "shape": [
+          284,
+          2216
+        ],
+        "record_path": "validation\\results\\predecode_control_hw\\a2_k1\\record.json",
+        "record_sha256": "55bee1d7d8bfd7e2ff443e8ed6f30c167566f54c5f0ce06ef075cd814a248817",
+        "physical_log_sha256": "7b9734c26712228c06d1be598cf0f12bf3d34ecca519566babe7cd0bb3256aa3"
+      }
+    ],
+    "baseline_rule": "Minimum eligible absolute direct-input area among both implementations on the exact same floorplan and clock."
+  },
+  "physical_audit": {
+    "launch_sha256": "bba1c62e338889323a48cb347fd15b40f6cf7a9a49018345b7184246e1f90394",
+    "flow_sha256": "422172404aeab6856ec5231d93f11bf49f453e1a1909d53e17e16caea19b5032",
+    "clock_route": "excluded ideal clk only",
+    "verified_records": 2,
+    "physical_experiment_version": "bank_aspect8",
+    "rectangle_um": [
+      284,
+      2216
+    ]
+  },
+  "analysis_source_sha256": "a29464bef0123709d7f1d0b45f841ce6835ae4fec2066045dd318267662d33f0"
+}

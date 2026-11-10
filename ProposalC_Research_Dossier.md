@@ -3,24 +3,24 @@
 **Research dossier and project plan** · CS 2420 (Computing at Scale), Group 5 · Terry Su, Simon Kang, Kyle Wang, Mark Hu
 Compiled 2026-11-08. Proposal C remains a research idea: its scientific premise, novelty, execution design and publication path are not yet confirmed.
 
-> **Subsequent execution / 实际验证进展：** New pretrained-model experiments, strong baselines, mathematical checks and measured GPU requirements are documented in the [validation report](./validation/VALIDATION_REPORT.md). The original 31 records below remain historical exploratory data; they are not merged with the new validation results.
+> **Subsequent execution:** New pretrained-model experiments, strong baselines, mathematical checks and measured GPU requirements are documented in the [validation report](./validation/VALIDATION_REPORT.md). The original 31 records below remain historical exploratory data; they are not merged with the new validation results.
 
-> **2026-11-08 audit update / 请先读最新计划：** The [research plan](./ProposalC_Research_Plan.md) and [literature/evidence audit](./ProposalC_Literature_and_Evidence_Audit.md) supersede this document's provisional execution plan, novelty claims, gates and resource estimates. The historical experiments below are exploratory; the original code and 31 raw records are preserved. In particular, CNNs can also support post-training pruning; RIA and PermLLM are critical prior work; the CC frontier utilization is 50.15%–86.60%; and γ bisection does not guarantee a column budget. Detailed corrections and remaining source-verification gaps are documented in the audit.
+> **2026-11-08 audit update: read the latest plan first.** The [research plan](./ProposalC_Research_Plan.md) and [literature/evidence audit](./ProposalC_Literature_and_Evidence_Audit.md) supersede this document's provisional execution plan, novelty claims, gates and resource estimates. The historical experiments below are exploratory; the original code and 31 raw records are preserved. In particular, CNNs can also support post-training pruning; RIA and PermLLM are critical prior work; the CC frontier utilization is 50.15%-86.60%; and gamma bisection does not guarantee a column budget. Detailed corrections and remaining source-verification gaps are documented in the audit.
 
 ---
 
-## 0. 中文速览
+## 0. Overview
 
-- **问题：** 在本项目采用的不跳零、稠密映射的 weight-stationary systolic array 模型上，零权重也占用权重槽。非结构化剪枝本身不会减少映射的权重块；实际芯片的稀疏支持需要单独确认。
-- **已有方法：** Kung 教授组 2019 年的 column combining 把稀疏列叠成一列，冲突时只留一个权重。该论文在特定 CNN 设计上采用反复重训；这不证明 CNN 必须重训，也不能直接证明 Transformer 更适合。
-- **我们做什么：** 不重训、一次性地把 column combining 用到 Transformer 的线性层上。冲突时按"权重 × 输入激活大小"（Wanda 式打分）决定留谁；之后用最小二乘补偿被删掉的权重；最后在同等硬件成本（阵列列数、周期数）下，和结构化剪枝、N:M 等做对比。
-- **已有初步结果（0.8M 字符级小模型）：** 某些配置在相近的总体列数下优于未补偿删通道：叠列约 26.3% 列数时为 3.95 bits/char，删通道约 27.4% 时为 7.17（原模型 2.70）。这些不是逐层精确匹配的强基线实验。还有四点要注意：
-  - 删通道基线没有补偿，偏弱；
-  - 按激活打分的效果好坏参半；
-  - 只跑了一个种子；
-  - 列数接近 93% 时，删通道反而更好。
-- **接下来要做的：** 在 OPT-125M 等真实模型上复现，加入补偿步骤和强基线（SliceGPT、加了补偿的结构化剪枝），写周期与面积模拟器，做统计严谨的对比。
-- **关键联系（第 3.3 节）：** 等大小分组的 column combining 对应重排后的 at-most-1:α 稀疏，再由带输入选择和多路数据传递的改造阵列执行。通道重排已有 Pool & Yu、RIA、PermLLM 等工作；固定分组对照还必须匹配打分、组大小、预算和补偿。
+- **Problem:** Under the weight-stationary systolic-array model used here, with dense mapping and no zero skipping, zero weights still occupy weight slots. Unstructured pruning alone does not reduce mapped weight tiles. Sparse support on an actual chip requires separate verification.
+- **Existing method:** The 2019 column-combining work from Professor Kung and colleagues packs sparse columns together, retaining only one weight at a collision. That paper uses repeated retraining for a particular CNN design. It does not prove that CNNs require retraining or that Transformers are better suited to the method.
+- **Proposed work:** Apply column combining to Transformer linear layers in one pass without retraining. Resolve collisions using weight magnitude times input activation magnitude, as in Wanda-style scoring; then use least-squares compensation for removed contributions. Compare against structured pruning and N:M methods at matched hardware costs, including array columns and cycles.
+- **Preliminary results on a 0.8M character model:** Some configurations outperform uncompensated channel pruning at similar aggregate column counts: CC reaches 3.95 bits/char at about 26.3% columns, versus 7.17 for channel pruning at about 27.4% (original model: 2.70). These are not strong-baseline experiments with exact per-layer matching. Four limitations remain:
+  - The channel-pruning baseline lacks compensation and is weak;
+  - Activation-based scoring gives mixed results;
+  - Only one seed was tested;
+  - At approximately 93% columns, channel pruning performs better.
+- **Next steps:** Reproduce results on pretrained models such as OPT-125M, add compensation and strong baselines (SliceGPT and compensated structured pruning), implement cycle and area models, and run statistically controlled comparisons.
+- **Key connection (Section 3.3):** Equal-sized column-combining groups correspond to permuted at-most-1:alpha sparsity, executed on a modified array with input selection and multiple-input delivery. Pool & Yu, RIA, and PermLLM already study channel permutation. Fixed-group comparisons must also match scoring, group size, budget, and compensation.
 
 ---
 

@@ -1,0 +1,901 @@
+{
+  "created_utc": "2026-11-09T20:02:44.693531+00:00",
+  "complete": true,
+  "counts": {
+    "a": 14,
+    "b": 6,
+    "c": 3,
+    "d": 9,
+    "c4": 3
+  },
+  "expected": {
+    "a": 14,
+    "b": 6,
+    "c": 3,
+    "d": 9,
+    "c4": 3
+  },
+  "hardware_completed": 6,
+  "predecode_controls_completed": 1,
+  "audit_count": 37,
+  "hardware": [
+    {
+      "alpha": 1,
+      "k": 1,
+      "area_um2": 156776.40999990632,
+      "area_ratio": 1.0,
+      "slack_ns": 0.063262,
+      "rtl_pass": true,
+      "mapped_pass": true
+    },
+    {
+      "alpha": 2,
+      "k": 1,
+      "area_um2": 160632.8779999297,
+      "area_ratio": 1.0245985221885467,
+      "slack_ns": 2.539007,
+      "rtl_pass": true,
+      "mapped_pass": true
+    },
+    {
+      "alpha": 2,
+      "k": 16,
+      "area_um2": 159894.72799991607,
+      "area_ratio": 1.0198902245561792,
+      "slack_ns": 1.183868,
+      "rtl_pass": true,
+      "mapped_pass": true
+    },
+    {
+      "alpha": 2,
+      "k": 32,
+      "area_um2": 159400.49999991475,
+      "area_ratio": 1.016737785997332,
+      "slack_ns": 0.973134,
+      "rtl_pass": true,
+      "mapped_pass": true
+    },
+    {
+      "alpha": 2,
+      "k": 4,
+      "area_um2": 163153.49399992434,
+      "area_ratio": 1.0406762981753557,
+      "slack_ns": 0.538137,
+      "rtl_pass": true,
+      "mapped_pass": true
+    },
+    {
+      "alpha": 2,
+      "k": 8,
+      "area_um2": 163103.48599991453,
+      "area_ratio": 1.0403573216149802,
+      "slack_ns": -0.042811,
+      "rtl_pass": true,
+      "mapped_pass": true
+    }
+  ],
+  "c_cost_graph_completed": 1,
+  "c_kl_graph_completed": 1,
+  "failures": [],
+  "execution_cancellations": [
+    {
+      "config": {
+        "recipe": "prepare",
+        "rho": 1.0
+      },
+      "status": "cancelled_execution_change",
+      "finished_utc": "2026-11-09T16:46:16.153875+00:00",
+      "launch_sha256": "36860cf047dfcc0405726d5051667c9aa38bac2d31e6810064f6b2dd1aaae14f",
+      "source_sha256": {
+        "validation\\DIRECTIONS_SCREEN_PROTOCOL.md": "cea453613c59b034c206ad66884dbb25cefa0261061bb9213bb7f9e246a19497",
+        "validation\\run_direction_b.py": "092b49cbae13e735a09a3937065fe2f074d01404f1b5b4a8f5a842192390473c",
+        "ccpack\\torch_methods.py": "281f59ff1cfd1c27b4c1fab56e04cb08e05912a665048937acd51e52411f5b42",
+        "ccpack\\dual_ls.py": "cf75ba4259f0781174a51debaa1c87ee8cdfa212d9d00167a306d4debeaa4f95",
+        "ccpack\\moderate.py": "317246b3cf4606f0f2c89548d5051698e707dc1e8e865ee0e4ef64887b7e10a7",
+        "ccpack\\producer_compaction.py": "3c704ec6e520be2e256005ea203bda3791015990c01879ec6e0ac89acedf71c2",
+        "validation\\run_phase3.py": "23dd5075bb6305caca617d442f9518221c6e6255c93b856967d9d2c8305d7fe4",
+        "validation\\run_opt.py": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3",
+        "validation\\run_phase4_curves.py": "f91736b55af2df1f34415a88250625b5f6ab29a8ef898ec912e8493d97c4cfab",
+        "validation\\test_identity_compaction.py": "273765046658b2a7fa321e1e8a36bec55cce697187f4076866ab91a838c00a67"
+      },
+      "log_path": "validation\\logs\\direction_b\\prepare_generic_cancelled.log",
+      "log_sha256": "286ecc06beb8701750be37df2f6e30fb9c391e0420466847b66c67023d65c294",
+      "partial_cache": ".cache/proposalc/directions_opt13/seed0",
+      "reason": "Deliberately stopped the verified generic calibration child after validating batched alpha=2 scoring. No model-quality result existed. All 24 layers will be recalibrated in a separate cache.",
+      "native_exit_code": 4294967295,
+      "quality_failure": false,
+      "direction": "b"
+    }
+  ],
+  "ledger_sha256": {
+    "a": "d22f7f218b1fe5795e5799c59593a20fb42f7d1df26cbcc2fdf3934727a01ec4",
+    "b": "122c5f3b8e39287d4a9df3d58b0dddd6adf40f8fe4a77070f027c0b4d596acf9",
+    "c": "3cb7d9472d61f2150adaf869f4e3128a6007c6111e5aa2f54fbeec8650804994",
+    "d": "950eabf913d1ad757e6c7ff53b1f80409c32659faa897aea4139591a6bef8fad",
+    "c4": "f0d94b2a74886106ec6a3a6d5012088cfc9e069ed74b560e920ed399aef4898e",
+    "d_fine_graph": "98e98e665c38025e173ec42cef95ca0d9fea09bd8636bafe800cd6028b1cc9c6"
+  },
+  "a": [
+    {
+      "model": "opt125",
+      "k": 1,
+      "cluster": false,
+      "seed": 0,
+      "validation": 29.978096409766266,
+      "c4_heldout": 24.482097736248797,
+      "rho": 0.875,
+      "ratios_to_dense": {
+        "validation": 1.0408038607546868,
+        "c4_heldout": 1.0521070335818572
+      },
+      "gate10": true,
+      "tiles": 4440,
+      "selector_bits": 8835072,
+      "sum_layer_relative_calibration_error": 0.4383403596342161
+    },
+    {
+      "model": "opt125",
+      "k": 4,
+      "cluster": false,
+      "seed": 0,
+      "validation": 34.382657254176436,
+      "c4_heldout": 26.73272470848622,
+      "rho": 0.875,
+      "ratios_to_dense": {
+        "validation": 1.1937249758625015,
+        "c4_heldout": 1.1488267057672215
+      },
+      "gate10": false,
+      "tiles": 4416,
+      "selector_bits": 2020992,
+      "sum_layer_relative_calibration_error": 0.7601321749863857
+    },
+    {
+      "model": "opt125",
+      "k": 8,
+      "cluster": false,
+      "seed": 0,
+      "validation": 36.13662982479937,
+      "c4_heldout": 27.733979083396797,
+      "rho": 0.875,
+      "ratios_to_dense": {
+        "validation": 1.2546208178869285,
+        "c4_heldout": 1.1918551578874943
+      },
+      "gate10": false,
+      "tiles": 4332,
+      "selector_bits": 816480,
+      "sum_layer_relative_calibration_error": 0.855461937395505
+    },
+    {
+      "model": "opt125",
+      "k": 16,
+      "cluster": false,
+      "seed": 0,
+      "validation": 37.29000978891333,
+      "c4_heldout": 28.38267842187325,
+      "rho": 0.875,
+      "ratios_to_dense": {
+        "validation": 1.2946647987707791,
+        "c4_heldout": 1.2197327174023576
+      },
+      "gate10": false,
+      "tiles": 4194,
+      "selector_bits": 278448,
+      "sum_layer_relative_calibration_error": 0.9097330889162077
+    },
+    {
+      "model": "opt125",
+      "k": 32,
+      "cluster": false,
+      "seed": 0,
+      "validation": 38.15137434652421,
+      "c4_heldout": 28.80503034675223,
+      "rho": 0.875,
+      "ratios_to_dense": {
+        "validation": 1.324570351972836,
+        "c4_heldout": 1.237883099595877
+      },
+      "gate10": false,
+      "tiles": 4092,
+      "selector_bits": 85464,
+      "sum_layer_relative_calibration_error": 0.9379192386043776
+    },
+    {
+      "model": "opt125",
+      "k": 8,
+      "cluster": true,
+      "seed": 0,
+      "validation": 35.78735753854197,
+      "c4_heldout": 27.641645023615574,
+      "rho": 0.875,
+      "ratios_to_dense": {
+        "validation": 1.242494499423529,
+        "c4_heldout": 1.1878871435947012
+      },
+      "gate10": false,
+      "tiles": 4332,
+      "selector_bits": 828096,
+      "sum_layer_relative_calibration_error": 0.8525099155668734
+    },
+    {
+      "model": "opt125",
+      "k": 16,
+      "cluster": true,
+      "seed": 0,
+      "validation": 37.30068266050805,
+      "c4_heldout": 28.334276176389796,
+      "rho": 0.875,
+      "ratios_to_dense": {
+        "validation": 1.2950353481815653,
+        "c4_heldout": 1.2176526528808072
+      },
+      "gate10": false,
+      "tiles": 4200,
+      "selector_bits": 282288,
+      "sum_layer_relative_calibration_error": 0.9064673959950325
+    },
+    {
+      "model": "opt350",
+      "k": 1,
+      "cluster": false,
+      "seed": 0,
+      "validation": 24.037389496859408,
+      "c4_heldout": 20.826988166519406,
+      "rho": 0.9,
+      "ratios_to_dense": {
+        "validation": 1.0548151731497493,
+        "c4_heldout": 1.0598028054634465
+      },
+      "gate10": true,
+      "tiles": 16576,
+      "selector_bits": 30405632,
+      "sum_layer_relative_calibration_error": 1.39631262805335
+    },
+    {
+      "model": "opt350",
+      "k": 4,
+      "cluster": false,
+      "seed": 0,
+      "validation": 27.43315525065971,
+      "c4_heldout": 22.535215376974815,
+      "rho": 0.9,
+      "ratios_to_dense": {
+        "validation": 1.2038290767618218,
+        "c4_heldout": 1.1467277115293144
+      },
+      "gate10": false,
+      "tiles": 16576,
+      "selector_bits": 7471360,
+      "sum_layer_relative_calibration_error": 2.4532461767745617
+    },
+    {
+      "model": "opt350",
+      "k": 8,
+      "cluster": false,
+      "seed": 0,
+      "validation": 28.756443846227707,
+      "c4_heldout": 23.290657713439668,
+      "rho": 0.9,
+      "ratios_to_dense": {
+        "validation": 1.2618979818416984,
+        "c4_heldout": 1.1851691751317355
+      },
+      "gate10": false,
+      "tiles": 16520,
+      "selector_bits": 3466112,
+      "sum_layer_relative_calibration_error": 2.795366430677948
+    },
+    {
+      "model": "opt350",
+      "k": 16,
+      "cluster": false,
+      "seed": 0,
+      "validation": 29.65332071289252,
+      "c4_heldout": 23.831257590999783,
+      "rho": 0.9,
+      "ratios_to_dense": {
+        "validation": 1.3012549730627563,
+        "c4_heldout": 1.2126781582977424
+      },
+      "gate10": false,
+      "tiles": 16216,
+      "selector_bits": 1444352,
+      "sum_layer_relative_calibration_error": 3.011319194773309
+    },
+    {
+      "model": "opt350",
+      "k": 32,
+      "cluster": false,
+      "seed": 0,
+      "validation": 30.176144670569933,
+      "c4_heldout": 24.17163586161426,
+      "rho": 0.9,
+      "ratios_to_dense": {
+        "validation": 1.3241976742040926,
+        "c4_heldout": 1.2299986581814422
+      },
+      "gate10": false,
+      "tiles": 15848,
+      "selector_bits": 527808,
+      "sum_layer_relative_calibration_error": 3.136154690266284
+    },
+    {
+      "model": "opt350",
+      "k": 8,
+      "cluster": true,
+      "seed": 0,
+      "validation": 28.537142334882247,
+      "c4_heldout": 23.188961852633675,
+      "rho": 0.9,
+      "ratios_to_dense": {
+        "validation": 1.2522745341003334,
+        "c4_heldout": 1.1799942762109463
+      },
+      "gate10": false,
+      "tiles": 16536,
+      "selector_bits": 3487488,
+      "sum_layer_relative_calibration_error": 2.790609326097953
+    },
+    {
+      "model": "opt350",
+      "k": 16,
+      "cluster": true,
+      "seed": 0,
+      "validation": 29.282216387351646,
+      "c4_heldout": 23.7447729068679,
+      "rho": 0.9,
+      "ratios_to_dense": {
+        "validation": 1.2849700735126965,
+        "c4_heldout": 1.208277295813942
+      },
+      "gate10": false,
+      "tiles": 16248,
+      "selector_bits": 1452416,
+      "sum_layer_relative_calibration_error": 3.0069350590556847
+    }
+  ],
+  "b": [
+    {
+      "recipe": "dense",
+      "rho": 1.0,
+      "validation": 15.125830019062168,
+      "c4_heldout": 14.159702878727824,
+      "tiles": 80016,
+      "gate10": true,
+      "parent_full_tiles": 80016,
+      "removed_producers": 0
+    },
+    {
+      "recipe": "graph",
+      "rho": 0.9,
+      "validation": 15.034334587015499,
+      "c4_heldout": 14.57212267065922,
+      "tiles": 72624,
+      "gate10": true,
+      "parent_full_tiles": 72624,
+      "removed_producers": 0
+    },
+    {
+      "recipe": "cc",
+      "rho": 0.9,
+      "validation": 14.930201968868746,
+      "c4_heldout": 14.588403986812473,
+      "tiles": 71280,
+      "gate10": true,
+      "parent_full_tiles": 72624,
+      "removed_producers": 11734
+    },
+    {
+      "recipe": "graph",
+      "rho": 0.875,
+      "validation": 15.499060179218462,
+      "c4_heldout": 14.844995795589892,
+      "tiles": 70800,
+      "gate10": true,
+      "parent_full_tiles": 70800,
+      "removed_producers": 0
+    },
+    {
+      "recipe": "cc",
+      "rho": 0.875,
+      "validation": 15.299361179870937,
+      "c4_heldout": 14.821252823673712,
+      "tiles": 69456,
+      "gate10": true,
+      "parent_full_tiles": 70800,
+      "removed_producers": 11734
+    }
+  ],
+  "c": [
+    {
+      "mode": "graph",
+      "before": {
+        "validation": 39.68631961839422,
+        "c4_heldout": 29.42174276142056
+      },
+      "after": {
+        "validation": 36.70631011496576,
+        "c4_heldout": 27.920664353611322
+      },
+      "gate10": false
+    },
+    {
+      "mode": "cc",
+      "before": {
+        "validation": 36.09342682632957,
+        "c4_heldout": 27.096467000798096
+      },
+      "after": {
+        "validation": 33.966401247799965,
+        "c4_heldout": 25.835707790502372
+      },
+      "gate10": false
+    },
+    {
+      "mode": "hybrid",
+      "before": {
+        "validation": 34.87828815762092,
+        "c4_heldout": 26.851715926173227
+      },
+      "after": {
+        "validation": 33.18022401099346,
+        "c4_heldout": 25.786747553899602
+      },
+      "gate10": false
+    }
+  ],
+  "c4": [
+    {
+      "mode": "graph",
+      "before": {
+        "validation": 39.68631961839422,
+        "c4_heldout": 29.42174276142056
+      },
+      "after": {
+        "validation": 36.49893247980523,
+        "c4_heldout": 27.900312084426552
+      },
+      "gate10": false
+    },
+    {
+      "mode": "cc",
+      "before": {
+        "validation": 36.09342682632957,
+        "c4_heldout": 27.096467000798096
+      },
+      "after": {
+        "validation": 34.31106859319294,
+        "c4_heldout": 26.133379250547655
+      },
+      "gate10": false
+    },
+    {
+      "mode": "hybrid",
+      "before": {
+        "validation": 34.87828815762092,
+        "c4_heldout": 26.851715926173227
+      },
+      "after": {
+        "validation": 33.52790779727114,
+        "c4_heldout": 26.039976180343967
+      },
+      "gate10": false
+    }
+  ],
+  "d": [
+    {
+      "seed": 0,
+      "mode": "graph",
+      "rho": 0.9,
+      "validation": 30.664748752930254,
+      "c4_heldout": 24.930030210265066,
+      "architecture_k": 0,
+      "architecture_implementation": "original",
+      "tiles": 6774,
+      "area_adjusted_tiles": 6774.0,
+      "area_ratio": 1.0,
+      "linear_storage_bits": 1775370240,
+      "gate10": true
+    },
+    {
+      "seed": 0,
+      "mode": "cc",
+      "rho": 0.9,
+      "validation": 30.60060624094962,
+      "c4_heldout": 24.954059379610058,
+      "architecture_k": 1,
+      "architecture_implementation": "predecoded",
+      "tiles": 6642,
+      "area_adjusted_tiles": 6781.875470194214,
+      "area_ratio": 1.0210592397160816,
+      "linear_storage_bits": 1750001672,
+      "gate10": true
+    },
+    {
+      "seed": 0,
+      "mode": "mixed",
+      "rho": 0.9,
+      "validation": 30.664748752930254,
+      "c4_heldout": 24.930030210265066,
+      "architecture_k": 0,
+      "architecture_implementation": "original",
+      "tiles": 6774,
+      "area_adjusted_tiles": 6774.0,
+      "area_ratio": 1.0,
+      "linear_storage_bits": 1775370240,
+      "gate10": true
+    },
+    {
+      "seed": 0,
+      "mode": "graph",
+      "rho": 0.92,
+      "validation": 29.383055232175067,
+      "c4_heldout": 24.19844615679438,
+      "architecture_k": 0,
+      "architecture_implementation": "original",
+      "tiles": 6918,
+      "area_adjusted_tiles": 6918.0,
+      "area_ratio": 1.0,
+      "linear_storage_bits": 1813118976,
+      "gate10": true
+    },
+    {
+      "seed": 0,
+      "mode": "cc",
+      "rho": 0.92,
+      "validation": 29.526957636975155,
+      "c4_heldout": 24.34772734449905,
+      "architecture_k": 1,
+      "architecture_implementation": "predecoded",
+      "tiles": 6792,
+      "area_adjusted_tiles": 6935.0343561516265,
+      "area_ratio": 1.0210592397160816,
+      "linear_storage_bits": 1786896154,
+      "gate10": true
+    },
+    {
+      "seed": 0,
+      "mode": "mixed",
+      "rho": 0.92,
+      "validation": 29.383055232175067,
+      "c4_heldout": 24.19844615679438,
+      "architecture_k": 0,
+      "architecture_implementation": "original",
+      "tiles": 6918,
+      "area_adjusted_tiles": 6918.0,
+      "area_ratio": 1.0,
+      "linear_storage_bits": 1813118976,
+      "gate10": true
+    },
+    {
+      "seed": 0,
+      "mode": "graph",
+      "rho": 0.94,
+      "validation": 28.10505029460976,
+      "c4_heldout": 23.607934098471663,
+      "architecture_k": 0,
+      "architecture_implementation": "original",
+      "tiles": 7086,
+      "area_adjusted_tiles": 7086.0,
+      "area_ratio": 1.0,
+      "linear_storage_bits": 1857159168,
+      "gate10": true
+    },
+    {
+      "seed": 0,
+      "mode": "cc",
+      "rho": 0.94,
+      "validation": 28.64449831317575,
+      "c4_heldout": 23.822674783883894,
+      "architecture_k": 1,
+      "architecture_implementation": "predecoded",
+      "tiles": 6942,
+      "area_adjusted_tiles": 7088.193242109039,
+      "area_ratio": 1.0210592397160816,
+      "linear_storage_bits": 1822901876,
+      "gate10": true
+    },
+    {
+      "seed": 0,
+      "mode": "mixed",
+      "rho": 0.94,
+      "validation": 28.10505029460976,
+      "c4_heldout": 23.607934098471663,
+      "architecture_k": 0,
+      "architecture_implementation": "original",
+      "tiles": 7086,
+      "area_adjusted_tiles": 7086.0,
+      "area_ratio": 1.0,
+      "linear_storage_bits": 1857159168,
+      "gate10": true
+    }
+  ],
+  "d_fine": [
+    {
+      "rho": 0.9,
+      "seed": 0,
+      "validation": 31.181298007911323,
+      "c4_heldout": 24.902306205243615,
+      "tiles": 6786
+    },
+    {
+      "rho": 0.92,
+      "seed": 0,
+      "validation": 29.461370510974962,
+      "c4_heldout": 24.255213867097048,
+      "tiles": 6930
+    },
+    {
+      "rho": 0.94,
+      "seed": 0,
+      "validation": 28.320479595821844,
+      "c4_heldout": 23.69643548955969,
+      "tiles": 7086
+    }
+  ],
+  "paired_development": [
+    {
+      "direction": "d_vs_fine_graph",
+      "candidate": {
+        "seed": 0,
+        "mode": "mixed",
+        "rho": 0.9
+      },
+      "baseline": {
+        "rho": 0.9,
+        "seed": 0
+      },
+      "ppl_ratio": 1.0011133107429062,
+      "ci95": [
+        0.9974557499063231,
+        1.0048872966332114
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "d_vs_fine_graph",
+      "candidate": {
+        "seed": 0,
+        "mode": "mixed",
+        "rho": 0.92
+      },
+      "baseline": {
+        "rho": 0.92,
+        "seed": 0
+      },
+      "ppl_ratio": 0.997659566697135,
+      "ci95": [
+        0.9946031152764316,
+        1.000892960414354
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "d_vs_fine_graph",
+      "candidate": {
+        "seed": 0,
+        "mode": "mixed",
+        "rho": 0.94
+      },
+      "baseline": {
+        "rho": 0.94,
+        "seed": 0
+      },
+      "ppl_ratio": 0.9962652023707524,
+      "ci95": [
+        0.9946327960095832,
+        0.9980592196313155
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "b",
+      "candidate": {
+        "recipe": "cc",
+        "rho": 0.9
+      },
+      "baseline": {
+        "recipe": "graph",
+        "rho": 0.9
+      },
+      "ppl_ratio": 1.0011172920048246,
+      "ci95": [
+        0.9982531545258787,
+        1.0037146824594558
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "b",
+      "candidate": {
+        "recipe": "cc",
+        "rho": 0.875
+      },
+      "baseline": {
+        "recipe": "graph",
+        "rho": 0.875
+      },
+      "ppl_ratio": 0.9984006077035588,
+      "ci95": [
+        0.9933280240542168,
+        1.0028925297684854
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "c",
+      "candidate": {
+        "mode": "cc"
+      },
+      "baseline": {
+        "mode": "graph"
+      },
+      "ppl_ratio": 0.9253256822007072,
+      "ci95": [
+        0.9113164718565873,
+        0.9383169013496215
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "c",
+      "candidate": {
+        "mode": "hybrid"
+      },
+      "baseline": {
+        "mode": "graph"
+      },
+      "ppl_ratio": 0.923572133790014,
+      "ci95": [
+        0.9120378386825861,
+        0.934398979556264
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "c4",
+      "candidate": {
+        "mode": "cc"
+      },
+      "baseline": {
+        "mode": "graph"
+      },
+      "ppl_ratio": 0.9366697824550438,
+      "ci95": [
+        0.9236541180039255,
+        0.9488771506558467
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "c4",
+      "candidate": {
+        "mode": "hybrid"
+      },
+      "baseline": {
+        "mode": "graph"
+      },
+      "ppl_ratio": 0.9333220396082597,
+      "ci95": [
+        0.9226050271431762,
+        0.9433213529316591
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "d",
+      "candidate": {
+        "seed": 0,
+        "mode": "cc",
+        "rho": 0.9
+      },
+      "baseline": {
+        "seed": 0,
+        "mode": "graph",
+        "rho": 0.9
+      },
+      "ppl_ratio": 1.0009638644294587,
+      "ci95": [
+        0.9967379231588196,
+        1.0048928811165683
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "d",
+      "candidate": {
+        "seed": 0,
+        "mode": "mixed",
+        "rho": 0.9
+      },
+      "baseline": {
+        "seed": 0,
+        "mode": "graph",
+        "rho": 0.9
+      },
+      "ppl_ratio": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "d",
+      "candidate": {
+        "seed": 0,
+        "mode": "cc",
+        "rho": 0.92
+      },
+      "baseline": {
+        "seed": 0,
+        "mode": "graph",
+        "rho": 0.92
+      },
+      "ppl_ratio": 1.0061690402242105,
+      "ci95": [
+        1.0021144222004372,
+        1.00980028754891
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "d",
+      "candidate": {
+        "seed": 0,
+        "mode": "mixed",
+        "rho": 0.92
+      },
+      "baseline": {
+        "seed": 0,
+        "mode": "graph",
+        "rho": 0.92
+      },
+      "ppl_ratio": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "d",
+      "candidate": {
+        "seed": 0,
+        "mode": "cc",
+        "rho": 0.94
+      },
+      "baseline": {
+        "seed": 0,
+        "mode": "graph",
+        "rho": 0.94
+      },
+      "ppl_ratio": 1.0090961235539089,
+      "ci95": [
+        1.0066426481735937,
+        1.0115052638077036
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    },
+    {
+      "direction": "d",
+      "candidate": {
+        "seed": 0,
+        "mode": "mixed",
+        "rho": 0.94
+      },
+      "baseline": {
+        "seed": 0,
+        "mode": "graph",
+        "rho": 0.94
+      },
+      "ppl_ratio": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "scope": "Paired C4 document bootstrap, conditional on one fixed pipeline pair. Development intervals are descriptive, not selection-corrected."
+    }
+  ]
+}

@@ -15,20 +15,20 @@ def main():
     def interval(values):return f'{min(values):.2f}–{max(values):.2f}'
     cc_wins={split:sum(a<b for rho in [.875,.75] for a,b in zip(get('uniform_cc',rho)[split]['ppl'],get('uniform_channel',rho)[split]['ppl'])) for split in ['validation','c4_heldout']}
     allocation_wins={split:sum(a<b for rho in [.875,.75] for a,b in zip(get('tile_sensitive_cc',rho)[split]['ppl'],get('tile_family_cc',rho)[split]['ppl'])) for split in ['validation','c4_heldout']}
-    lines=['## 中文速览','',
-           '**本轮已完成 40 组完整模型验证：原定 34 组，加上 6 组真正缩小 FFN 的强删通道对照。** 使用三个校准种子、完整 WikiText 验证集和一组新 C4 留出文档。PPL 越低越好。','',
-           f'- **细粒度保留的对照已补齐。** 均匀叠列加 LS 在验证集的 {cc_wins["validation"]}/6 个配对、新 C4 的 {cc_wins["c4_heldout"]}/6 个配对中胜过同列数的逐矩阵删通道加 LS。这个对照隔离支持结构的限制，但仍包含各自的选择算法，不能代表全部结构化剪枝方法。',
-           f'- **整块预算确实节省了模型中的计算块。** 87.5% 预算从 4,968 降到 4,536；75% 从 4,176 降到 3,888。逐层敏感性分配在验证集的 {allocation_wins["validation"]}/6、新 C4 的 {allocation_wins["c4_heldout"]}/6 个配对中进一步胜过固定分配。质量是否合格仍按下面的每种子门槛判断。']
+    lines=['## Overview','',
+           '**This round completed 40 full-model validations: the original 34 plus 6 strong channel-pruning controls that physically reduce FFN width.** The experiments use three calibration seeds, the full WikiText validation set, and fresh held-out C4 documents. Lower PPL is better.','',
+           f"""- **The fine-grained retention comparison is complete.** Uniform CC + LS beats matched-column per-matrix channel pruning + LS in {cc_wins['validation']}/6 validation pairs and {cc_wins['c4_heldout']}/6 fresh-C4 pairs. This comparison isolates support-structure restrictions, while still including the respective selection algorithms; it does not represent every structured-pruning method.""",
+           f"""- **Tile-aligned budgets reduce actual model tile counts.** The 87.5% budget decreases from 4,968 to 4,536 tiles, and 75% from 4,176 to 3,888. Per-layer sensitivity allocation further beats fixed allocation in {allocation_wins['validation']}/6 validation pairs and {allocation_wins['c4_heldout']}/6 fresh-C4 pairs. Quality remains subject to the per-seed gates below."""]
     for rho in [.875,.75]:
         a=get('tile_sensitive_cc',rho);b=get('graph_channel',rho)
         gains=[100*(1-x/y) for x,y in zip(a['c4_heldout']['ppl'],b['c4_heldout']['ppl'])]
-        lines.append(f'- **{rho:.1%} 预算的强基线比较：** 逐层分配 CC 的验证集 PPL 为 {interval(a["validation"]["ppl"])}，真正缩小 FFN 的基线为 {interval(b["validation"]["ppl"])}；新 C4 的配对 PPL 改善为 {interval(gains)}%（正数表示 CC 更好）。CC 在验证集 / C4 分别有 **{a["validation"]["gate_passes"]}/3、{a["c4_heldout"]["gate_passes"]}/3** 个种子通过 10% 门槛。')
-    lines+=['- **还没有测得硬件加速。** 加入词表输出后，两预算的理想解码工作量比只有 1.094 和 1.207，尚未扣除输入选择、路由和其他算子。α=4/8 只完成了明确假设下的选择器分析。',
-            f'- **质量与速度的联合目标尚未达到。** 同时在两个数据集、三个种子上通过 10% 质量门槛，并达到至少 1.2 倍理想解码工作量比的配置有 **{len(s["joint_quality_and_ideal_decode_target_recipes"])} 组**。87.5% 的质量进展不能替代实际硬件验证；75% 虽有更大的理想节省，质量仍不合格。',
-            '- **新意边界已收紧。** RIA 分组、LS、逐层分配和分块本身均有相关先例；新的硬件文献核查又找到 HSP、PATCH、SASP 等直接相关工作。候选贡献需要落在实际输入网络下经验证的质量—资源收益。',
-            f'- **本轮不用租 GPU。** 所有任务由本机 RTX 3060 Laptop 6 GB 完成；完整模型运行中最高记录的已分配显存为 **{s["peak_model_run_allocated_MiB"]:.1f} MiB**。25 项基础测试和完整结果一致性核验均通过。',
-            '', '这轮没有证明“Transformer 比 CNN 更容易”；无需梯度恢复的机制和视觉限制继续引用第二阶段证据。研究有了可核查的比较结果，但完整论文仍缺硬件实证、更多模型和适用的强先例对照。','',
-            '完整数值见[全部结果表](./PHASE3_RESULT_TABLES.md)，原始记录与图表均在本目录。','',
+        lines.append(f"""- **Strong-baseline comparison at the {rho:.1%} budget:** per-layer allocated CC gives validation PPL {interval(a['validation']['ppl'])}, versus {interval(b['validation']['ppl'])} for the physically narrowed FFN baseline. Paired fresh-C4 PPL improvement is {interval(gains)}% (positive means CC is better). CC passes the 10% gate for **{a['validation']['gate_passes']}/3 and {a['c4_heldout']['gate_passes']}/3** seeds on validation and C4, respectively.""")
+    lines+=['- **Hardware acceleration has not been measured.** Including the vocabulary output layer gives ideal decoding work ratios of only 1.094 and 1.207 at the two budgets, before input selection, routing, and other operators. The alpha=4/8 results are selector analyses under explicit assumptions only.',
+            f"""- **The combined quality-and-speed target remains unmet.** **{len(s['joint_quality_and_ideal_decode_target_recipes'])} configurations** pass the 10% quality gate on both datasets for all three seeds while attaining at least a 1.2x ideal decoding work ratio. Quality progress at 87.5% does not replace hardware validation; the larger ideal savings at 75% still fail the quality requirement.""",
+            '- **Novelty boundaries are narrower.** RIA grouping, LS, per-layer allocation, and tiling all have precedents. Further hardware-literature review identified directly relevant HSP, PATCH, and SASP work. Candidate contributions need validated quality/resource benefits under an actual input network.',
+            f"""- **No GPU rental was needed.** All tasks ran on the local RTX 3060 Laptop 6 GB; the highest recorded allocation during full-model runs was **{s['peak_model_run_allocated_MiB']:.1f} MiB**. All 25 foundational tests and full-result consistency checks passed.""",
+            '', 'This round does not prove that Transformers are easier than CNNs. The gradient-free recovery mechanism and vision limitations continue to rely on phase-two evidence. The research now has auditable comparisons, but a full paper still needs hardware measurements, more models, and appropriate strong prior-work baselines.','',
+            'Complete values appear in the [full result tables](./PHASE3_RESULT_TABLES.md); raw records and figures are in this directory.','',
             '## 0. Recorded outcomes','',
             f'Dense PPL: **{s["dense"]["validation"]:.6f}** on WikiText-2 validation and **{s["dense"]["c4_heldout"]:.6f}** on the new C4 document sample. The following means summarize three calibration/pipeline seeds; the accompanying pass counts preserve the per-seed quality gate.','',
             '| Global value retention | Recipe | Block tiles | Mean WT PPL | WT passes / 3 | Mean C4 PPL | C4 passes / 3 |',

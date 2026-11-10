@@ -2,9 +2,9 @@
 
 Status: in progress. Target: an efficiency/hardware-aware ML workshop. A full conference submission remains conditional on stronger evidence. The completed [phase 3 evidence](./PHASE3_REPORT.md) remains unchanged.
 
-## 中文执行边界
+## Execution boundaries
 
-先完成真正使用工具的硬件成本评估和公平分配基线，再用同质量曲线判断收益。Yosys 面积、OpenROAD 时序/寄生估计属于特定工艺库和设计假设下的工具结果，不能称为流片实测或直接套用到未实现的 FP16 MAC。已有种子 0/1/2 的结果已被查看，继续作为开发证据。预留此前未使用的种子 3/4 作新确认运行，并在查看其质量前冻结选定配置和独立文档样本。不会把历史种子重新命名为确认集。
+First complete hardware-cost evaluation using actual tools and establish fair allocation baselines; then assess benefits using matched-quality curves. Yosys area and OpenROAD timing/parasitic estimates are tool results under a specific process library and design assumptions. They are not silicon measurements and cannot be directly assigned to an unimplemented FP16 MAC. Results for seeds 0/1/2 have already been inspected and remain development evidence. Reserve previously unused seeds 3/4 for fresh confirmation, freezing the selected configurations and independent document sample before observing their quality. Historical seeds will not be relabeled as confirmation data.
 
 ## Ordered deliverables
 

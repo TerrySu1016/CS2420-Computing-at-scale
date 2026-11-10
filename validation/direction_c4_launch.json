@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-09T18:51:40.358615+00:00",
+  "supersedes_unexecuted_draft": "direction_c_launch.json",
+  "source_sha256": {
+    "validation/DIRECTIONS_SCREEN_PROTOCOL.md": "cea453613c59b034c206ad66884dbb25cefa0261061bb9213bb7f9e246a19497",
+    "ccpack/hybrid.py": "0de7ba0b074b72ad591f0c39f49efc5a673aec34102fce0f7b38ece041df2759",
+    "ccpack/moderate.py": "317246b3cf4606f0f2c89548d5051698e707dc1e8e865ee0e4ef64887b7e10a7",
+    "ccpack/dual_ls.py": "cf75ba4259f0781174a51debaa1c87ee8cdfa212d9d00167a306d4debeaa4f95",
+    "validation/run_phase3.py": "23dd5075bb6305caca617d442f9518221c6e6255c93b856967d9d2c8305d7fe4",
+    "validation/run_phase4_curves.py": "f91736b55af2df1f34415a88250625b5f6ab29a8ef898ec912e8493d97c4cfab",
+    "validation/run_compaction_followup.py": "02f12a8a2d563dd6dc1736adf7d5ae8c62b394ee0f584d04b2b02b3a31998f88",
+    "validation/run_opt.py": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3",
+    "validation/DIRECTION_C_EXECUTION_PROTOCOL.md": "0ffbd931eb04c030eabb354ed887006d4deab4354aa3ceda56361a674a968011",
+    "validation/test_recovery_invariants.py": "15320dc999bd30eeae9e4073c4743ef160f46139ef545263a1a67d5aff703cb3",
+    "validation/run_direction_c4.py": "5c0f796ec3eb5127b1a377f1097d24bca5c3de758b77f89d7e375db24d24e6e7",
+    "validation/create_c4_extension.py": "b7151715ea7c9bbad3a0ec705a8dd66597f65e916fe8bb4037412117c44649f5",
+    "validation/DIRECTION_C4_PROTOCOL.md": "364549c9d28d03b35291af0bcf732eca76e2ef0391fd7edef0d7f457f007e296"
+  },
+  "asset_sha256": {
+    "validation\\directions_data.json": "af5c475db67721b1c9eef1b5478214e94dac885f7f23e66d58f17eef3e35b589",
+    "validation\\compaction_followup_launch.json": "cfd0f78406dde2e951bbdc791efa2f1aa50d6adf4a193ddf450056938b85751c",
+    "validation\\results\\recovery_invariants.json": "2634e50c4852dc054ec4853c4a3cacfeeb16826e796c3a4d08c28e0a5e46549e"
+  },
+  "plans": [
+    {
+      "mode": "graph"
+    },
+    {
+      "mode": "cc"
+    },
+    {
+      "mode": "hybrid"
+    }
+  ],
+  "parent_launch_sha256": "1f1fd7d44df0205bbfc288975b23bdb7bf5ff88f8d193ad34e9ae9c4535014b2",
+  "parent_results_sha256": "3cb7d9472d61f2150adaf869f4e3128a6007c6111e5aa2f54fbeec8650804994",
+  "extension": {
+    "epochs": 4,
+    "input_tokens": 4194304,
+    "prediction_targets": 4186112,
+    "unique_input_tokens": 1048576,
+    "optimizer_updates": 1024,
+    "initialization": "Restart all three methods from the same LS recipe, with fresh optimizer state.",
+    "data": "Repeat the same fixed 2048 sequences in the same order for four epochs; no additional unique training data.",
+    "endpoint": "Evaluate only step zero and the fixed 1024-update endpoint; do not choose an intermediate checkpoint.",
+    "reason": "All three 1M endpoints completed. Packing/hybrid retains a quality advantage but none meets both +10% gates. Test one common, bounded increase in recovery computation before choosing a direction.",
+    "resources": "Existing local 6GB GPU; no rental. Four epochs selected as a smaller bounded pilot than the optional 10M run."
+  }
+}

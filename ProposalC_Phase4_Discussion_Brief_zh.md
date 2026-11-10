@@ -1,45 +1,45 @@
-# Proposal C：讨论前的中文说明
+# Proposal C: Discussion brief
 
-## 现在究竟在研究什么
+## Current research question
 
-模型里有很多权重。删通道像把某条输入线路整体拆掉；叠列则让不同输出分别保留这条线路里最有用的部分，再挤到更少的物理位置中。后者更灵活，但必须加选择器，并把原始输入送到正确位置。
+A model contains many weights. Channel pruning removes an entire input path. Column combining instead lets different outputs retain the most useful parts of that path and packs the retained weights into fewer physical positions. This is more flexible, but requires selectors and delivery of each original input to the correct position.
 
-因此，主问题已经变成：**在模型质量达到同一要求时，叠列省下的计算，够不够支付输入网络的成本？** 仅仅证明能把列叠起来，或者权重更少，还不够回答这个问题。
+The main question is now: **at the same model-quality requirement, can the computation saved by column combining cover the input-network cost?** Demonstrating that columns can be packed or that fewer weights remain is insufficient to answer this question.
 
-## 和第一版有什么不同
+## Changes from the original proposal
 
-第一版偏重“把 CNN 的 column combining 搬到 Transformer，而且希望不用重训”。现在已有真实模型和硬件工具结果，研究重点转向公平比较和适用条件。分组采用已有方法；LS 补偿、逐层分配和混合剪枝也都有前人工作，不能直接包装成我们的发明。
+The original proposal emphasized transferring column combining from CNNs to Transformers, ideally without retraining. With pretrained-model experiments and hardware-tool results now available, the focus has shifted to fair comparisons and conditions for benefit. Grouping uses existing methods; LS compensation, per-layer allocation, and hybrid pruning also have prior work and cannot simply be claimed as our inventions.
 
-此前叠列用逐层分配，而删通道基线没有。补齐这个差别后，OPT-125M 上原来的明显优势消失。这是一次重要的纠正，不是显存不足造成的。
+Previously, CC used per-layer allocation while the channel-pruning baseline did not. After correcting this imbalance, the earlier clear advantage on OPT-125M disappeared. This is an important baseline correction, not a consequence of insufficient GPU memory.
 
-## 实验到底有没有有用进展
+## Useful experimental progress
 
-- **有一个经过新数据确认的边界。** OPT-125M 在 +10% PPL 门槛下，两种主方法都需要 4,404 个计算块；两个新校准种子都通过新 C4 数据的门槛，但叠列没有额外省下计算来支付输入网络。
-- **第二个模型已经补齐。** 在相同 87.5% 计算预算下，OPT-350M 的三个开发种子平均 WT PPL 为：删通道 26.21，叠列 25.08。同样要求三个种子、两套数据都通过 +10% 时，最少块数分别为 18,432 和 16,576。这些仍是开发结果，没有独立新数据确认。
-- **混合方案有初步信号。** 在 85% 预算、一个开发种子上，WT PPL 是删通道 31.50、纯叠列 30.93、混合 30.50。三个已测预算中，混合都比匹配的纯方法质量好，但还缺多种子和真实输入成本验证；75% 仍不合格。
-- **硬件开销已有实际综合结果。** 16 个浮点接收单元的宏单元里，最多 2/4/8 路输入使面积增加约 4.34%/5.86%/10.16%。这是特定宏单元的开源工具结果，还不是完整芯片加速。新的 10 ns 设计通过了检查，旧的单 PE 5 ns 失败也保留了。
-- **下游任务没有检出明确胜者。** 三个完整任务、两种准确率指标中，叠列和删通道的配对区间都包含零。这不能解释为已经证明两种方法等效。
+- **A boundary has been confirmed on fresh data.** At the +10% PPL gate on OPT-125M, both main methods require 4,404 tiles. Both new calibration seeds pass on fresh C4 data, but CC saves no additional work to pay for the input network.
+- **The second model is complete.** At the same 87.5% compute budget, mean WT PPL over three OPT-350M development seeds is 26.21 for channel pruning and 25.08 for CC. Requiring all three seeds on both datasets to pass +10%, minimum tile counts are 18,432 and 16,576, respectively. These remain development results without independent fresh-data confirmation.
+- **The hybrid shows a preliminary signal.** At the 85% budget with one development seed, WT PPL is 31.50 for channel pruning, 30.93 for pure CC, and 30.50 for the hybrid. The hybrid outperforms matched pure methods at all three tested budgets, but multiple seeds and actual input costs still need validation; 75% remains unacceptable.
+- **Hardware overhead has been synthesized.** A macro with 16 floating-point receivers and up to 2/4/8 input choices adds approximately 4.34%/5.86%/10.16% area. These are open-source-tool results for a specific macro, not whole-chip acceleration. The new 10 ns design passes its checks; the earlier single-PE failures at 5 ns are retained.
+- **Downstream tasks show no clear winner.** Across three full tasks and two accuracy metrics, paired intervals for CC versus channel pruning all include zero. This does not establish equivalence.
 
-PPL 可以理解为模型预测下一个词时的不确定程度，越低越好。PPL 增加 10% 不等于准确率下降 10%；这里的 +5%/+10% 是事先选定的比较门槛，不是普遍适用的产品验收标准。
+PPL measures uncertainty when predicting the next token; lower is better. A 10% PPL increase is not a 10% accuracy loss. The +5%/+10% thresholds here are predefined comparison gates, not universal product acceptance standards.
 
-三个种子改变了 350M 的早期判断：87.5% 叠列在第三个种子中没有通过 WT 门槛；90% 叠列则在三个种子、两套数据上都通过了。90% 删通道有一个种子的 WT 未通过。
+Three seeds changed the early 350M conclusion: 87.5% CC fails the WT gate on the third seed, whereas 90% CC passes on all three seeds and both datasets. At 90%, channel pruning fails WT for one seed.
 
-350M 的“最少块数”只在已测的 90%、87.5%、85% 三档和未压缩模型中选择。若某种方法退回未压缩模型，意思是这些已测压缩点没有全部通过；不能据此断言 90% 到 100% 之间更轻的压缩也不行。
+The minimum tile counts for 350M are selected only from the tested 90%, 87.5%, and 85% budgets and the uncompressed model. Falling back to the uncompressed model means none of those compressed candidates passed every gate; it does not rule out milder compression between 90% and 100%.
 
-## 教授的两个问题怎么回答
+## Answers to the two questions from the professor
 
-**为什么可以不用梯度重训？** 我们会看一小批不带标签的文本，用 LS 调整保留下来的权重，让它们尽量补回删掉的贡献。这轮 87.5% 预算的相同掩码对照中，PPL 从 31.67 改善到 29.98。这能解释一部分恢复，但不意味着完全不看数据、权重不改变，或任何预算都能成功。零样本任务评测则是另一个概念：提示里不放任务示例。
+**Why can recovery work without gradient retraining?** We use a small amount of unlabeled text and LS to adjust retained weights so they compensate for removed contributions. In the fixed-mask comparison at the 87.5% budget, PPL improves from 31.67 to 29.98. This explains part of the recovery; it does not imply data-free compression, unchanged weights, or success at every budget. Zero-shot task evaluation is separate: it provides no task demonstrations in the prompt.
 
-**Transformer 是不是比 CNN 更容易？** 目前不能这样说。一个 ConvNeXt 先导实验中，同一掩码加 LS 后，准确率也从 70.16% 恢复到 72.19%，所以无梯度恢复并非 Transformer 独有。旧 CNN 论文使用了重训，并不等于已经证明 CNN 必须重训。现有视觉对照压缩的参数比例不同，重复次数也不足，不能把整体差别归因于架构。这里缺的是公平证据，不是买一张更大的 GPU 就能解决。
+**Are Transformers easier than CNNs?** This has not been established. In a ConvNeXt pilot, adding LS with the same mask improves accuracy from 70.16% to 72.19%, so gradient-free recovery is not exclusive to Transformers. Retraining in an older CNN paper does not prove CNNs require it. The current vision comparisons remove different parameter fractions and have too few repetitions to attribute the overall difference to architecture. The missing requirement is fair evidence; buying a larger GPU alone cannot resolve it.
 
-## 现在需要租 GPU 吗
+## GPU requirements
 
-**这轮不需要。** 本机 6 GB GPU 已完成上述验证。分层处理和复用校准缓存让两个 OPT 模型都能运行。租更大显存不会自动改善剪枝后的质量。之后如果要验证更大的现代模型，应先确定模型、预计显存和时长，再决定是否租赁及费用上限。
+**No rental was needed for this round.** The local 6 GB GPU completed the validation above. Layerwise processing and reusable calibration caches allow both OPT models to run. More GPU memory does not automatically improve pruning quality. Before testing larger modern models, choose the model and estimate memory and runtime, then decide whether to rent and set a spending limit.
 
-## 讨论中最值得请教授帮助确认的事
+## Hardware details to confirm with the professor
 
-原始 MX 设计已经能处理多路输入。现在应确认继承哪一种精度、输入带宽，以及按位串行还是并行的数据供应方式。我们的 FP16/FP32 宏单元假定输入已经到位；完整的取数、广播和阵列调度还没实现。它们最终必须装进测得的成本余量，才能说“划算”。
+The original MX design already handles multiple inputs. Confirm which precision, input bandwidth, and bit-serial or parallel delivery scheme to inherit. Our FP16/FP32 macro assumes inputs are already available; full fetching, broadcasting, and array scheduling are not implemented. Their costs must fit within the measured margin before CC can be described as worthwhile.
 
-当前适合形成 workshop 方向的研究稿和讨论材料，还不能承诺已经有可直接投稿的完整论文。最需要补的是完整输入方案、混合方案的重复验证，以及更多模型家族；HSP 等相关工作的重叠也必须保留在新意讨论中。
+The current evidence supports a workshop-oriented research draft and discussion materials, not a guaranteed submission-ready full paper. The largest remaining needs are complete input delivery, repeated validation of the hybrid, and additional model families. Overlap with HSP and other prior work must remain explicit in the novelty discussion.
 
-四页 slides 的讲稿安排约 4 分钟，留约 2 分钟讨论。完整证据见[本轮总报告](./validation/PHASE4_REPORT.md)，技术写作见[英文研究稿](./ProposalC_Paper_Draft.md)。
+The four-slide presentation allocates approximately 4 minutes to speaking and 2 minutes to discussion. See the [full report](./validation/PHASE4_REPORT.md) for evidence and the [research draft](./ProposalC_Paper_Draft.md) for technical writing.

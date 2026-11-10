@@ -1,116 +1,116 @@
-# Proposal C：这轮研究做出了什么
+# Proposal C: Results of the follow-up study
 
-日期：2026 年 11 月 9 日。本文记录 Phase 4 之后的补充实验；旧报告和旧 slides 保留原样。
+Date: November 9, 2026. This report records the experiments after Phase 4; earlier reports and slides were preserved.
 
-**这轮有实质进步。** 在 OPT-125M 上，按层选择“删通道”或“叠列”的方法，在已经测试的 3 个预算、3 个校准种子的全部组合中，语言模型质量都优于两种纯方法。我们还真正缩小了打包后不再需要的中间层，使计算块数量进一步下降。与此同时，补强 OPT-350M 的基线后，当前硬件成本仍不足以支持“净加速”的结论。
+**This round made substantive progress.** On OPT-125M, choosing channel pruning or CC by layer improves language-model quality over both pure methods in every tested combination of 3 budgets and 3 calibration seeds. We also physically removed intermediate features no longer needed after packing, reducing tile counts further. However, strengthening the OPT-350M baseline leaves the current hardware costs insufficient to support a net-acceleration claim.
 
-本轮新增 **51 次完整模型 PPL 评测**，另有 **18 条明确标注的历史结果引用**；还完成了两次原始模型激活检查。这里的“完整”指每次都评估整个压缩模型，不是只测单层重构误差；数据范围仍是协议中指定的 WT 验证文本和 C4 开发文本。这些新方法还没有经过新的独立确认集或下游任务评测。
+This round adds **51 full-model PPL evaluations**, alongside **18 explicitly labeled references to historical results**, and two activation audits of the original model. Full-model means evaluating the entire compressed model rather than only single-layer reconstruction error. Evaluation remains limited to the protocol-defined WT validation and C4 development text. These new methods have not yet been evaluated on a new independent confirmation set or downstream tasks.
 
-## 1. 用人话讲，现在的想法是什么
+## 1. The current idea in plain language
 
-可以把一个模型的中间通道想成一组工作人员。
+Think of intermediate channels in a model as a team of workers.
 
-“删通道”是直接减掉一些人：硬件容易执行，但被删掉的人负责的工作全部消失。“叠列”允许不同输出保留不同人的贡献，再把留下的工作装进更少的计算位置；它更灵活，但硬件要额外选择、输送输入。
+Channel pruning removes some workers entirely. This is easy for hardware, but all of their contributions disappear. CC lets different outputs keep contributions from different workers and packs the remaining work into fewer computation positions. This is more flexible, but the hardware must select and deliver additional inputs.
 
-新的证据支持按层选择：有些层存在很明显的整通道冗余，直接删掉合适；其他层更需要细粒度保留，叠列更合适。选择完以后，如果一个中间通道已经没有任何后续用途，就把产生它的计算也清掉。
+The new evidence supports choosing by layer. Some layers have substantial whole-channel redundancy and suit channel removal; others need finer retention and suit CC. After selection, if an intermediate channel has no remaining downstream use, remove the computation that produces it as well.
 
-这与第一版“Transformer 可能特别适合直接叠列”的想法一脉相承，但研究问题更具体了：**什么地方值得叠列、能省下多少真正执行的工作、这些节省能否付得起输入选择和布线的成本？**
+This continues the original idea that Transformers might suit direct column combining, but makes the question more specific: **where is CC worthwhile, how much executable work does it save, and can those savings pay for input selection and routing?**
 
-## 2. 已经验证的正向结果
+## 2. Positive findings that have been checked
 
-### 同样的计算预算，混合方法保留更多质量
+### The hybrid retains better quality at the same compute budget
 
-PPL 衡量模型预测文本的困难程度，越低越好；PPL 降低的百分比不等于准确率提高的百分比。
+PPL measures difficulty in predicting text; lower is better. A percentage reduction in PPL is not the same percentage increase in accuracy.
 
-下表是 OPT-125M 在约 85% Transformer 块线性计算预算下，3 个校准种子的平均值。所有方法都有 LS 补偿，使用各自的敏感性估计和相同的预算求解器。比较的是清理之前的模型，三种方法均为 **4,404 个计算块**。
+The table below gives means over 3 calibration seeds for OPT-125M at approximately 85% of Transformer-block linear work. Every method uses LS, its own sensitivity estimates, and the same budget solver. These comparisons precede compaction; all three methods use **4,404 tiles**.
 
-| 方法 | WT PPL ↓ | C4 PPL ↓ |
+| Method | WT PPL (lower is better) | C4 PPL (lower is better) |
 |---|---:|---:|
-| 只删通道 + LS | 31.23 | 25.09 |
-| 只叠列 + LS | 31.02 | 24.73 |
-| 按层混合 + LS | **30.67** | **24.60** |
+| Channel pruning only + LS | 31.23 | 25.09 |
+| CC only + LS | 31.02 | 24.73 |
+| Per-layer hybrid + LS | **30.67** | **24.60** |
 
-这一方向在 87.5%、85%、75% 三个预算，以及校准种子 0、1、2 的 **9 个组合中全部一致**：混合方法在两个数据集上都优于两个纯方法。75% 的相对改善更大，但仍未通过“PPL 增加不超过 10%”的质量门槛，不能把它宣传为质量已经可接受的压缩点。
+The direction is consistent across **all 9 combinations** of 87.5%, 85%, and 75% budgets with calibration seeds 0, 1, and 2: the hybrid outperforms both pure methods on both datasets. Relative gains are larger at 75%, but the maximum 10% PPL-increase gate still fails. This is not yet a compression point with acceptable quality under that criterion.
 
-例如，85% 预算下，混合方法相对只叠列的 C4 PPL 比值为 **0.9946，配对 95% 区间为 [0.9938, 0.9954]**。区间按 C4 文档配对重采样，先对三个固定种子的结果取平均；它不代表未来随机种子的覆盖率，也没有校正多重比较。全部点和统计方法见[英文实验报告](./validation/COMPACTION_FOLLOWUP_REPORT.md)。
+For example, at 85%, the C4 PPL ratio of hybrid to pure CC is **0.9946, with paired 95% interval [0.9938, 0.9954]**. The interval resamples paired C4 documents after averaging results over the three fixed seeds. It does not provide coverage over future random seeds and is not adjusted for multiple comparisons. See the [experimental report](./validation/COMPACTION_FOLLOWUP_REPORT.md) for all points and statistical details.
 
-### 同一个质量门槛，确实少用计算块
+### Fewer tiles are needed at the same quality gate
 
-“计算块”在这里是按 **128 × 128** 分块取整得到的线性工作量，不是模型层数，也不是测得的 GPU 时间。门槛要求三个种子在两个数据集上全部通过，使用精确 PPL 数值判定。
+Tiles here measure linear work after rounding to **128 x 128** blocks. They are not model layers or measured GPU time. Passing requires all three seeds on both datasets to meet the gate, using unrounded PPL values.
 
-| 模型与质量门槛 | 强删通道基线 | 新流程 | 减少的块数 |
+| Model and quality gate | Strong channel-pruning baseline | New pipeline | Tiles saved |
 |---|---:|---:|---:|
-| OPT-125M，PPL 最多增加 5% | 4,608 | 混合 + 清理：**4,494** | **114** |
-| OPT-125M，PPL 最多增加 10% | 4,404 | 叠列 + 清理：**4,308** | **96** |
-| OPT-350M，PPL 最多增加 10% | 17,232 | 叠列：**16,576** | **656** |
+| OPT-125M, maximum 5% PPL increase | 4,608 | Hybrid + compaction: **4,494** | **114** |
+| OPT-125M, maximum 10% PPL increase | 4,404 | CC + compaction: **4,308** | **96** |
+| OPT-350M, maximum 10% PPL increase | 17,232 | CC: **16,576** | **656** |
 
-这些是已测试网格上的最优合格点，不是所有可能参数的连续最优解。125M 的词表输出层还固定需要 2,358 个块；350M 的输出层和投影固定需要 1,636 个块。它们已计入后面的硬件分析，不能只报 Transformer 块的节省比例。
+These are the best passing points on the tested grid, not continuous optima over all possible parameters. The 125M vocabulary output layer adds a fixed 2,358 tiles; the 350M output layer and projections add 1,636. The hardware analysis below includes them, rather than reporting only Transformer-block savings.
 
-125M 的 5% 门槛优势较小，其中一个种子的 WT 结果接近门槛，需要独立确认。清理之后各方法的实际成本不同，不能继续用相同的名义预算声称它们“硬件成本完全相同”。
+The 125M advantage at the 5% gate is small, with one WT seed close to the threshold; independent confirmation is needed. After compaction, actual costs differ between methods, so equal nominal budgets no longer establish equal hardware costs.
 
-### 清理操作已经实现并通过数值检查
+### Compaction is implemented and numerically checked
 
-这次实际删除了 FC1 中无后续用途的输出行及偏置、FC2 对应的输入列，并重映射了打包分组和选择位。保留的权重值、原始输入对应关系不变。判定基于选择掩码的支持集，连被选中的零权重也保留，不使用任意“小权重阈值”。
+The implementation removes unused FC1 output rows and biases, corresponding FC2 input columns, and remaps packed groups and selectors. Retained weight values and original-input identities are preserved. Decisions use selector-mask support; even selected zero weights are retained, with no arbitrary small-weight threshold.
 
-OPT-125M 的 9 个纯叠列配置都因此减少 **96 个 FC1 计算块**。混合方法在两个中等预算下减少 42 个块，因为它已经通过删通道移除了部分相同冗余。OPT-350M 只减少了少数中间通道，**没有省出完整的计算块**。
+All 9 pure-CC OPT-125M configurations save **96 FC1 tiles**. The hybrid saves 42 tiles at the two moderate budgets because channel pruning has already removed part of the same redundancy. OPT-350M loses only a few intermediate channels and **saves no complete tiles**.
 
-21 个清理配置全部通过事先固定的数值门槛。最大的校准输出相对 L2 误差为 **0.0009483**；最大的 PPL 对数比绝对值为 **0.00002315**，低于预定上限 0.001。还有 5 个 CPU 单元测试。其依据是打包后的 FC2 对应列已经为零，因此可以代数上删除前面的生产者；它不依赖“这个通道将来永远不会激活”的假设。这是已有的无用特征消除思想，不能单独包装成新发明。
+All 21 compaction configurations pass the predefined numerical gates. The largest calibration-output relative L2 error is **0.0009483**; the largest absolute log PPL ratio is **0.00002315**, below the predefined 0.001 limit. There are also 5 CPU unit tests. The algebraic justification is that the corresponding packed FC2 columns are already zero, so their producers can be removed. This does not assume a channel will never activate in the future. Dead-feature elimination has prior work and is not independently a new invention.
 
-## 3. 对教授的问题，现在能回答到哪一步
+## 3. Current answers to the questions from the professor
 
-**为什么可以不重新训练？** 我们仍使用 128 条无标签校准序列，通过最小二乘调整保留权重，让保留输入尽量补回被删除部分的贡献。已有固定掩码对照中，加 LS 后 WT PPL 从 31.67 降到 29.98。因此准确说法是“无需梯度重训的校准与恢复”，不是完全不看数据、什么都不调整的 zero-shot。见[补偿消融](./validation/COMPONENT_ABLATIONS_REPORT.md)。
+**Why can this work without retraining?** We still use 128 unlabeled calibration sequences and least squares to adjust retained weights, allowing retained inputs to compensate for removed contributions. In a fixed-mask control, LS reduces WT PPL from 31.67 to 29.98. The precise description is calibration and recovery without gradient retraining, not data-free zero-shot compression with no adjustments. See the [compensation ablation](./validation/COMPONENT_ABLATIONS_REPORT.md).
 
-**为什么有些层适合删通道，有些适合叠列？** 现在有一个可追查的线索。125M 的第 4 层（代码索引 3）有 **1,246 个特征**在三个校准种子中都没有激活；混合策略在两个中等预算下，都选择对这一层删通道。在原始模型另一次覆盖 **131,072 个 C4 开发文本 token 位置**的观察中，这些共同不活跃特征也没有激活。
+**Why do some layers suit channel pruning and others CC?** There is now a traceable observation: layer 4 of 125M (code index 3) has **1,246 features** inactive under all three calibration seeds. At both moderate budgets, the hybrid selects channel pruning for this layer. A separate observation of the original model over **131,072 C4 development token positions** also finds these same features inactive.
 
-但其他层出现了少量“校准时为零、开发文本上有激活”的例外。350M 的同类不活跃现象则极少。这支持研究“具体模型、具体层的冗余”，尚不能证明模型规模或架构导致差异，也不是混合分配机制的因果消融。见[校准特征检查](./validation/CALIBRATION_ZERO_PROFILE.md)和[独立于校准文本的激活观察](./validation/ACTIVATION_AUDIT_REPORT.md)。后一份仍使用现有开发数据，不是新确认集。
+Other layers contain a few features that are zero during calibration but active on development text. Comparable inactivity is rare in 350M. This supports studying redundancy in particular models and layers; it does not establish scale or architecture as the cause, or provide a causal ablation of hybrid allocation. See the [calibration feature profile](./validation/CALIBRATION_ZERO_PROFILE.md) and [activation audit on text outside calibration](./validation/ACTIVATION_AUDIT_REPORT.md). The latter still uses existing development data, not a fresh confirmation set.
 
-**Transformer 是否比 CNN 更适合？** 尚未证明。此前视觉实验的压缩范围不同，不能给出公平的架构比较；这次也没有新增 CNN 对照。GPU 算力不是这个问题当前没有答案的原因，关键是对照设计和实证证据。
+**Are Transformers better suited than CNNs?** This is unproven. Earlier vision experiments compress different scopes and do not support a fair architecture comparison; this round adds no CNN control. GPU capacity is not why the question remains unanswered. The missing pieces are controlled comparisons and empirical evidence.
 
-## 4. 硬件结论为什么仍然要保守
+## 4. Why hardware claims remain limited
 
-我们补跑了 350M 的温和压缩点，发现强删通道基线在 **93.5% 预算**就能通过 10% PPL 门槛，需要 17,232 个块。旧粗网格让删通道退回完整模型，因而高估了叠列的优势；新报告已明确纠正。
+Additional mild-compression points on 350M show that the strong channel-pruning baseline passes the 10% PPL gate at the **93.5% budget**, using 17,232 tiles. The old coarse grid made channel pruning fall back to the dense model and overstated the CC advantage. The new report explicitly corrects this.
 
-在相同质量门槛下，加上未压缩的输出层和投影，删通道需要 **18,868** 个线性计算块，叠列需要 **18,212** 个。若暂不计额外输入等待、并假设同频且吞吐可随面积连续缩放，则叠列能够容忍的额外面积上限约为：
+At the same quality gate, including uncompressed output and projection layers, channel pruning requires **18,868** linear tiles and CC **18,212**. Ignoring extra input stalls, assuming equal frequency and continuously area-scalable throughput, the maximum tolerable extra CC area is approximately:
 
 `18,868 / 18,212 - 1 = 3.60%`
 
-当前 α=2 的综合/物理设计宏测得 **4.34%** 的面积增量，对应等面积估算比值 **0.993**，仍低于 1。125M 新合格点也尚未通过当前面积成本筛选。因此本轮证明的是质量和计算块节省，尚未证明系统净加速。
+The current synthesized/physical-design alpha=2 macro measures **4.34%** extra area, yielding an estimated equal-area ratio of **0.993**, below 1. The new passing 125M points also fail the current area-cost screen. This round establishes quality improvements and tile savings, not net system acceleration.
 
-宏实验包括 16 个 FP16/FP32 运算接收单元、选择器和广播网络，在 Nangate45 下做了全局布线后的 RC 估算；它仍不是完整阵列、存储系统或流片结果。采用共同 10 ns 时序目标，原有 5 ns 失败结果保留。不同 α 的单次布局时序差异不能用来宣传更高频率。见[硬件报告](./validation/FP_BROADCAST_REPORT.md)。
+The macro includes 16 FP16/FP32 arithmetic receivers, selectors, and a broadcast network, with post-global-route RC estimation in Nangate45. It is not a complete array, memory system, or silicon measurement. The common timing target is 10 ns, and the original 5 ns failures are retained. Timing differences between single placements at different alpha values cannot support a higher-frequency claim. See the [hardware report](./validation/FP_BROADCAST_REPORT.md).
 
-额外做了明确标注为探索性的[存储格式核算](./validation/FOLLOWUP_STORAGE_REPORT.md)：350M 的 10% 门槛下，规定的紧凑 FP16 格式约为叠列 572.86 MiB、删通道 589.60 MiB，已算选择位、排列和词表矩阵。尚未实现文件编码器或测量访存流量，不能把它和计算节省相乘来推导加速。
+An explicitly exploratory [storage-format analysis](./validation/FOLLOWUP_STORAGE_REPORT.md) estimates 572.86 MiB for CC and 589.60 MiB for channel pruning in the specified compact FP16 format at the 350M 10% gate, including selectors, permutations, and the vocabulary matrix. No file encoder or measured memory traffic exists yet. Storage and compute savings must not be multiplied to infer speedup.
 
-## 5. 可以向教授讲的故事，以及论文还缺什么
+## 5. A supported account for the professor and remaining paper requirements
 
-可以这样讲：
+The findings can be described as follows:
 
-> 我们发现，统一地对所有层使用一种压缩粒度并不理想。在 OPT-125M 上，按层选择删通道或叠列，在匹配的计算预算下更能保住质量；清除打包后无用途的中间计算还能减少整块工作量。OPT-350M 也显示出叠列在同一质量门槛下的工作量优势，但补强基线后，这个优势暂时不足以覆盖当前输入逻辑的面积成本。现在我们能够量化“什么时候值得叠列”，并具体指出还需要优化多少。
+> A single compression granularity for every layer is not ideal. On OPT-125M, choosing channel pruning or CC by layer retains more quality at matched compute budgets. Removing unused intermediate computation after packing eliminates additional whole tiles. OPT-350M also shows a CC work advantage at matched quality, but after strengthening the baseline, the savings do not yet cover the area of the current input logic. We can now quantify when CC would pay off and identify the remaining optimization margin.
 
-可用于英文报告的表述：
+Report-ready formulation:
 
 > In OPT-125M, calibration-selected mixed granularity improves perplexity over both pure restrictions under matched block-work budgets. A support-preserving compaction pass provides additional whole-tile savings with negligible numerical change. On OPT-350M, column combining retains a work advantage at a 10% perplexity cap, but a strengthened channel-pruning baseline reduces that margin below the current input-selector area cost. These results motivate optimization against the final compiled cost and quantify the hardware break-even requirement.
 
-通用混合分配要明确引用 HSP；分组/重排、LS、无用特征消除也有现有工作。候选贡献应放在 **CC 的完整执行成本、受控比较，以及编译后成本如何改变最优选择**，不能声称首次混合剪枝、首次把叠列用于 Transformer，或把已有组件重新命名。见[相关工作与新意边界](./validation/literature/phase4_novelty_boundaries.md)。
+General hybrid allocation must cite HSP. Grouping/permutation, LS, and dead-feature elimination also have prior work. Candidate contributions should focus on **complete CC execution cost, controlled comparisons, and how compiled costs change the preferred method**. Do not claim the first hybrid pruning method, the first Transformer use of CC, or novelty from renaming existing components. See the [prior-work and novelty boundaries](./validation/literature/phase4_novelty_boundaries.md).
 
-下一轮最关键的工作依次是：
+The next priorities are:
 
-1. **让分配器使用清理后的真实候选成本。** 当前先分配、再清理，因此求解器还不知道自己会省下哪些生产者。对删通道和叠列候选都先计算编译后的整块工作，再公平求解；硬件选择器按整机全局配置收费，不能只向使用叠列的层收费。
-2. **冻结上述最终流程后做独立确认和下游任务。** 本轮的开发种子 0/1/2 不能因为结果好就改称确认种子。新混合流程需要新的文本和种子，并与相同协议的纯方法配对比较；之前的下游结果不自动覆盖新流程。
-3. **实现完整输入输送调度，检查盈亏平衡。** 350M 的 3.60% 上限是零额外等待的理想筛选。完整调度若引入等待，允许面积会更低。教授原有 MX 设计已经有多路位串行输入，应请教适用的精度、输入带宽和 α 路时序，而不是假定原设计没有处理这些输入。
-4. **增加不同家族的现代模型。** OPT-350M 已提供第二个规模，但两个 OPT 检查点不能代表所有 Transformer；这一点需要在正式论文中补足。
+1. **Give the allocator actual post-compaction candidate costs.** Allocation currently precedes compaction, so the solver does not know which producers will disappear. Compute compiled whole-tile work for both channel-pruning and CC candidates before solving fairly. Charge selectors as a global hardware configuration rather than only to layers that use CC.
+2. **Freeze that pipeline, then run independent confirmation and downstream tasks.** Development seeds 0/1/2 cannot be relabeled as confirmation seeds because results look favorable. The new hybrid pipeline requires fresh text and seeds, paired against pure methods under the same protocol. Earlier downstream results do not automatically apply to it.
+3. **Implement complete input-delivery scheduling and check break-even.** The 350M 3.60% area ceiling is an ideal screen assuming no extra stalls. Scheduling stalls would reduce the allowable area. The original MX design already supplies multiple bit-serial inputs. Ask the professor about precision, bandwidth, and alpha-way timing rather than assuming the original design ignored input delivery.
+4. **Add a modern model from another family.** OPT-350M provides a second scale, but two OPT checkpoints cannot represent all Transformers. A formal paper needs broader coverage.
 
-这些是尚未完成的实验，不列入本轮结果。现在适合准备 workshop 级别的研究报告和教授讨论；完整会议论文仍需要更强的泛化证据和系统结果。
+These experiments remain incomplete and are not counted as results of this round. The current evidence suits a workshop-oriented research report and discussion with the professor. A full conference paper still needs stronger generalization evidence and system results.
 
-## 6. 资源与交付
+## 6. Resources and deliverables
 
-**目前不需要租 GPU。** 本轮 51 次新评测和激活检查都已经在本地 RTX 3060 6 GB 上完成。接下来编译后成本分配、调度建模和小模型确认仍可先用本地设备。若扩展到更大模型或需要并行缩短实验时间，再先评估显存、时长和费用上限，与你确认后安排租赁。
+**No GPU rental is currently needed.** All 51 new evaluations and activation audits ran on the local RTX 3060 6 GB. Compiled-cost allocation, scheduling models, and small-model confirmation can begin locally. If larger models or parallel execution become necessary, estimate memory, runtime, and a spending limit before confirming rental with the project owner.
 
-有一次 Windows 原生进程异常退出，尚未产生质量结果，退出码为 0xC0000409。已保留失败记录并使用相同冻结代码和配置重试成功，没有因此修改参数、丢弃质量差的实验，或多算一个种子。
+One native Windows process exited abnormally before producing a quality result, with exit code 0xC0000409. The failure was retained and an identical retry with the same frozen code and configuration succeeded. No parameters were changed, unfavorable quality results discarded, or extra seed counted because of this retry.
 
-- [英文实验报告与完整结果表](./validation/COMPACTION_FOLLOWUP_REPORT.md)
-- [质量—线性计算量曲线（PDF）](./validation/figures/followup/compaction_quality_work.pdf)：误差线为三个校准种子的范围，不是置信区间。
-- [机器可读的汇总](./validation/results/compaction_followup_summary.json)
-- [新版四页 slides（PDF）](./discussion_2026-11-09_followup/Team_5__Terry_Su__Simon_Kang__Kyle_Wang__Mark_Hu.pdf)
-- [新版可编辑 slides（PowerPoint）](./discussion_2026-11-09_followup/Team_5__Terry_Su__Simon_Kang__Kyle_Wang__Mark_Hu.pptx)
+- [Experimental report and complete result tables](./validation/COMPACTION_FOLLOWUP_REPORT.md)
+- [Quality versus linear work curves (PDF)](./validation/figures/followup/compaction_quality_work.pdf): error bars show the range of three calibration seeds, not confidence intervals.
+- [Machine-readable summary](./validation/results/compaction_followup_summary.json)
+- [New four-slide presentation (PDF)](./discussion_2026-11-09_followup/Team_5__Terry_Su__Simon_Kang__Kyle_Wang__Mark_Hu.pdf)
+- [New editable presentation (PowerPoint)](./discussion_2026-11-09_followup/Team_5__Terry_Su__Simon_Kang__Kyle_Wang__Mark_Hu.pptx)
 
-Slides 是新副本，保留成员信息和照片，附有讲稿及来源；之前版本未修改。本轮没有代为提交 Canvas。
+The slides were created as a new copy, retaining member information and photos, with speaker notes and sources. Earlier versions were not modified. Nothing was submitted to Canvas in this round.

@@ -1,15 +1,15 @@
 # Proposal C: completed Phase 4 evidence
 
-## 中文速览
+## Overview
 
-**本轮预先列出的实验矩阵已完成，结果支持收窄问题，不支持承诺发表或整机加速。** 主要问题是：公平补偿和分配以后，叠列省下的工作，够不够支付输入网络的成本。
+**The predefined experimental matrix is complete. Its results support a narrower research question, not a promise of publication or whole-system acceleration.** The central question is whether the work saved by column combining, after fair compensation and allocation, can pay for its input network.
 
-- 给 OPT-125M 的删通道基线同样的逐层敏感性分配后，87.5% 预算下原来的明显叠列优势消失。
-- 第二个模型、细预算、新数据确认、完整下游任务、alpha 扫描和组件消融均有完整记录。各项通过与失败都保留在下文。
-- 下游 CC/删通道的 12 个配对区间中，**12 个包含零**。这不是已经证明等效。
-- 固定分配下，alpha 4/8 在两个预算、两套 PPL 数据上均比 alpha 2 更差：**True**。更大的分组同时增加了实测宏单元面积。
-- 16 接收器浮点广播宏单元在 alpha 2/4/8 下增加约 4.34%/5.86%/10.16% 面积。它们在共同 10 ns 条件下通过；原先单 PE 的 5 ns 失败没有被覆盖。
-- 当前 6 GB GPU 已完成本轮验证，不需要为这些实验租 GPU。完整输入供应方案、更大模型家族、INT8 和 LoRA 仍属于后续工作。
+- After giving the OPT-125M channel-pruning baseline the same per-layer sensitivity allocation, the earlier clear CC advantage at the 87.5% budget disappeared.
+- Complete records cover a second model, fine budget grids, fresh-data confirmation, full downstream tasks, an alpha sweep, and component ablations. Both passes and failures are retained below.
+- Of the 12 paired downstream intervals comparing CC with channel pruning, **12 include zero**. This does not establish equivalence.
+- Under fixed allocation, alpha 4/8 performs worse than alpha 2 at both budgets on both PPL datasets: **True**. Larger groups also increase measured macro area.
+- The 16-receiver floating-point broadcast macro adds approximately 4.34%/5.86%/10.16% area at alpha 2/4/8. All pass under the common 10 ns target; the earlier single-PE failures at 5 ns are retained.
+- The local 6 GB GPU completed this validation, with no rental needed for these experiments. Full input delivery, additional larger-model families, INT8, and LoRA remain future work.
 
 ## 1. Completed matrix and reused evidence
 

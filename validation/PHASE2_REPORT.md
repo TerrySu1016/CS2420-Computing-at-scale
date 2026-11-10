@@ -6,18 +6,18 @@
 
 **Subsequent evidence:** [phase 3](./PHASE3_REPORT.md) completes the moderate-budget comparisons and tile/sensitivity allocation study with 40 additional model evaluations. Its 87.5% aligned recipes pass the quality gate across three seeds; its 75% recipes do not. The phase 2 results below remain unchanged.
 
-## 中文速览
+## Overview
 
-**这轮有实质研究进展：找到了更有效的压缩位置，在三个种子上赢过更强的同预算删通道基线，并拿到了真实模型上解释“为什么不用梯度重训”的证据。当前配置仍没有稳定满足质量门槛，也没有建立新算法或真实硬件加速的结论。**
+**This round made substantive progress: it identified a more effective compression location, beat a stronger matched-budget channel-pruning baseline across three seeds, and obtained real-model evidence for recovery without gradient retraining. The current configuration still does not consistently meet the quality gate, establish a new algorithm, or demonstrate hardware acceleration.**
 
-- **压缩位置比这轮新分组更有用。** 同样的固定分组、最小二乘补偿和 4,320 个理想阵列计算块，平均压缩所有矩阵的验证集 PPL 为 **36.67**，只压 FFN 第二投影为 **31.82**。使用现有 RIA 分组进一步到 **31.54**；我们提出的协方差二元分组为 **32.18**，没有胜过 RIA。
-- **强基线比较跨种子一致。** 冻结配置后，三个种子的测试集 CC PPL 为 **30.19 / 30.58 / 31.17**；真正缩小 FFN 宽度、加上最小二乘补偿的删通道基线为 **32.16 / 32.25 / 33.44**。CC 的 PPL 低 **5.17%–6.79%**，但它需要额外的选择器和输入路由，不能据此宣布实际速度领先。
-- **“不用重训”有了直接机制证据。** 固定同一张掩码，直接删权重的 PPL 为 **34.28**，解析补偿后为 **31.54**。未参与校准的 C4 文本上，局部误差减少 **31.95%**，只补均值则减少 **3.43%**。这支持“保留的输入可以预测部分被删贡献”，不是无需数据或权重完全不变。
-- **CNN 也能无梯度恢复。** 在同一掩码下，ConvNeXt 准确率 **70.16% → 72.19%**，DeiT **67.36% → 69.06%**。两者删除的总参数比例分别为 **23.64% 和 16.35%**。当前数据不能把“Transformer 比 CNN 更好”当作前提。
-- **失败门槛保留。** 三种子的验证集和测试集都只有 **1/3** 满足“PPL 增加不超过 10%”。1.2× 只是 block 线性层的理想工作量比；解码时加入词表输出投影后只剩 **1.129×**，尚未扣除其他算子和路由开销。
-- **目前不需要租 GPU。** 本轮均由本机 RTX 3060 Laptop 6 GB 完成，PyTorch 记录的最高已分配显存为 **2,339.3 MiB**。没有使用付费 GPU。原始 31 条记录、固定版本资料和新实验一致性均通过最终核验。
+- **Compression location mattered more than the proposed grouping.** With the same fixed grouping, LS compensation, and 4,320 ideal array tiles, uniformly compressing all matrices gives validation PPL **36.67**, versus **31.82** when compressing only the second FFN projection. Existing RIA grouping improves this to **31.54**; our covariance-based pair grouping gives **32.18** and does not beat RIA.
+- **The strong-baseline comparison is consistent across seeds.** After freezing the configuration, test CC PPL is **30.19 / 30.58 / 31.17** across three seeds, versus **32.16 / 32.25 / 33.44** for channel pruning that actually reduces FFN width and uses LS compensation. CC lowers PPL by **5.17%-6.79%**, but its extra selectors and input routing prevent a claim of measured speed superiority.
+- **A fixed-mask experiment provides direct mechanism evidence.** With the same mask, direct weight removal gives PPL **34.28**, versus **31.54** after analytical compensation. On C4 text excluded from calibration, local error decreases by **31.95%**, compared with **3.43%** for mean-only compensation. This supports partial predictability of removed contributions from retained inputs, not data-free compression or unchanged weights.
+- **CNNs also support gradient-free recovery.** With fixed masks, ConvNeXt accuracy improves **70.16% to 72.19%**, and DeiT **67.36% to 69.06%**. Their removed parameter fractions are **23.64% and 16.35%**, respectively. These results do not justify assuming Transformer superiority to CNNs.
+- **Failed gates are retained.** Only **1/3** seeds pass the maximum 10% PPL-increase gate on validation and test. The 1.2x figure is an ideal work ratio for block linear layers; including the vocabulary output projection reduces it to **1.129x** during decoding, before other operators and routing overhead.
+- **No GPU rental was needed.** All runs used the local RTX 3060 Laptop 6 GB, with peak allocated GPU memory of **2,339.3 MiB** recorded by PyTorch. No paid GPU was used. Final checks verified the original 31 records, pinned sources, and consistency of the new experiments.
 
-完整数值见[结果表](./PHASE2_RESULT_TABLES.md)。可直接用于报告的静态图：[同预算质量与三种子确认](./figures/phase2/quality_and_confirmation.png)、[固定掩码局部恢复](./figures/phase2/local_recovery.png)、[视觉同类层对照](./figures/phase2/vision_role_control.png)；同目录提供矢量 PDF。
+Complete values appear in the [result tables](./PHASE2_RESULT_TABLES.md). Report-ready figures: [matched-budget quality and three-seed confirmation](./figures/phase2/quality_and_confirmation.png), [fixed-mask local recovery](./figures/phase2/local_recovery.png), and [vision layer-role comparison](./figures/phase2/vision_role_control.png). Vector PDFs are available in the same directory.
 
 ## 1. Research question and scope
 
