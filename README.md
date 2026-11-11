@@ -6,18 +6,21 @@ The research asks when post-training column combining can retain model quality a
 
 ## Latest results
 
-- [Cheaper compensation-aware selection: brief](./ProposalC_Cheap_Selection_Result_zh.md) and [full report](./validation/CHEAP_SELECTION_REPORT.md): seven candidates were screened. The selected OBS-initialized batched method improves fresh-document PPL at two OPT-125M budgets while substantially reducing offline cost relative to the earlier sequential search. Novelty and hardware superiority are not established.
-- [Four-direction research decision](./ProposalC_Directions_Research_Decision.md) and [brief](./ProposalC_Directions_Decision_zh.md): includes unsuccessful directions, recovery-training results, and the conditions for further validation.
-- [Follow-up study](./validation/COMPACTION_FOLLOWUP_REPORT.md) and [brief](./ProposalC_Followup_Results_zh.md): fair allocation, post-packing compaction, quality gates, and hardware-cost limits.
-- [Paper draft](./ProposalC_Paper_Draft.md), [research dossier](./ProposalC_Research_Dossier.md), and [literature audit](./ProposalC_Literature_and_Evidence_Audit.md). Earlier documents describe the evidence available at their respective stages; later reports can supersede their conclusions.
+- [Completed main-result manuscript](./ProposalC_Paper_Main_Result.md), [complete numerical report](./validation/MAIN_CONFIRMATION_REPORT.md), and [current evidence summary](./ProposalC_Main_Result_Progress.md). All twenty independent endpoints, sixty PPL evaluations, sixty full-task evaluations and forty paired contrasts are complete.
+- Both CC families pass the declared PPL limits. The 125M primary control fails one official-C4 point; the prespecified wider 125M control and CC pass all quality/task gates, while CC costs 0.91?1.16% more at the selected short-prefill workload. The 350M primary pair passes PPL gates and costs 3.28?3.56% more, with some downstream intervals inconclusive. All 144 actual cost ratios exceed one; secondary comparisons retain their declared role.
+- [Break-even targets](./validation/MAIN_BREAK_EVEN_REPORT.md) and [ordered cost analysis](./validation/MAIN_COST_COMPONENTS_REPORT.md) explain the measured boundary. The physical/logical join is a cross-scale sensitivity, not measured whole-chip speed or energy.
+- [CPU stored-evidence replay](./validation/results/main_artifact_reproduction.json) passed all sixty raw identities, forty paired calculations and 144 cost ratios. [Reproduction and archive instructions](./validation/ARTIFACT_REPRODUCTION.md) distinguish this replay from a clean-machine repeat of models and physical design.
+- [Complete development grid](./validation/REFINED_DEVELOPMENT_FRONTIER_REPORT.md), [survivor-transfer study](./validation/OPT350_CHEAP_TRANSFER_REPORT.md), [four-direction research decision](./ProposalC_Directions_Research_Decision.md), [recovery controls](./validation/CONTEXT_STRONG_CONTROLS_REPORT.md), and [earlier follow-up](./validation/COMPACTION_FOLLOWUP_REPORT.md) retain unsuccessful attempts and explain why the original apparent wins changed.
+- The [earlier paper draft](./ProposalC_Paper_Draft.md), [research dossier](./ProposalC_Research_Dossier.md), and [literature audit](./ProposalC_Literature_and_Evidence_Audit.md) remain available. Their stage-specific findings are superseded where the completed main study states a different conclusion.
 
 ## Code, evidence, and presentations
 
 - [Compression implementations](./ccpack/) and [tests](./tests/).
-- [Validation scripts, protocols, and reports](./validation/), [raw results](./validation/results/), and [figures](./validation/figures/).
+- [Validation scripts, protocols, and reports](./validation/), [raw results and lossless archives](./validation/results/), and [figures](./validation/figures/). Large text records and twenty certified netlists use the [archive manifest](./validation/large_evidence_manifest.json); restore their exact original paths using the reproduction guide.
 - [Hardware RTL and protocols](./hardware/).
 - Latest discussion slides: [PDF](./discussion_2026-11-09_followup/Team_5__Terry_Su__Simon_Kang__Kyle_Wang__Mark_Hu.pdf) and [editable PowerPoint](./discussion_2026-11-09_followup/Team_5__Terry_Su__Simon_Kang__Kyle_Wang__Mark_Hu.pptx). Earlier versions are retained in the other discussion directories.
 - [Validation dependencies](./requirements-validation.txt). Run commands and experiment-specific prerequisites are recorded in the corresponding protocols and reports. Model/data caches and local Python environments are intentionally excluded from Git.
+- Downstream tasks use a separate environment: [observed dependency pins](./requirements-lmeval-observed.txt), [full version inventory](./validation/results/main_lmeval_environment_inventory.json), and [the pre-evaluation routing correction](./validation/MAIN_TASK_ENVIRONMENT_CONTINUATION.md). These record the local environment; clean-machine installation is not yet validated.
 
 ## Language and provenance
 

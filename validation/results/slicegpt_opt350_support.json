@@ -1,0 +1,22 @@
+{
+  "status": "audited",
+  "new_quality_evaluations": 0,
+  "gpu_used": false,
+  "model_config_sha256": "3ec75df0e166476e342cf95226ba775d8155449a7b1e430728b3ca26b425e4ab",
+  "probe": "Tiny random CPU OPT retaining post-LN and unequal embedding dimensions",
+  "pinned_revision": "6b12cdee6ad51791d7c776b3a046bc408b9e77e9",
+  "source_sha256": {
+    "validation\\check_slice_opt350_support_v2.py": "d20fd023239863464cfbb941f25ae92102a23774d84e2147609c115570968f42",
+    "validation\\vendor\\slicegpt\\src\\slicegpt\\adapters\\opt_adapter.py": "0647de1e73bb6c93fb3b5a5db58edc4c80217a77e866e667689490c15baec4b6"
+  },
+  "converted_forward": {
+    "supported": false,
+    "exception": "NotImplementedError",
+    "message": "Layer norm after attention is not implemented yet!"
+  },
+  "pre_head_layernorm_accessor": {
+    "supported": false,
+    "reason": "Post-LN OPT has no final pre-head layer norm"
+  },
+  "scope": "Pinned 2024 implementation limitation, not a mathematical impossibility or a quality result for SliceGPT."
+}

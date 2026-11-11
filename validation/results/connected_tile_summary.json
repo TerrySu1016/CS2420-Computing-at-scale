@@ -1,0 +1,150 @@
+{
+  "status": "audited",
+  "source_sha256": {
+    "validation\\summarize_connected_tile.py": "75fca9c679e185e9eb0283c8620b084a1d97d05f60fd3423499dc07d8263546e"
+  },
+  "raw_sha256": {
+    "validation\\results\\ws_tile_v3\\a1\\record.json": "709d8fc2862890f3236fca254485a91307b13c684cd0e9f8c40251baedeb7487",
+    "validation\\results\\post_route_hold\\k1_a1\\record.json": "57a094264ae58b6c45839720868864ea181711d30c19e8fd7711340b4307aafa",
+    "validation\\results\\aperiodic_ws_gate\\a1\\record.json": "17f1ef3d4de6e8852f61d159cc880c03b66392c0fe03b142eafa21c9d6e1e84a",
+    "validation\\results\\ws_tile_v3\\a2\\record.json": "dfce6bbaf77dd80261e226336c2ea64a1af5fe18ff6d19b2be9d34318b11a200",
+    "validation\\results\\post_route_hold\\k1_a2\\record.json": "4845dda9efd99109761733b25b2d244bfd3e8ae1fe050ae4f3a181c14df75e2b",
+    "validation\\results\\aperiodic_ws_gate\\a2\\record.json": "1daa850f871549f63351cef1033f823b8fc540a8a49e4659b80fd85b731fa9ce",
+    "validation\\results\\aperiodic_second_model.json": "535e2ac694b401a6d81b36bc58565ae90ccdda1c1ced772215b6be9f817ecccd"
+  },
+  "physical": [
+    {
+      "cell_area_um2": 156754.86399993696,
+      "cell_count": 125399,
+      "clock_period_ns": 10.0,
+      "setup_slack_ns": 2.724087,
+      "hold_slack_ns": 0.050478,
+      "repair_passes": 3,
+      "repair_margin_ns": 0.05,
+      "parasitics": "global-route estimate"
+    },
+    {
+      "cell_area_um2": 162815.93999994613,
+      "cell_count": 127987,
+      "clock_period_ns": 10.0,
+      "setup_slack_ns": 2.745211,
+      "hold_slack_ns": 0.05017,
+      "repair_passes": 3,
+      "repair_margin_ns": 0.05,
+      "parasitics": "global-route estimate"
+    }
+  ],
+  "macro_area_ratio": 1.0386659516990273,
+  "workloads": [
+    {
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "allowed_extra_area_times_clock": -0.021520893937062135,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0615106089268074,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "allowed_extra_area_times_clock": 0.015131503856250728,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0231836444375675,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "allowed_extra_area_times_clock": 0.03330196857481016,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0051911089762227,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "allowed_extra_area_times_clock": -0.04320937220676502,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.085572874072389,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "allowed_extra_area_times_clock": -0.03376551244407566,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0749626152615575,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "allowed_extra_area_times_clock": 0.022698138009265678,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0156134181693572,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "allowed_extra_area_times_clock": 0.03193623431176418,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0065214469300532,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "allowed_extra_area_times_clock": 0.03193623431176418,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0065214469300532,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "allowed_extra_area_times_clock": 0.03193623431176418,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0065214469300532,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "allowed_extra_area_times_clock": 0.02267497945692032,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0156364168121126,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "allowed_extra_area_times_clock": 0.02267497945692032,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0156364168121126,
+      "premium_within_allowance": false
+    },
+    {
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "allowed_extra_area_times_clock": 0.02267497945692032,
+      "measured_macro_area_premium": 0.03866595169902731,
+      "area_normalized_cycle_ratio": 1.0156364168121126,
+      "premium_within_allowance": false
+    }
+  ],
+  "main_result_gate": false,
+  "scope": "8x4 connected macro, Nangate45 typical, 10ns, CTS and global-route parasitics; 128x128 logical-workload sensitivity only."
+}

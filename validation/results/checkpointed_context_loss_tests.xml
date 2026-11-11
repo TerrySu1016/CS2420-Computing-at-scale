@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="11.603" timestamp="2026-11-10T07:15:16.933797" hostname="z"><testcase classname="tests.test_checkpointed_context_loss" name="test_exact_loss_gradient_rng_and_excluded_positions[512-2-dtype0]" time="2.092" /><testcase classname="tests.test_checkpointed_context_loss" name="test_exact_loss_gradient_rng_and_excluded_positions[2048-1-dtype1]" time="0.115" /><testcase classname="tests.test_checkpointed_context_loss" name="test_exact_loss_gradient_rng_and_excluded_positions[2048-1-dtype2]" time="0.134" /><testcase classname="tests.test_checkpointed_context_loss" name="test_forward_retains_less_unique_tensor_storage" time="0.322"><failure message="assert 2121696 &lt; (4218816 / 2)">def test_forward_retains_less_unique_tensor_storage():
+        torch.manual_seed(7)
+        base = torch.randn(1, 2048, 257, dtype=torch.float16)
+        teacher = torch.randn_like(base)
+        totals = []
+        for function in [original, checkpointed]:
+            retained = {}
+            def save(tensor):
+                storage = tensor.untyped_storage()
+                retained[storage.data_ptr()] = storage.nbytes()
+                return tensor
+            x = base.clone().requires_grad_()
+            with torch.autograd.graph.saved_tensors_hooks(save, lambda t: t):
+                value = function(x, teacher)
+            totals.append(sum(retained.values()))
+            value.backward()
+&gt;       assert totals[1] &lt; totals[0] / 2
+E       assert 2121696 &lt; (4218816 / 2)
+
+tests\test_checkpointed_context_loss.py:41: AssertionError</failure></testcase></testsuite></testsuites>

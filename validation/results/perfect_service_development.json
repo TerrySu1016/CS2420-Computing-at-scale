@@ -1,0 +1,5043 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-10T15:44:29.094655+00:00",
+  "source_records_sha256": {
+    "validation\\perfect_service_oracle_launch.json": "4d5319f4ddd0d660a42a467c2abe67138f4f55e2f2d032856b363d6d21b44668",
+    "validation/results/development_boundary_frontier.json": "8df4205a8eb538d331ad2b86f9679136745ab60df27e77dcdf88a11cfc94fd53",
+    "validation/results/opt125_moderate_batch.jsonl": "201ed3f79f381a2eb3f995cb9a53efb8ee139ac61a832e1f05feec6b30154ebf",
+    ".cache/proposalc/opt-125m/config.json": "54162c9cd0377110df1859dfabebb106fc0988c8aadb88207ce1ee0d34985df6",
+    "validation/results/opt350_cheap_transfer.jsonl": "7b0ef958f18c0c380f3d83ae0bd0b907b7c9c9c741dde91a40a436de878259fc",
+    ".cache/proposalc/opt-350m/config.json": "3ec75df0e166476e342cf95226ba775d8155449a7b1e430728b3ca26b425e4ab",
+    "validation/results/opt350_batch_transfer.jsonl": "0dac10bbeb1e178bc5ac08c1475d58a5a73fbeaa645c52068dece8fd1befd959"
+  },
+  "source_sha256": {
+    "ccpack\\__init__.py": "5f5888aaf104f62cb4b96bcdbfcc45e753127134f2f3021f4d012a5048a0885f",
+    "ccpack\\core.py": "b16a4febe1ae3edb9b96e4132a09c7dff67a168b31fd9dbf8079ed3d3a67bd08",
+    "ccpack\\torch_methods.py": "281f59ff1cfd1c27b4c1fab56e04cb08e05912a665048937acd51e52411f5b42",
+    "hardware\\aperiodic_schedule.py": "75de6e63773be6207646f68104faac6af00325b181ed18ff1aca261215672cf9",
+    "hardware\\generation_cost_core.py": "114ff39d11641d64712edb37f980a78190934d3fd94e9f605f0cee515c9ecb65",
+    "hardware\\uniform_issue_schedule.py": "8f9cab32b98a0668a018dfe2877ca3afac095ab8d31051ba6ac8c2f4c05e7b72",
+    "hardware\\weight_stationary_schedule.py": "906c4189be2375a741c0f6e0b8038c9929b81b60d72cf18c59988a58403fbe90",
+    "tests\\test_perfect_service_oracle.py": "28128a18ac9498be3be9ddd1bf195f11bcf78983fcc18ee5d12497412a1261d9",
+    "validation\\audit_perfect_service_development.py": "ad43e1af97537b735ba873d1214e236adb6057260308a4a4ab403d5dbbc5a5c8",
+    "validation\\main_cost_layout.py": "04e8c2d626ae5b80b02d40b661b35821cbd2d69cfc5a47d22929466073abd291",
+    "validation\\main_endpoint_cost.py": "45199b141e3a6079a6dba823ea605f29de128c712730781e2169fd341f2e3efe",
+    "validation\\perfect_service_oracle.py": "2b29a639de02c26b7b29b01d0091f88c434bd4d14f13842b6be2c8df8a471918",
+    "validation\\prepare_phase3.py": "3e2d9df8bdb75bacb7182bb9c7e7950a45a94e0ffd675d3f85247071854eaaa8",
+    "validation\\run_opt.py": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3",
+    "validation\\run_perfect_service_queue.py": "5fe14b71347fd9ea122bcdbca29fcbe579cfb1425a20e1ca9c6f6eb85d81289e",
+    "validation/PERFECT_SERVICE_ORACLE_PROTOCOL.md": "8a022782d20bfa3ddc809bb1fbff6e7148a60931998f785b4e5466f0685ed383"
+  },
+  "new_quality_evaluations": 0,
+  "confirmation_opened": false,
+  "empirical_implementation": false,
+  "records": [
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          2686870,
+          2694462,
+          2688192
+        ],
+        "area_times_cycles": [
+          402786945981.7626,
+          403925057797.32996,
+          402985126147.7505
+        ],
+        "worst_seed_cost": 403925057797.32996
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            3405582,
+            3405582,
+            3405582
+          ],
+          "costs": [
+            533841543250.6333,
+            533841543250.6333,
+            533841543250.6333
+          ],
+          "worst_seed_cost": 533841543250.6333,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            2750814,
+            2750814,
+            2750814
+          ],
+          "costs": [
+            419735281378.4288,
+            419735281378.4288,
+            419735281378.4288
+          ],
+          "worst_seed_cost": 419735281378.4288,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            2641686,
+            2641686,
+            2641686
+          ],
+          "costs": [
+            396013441730.63025,
+            396013441730.63025,
+            396013441730.63025
+          ],
+          "worst_seed_cost": 396013441730.63025,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            2750814,
+            2750814,
+            2750814
+          ],
+          "costs": [
+            419040882397.149,
+            419040882397.149,
+            419040882397.149
+          ],
+          "worst_seed_cost": 419040882397.149,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            2641686,
+            2641686,
+            2641686
+          ],
+          "costs": [
+            397787027444.0672,
+            397787027444.0672,
+            397787027444.0672
+          ],
+          "worst_seed_cost": 397787027444.0672,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          2641686,
+          2641686,
+          2641686
+        ],
+        "costs": [
+          396013441730.63025,
+          396013441730.63025,
+          396013441730.63025
+        ],
+        "worst_seed_cost": 396013441730.63025,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        0.9831834067148765,
+        0.9804131585451938,
+        0.9826998964359689
+      ],
+      "oracle_loses_every_seed": false
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          2416730,
+          2423022,
+          2417922
+        ],
+        "area_times_cycles": [
+          362290433092.2244,
+          363233662747.5919,
+          362469125042.1923
+        ],
+        "worst_seed_cost": 363233662747.5919
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            3139602,
+            3139602,
+            3139602
+          ],
+          "costs": [
+            492147884523.9301,
+            492147884523.9301,
+            492147884523.9301
+          ],
+          "worst_seed_cost": 492147884523.9301,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            2484834,
+            2484834,
+            2484834
+          ],
+          "costs": [
+            379150498059.36957,
+            379150498059.36957,
+            379150498059.36957
+          ],
+          "worst_seed_cost": 379150498059.36957,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            2375706,
+            2375706,
+            2375706
+          ],
+          "costs": [
+            356140551753.73175,
+            356140551753.73175,
+            356140551753.73175
+          ],
+          "worst_seed_cost": 356140551753.73175,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            2484834,
+            2484834,
+            2484834
+          ],
+          "costs": [
+            378523241473.41016,
+            378523241473.41016,
+            378523241473.41016
+          ],
+          "worst_seed_cost": 378523241473.41016,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            2375706,
+            2375706,
+            2375706
+          ],
+          "costs": [
+            357735562750.8474,
+            357735562750.8474,
+            357735562750.8474
+          ],
+          "worst_seed_cost": 357735562750.8474,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          2375706,
+          2375706,
+          2375706
+        ],
+        "costs": [
+          356140551753.73175,
+          356140551753.73175,
+          356140551753.73175
+        ],
+        "worst_seed_cost": 356140551753.73175,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        0.9830249965862964,
+        0.9804723192773322,
+        0.9825403797144822
+      ],
+      "oracle_loses_every_seed": false
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          2416730,
+          2423022,
+          2417922
+        ],
+        "area_times_cycles": [
+          362290433092.2244,
+          363233662747.5919,
+          362469125042.1923
+        ],
+        "worst_seed_cost": 363233662747.5919
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            3139602,
+            3139602,
+            3139602
+          ],
+          "costs": [
+            492147884523.9301,
+            492147884523.9301,
+            492147884523.9301
+          ],
+          "worst_seed_cost": 492147884523.9301,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            2484834,
+            2484834,
+            2484834
+          ],
+          "costs": [
+            379150498059.36957,
+            379150498059.36957,
+            379150498059.36957
+          ],
+          "worst_seed_cost": 379150498059.36957,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            2375706,
+            2375706,
+            2375706
+          ],
+          "costs": [
+            356140551753.73175,
+            356140551753.73175,
+            356140551753.73175
+          ],
+          "worst_seed_cost": 356140551753.73175,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            2484834,
+            2484834,
+            2484834
+          ],
+          "costs": [
+            378523241473.41016,
+            378523241473.41016,
+            378523241473.41016
+          ],
+          "worst_seed_cost": 378523241473.41016,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            2375706,
+            2375706,
+            2375706
+          ],
+          "costs": [
+            357735562750.8474,
+            357735562750.8474,
+            357735562750.8474
+          ],
+          "worst_seed_cost": 357735562750.8474,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          2375706,
+          2375706,
+          2375706
+        ],
+        "costs": [
+          356140551753.73175,
+          356140551753.73175,
+          356140551753.73175
+        ],
+        "worst_seed_cost": 356140551753.73175,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        0.9830249965862964,
+        0.9804723192773322,
+        0.9825403797144822
+      ],
+      "oracle_loses_every_seed": false
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          29715626,
+          30586038,
+          29921130
+        ],
+        "area_times_cycles": [
+          4454650297363.199,
+          4585133197996.978,
+          4485457269247.599
+        ],
+        "worst_seed_cost": 4585133197996.978
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            32516394,
+            32516394,
+            32516394
+          ],
+          "costs": [
+            5097102919238.366,
+            5097102919238.366,
+            5097102919238.366
+          ],
+          "worst_seed_cost": 5097102919238.366,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            31550586,
+            31550586,
+            31550586
+          ],
+          "costs": [
+            4814172856603.287,
+            4814172856603.287,
+            4814172856603.287
+          ],
+          "worst_seed_cost": 4814172856603.287,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            31389618,
+            31389618,
+            31389618
+          ],
+          "costs": [
+            4705597356684.232,
+            4705597356684.232,
+            4705597356684.232
+          ],
+          "worst_seed_cost": 4705597356684.232,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            31550586,
+            31550586,
+            31550586
+          ],
+          "costs": [
+            4806208415976.92,
+            4806208415976.92,
+            4806208415976.92
+          ],
+          "worst_seed_cost": 4806208415976.92,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            31389618,
+            31389618,
+            31389618
+          ],
+          "costs": [
+            4726671843975.698,
+            4726671843975.698,
+            4726671843975.698
+          ],
+          "worst_seed_cost": 4726671843975.698,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          31389618,
+          31389618,
+          31389618
+        ],
+        "costs": [
+          4705597356684.232,
+          4705597356684.232,
+          4705597356684.232
+        ],
+        "worst_seed_cost": 4705597356684.232,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0563337282546228,
+        1.02627277190985,
+        1.0490786277122557
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          18125330,
+          18717702,
+          18267282
+        ],
+        "area_times_cycles": [
+          2717156511335.3535,
+          2805958615182.9937,
+          2738436443954.35
+        ],
+        "worst_seed_cost": 2805958615182.9937
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            20457402,
+            20457402,
+            20457402
+          ],
+          "costs": [
+            3206797268302.0386,
+            3206797268302.0386,
+            3206797268302.0386
+          ],
+          "worst_seed_cost": 3206797268302.0386,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            19491594,
+            19491594,
+            19491594
+          ],
+          "costs": [
+            2974141360376.999,
+            2974141360376.999,
+            2974141360376.999
+          ],
+          "worst_seed_cost": 2974141360376.999,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            19330626,
+            19330626,
+            19330626
+          ],
+          "costs": [
+            2897841656074.04,
+            2897841656074.04,
+            2897841656074.04
+          ],
+          "worst_seed_cost": 2897841656074.04,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            19491594,
+            19491594,
+            19491594
+          ],
+          "costs": [
+            2969221019337.1763,
+            2969221019337.1763,
+            2969221019337.1763
+          ],
+          "worst_seed_cost": 2969221019337.1763,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            19330626,
+            19330626,
+            19330626
+          ],
+          "costs": [
+            2910819929080.5186,
+            2910819929080.5186,
+            2910819929080.5186
+          ],
+          "worst_seed_cost": 2910819929080.5186,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          19330626,
+          19330626,
+          19330626
+        ],
+        "costs": [
+          2897841656074.04,
+          2897841656074.04,
+          2897841656074.04
+        ],
+        "worst_seed_cost": 2897841656074.04,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0664978789351698,
+        1.0327456864095816,
+        1.058210301893845
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          18125330,
+          18717702,
+          18267282
+        ],
+        "area_times_cycles": [
+          2717156511335.3535,
+          2805958615182.9937,
+          2738436443954.35
+        ],
+        "worst_seed_cost": 2805958615182.9937
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            20457402,
+            20457402,
+            20457402
+          ],
+          "costs": [
+            3206797268302.0386,
+            3206797268302.0386,
+            3206797268302.0386
+          ],
+          "worst_seed_cost": 3206797268302.0386,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            19491594,
+            19491594,
+            19491594
+          ],
+          "costs": [
+            2974141360376.999,
+            2974141360376.999,
+            2974141360376.999
+          ],
+          "worst_seed_cost": 2974141360376.999,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            19330626,
+            19330626,
+            19330626
+          ],
+          "costs": [
+            2897841656074.04,
+            2897841656074.04,
+            2897841656074.04
+          ],
+          "worst_seed_cost": 2897841656074.04,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            19491594,
+            19491594,
+            19491594
+          ],
+          "costs": [
+            2969221019337.1763,
+            2969221019337.1763,
+            2969221019337.1763
+          ],
+          "worst_seed_cost": 2969221019337.1763,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            19330626,
+            19330626,
+            19330626
+          ],
+          "costs": [
+            2910819929080.5186,
+            2910819929080.5186,
+            2910819929080.5186
+          ],
+          "worst_seed_cost": 2910819929080.5186,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          19330626,
+          19330626,
+          19330626
+        ],
+        "costs": [
+          2897841656074.04,
+          2897841656074.04,
+          2897841656074.04
+        ],
+        "worst_seed_cost": 2897841656074.04,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0664978789351698,
+        1.0327456864095816,
+        1.058210301893845
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          1874694,
+          1877430,
+          1875378
+        ],
+        "area_times_cycles": [
+          281034166487.5243,
+          281444318480.0681,
+          281136704485.6603
+        ],
+        "worst_seed_cost": 281444318480.0681
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            2603154,
+            2603154,
+            2603154
+          ],
+          "costs": [
+            408057051240.8919,
+            408057051240.8919,
+            408057051240.8919
+          ],
+          "worst_seed_cost": 408057051240.8919,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            1948386,
+            1948386,
+            1948386
+          ],
+          "costs": [
+            297296126144.40356,
+            297296126144.40356,
+            297296126144.40356
+          ],
+          "worst_seed_cost": 297296126144.40356,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            1839258,
+            1839258,
+            1839258
+          ],
+          "costs": [
+            275721978619.18317,
+            275721978619.18317,
+            275721978619.18317
+          ],
+          "worst_seed_cost": 275721978619.18317,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            1948386,
+            1948386,
+            1948386
+          ],
+          "costs": [
+            296804287272.8769,
+            296804287272.8769,
+            296804287272.8769
+          ],
+          "worst_seed_cost": 296804287272.8769,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            1839258,
+            1839258,
+            1839258
+          ],
+          "costs": [
+            276956827012.2642,
+            276956827012.2642,
+            276956827012.2642
+          ],
+          "worst_seed_cost": 276956827012.2642,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          1839258,
+          1839258,
+          1839258
+        ],
+        "costs": [
+          275721978619.18317,
+          275721978619.18317,
+          275721978619.18317
+        ],
+        "worst_seed_cost": 275721978619.18317,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        0.9810977151471121,
+        0.9796679503363639,
+        0.9807398828396194
+      ],
+      "oracle_loses_every_seed": false
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          1874694,
+          1877430,
+          1875378
+        ],
+        "area_times_cycles": [
+          281034166487.5243,
+          281444318480.0681,
+          281136704485.6603
+        ],
+        "worst_seed_cost": 281444318480.0681
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            2603154,
+            2603154,
+            2603154
+          ],
+          "costs": [
+            408057051240.8919,
+            408057051240.8919,
+            408057051240.8919
+          ],
+          "worst_seed_cost": 408057051240.8919,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            1948386,
+            1948386,
+            1948386
+          ],
+          "costs": [
+            297296126144.40356,
+            297296126144.40356,
+            297296126144.40356
+          ],
+          "worst_seed_cost": 297296126144.40356,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            1839258,
+            1839258,
+            1839258
+          ],
+          "costs": [
+            275721978619.18317,
+            275721978619.18317,
+            275721978619.18317
+          ],
+          "worst_seed_cost": 275721978619.18317,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            1948386,
+            1948386,
+            1948386
+          ],
+          "costs": [
+            296804287272.8769,
+            296804287272.8769,
+            296804287272.8769
+          ],
+          "worst_seed_cost": 296804287272.8769,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            1839258,
+            1839258,
+            1839258
+          ],
+          "costs": [
+            276956827012.2642,
+            276956827012.2642,
+            276956827012.2642
+          ],
+          "worst_seed_cost": 276956827012.2642,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          1839258,
+          1839258,
+          1839258
+        ],
+        "costs": [
+          275721978619.18317,
+          275721978619.18317,
+          275721978619.18317
+        ],
+        "worst_seed_cost": 275721978619.18317,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        0.9810977151471121,
+        0.9796679503363639,
+        0.9807398828396194
+      ],
+      "oracle_loses_every_seed": false
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          1874694,
+          1877430,
+          1875378
+        ],
+        "area_times_cycles": [
+          281034166487.5243,
+          281444318480.0681,
+          281136704485.6603
+        ],
+        "worst_seed_cost": 281444318480.0681
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            2603154,
+            2603154,
+            2603154
+          ],
+          "costs": [
+            408057051240.8919,
+            408057051240.8919,
+            408057051240.8919
+          ],
+          "worst_seed_cost": 408057051240.8919,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            1948386,
+            1948386,
+            1948386
+          ],
+          "costs": [
+            297296126144.40356,
+            297296126144.40356,
+            297296126144.40356
+          ],
+          "worst_seed_cost": 297296126144.40356,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            1839258,
+            1839258,
+            1839258
+          ],
+          "costs": [
+            275721978619.18317,
+            275721978619.18317,
+            275721978619.18317
+          ],
+          "worst_seed_cost": 275721978619.18317,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            1948386,
+            1948386,
+            1948386
+          ],
+          "costs": [
+            296804287272.8769,
+            296804287272.8769,
+            296804287272.8769
+          ],
+          "worst_seed_cost": 296804287272.8769,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            1839258,
+            1839258,
+            1839258
+          ],
+          "costs": [
+            276956827012.2642,
+            276956827012.2642,
+            276956827012.2642
+          ],
+          "worst_seed_cost": 276956827012.2642,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          1839258,
+          1839258,
+          1839258
+        ],
+        "costs": [
+          275721978619.18317,
+          275721978619.18317,
+          275721978619.18317
+        ],
+        "worst_seed_cost": 275721978619.18317,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        0.9810977151471121,
+        0.9796679503363639,
+        0.9807398828396194
+      ],
+      "oracle_loses_every_seed": false
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          2510814,
+          2554590,
+          2521758
+        ],
+        "area_times_cycles": [
+          376394504753.9528,
+          382956936634.6533,
+          378035112724.1279
+        ],
+        "worst_seed_cost": 382956936634.6533
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            3704754,
+            3704754,
+            3704754
+          ],
+          "costs": [
+            580738209423.2224,
+            580738209423.2224,
+            580738209423.2224
+          ],
+          "worst_seed_cost": 580738209423.2224,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            2738946,
+            2738946,
+            2738946
+          ],
+          "costs": [
+            417924392558.1017,
+            417924392558.1017,
+            417924392558.1017
+          ],
+          "worst_seed_cost": 417924392558.1017,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            2577978,
+            2577978,
+            2577978
+          ],
+          "costs": [
+            386463016606.0034,
+            386463016606.0034,
+            386463016606.0034
+          ],
+          "worst_seed_cost": 386463016606.0034,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            2738946,
+            2738946,
+            2738946
+          ],
+          "costs": [
+            417232989463.53394,
+            417232989463.53394,
+            417232989463.53394
+          ],
+          "worst_seed_cost": 417232989463.53394,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            2577978,
+            2577978,
+            2577978
+          ],
+          "costs": [
+            388193829787.56805,
+            388193829787.56805,
+            388193829787.56805
+          ],
+          "worst_seed_cost": 388193829787.56805,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          2577978,
+          2577978,
+          2577978
+        ],
+        "costs": [
+          386463016606.0034,
+          386463016606.0034,
+          386463016606.0034
+        ],
+        "worst_seed_cost": 386463016606.0034,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0267498906729053,
+        1.0091552851925358,
+        1.02229397111063
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          2510814,
+          2554590,
+          2521758
+        ],
+        "area_times_cycles": [
+          376394504753.9528,
+          382956936634.6533,
+          378035112724.1279
+        ],
+        "worst_seed_cost": 382956936634.6533
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            3704754,
+            3704754,
+            3704754
+          ],
+          "costs": [
+            580738209423.2224,
+            580738209423.2224,
+            580738209423.2224
+          ],
+          "worst_seed_cost": 580738209423.2224,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            2738946,
+            2738946,
+            2738946
+          ],
+          "costs": [
+            417924392558.1017,
+            417924392558.1017,
+            417924392558.1017
+          ],
+          "worst_seed_cost": 417924392558.1017,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            2577978,
+            2577978,
+            2577978
+          ],
+          "costs": [
+            386463016606.0034,
+            386463016606.0034,
+            386463016606.0034
+          ],
+          "worst_seed_cost": 386463016606.0034,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            2738946,
+            2738946,
+            2738946
+          ],
+          "costs": [
+            417232989463.53394,
+            417232989463.53394,
+            417232989463.53394
+          ],
+          "worst_seed_cost": 417232989463.53394,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            2577978,
+            2577978,
+            2577978
+          ],
+          "costs": [
+            388193829787.56805,
+            388193829787.56805,
+            388193829787.56805
+          ],
+          "worst_seed_cost": 388193829787.56805,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          2577978,
+          2577978,
+          2577978
+        ],
+        "costs": [
+          386463016606.0034,
+          386463016606.0034,
+          386463016606.0034
+        ],
+        "worst_seed_cost": 386463016606.0034,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0267498906729053,
+        1.0091552851925358,
+        1.02229397111063
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-125m",
+      "family": "obs_parallel|0.82",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed0.pt",
+          "sha256": "080b4dc1a8963c85514950f8ae78ecbc659dcc0464ce79673c9f094abbfa8c14"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed1.pt",
+          "sha256": "4d36339c81e137361fe467b6d140f80b44d37aac634848c3ec2a167b4ed41fa9"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt125_moderate_selection\\obs_parallel_rho0.82_seed2.pt",
+          "sha256": "4beeebb038bd167816e7d43508497ee53466f327ef6f69fa0bad13eb4bb725ec"
+        }
+      ],
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.85",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          2510814,
+          2554590,
+          2521758
+        ],
+        "area_times_cycles": [
+          376394504753.9528,
+          382956936634.6533,
+          378035112724.1279
+        ],
+        "worst_seed_cost": 382956936634.6533
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            3704754,
+            3704754,
+            3704754
+          ],
+          "costs": [
+            580738209423.2224,
+            580738209423.2224,
+            580738209423.2224
+          ],
+          "worst_seed_cost": 580738209423.2224,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            2738946,
+            2738946,
+            2738946
+          ],
+          "costs": [
+            417924392558.1017,
+            417924392558.1017,
+            417924392558.1017
+          ],
+          "worst_seed_cost": 417924392558.1017,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            2577978,
+            2577978,
+            2577978
+          ],
+          "costs": [
+            386463016606.0034,
+            386463016606.0034,
+            386463016606.0034
+          ],
+          "worst_seed_cost": 386463016606.0034,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            2738946,
+            2738946,
+            2738946
+          ],
+          "costs": [
+            417232989463.53394,
+            417232989463.53394,
+            417232989463.53394
+          ],
+          "worst_seed_cost": 417232989463.53394,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            2577978,
+            2577978,
+            2577978
+          ],
+          "costs": [
+            388193829787.56805,
+            388193829787.56805,
+            388193829787.56805
+          ],
+          "worst_seed_cost": 388193829787.56805,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          2577978,
+          2577978,
+          2577978
+        ],
+        "costs": [
+          386463016606.0034,
+          386463016606.0034,
+          386463016606.0034
+        ],
+        "worst_seed_cost": 386463016606.0034,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0267498906729053,
+        1.0091552851925358,
+        1.02229397111063
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          8000156,
+          8012054,
+          7981648
+        ],
+        "area_times_cycles": [
+          1199298217858.5767,
+          1201081839352.4678,
+          1196523695534.746
+        ],
+        "worst_seed_cost": 1201081839352.4678
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            10099500,
+            10101036,
+            10102572
+          ],
+          "costs": [
+            1583145748967.3633,
+            1583386524438.4673,
+            1583627299909.571
+          ],
+          "worst_seed_cost": 1583627299909.571,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            8338956,
+            8340492,
+            8342028
+          ],
+          "costs": [
+            1272406656016.1235,
+            1272641027875.5793,
+            1272875399735.0354
+          ],
+          "worst_seed_cost": 1272875399735.0354,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            8045532,
+            8047068,
+            8048604
+          ],
+          "costs": [
+            1206100504705.677,
+            1206330765473.421,
+            1206561026241.1648
+          ],
+          "worst_seed_cost": 1206561026241.1648,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            8338956,
+            8340492,
+            8342028
+          ],
+          "costs": [
+            1270301619997.208,
+            1270535604118.04,
+            1270769588238.8718
+          ],
+          "worst_seed_cost": 1270769588238.8718,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            8045532,
+            8047068,
+            8048604
+          ],
+          "costs": [
+            1211502146162.0044,
+            1211733438175.5723,
+            1211964730189.1401
+          ],
+          "worst_seed_cost": 1211964730189.1401,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          8045532,
+          8047068,
+          8048604
+        ],
+        "costs": [
+          1206100504705.677,
+          1206330765473.421,
+          1206561026241.1648
+        ],
+        "worst_seed_cost": 1206561026241.1648,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0056718893981567,
+        1.0043701652535042,
+        1.0083887437782273
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          6971596,
+          6982324,
+          6954908
+        ],
+        "area_times_cycles": [
+          1045107452708.4199,
+          1046715680258.131,
+          1042605765408.8693
+        ],
+        "worst_seed_cost": 1046715680258.131
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            9065740,
+            9066756,
+            9067772
+          ],
+          "costs": [
+            1421098840758.7886,
+            1421258103700.6125,
+            1421417366642.4363
+          ],
+          "worst_seed_cost": 1421417366642.4363,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            7305196,
+            7306212,
+            7307228
+          ],
+          "costs": [
+            1114669511855.2444,
+            1114824539074.7803,
+            1114979566294.3162
+          ],
+          "worst_seed_cost": 1114979566294.3162,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            7011772,
+            7012788,
+            7013804
+          ],
+          "costs": [
+            1051130210914.7206,
+            1051282518818.3845,
+            1051434826722.0485
+          ],
+          "worst_seed_cost": 1051434826722.0485,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            7305196,
+            7306212,
+            7307228
+          ],
+          "costs": [
+            1112825432008.1704,
+            1112980202754.7622,
+            1113134973501.3542
+          ],
+          "worst_seed_cost": 1113134973501.3542,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            7011772,
+            7012788,
+            7013804
+          ],
+          "costs": [
+            1055837802447.203,
+            1055990792477.011,
+            1056143782506.8188
+          ],
+          "worst_seed_cost": 1056143782506.8188,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          7011772,
+          7012788,
+          7013804
+        ],
+        "costs": [
+          1051130210914.7206,
+          1051282518818.3845,
+          1051434826722.0485
+        ],
+        "worst_seed_cost": 1051434826722.0485,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0057628124177016,
+        1.0043630172418239,
+        1.0084682644256402
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          6971596,
+          6982324,
+          6954908
+        ],
+        "area_times_cycles": [
+          1045107452708.4199,
+          1046715680258.131,
+          1042605765408.8693
+        ],
+        "worst_seed_cost": 1046715680258.131
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            9065740,
+            9066756,
+            9067772
+          ],
+          "costs": [
+            1421098840758.7886,
+            1421258103700.6125,
+            1421417366642.4363
+          ],
+          "worst_seed_cost": 1421417366642.4363,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            7305196,
+            7306212,
+            7307228
+          ],
+          "costs": [
+            1114669511855.2444,
+            1114824539074.7803,
+            1114979566294.3162
+          ],
+          "worst_seed_cost": 1114979566294.3162,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            7011772,
+            7012788,
+            7013804
+          ],
+          "costs": [
+            1051130210914.7206,
+            1051282518818.3845,
+            1051434826722.0485
+          ],
+          "worst_seed_cost": 1051434826722.0485,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            7305196,
+            7306212,
+            7307228
+          ],
+          "costs": [
+            1112825432008.1704,
+            1112980202754.7622,
+            1113134973501.3542
+          ],
+          "worst_seed_cost": 1113134973501.3542,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            7011772,
+            7012788,
+            7013804
+          ],
+          "costs": [
+            1055837802447.203,
+            1055990792477.011,
+            1056143782506.8188
+          ],
+          "worst_seed_cost": 1056143782506.8188,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          7011772,
+          7012788,
+          7013804
+        ],
+        "costs": [
+          1051130210914.7206,
+          1051282518818.3845,
+          1051434826722.0485
+        ],
+        "worst_seed_cost": 1051434826722.0485,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0057628124177016,
+        1.0043630172418239,
+        1.0084682644256402
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          98730220,
+          100579756,
+          95853164
+        ],
+        "area_times_cycles": [
+          14800583500469.89,
+          15077846247429.486,
+          14369285894088.3
+        ],
+        "worst_seed_cost": 15077846247429.486
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            108392524,
+            108424788,
+            108457052
+          ],
+          "costs": [
+            16991055358229.902,
+            16996112897161.998,
+            17001170436094.092
+          ],
+          "worst_seed_cost": 17001170436094.092,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            105802540,
+            105834804,
+            105867068
+          ],
+          "costs": [
+            16143970074840.562,
+            16148893104575.904,
+            16153816134311.244
+          ],
+          "worst_seed_cost": 16153816134311.244,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            105370876,
+            105403140,
+            105435404
+          ],
+          "costs": [
+            15796079951565.578,
+            15800916626963.031,
+            15805753302360.484
+          ],
+          "worst_seed_cost": 15805753302360.484,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            105802540,
+            105834804,
+            105867068
+          ],
+          "costs": [
+            16117261916458.057,
+            16122176801662.822,
+            16127091686867.588
+          ],
+          "worst_seed_cost": 16127091686867.588,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            105370876,
+            105403140,
+            105435404
+          ],
+          "costs": [
+            15866824271778.479,
+            15871682608709.309,
+            15876540945640.139
+          ],
+          "worst_seed_cost": 15876540945640.139,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          105370876,
+          105403140,
+          105435404
+        ],
+        "costs": [
+          15796079951565.578,
+          15800916626963.031,
+          15805753302360.484
+        ],
+        "worst_seed_cost": 15805753302360.484,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0672606219250804,
+        1.047955813295073,
+        1.0999679050761433
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          58247596,
+          59525164,
+          56260268
+        ],
+        "area_times_cycles": [
+          8731859488408.2705,
+          8923378881979.24,
+          8433940431742.319
+        ],
+        "worst_seed_cost": 8923378881979.24
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            65844460,
+            65860836,
+            65877212
+          ],
+          "costs": [
+            10321439372449.29,
+            10324006390102.152,
+            10326573407755.016
+          ],
+          "worst_seed_cost": 10326573407755.016,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            63254476,
+            63270852,
+            63287228
+          ],
+          "costs": [
+            9651737733741.746,
+            9654236479555.842,
+            9656735225369.936
+          ],
+          "worst_seed_cost": 9656735225369.936,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            62822812,
+            62839188,
+            62855564
+          ],
+          "costs": [
+            9417727163378.365,
+            9420182078959.467,
+            9422636994540.57
+          ],
+          "worst_seed_cost": 9422636994540.57,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            63254476,
+            63270852,
+            63287228
+          ],
+          "costs": [
+            9635770153347.076,
+            9638264765301.986,
+            9640759377256.896
+          ],
+          "worst_seed_cost": 9640759377256.896,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            62822812,
+            62839188,
+            62855564
+          ],
+          "costs": [
+            9459905394190.48,
+            9462371304355.969,
+            9464837214521.455
+          ],
+          "worst_seed_cost": 9464837214521.455,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          62822812,
+          62839188,
+          62855564
+        ],
+        "costs": [
+          9417727163378.365,
+          9420182078959.467,
+          9422636994540.57
+        ],
+        "worst_seed_cost": 9422636994540.57,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0785477223815383,
+        1.055674336319342,
+        1.117228307550899
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          58247596,
+          59525164,
+          56260268
+        ],
+        "area_times_cycles": [
+          8731859488408.2705,
+          8923378881979.24,
+          8433940431742.319
+        ],
+        "worst_seed_cost": 8923378881979.24
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            65844460,
+            65860836,
+            65877212
+          ],
+          "costs": [
+            10321439372449.29,
+            10324006390102.152,
+            10326573407755.016
+          ],
+          "worst_seed_cost": 10326573407755.016,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            63254476,
+            63270852,
+            63287228
+          ],
+          "costs": [
+            9651737733741.746,
+            9654236479555.842,
+            9656735225369.936
+          ],
+          "worst_seed_cost": 9656735225369.936,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            62822812,
+            62839188,
+            62855564
+          ],
+          "costs": [
+            9417727163378.365,
+            9420182078959.467,
+            9422636994540.57
+          ],
+          "worst_seed_cost": 9422636994540.57,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            63254476,
+            63270852,
+            63287228
+          ],
+          "costs": [
+            9635770153347.076,
+            9638264765301.986,
+            9640759377256.896
+          ],
+          "worst_seed_cost": 9640759377256.896,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            62822812,
+            62839188,
+            62855564
+          ],
+          "costs": [
+            9459905394190.48,
+            9462371304355.969,
+            9464837214521.455
+          ],
+          "worst_seed_cost": 9464837214521.455,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          62822812,
+          62839188,
+          62855564
+        ],
+        "costs": [
+          9417727163378.365,
+          9420182078959.467,
+          9422636994540.57
+        ],
+        "worst_seed_cost": 9422636994540.57,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0785477223815383,
+        1.055674336319342,
+        1.117228307550899
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          4923340,
+          4929496,
+          4913764
+        ],
+        "area_times_cycles": [
+          738054718921.9617,
+          738977560905.1852,
+          736619186948.0583
+        ],
+        "worst_seed_cost": 738977560905.1852
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            6999196,
+            6999196,
+            6999196
+          ],
+          "costs": [
+            1097158017088.9028,
+            1097158017088.9028,
+            1097158017088.9028
+          ],
+          "worst_seed_cost": 1097158017088.9028,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            799344147319.1821,
+            799344147319.1821,
+            799344147319.1821
+          ],
+          "worst_seed_cost": 799344147319.1821,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            741335934862.3119,
+            741335934862.3119,
+            741335934862.3119
+          ],
+          "worst_seed_cost": 741335934862.3119,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            798021733440.2069,
+            798021733440.2069,
+            798021733440.2069
+          ],
+          "worst_seed_cost": 798021733440.2069,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            744656081817.8882,
+            744656081817.8882,
+            744656081817.8882
+          ],
+          "worst_seed_cost": 744656081817.8882,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          4945228,
+          4945228,
+          4945228
+        ],
+        "costs": [
+          741335934862.3119,
+          741335934862.3119,
+          741335934862.3119
+        ],
+        "worst_seed_cost": 741335934862.3119,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0044457624295702,
+        1.0031914013116148,
+        1.0064032379251426
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          4923340,
+          4929496,
+          4913764
+        ],
+        "area_times_cycles": [
+          738054718921.9617,
+          738977560905.1852,
+          736619186948.0583
+        ],
+        "worst_seed_cost": 738977560905.1852
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            6999196,
+            6999196,
+            6999196
+          ],
+          "costs": [
+            1097158017088.9028,
+            1097158017088.9028,
+            1097158017088.9028
+          ],
+          "worst_seed_cost": 1097158017088.9028,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            799344147319.1821,
+            799344147319.1821,
+            799344147319.1821
+          ],
+          "worst_seed_cost": 799344147319.1821,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            741335934862.3119,
+            741335934862.3119,
+            741335934862.3119
+          ],
+          "worst_seed_cost": 741335934862.3119,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            798021733440.2069,
+            798021733440.2069,
+            798021733440.2069
+          ],
+          "worst_seed_cost": 798021733440.2069,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            744656081817.8882,
+            744656081817.8882,
+            744656081817.8882
+          ],
+          "worst_seed_cost": 744656081817.8882,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          4945228,
+          4945228,
+          4945228
+        ],
+        "costs": [
+          741335934862.3119,
+          741335934862.3119,
+          741335934862.3119
+        ],
+        "worst_seed_cost": 741335934862.3119,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0044457624295702,
+        1.0031914013116148,
+        1.0064032379251426
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          4923340,
+          4929496,
+          4913764
+        ],
+        "area_times_cycles": [
+          738054718921.9617,
+          738977560905.1852,
+          736619186948.0583
+        ],
+        "worst_seed_cost": 738977560905.1852
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            6999196,
+            6999196,
+            6999196
+          ],
+          "costs": [
+            1097158017088.9028,
+            1097158017088.9028,
+            1097158017088.9028
+          ],
+          "worst_seed_cost": 1097158017088.9028,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            799344147319.1821,
+            799344147319.1821,
+            799344147319.1821
+          ],
+          "worst_seed_cost": 799344147319.1821,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            741335934862.3119,
+            741335934862.3119,
+            741335934862.3119
+          ],
+          "worst_seed_cost": 741335934862.3119,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            798021733440.2069,
+            798021733440.2069,
+            798021733440.2069
+          ],
+          "worst_seed_cost": 798021733440.2069,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            744656081817.8882,
+            744656081817.8882,
+            744656081817.8882
+          ],
+          "worst_seed_cost": 744656081817.8882,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          4945228,
+          4945228,
+          4945228
+        ],
+        "costs": [
+          741335934862.3119,
+          741335934862.3119,
+          741335934862.3119
+        ],
+        "worst_seed_cost": 741335934862.3119,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0044457624295702,
+        1.0031914013116148,
+        1.0064032379251426
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          6564940,
+          6663436,
+          6411724
+        ],
+        "area_times_cycles": [
+          984145914448.2288,
+          998911386179.8048,
+          961177402865.7772
+        ],
+        "worst_seed_cost": 998911386179.8048
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            9936796,
+            9936796,
+            9936796
+          ],
+          "costs": [
+            1557641105575.1177,
+            1557641105575.1177,
+            1557641105575.1177
+          ],
+          "worst_seed_cost": 1557641105575.1177,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1121019524422.3772,
+            1121019524422.3772,
+            1121019524422.3772
+          ],
+          "worst_seed_cost": 1121019524422.3772,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1036645369493.8324,
+            1036645369493.8324,
+            1036645369493.8324
+          ],
+          "worst_seed_cost": 1036645369493.8324,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1119164939281.959,
+            1119164939281.959,
+            1119164939281.959
+          ],
+          "worst_seed_cost": 1119164939281.959,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1041288089218.6984,
+            1041288089218.6984,
+            1041288089218.6984
+          ],
+          "worst_seed_cost": 1041288089218.6984,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          6915148,
+          6915148,
+          6915148
+        ],
+        "costs": [
+          1036645369493.8324,
+          1036645369493.8324,
+          1036645369493.8324
+        ],
+        "worst_seed_cost": 1036645369493.8324,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0533451943201309,
+        1.0377751058162785,
+        1.078516168194389
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          6564940,
+          6663436,
+          6411724
+        ],
+        "area_times_cycles": [
+          984145914448.2288,
+          998911386179.8048,
+          961177402865.7772
+        ],
+        "worst_seed_cost": 998911386179.8048
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            9936796,
+            9936796,
+            9936796
+          ],
+          "costs": [
+            1557641105575.1177,
+            1557641105575.1177,
+            1557641105575.1177
+          ],
+          "worst_seed_cost": 1557641105575.1177,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1121019524422.3772,
+            1121019524422.3772,
+            1121019524422.3772
+          ],
+          "worst_seed_cost": 1121019524422.3772,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1036645369493.8324,
+            1036645369493.8324,
+            1036645369493.8324
+          ],
+          "worst_seed_cost": 1036645369493.8324,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1119164939281.959,
+            1119164939281.959,
+            1119164939281.959
+          ],
+          "worst_seed_cost": 1119164939281.959,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1041288089218.6984,
+            1041288089218.6984,
+            1041288089218.6984
+          ],
+          "worst_seed_cost": 1041288089218.6984,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          6915148,
+          6915148,
+          6915148
+        ],
+        "costs": [
+          1036645369493.8324,
+          1036645369493.8324,
+          1036645369493.8324
+        ],
+        "worst_seed_cost": 1036645369493.8324,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0533451943201309,
+        1.0377751058162785,
+        1.078516168194389
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "diagonal_obs_ls|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed0.pt",
+          "sha256": "e206aed6a0f07ee166298a2c356605d1f475f14f26c649bb0ccf01702063f81c"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed1.pt",
+          "sha256": "472e6690ae6150bfdc6c6080dd9667d5ac25ce4b0efff2a2dbab3cc5f1a38907"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_rho0.875_seed2.pt",
+          "sha256": "8aa99e17f4994624483417a3b62c66990634949bc5f2f78e4a13db44b5a50d2d"
+        }
+      ],
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          6564940,
+          6663436,
+          6411724
+        ],
+        "area_times_cycles": [
+          984145914448.2288,
+          998911386179.8048,
+          961177402865.7772
+        ],
+        "worst_seed_cost": 998911386179.8048
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            9936796,
+            9936796,
+            9936796
+          ],
+          "costs": [
+            1557641105575.1177,
+            1557641105575.1177,
+            1557641105575.1177
+          ],
+          "worst_seed_cost": 1557641105575.1177,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1121019524422.3772,
+            1121019524422.3772,
+            1121019524422.3772
+          ],
+          "worst_seed_cost": 1121019524422.3772,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1036645369493.8324,
+            1036645369493.8324,
+            1036645369493.8324
+          ],
+          "worst_seed_cost": 1036645369493.8324,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1119164939281.959,
+            1119164939281.959,
+            1119164939281.959
+          ],
+          "worst_seed_cost": 1119164939281.959,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1041288089218.6984,
+            1041288089218.6984,
+            1041288089218.6984
+          ],
+          "worst_seed_cost": 1041288089218.6984,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          6915148,
+          6915148,
+          6915148
+        ],
+        "costs": [
+          1036645369493.8324,
+          1036645369493.8324,
+          1036645369493.8324
+        ],
+        "worst_seed_cost": 1036645369493.8324,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0533451943201309,
+        1.0377751058162785,
+        1.078516168194389
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          8000156,
+          8012054,
+          7981648
+        ],
+        "area_times_cycles": [
+          1199298217858.5767,
+          1201081839352.4678,
+          1196523695534.746
+        ],
+        "worst_seed_cost": 1201081839352.4678
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            10099500,
+            10101036,
+            10102572
+          ],
+          "costs": [
+            1583145748967.3633,
+            1583386524438.4673,
+            1583627299909.571
+          ],
+          "worst_seed_cost": 1583627299909.571,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            8338956,
+            8340492,
+            8342028
+          ],
+          "costs": [
+            1272406656016.1235,
+            1272641027875.5793,
+            1272875399735.0354
+          ],
+          "worst_seed_cost": 1272875399735.0354,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            8045532,
+            8047068,
+            8048604
+          ],
+          "costs": [
+            1206100504705.677,
+            1206330765473.421,
+            1206561026241.1648
+          ],
+          "worst_seed_cost": 1206561026241.1648,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            8338956,
+            8340492,
+            8342028
+          ],
+          "costs": [
+            1270301619997.208,
+            1270535604118.04,
+            1270769588238.8718
+          ],
+          "worst_seed_cost": 1270769588238.8718,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            8045532,
+            8047068,
+            8048604
+          ],
+          "costs": [
+            1211502146162.0044,
+            1211733438175.5723,
+            1211964730189.1401
+          ],
+          "worst_seed_cost": 1211964730189.1401,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          8045532,
+          8047068,
+          8048604
+        ],
+        "costs": [
+          1206100504705.677,
+          1206330765473.421,
+          1206561026241.1648
+        ],
+        "worst_seed_cost": 1206561026241.1648,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0056718893981567,
+        1.0043701652535042,
+        1.0083887437782273
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          6971596,
+          6982324,
+          6954908
+        ],
+        "area_times_cycles": [
+          1045107452708.4199,
+          1046715680258.131,
+          1042605765408.8693
+        ],
+        "worst_seed_cost": 1046715680258.131
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            9065740,
+            9066756,
+            9067772
+          ],
+          "costs": [
+            1421098840758.7886,
+            1421258103700.6125,
+            1421417366642.4363
+          ],
+          "worst_seed_cost": 1421417366642.4363,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            7305196,
+            7306212,
+            7307228
+          ],
+          "costs": [
+            1114669511855.2444,
+            1114824539074.7803,
+            1114979566294.3162
+          ],
+          "worst_seed_cost": 1114979566294.3162,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            7011772,
+            7012788,
+            7013804
+          ],
+          "costs": [
+            1051130210914.7206,
+            1051282518818.3845,
+            1051434826722.0485
+          ],
+          "worst_seed_cost": 1051434826722.0485,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            7305196,
+            7306212,
+            7307228
+          ],
+          "costs": [
+            1112825432008.1704,
+            1112980202754.7622,
+            1113134973501.3542
+          ],
+          "worst_seed_cost": 1113134973501.3542,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            7011772,
+            7012788,
+            7013804
+          ],
+          "costs": [
+            1055837802447.203,
+            1055990792477.011,
+            1056143782506.8188
+          ],
+          "worst_seed_cost": 1056143782506.8188,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          7011772,
+          7012788,
+          7013804
+        ],
+        "costs": [
+          1051130210914.7206,
+          1051282518818.3845,
+          1051434826722.0485
+        ],
+        "worst_seed_cost": 1051434826722.0485,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0057628124177016,
+        1.0043630172418239,
+        1.0084682644256402
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          6971596,
+          6982324,
+          6954908
+        ],
+        "area_times_cycles": [
+          1045107452708.4199,
+          1046715680258.131,
+          1042605765408.8693
+        ],
+        "worst_seed_cost": 1046715680258.131
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            9065740,
+            9066756,
+            9067772
+          ],
+          "costs": [
+            1421098840758.7886,
+            1421258103700.6125,
+            1421417366642.4363
+          ],
+          "worst_seed_cost": 1421417366642.4363,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            7305196,
+            7306212,
+            7307228
+          ],
+          "costs": [
+            1114669511855.2444,
+            1114824539074.7803,
+            1114979566294.3162
+          ],
+          "worst_seed_cost": 1114979566294.3162,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            7011772,
+            7012788,
+            7013804
+          ],
+          "costs": [
+            1051130210914.7206,
+            1051282518818.3845,
+            1051434826722.0485
+          ],
+          "worst_seed_cost": 1051434826722.0485,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            7305196,
+            7306212,
+            7307228
+          ],
+          "costs": [
+            1112825432008.1704,
+            1112980202754.7622,
+            1113134973501.3542
+          ],
+          "worst_seed_cost": 1113134973501.3542,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            7011772,
+            7012788,
+            7013804
+          ],
+          "costs": [
+            1055837802447.203,
+            1055990792477.011,
+            1056143782506.8188
+          ],
+          "worst_seed_cost": 1056143782506.8188,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          7011772,
+          7012788,
+          7013804
+        ],
+        "costs": [
+          1051130210914.7206,
+          1051282518818.3845,
+          1051434826722.0485
+        ],
+        "worst_seed_cost": 1051434826722.0485,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0057628124177016,
+        1.0043630172418239,
+        1.0084682644256402
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          98730220,
+          100579756,
+          95853164
+        ],
+        "area_times_cycles": [
+          14800583500469.89,
+          15077846247429.486,
+          14369285894088.3
+        ],
+        "worst_seed_cost": 15077846247429.486
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            108392524,
+            108424788,
+            108457052
+          ],
+          "costs": [
+            16991055358229.902,
+            16996112897161.998,
+            17001170436094.092
+          ],
+          "worst_seed_cost": 17001170436094.092,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            105802540,
+            105834804,
+            105867068
+          ],
+          "costs": [
+            16143970074840.562,
+            16148893104575.904,
+            16153816134311.244
+          ],
+          "worst_seed_cost": 16153816134311.244,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            105370876,
+            105403140,
+            105435404
+          ],
+          "costs": [
+            15796079951565.578,
+            15800916626963.031,
+            15805753302360.484
+          ],
+          "worst_seed_cost": 15805753302360.484,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            105802540,
+            105834804,
+            105867068
+          ],
+          "costs": [
+            16117261916458.057,
+            16122176801662.822,
+            16127091686867.588
+          ],
+          "worst_seed_cost": 16127091686867.588,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            105370876,
+            105403140,
+            105435404
+          ],
+          "costs": [
+            15866824271778.479,
+            15871682608709.309,
+            15876540945640.139
+          ],
+          "worst_seed_cost": 15876540945640.139,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          105370876,
+          105403140,
+          105435404
+        ],
+        "costs": [
+          15796079951565.578,
+          15800916626963.031,
+          15805753302360.484
+        ],
+        "worst_seed_cost": 15805753302360.484,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0672606219250804,
+        1.047955813295073,
+        1.0999679050761433
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          58247596,
+          59525164,
+          56260268
+        ],
+        "area_times_cycles": [
+          8731859488408.2705,
+          8923378881979.24,
+          8433940431742.319
+        ],
+        "worst_seed_cost": 8923378881979.24
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            65844460,
+            65860836,
+            65877212
+          ],
+          "costs": [
+            10321439372449.29,
+            10324006390102.152,
+            10326573407755.016
+          ],
+          "worst_seed_cost": 10326573407755.016,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            63254476,
+            63270852,
+            63287228
+          ],
+          "costs": [
+            9651737733741.746,
+            9654236479555.842,
+            9656735225369.936
+          ],
+          "worst_seed_cost": 9656735225369.936,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            62822812,
+            62839188,
+            62855564
+          ],
+          "costs": [
+            9417727163378.365,
+            9420182078959.467,
+            9422636994540.57
+          ],
+          "worst_seed_cost": 9422636994540.57,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            63254476,
+            63270852,
+            63287228
+          ],
+          "costs": [
+            9635770153347.076,
+            9638264765301.986,
+            9640759377256.896
+          ],
+          "worst_seed_cost": 9640759377256.896,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            62822812,
+            62839188,
+            62855564
+          ],
+          "costs": [
+            9459905394190.48,
+            9462371304355.969,
+            9464837214521.455
+          ],
+          "worst_seed_cost": 9464837214521.455,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          62822812,
+          62839188,
+          62855564
+        ],
+        "costs": [
+          9417727163378.365,
+          9420182078959.467,
+          9422636994540.57
+        ],
+        "worst_seed_cost": 9422636994540.57,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0785477223815383,
+        1.055674336319342,
+        1.117228307550899
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          58247596,
+          59525164,
+          56260268
+        ],
+        "area_times_cycles": [
+          8731859488408.2705,
+          8923378881979.24,
+          8433940431742.319
+        ],
+        "worst_seed_cost": 8923378881979.24
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            65844460,
+            65860836,
+            65877212
+          ],
+          "costs": [
+            10321439372449.29,
+            10324006390102.152,
+            10326573407755.016
+          ],
+          "worst_seed_cost": 10326573407755.016,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            63254476,
+            63270852,
+            63287228
+          ],
+          "costs": [
+            9651737733741.746,
+            9654236479555.842,
+            9656735225369.936
+          ],
+          "worst_seed_cost": 9656735225369.936,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            62822812,
+            62839188,
+            62855564
+          ],
+          "costs": [
+            9417727163378.365,
+            9420182078959.467,
+            9422636994540.57
+          ],
+          "worst_seed_cost": 9422636994540.57,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            63254476,
+            63270852,
+            63287228
+          ],
+          "costs": [
+            9635770153347.076,
+            9638264765301.986,
+            9640759377256.896
+          ],
+          "worst_seed_cost": 9640759377256.896,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            62822812,
+            62839188,
+            62855564
+          ],
+          "costs": [
+            9459905394190.48,
+            9462371304355.969,
+            9464837214521.455
+          ],
+          "worst_seed_cost": 9464837214521.455,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          62822812,
+          62839188,
+          62855564
+        ],
+        "costs": [
+          9417727163378.365,
+          9420182078959.467,
+          9422636994540.57
+        ],
+        "worst_seed_cost": 9422636994540.57,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0785477223815383,
+        1.055674336319342,
+        1.117228307550899
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          4923340,
+          4929496,
+          4913764
+        ],
+        "area_times_cycles": [
+          738054718921.9617,
+          738977560905.1852,
+          736619186948.0583
+        ],
+        "worst_seed_cost": 738977560905.1852
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            6999196,
+            6999196,
+            6999196
+          ],
+          "costs": [
+            1097158017088.9028,
+            1097158017088.9028,
+            1097158017088.9028
+          ],
+          "worst_seed_cost": 1097158017088.9028,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            799344147319.1821,
+            799344147319.1821,
+            799344147319.1821
+          ],
+          "worst_seed_cost": 799344147319.1821,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            741335934862.3119,
+            741335934862.3119,
+            741335934862.3119
+          ],
+          "worst_seed_cost": 741335934862.3119,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            798021733440.2069,
+            798021733440.2069,
+            798021733440.2069
+          ],
+          "worst_seed_cost": 798021733440.2069,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            744656081817.8882,
+            744656081817.8882,
+            744656081817.8882
+          ],
+          "worst_seed_cost": 744656081817.8882,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          4945228,
+          4945228,
+          4945228
+        ],
+        "costs": [
+          741335934862.3119,
+          741335934862.3119,
+          741335934862.3119
+        ],
+        "worst_seed_cost": 741335934862.3119,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0044457624295702,
+        1.0031914013116148,
+        1.0064032379251426
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          4923340,
+          4929496,
+          4913764
+        ],
+        "area_times_cycles": [
+          738054718921.9617,
+          738977560905.1852,
+          736619186948.0583
+        ],
+        "worst_seed_cost": 738977560905.1852
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            6999196,
+            6999196,
+            6999196
+          ],
+          "costs": [
+            1097158017088.9028,
+            1097158017088.9028,
+            1097158017088.9028
+          ],
+          "worst_seed_cost": 1097158017088.9028,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            799344147319.1821,
+            799344147319.1821,
+            799344147319.1821
+          ],
+          "worst_seed_cost": 799344147319.1821,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            741335934862.3119,
+            741335934862.3119,
+            741335934862.3119
+          ],
+          "worst_seed_cost": 741335934862.3119,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            798021733440.2069,
+            798021733440.2069,
+            798021733440.2069
+          ],
+          "worst_seed_cost": 798021733440.2069,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            744656081817.8882,
+            744656081817.8882,
+            744656081817.8882
+          ],
+          "worst_seed_cost": 744656081817.8882,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          4945228,
+          4945228,
+          4945228
+        ],
+        "costs": [
+          741335934862.3119,
+          741335934862.3119,
+          741335934862.3119
+        ],
+        "worst_seed_cost": 741335934862.3119,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0044457624295702,
+        1.0031914013116148,
+        1.0064032379251426
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          4923340,
+          4929496,
+          4913764
+        ],
+        "area_times_cycles": [
+          738054718921.9617,
+          738977560905.1852,
+          736619186948.0583
+        ],
+        "worst_seed_cost": 738977560905.1852
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            6999196,
+            6999196,
+            6999196
+          ],
+          "costs": [
+            1097158017088.9028,
+            1097158017088.9028,
+            1097158017088.9028
+          ],
+          "worst_seed_cost": 1097158017088.9028,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            799344147319.1821,
+            799344147319.1821,
+            799344147319.1821
+          ],
+          "worst_seed_cost": 799344147319.1821,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            741335934862.3119,
+            741335934862.3119,
+            741335934862.3119
+          ],
+          "worst_seed_cost": 741335934862.3119,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            5238652,
+            5238652,
+            5238652
+          ],
+          "costs": [
+            798021733440.2069,
+            798021733440.2069,
+            798021733440.2069
+          ],
+          "worst_seed_cost": 798021733440.2069,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            4945228,
+            4945228,
+            4945228
+          ],
+          "costs": [
+            744656081817.8882,
+            744656081817.8882,
+            744656081817.8882
+          ],
+          "worst_seed_cost": 744656081817.8882,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          4945228,
+          4945228,
+          4945228
+        ],
+        "costs": [
+          741335934862.3119,
+          741335934862.3119,
+          741335934862.3119
+        ],
+        "worst_seed_cost": 741335934862.3119,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0044457624295702,
+        1.0031914013116148,
+        1.0064032379251426
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          6564940,
+          6663436,
+          6411724
+        ],
+        "area_times_cycles": [
+          984145914448.2288,
+          998911386179.8048,
+          961177402865.7772
+        ],
+        "worst_seed_cost": 998911386179.8048
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            9936796,
+            9936796,
+            9936796
+          ],
+          "costs": [
+            1557641105575.1177,
+            1557641105575.1177,
+            1557641105575.1177
+          ],
+          "worst_seed_cost": 1557641105575.1177,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1121019524422.3772,
+            1121019524422.3772,
+            1121019524422.3772
+          ],
+          "worst_seed_cost": 1121019524422.3772,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1036645369493.8324,
+            1036645369493.8324,
+            1036645369493.8324
+          ],
+          "worst_seed_cost": 1036645369493.8324,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1119164939281.959,
+            1119164939281.959,
+            1119164939281.959
+          ],
+          "worst_seed_cost": 1119164939281.959,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1041288089218.6984,
+            1041288089218.6984,
+            1041288089218.6984
+          ],
+          "worst_seed_cost": 1041288089218.6984,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          6915148,
+          6915148,
+          6915148
+        ],
+        "costs": [
+          1036645369493.8324,
+          1036645369493.8324,
+          1036645369493.8324
+        ],
+        "worst_seed_cost": 1036645369493.8324,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0533451943201309,
+        1.0377751058162785,
+        1.078516168194389
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          6564940,
+          6663436,
+          6411724
+        ],
+        "area_times_cycles": [
+          984145914448.2288,
+          998911386179.8048,
+          961177402865.7772
+        ],
+        "worst_seed_cost": 998911386179.8048
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            9936796,
+            9936796,
+            9936796
+          ],
+          "costs": [
+            1557641105575.1177,
+            1557641105575.1177,
+            1557641105575.1177
+          ],
+          "worst_seed_cost": 1557641105575.1177,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1121019524422.3772,
+            1121019524422.3772,
+            1121019524422.3772
+          ],
+          "worst_seed_cost": 1121019524422.3772,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1036645369493.8324,
+            1036645369493.8324,
+            1036645369493.8324
+          ],
+          "worst_seed_cost": 1036645369493.8324,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1119164939281.959,
+            1119164939281.959,
+            1119164939281.959
+          ],
+          "worst_seed_cost": 1119164939281.959,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1041288089218.6984,
+            1041288089218.6984,
+            1041288089218.6984
+          ],
+          "worst_seed_cost": 1041288089218.6984,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          6915148,
+          6915148,
+          6915148
+        ],
+        "costs": [
+          1036645369493.8324,
+          1036645369493.8324,
+          1036645369493.8324
+        ],
+        "worst_seed_cost": 1036645369493.8324,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0533451943201309,
+        1.0377751058162785,
+        1.078516168194389
+      ],
+      "oracle_loses_every_seed": true
+    },
+    {
+      "model": "opt-350m",
+      "family": "obs_parallel|0.875",
+      "endpoints": [
+        {
+          "seed": 0,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed0.pt",
+          "sha256": "7534f99777263276f35ad652aa8f5ea0dea63a5910ff19c48b93e4e0d2391502"
+        },
+        {
+          "seed": 1,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed1.pt",
+          "sha256": "34778155395552a8f60caa24ae5a251f0ea769a797b17cfc2dac2ed0cbcdc464"
+        },
+        {
+          "seed": 2,
+          "path": ".cache\\proposalc\\opt350_cheap_selection\\obs_parallel_rho0.875_seed2.pt",
+          "sha256": "3a4067f6533a15cfa96be241949b91e81cb14e20b50f606da29805d01bdc0086"
+        }
+      ],
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "quality_eligible": true,
+      "strongest_direct": {
+        "family": "heads_ffn|0.875",
+        "design": "broadcast_k8_a1",
+        "area_um2": 149909.35399991908,
+        "cycles": [
+          6564940,
+          6663436,
+          6411724
+        ],
+        "area_times_cycles": [
+          984145914448.2288,
+          998911386179.8048,
+          961177402865.7772
+        ],
+        "worst_seed_cost": 998911386179.8048
+      },
+      "all_oracle_options": [
+        {
+          "design": "one_hop_k1_a1",
+          "cycles": [
+            9936796,
+            9936796,
+            9936796
+          ],
+          "costs": [
+            1557641105575.1177,
+            1557641105575.1177,
+            1557641105575.1177
+          ],
+          "worst_seed_cost": 1557641105575.1177,
+          "area_um2": 156754.86399993696
+        },
+        {
+          "design": "broadcast_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1121019524422.3772,
+            1121019524422.3772,
+            1121019524422.3772
+          ],
+          "worst_seed_cost": 1121019524422.3772,
+          "area_um2": 152585.84599992176
+        },
+        {
+          "design": "broadcast_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1036645369493.8324,
+            1036645369493.8324,
+            1036645369493.8324
+          ],
+          "worst_seed_cost": 1036645369493.8324,
+          "area_um2": 149909.35399991908
+        },
+        {
+          "design": "predecode_k4_a1",
+          "cycles": [
+            7346812,
+            7346812,
+            7346812
+          ],
+          "costs": [
+            1119164939281.959,
+            1119164939281.959,
+            1119164939281.959
+          ],
+          "worst_seed_cost": 1119164939281.959,
+          "area_um2": 152333.41199992038
+        },
+        {
+          "design": "predecode_k8_a1",
+          "cycles": [
+            6915148,
+            6915148,
+            6915148
+          ],
+          "costs": [
+            1041288089218.6984,
+            1041288089218.6984,
+            1041288089218.6984
+          ],
+          "worst_seed_cost": 1041288089218.6984,
+          "area_um2": 150580.737999924
+        }
+      ],
+      "best_oracle": {
+        "design": "broadcast_k8_a1",
+        "cycles": [
+          6915148,
+          6915148,
+          6915148
+        ],
+        "costs": [
+          1036645369493.8324,
+          1036645369493.8324,
+          1036645369493.8324
+        ],
+        "worst_seed_cost": 1036645369493.8324,
+        "area_um2": 149909.35399991908
+      },
+      "paired_oracle_cost_ratios": [
+        1.0533451943201309,
+        1.0377751058162785,
+        1.078516168194389
+      ],
+      "oracle_loses_every_seed": true
+    }
+  ],
+  "main_result_gate_pass": false,
+  "finished_utc": "2026-11-10T15:44:48.928356+00:00",
+  "scope": "Optimistic execution lower-cost sensitivity conditional on tested endpoints, fixed tiling and serial operator schedule; not a universal CC impossibility result."
+}

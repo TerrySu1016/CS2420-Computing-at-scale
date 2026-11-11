@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "records": [
+    {
+      "context": 512,
+      "batch": 2,
+      "vocabulary": 50272,
+      "bitwise_loss_and_gradient_equal": true,
+      "max_gradient_difference": 0.0,
+      "measurements": [
+        {
+          "implementation": "original",
+          "peak_allocated_MiB": 797.78271484375,
+          "seconds": 0.293819300015457
+        },
+        {
+          "implementation": "checkpointed",
+          "peak_allocated_MiB": 503.22021484375,
+          "seconds": 1.4212882000138052
+        }
+      ]
+    },
+    {
+      "context": 2048,
+      "batch": 1,
+      "vocabulary": 50272,
+      "bitwise_loss_and_gradient_equal": true,
+      "max_gradient_difference": 0.0,
+      "measurements": [
+        {
+          "implementation": "original",
+          "peak_allocated_MiB": 1681.47802734375,
+          "seconds": 0.15723910002270713
+        },
+        {
+          "implementation": "checkpointed",
+          "peak_allocated_MiB": 994.16552734375,
+          "seconds": 0.1989608000149019
+        }
+      ]
+    }
+  ],
+  "model_quality_evaluations": 0,
+  "calibration_or_evaluation_documents_read": false,
+  "source_sha256": {
+    "validation\\check_context_loss_gpu.py": "e47bbf66ff0dc489baf6442b61bac4129701965e9872df98f8b96cfeda015693",
+    "validation\\context_recovery_ops.py": "77584560d388737f33f9c0dfebed8b27740e06cd4221234ce0451c4b596e4d1c",
+    "validation\\checkpointed_context_loss.py": "d4a448497ebb92f3f0217c3f1572ec4f81d7f1d965783fe1ba6536ced9a69208"
+  }
+}

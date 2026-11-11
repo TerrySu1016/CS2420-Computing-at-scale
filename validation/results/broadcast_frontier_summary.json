@@ -1,0 +1,1924 @@
+{
+  "status": "audited",
+  "source_records_sha256": {
+    "validation/results/strong_control_schedule_v2.json": "e3da19162ed47447191ebbb72c583214c2c2afd522eec39f1f1c5d6df8101fd7",
+    "validation/results/post_route_hold/k1_a1/record.json": "57a094264ae58b6c45839720868864ea181711d30c19e8fd7711340b4307aafa",
+    "validation/results/final_netlist_certificate_v2/k1_a1/record.json": "514766534e9a214abf56b3e440c9ff4e79636d60223d6d248b8ee5019afa982f",
+    "validation/results/post_route_hold/k1_a2/record.json": "4845dda9efd99109761733b25b2d244bfd3e8ae1fe050ae4f3a181c14df75e2b",
+    "validation/results/final_netlist_certificate_v2/k1_a2/record.json": "cd7ed8c31e75a2fa18f20f1e1b636566e956f67124e288e28e9607107a21db05",
+    "validation/results/post_route_hold/k4_a1/record.json": "c8d0ac5fd278a2a7f8338d48d83f597f32b0079f95c50cdee94366100a4c5bbc",
+    "validation/results/final_netlist_certificate_v2/broadcast_k4_a1/record.json": "67694d5f662193c16af1ea98473e5a72f1ee1cb9d6cbd3f6937441f6fbe5fd36",
+    "validation/results/post_route_hold/k4_a2/record.json": "ee1f7fc951239e092c13707430472ddf9518e3ac9cdcd4b52141e23fb5af0511",
+    "validation/results/final_netlist_certificate_v2/broadcast_k4_a2/record.json": "6e7bfc191b05ae5074c8a55256ca39ea2defc38794525cbbda101065b68708d1",
+    "validation/results/post_route_hold/k8_a1/record.json": "d78f68c005d4666eb19b5e464e12e4c4e55c7ae2aaa578c4f6065d26d484eb05",
+    "validation/results/final_netlist_certificate_v2/broadcast_k8_a1/record.json": "727cc862c37ad63d2f784903cc2b50071a807d857b0282c5f51cda17fa7b39c7",
+    "validation/results/post_route_hold/k8_a2/record.json": "ffee874045cd5e0661393b5e337bbcd6c328af5175863d63a94b9b1d36ac2396",
+    "validation/results/final_netlist_certificate_v2/broadcast_k8_a2/record.json": "0a2208a3c12b7fc45bab553e67704d6e99b01b8bd4eb39e4906ec317090c859f"
+  },
+  "source_sha256": "c3a31efcd963ca467b4f9dbd319b7563b4b88b28f1ec55b734c7ec0fc02f27c8",
+  "designs": [
+    {
+      "id": "k1_a1",
+      "cluster": 1,
+      "alpha": 1,
+      "area_um2": 156754.86399993696
+    },
+    {
+      "id": "k1_a2",
+      "cluster": 1,
+      "alpha": 2,
+      "area_um2": 162815.93999994613
+    },
+    {
+      "id": "broadcast_k4_a1",
+      "cluster": 4,
+      "alpha": 1,
+      "area_um2": 152585.84599992176
+    },
+    {
+      "id": "broadcast_k4_a2",
+      "cluster": 4,
+      "alpha": 2,
+      "area_um2": 157210.2559999427
+    },
+    {
+      "id": "broadcast_k8_a1",
+      "cluster": 8,
+      "alpha": 1,
+      "area_um2": 149909.35399991908
+    },
+    {
+      "id": "broadcast_k8_a2",
+      "cluster": 8,
+      "alpha": 2,
+      "area_um2": 155184.9319999387
+    }
+  ],
+  "workloads": [
+    {
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          1282266449285.9558,
+          1282266449285.9558,
+          1282726970821.4436
+        ],
+        "worst_seed_cost": 1282726970821.4436
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          1373994352393.1694,
+          1374942842697.553,
+          1373944693214.9294
+        ],
+        "worst_seed_cost": 1374942842697.553
+      },
+      "paired_cost_ratios": [
+        1.0715357585455763,
+        1.072275456839103,
+        1.0711123446130326
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.0606208179227061,
+          1.0612123929313428,
+          1.0602863200740151
+        ],
+        "4": [
+          1.0639901090745294,
+          1.064700481226333,
+          1.0635843390755135
+        ],
+        "8": [
+          1.0715357585455763,
+          1.072275456839103,
+          1.0711123446130326
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              1790333041852.272,
+              1790333041852.272,
+              1790333041852.272
+            ],
+            "worst_seed_cost": 1790333041852.272
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              1682172185692.3154,
+              1682172185692.3154,
+              1682653736634.5234
+            ],
+            "worst_seed_cost": 1682653736634.5234
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              1440334093316.2615,
+              1440334093316.2615,
+              1440334093316.2615
+            ],
+            "worst_seed_cost": 1440334093316.2615
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              1352627749035.5063,
+              1352627749035.5063,
+              1353096492754.4182
+            ],
+            "worst_seed_cost": 1353096492754.4182
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              1365556086368.311,
+              1365556086368.311,
+              1365556086368.311
+            ],
+            "worst_seed_cost": 1365556086368.311
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              1282266449285.9558,
+              1282266449285.9558,
+              1282726970821.4436
+            ],
+            "worst_seed_cost": 1282726970821.4436
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              1784146839475.8098,
+              1785141970501.0894,
+              1784094738375.0098
+            ],
+            "worst_seed_cost": 1785141970501.0894
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              1439182546233.5234,
+              1440143415318.195,
+              1439132238951.6033
+            ],
+            "worst_seed_cost": 1440143415318.195
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              1373994352393.1694,
+              1374942842697.553,
+              1373944693214.9294
+            ],
+            "worst_seed_cost": 1374942842697.553
+          }
+        ]
+      }
+    },
+    {
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          1116694565980.1252,
+          1116694565980.1252,
+          1116999181787.4531
+        ],
+        "worst_seed_cost": 1116999181787.4531
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          1144563983006.636,
+          1144870628432.2678,
+          1145023330405.3557
+        ],
+        "worst_seed_cost": 1145023330405.3557
+      },
+      "paired_cost_ratios": [
+        1.0249570633506662,
+        1.0252316643337585,
+        1.0250887816883245
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.022792623051185,
+          1.0230058211031707,
+          1.0228960771343594
+        ],
+        "4": [
+          1.0191353300248773,
+          1.019397679096477,
+          1.019261430742845
+        ],
+        "8": [
+          1.0249570633506662,
+          1.0252316643337585,
+          1.0250887816883245
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              1604973550269.6265,
+              1604973550269.6265,
+              1604973550269.6265
+            ],
+            "worst_seed_cost": 1604973550269.6265
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              1509039573501.665,
+              1509039573501.665,
+              1509358099385.313
+            ],
+            "worst_seed_cost": 1509358099385.313
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              1259904382138.274,
+              1259904382138.274,
+              1259904382138.274
+            ],
+            "worst_seed_cost": 1259904382138.274
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              1184099733845.513,
+              1184099733845.513,
+              1184409788284.5847
+            ],
+            "worst_seed_cost": 1184409788284.5847
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              1188291273450.4866,
+              1188291273450.4866,
+              1188291273450.4866
+            ],
+            "worst_seed_cost": 1188291273450.4866
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              1116694565980.1252,
+              1116694565980.1252,
+              1116999181787.4531
+            ],
+            "worst_seed_cost": 1116999181787.4531
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              1543434543669.8093,
+              1543756267967.2493,
+              1543916478852.2092
+            ],
+            "worst_seed_cost": 1543916478852.2092
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              1206757873035.016,
+              1207068520500.872,
+              1207223215392.776
+            ],
+            "worst_seed_cost": 1207223215392.776
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              1144563983006.636,
+              1144870628432.2678,
+              1145023330405.3557
+            ],
+            "worst_seed_cost": 1145023330405.3557
+          }
+        ]
+      }
+    },
+    {
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          1116694565980.1252,
+          1116694565980.1252,
+          1116999181787.4531
+        ],
+        "worst_seed_cost": 1116999181787.4531
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          1119136000788.854,
+          1119133517829.942,
+          1119292427200.3098
+        ],
+        "worst_seed_cost": 1119292427200.3098
+      },
+      "paired_cost_ratios": [
+        1.0021863049065578,
+        1.0021840814168161,
+        1.0020530412647097
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.0051135845865242,
+          1.0051118582865082,
+          1.005010205391593
+        ],
+        "4": [
+          0.9973805377799129,
+          0.9973784134959324,
+          0.9972532386587593
+        ],
+        "8": [
+          1.0021863049065578,
+          1.0021840814168161,
+          1.0020530412647097
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              1604973550269.6265,
+              1604973550269.6265,
+              1604973550269.6265
+            ],
+            "worst_seed_cost": 1604973550269.6265
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              1509039573501.665,
+              1509039573501.665,
+              1509358099385.313
+            ],
+            "worst_seed_cost": 1509358099385.313
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              1259904382138.274,
+              1259904382138.274,
+              1259904382138.274
+            ],
+            "worst_seed_cost": 1259904382138.274
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              1184099733845.513,
+              1184099733845.513,
+              1184409788284.5847
+            ],
+            "worst_seed_cost": 1184409788284.5847
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              1188291273450.4866,
+              1188291273450.4866,
+              1188291273450.4866
+            ],
+            "worst_seed_cost": 1188291273450.4866
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              1116694565980.1252,
+              1116694565980.1252,
+              1116999181787.4531
+            ],
+            "worst_seed_cost": 1116999181787.4531
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              1516756175005.1782,
+              1516753569950.1382,
+              1516920293472.698
+            ],
+            "worst_seed_cost": 1516920293472.698
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              1180998029327.8894,
+              1180995513963.7935,
+              1181156497265.9375
+            ],
+            "worst_seed_cost": 1181156497265.9375
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              1119136000788.854,
+              1119133517829.942,
+              1119292427200.3098
+            ],
+            "worst_seed_cost": 1119292427200.3098
+          }
+        ]
+      }
+    },
+    {
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          16498718285786.35,
+          16498718285786.35,
+          16508391636581.258
+        ],
+        "worst_seed_cost": 16508391636581.258
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          18035155175524.637,
+          18045867901750.457,
+          18051157845712.47
+        ],
+        "worst_seed_cost": 18051157845712.47
+      },
+      "paired_cost_ratios": [
+        1.0931246211447787,
+        1.0937739277175837,
+        1.0934534534371336
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.0945040528593355,
+          1.0951374373394085,
+          1.0948261309722787
+        ],
+        "4": [
+          1.087634096540043,
+          1.0882777115210895,
+          1.0879602411094054
+        ],
+        "8": [
+          1.0931246211447787,
+          1.0937739277175837,
+          1.0934534534371336
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              18575837000957.97,
+              18575837000957.97,
+              18575837000957.97
+            ],
+            "worst_seed_cost": 18575837000957.97
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              17745161625649.504,
+              17745161625649.504,
+              17755276703513.69
+            ],
+            "worst_seed_cost": 17755276703513.69
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              17652853664643.98,
+              17652853664643.98,
+              17652853664643.98
+            ],
+            "worst_seed_cost": 17652853664643.98
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              16861848638980.387,
+              16861848638980.387,
+              16871694698451.068
+            ],
+            "worst_seed_cost": 16871694698451.068
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              17272970117325.133,
+              17272970117325.133,
+              17272970117325.133
+            ],
+            "worst_seed_cost": 17272970117325.133
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              16498718285786.35,
+              16498718285786.35,
+              16508391636581.258
+            ],
+            "worst_seed_cost": 16508391636581.258
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              19422151317917.336,
+              19433390827887.41,
+              19438940897650.13
+            ],
+            "worst_seed_cost": 19438940897650.13
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              18339521510452.387,
+              18350374048844.574,
+              18355733032051.1
+            ],
+            "worst_seed_cost": 18355733032051.1
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              18035155175524.637,
+              18045867901750.457,
+              18051157845712.47
+            ],
+            "worst_seed_cost": 18051157845712.47
+          }
+        ]
+      }
+    },
+    {
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          9796446162575.44,
+          9796446162575.44,
+          9801355993737.646
+        ],
+        "worst_seed_cost": 9801355993737.646
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          10532369677109.713,
+          10536565877670.99,
+          10536365999478.574
+        ],
+        "worst_seed_cost": 10536565877670.99
+      },
+      "paired_cost_ratios": [
+        1.0751214779646991,
+        1.075549817026808,
+        1.0749906447853281
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.075775758757643,
+          1.0761857998099449,
+          1.0756519234843591
+        ],
+        "4": [
+          1.0696124720041598,
+          1.070035878564792,
+          1.0694833617672461
+        ],
+        "8": [
+          1.0751214779646991,
+          1.075549817026808,
+          1.0749906447853281
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              11193931929317.291,
+              11193931929317.291,
+              11193931929317.291
+            ],
+            "worst_seed_cost": 11193931929317.291
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              10736834745893.475,
+              10736834745893.475,
+              10741968781199.201
+            ],
+            "worst_seed_cost": 10741968781199.201
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              10467276122068.592,
+              10467276122068.592,
+              10467276122068.592
+            ],
+            "worst_seed_cost": 10467276122068.592
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              10039913684592.012,
+              10039913684592.012,
+              10044911176220.201
+            ],
+            "worst_seed_cost": 10044911176220.201
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              10213434021661.615,
+              10213434021661.615,
+              10213434021661.615
+            ],
+            "worst_seed_cost": 10213434021661.615
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              9796446162575.44,
+              9796446162575.44,
+              9801355993737.646
+            ],
+            "worst_seed_cost": 9801355993737.646
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              11550426545418.979,
+              11554829088436.576,
+              11554619381505.857
+            ],
+            "worst_seed_cost": 11554829088436.576
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              10738816894884.854,
+              10743067860207.092,
+              10742865373397.363
+            ],
+            "worst_seed_cost": 10743067860207.092
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              10532369677109.713,
+              10536565877670.99,
+              10536365999478.574
+            ],
+            "worst_seed_cost": 10536565877670.99
+          }
+        ]
+      }
+    },
+    {
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          9796446162575.44,
+          9796446162575.44,
+          9801355993737.646
+        ],
+        "worst_seed_cost": 9801355993737.646
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          9913652319143.781,
+          9913649836184.87,
+          9916192386110.756
+        ],
+        "worst_seed_cost": 9916192386110.756
+      },
+      "paired_cost_ratios": [
+        1.011964150532067,
+        1.0119638970770006,
+        1.0117163780650842
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.0153164187349253,
+          1.0153161761070835,
+          1.0150792462867229
+        ],
+        "4": [
+          1.0071824273210563,
+          1.00718217678463,
+          1.0069375104437213
+        ],
+        "8": [
+          1.011964150532067,
+          1.0119638970770006,
+          1.0117163780650842
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              11193931929317.291,
+              11193931929317.291,
+              11193931929317.291
+            ],
+            "worst_seed_cost": 11193931929317.291
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              10736834745893.475,
+              10736834745893.475,
+              10741968781199.201
+            ],
+            "worst_seed_cost": 10741968781199.201
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              10467276122068.592,
+              10467276122068.592,
+              10467276122068.592
+            ],
+            "worst_seed_cost": 10467276122068.592
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              10039913684592.012,
+              10039913684592.012,
+              10044911176220.201
+            ],
+            "worst_seed_cost": 10044911176220.201
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              10213434021661.615,
+              10213434021661.615,
+              10213434021661.615
+            ],
+            "worst_seed_cost": 10213434021661.615
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              9796446162575.44,
+              9796446162575.44,
+              9801355993737.646
+            ],
+            "worst_seed_cost": 9801355993737.646
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              10901284602749.273,
+              10901281997694.232,
+              10903949574055.191
+            ],
+            "worst_seed_cost": 10903949574055.191
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              10112024634941.273,
+              10112022119577.178,
+              10114597852411.48
+            ],
+            "worst_seed_cost": 10114597852411.48
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              9913652319143.781,
+              9913649836184.87,
+              9916192386110.756
+            ],
+            "worst_seed_cost": 9916192386110.756
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          786186415029.4236,
+          786186415029.4236,
+          786186415029.4236
+        ],
+        "worst_seed_cost": 786186415029.4236
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          789610108782.9042,
+          789607625823.9922,
+          789608867303.4481
+        ],
+        "worst_seed_cost": 789610108782.9042
+      },
+      "paired_cost_ratios": [
+        1.004354811642672,
+        1.0043516534109034,
+        1.0043532325267874
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.0065214469300532,
+          1.0065192078310863,
+          1.0065203273805698
+        ],
+        "4": [
+          0.9993875311536055,
+          0.9993845638399466,
+          0.999386047496776
+        ],
+        "8": [
+          1.004354811642672,
+          1.0043516534109034,
+          1.0043532325267874
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              1235483525238.0952,
+              1235483525238.0952,
+              1235483525238.0952
+            ],
+            "worst_seed_cost": 1235483525238.0952
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              1163438989743.724,
+              1163438989743.724,
+              1163438989743.724
+            ],
+            "worst_seed_cost": 1163438989743.724
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              900241232814.9384,
+              900241232814.9384,
+              900241232814.9384
+            ],
+            "worst_seed_cost": 900241232814.9384
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              847690667452.5653,
+              847690667452.5653,
+              847690667452.5653
+            ],
+            "worst_seed_cost": 847690667452.5653
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              834936936950.1973,
+              834936936950.1973,
+              834936936950.1973
+            ],
+            "worst_seed_cost": 834936936950.1973
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              786186415029.4236,
+              786186415029.4236,
+              786186415029.4236
+            ],
+            "worst_seed_cost": 786186415029.4236
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              1171026295371.6926,
+              1171023690316.6526,
+              1171024992844.1726
+            ],
+            "worst_seed_cost": 1171026295371.6926
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              847171483327.3712,
+              847168967963.2751,
+              847170225645.3231
+            ],
+            "worst_seed_cost": 847171483327.3712
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              789610108782.9042,
+              789607625823.9922,
+              789608867303.4481
+            ],
+            "worst_seed_cost": 789610108782.9042
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          786186415029.4236,
+          786186415029.4236,
+          786186415029.4236
+        ],
+        "worst_seed_cost": 786186415029.4236
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          789610108782.9042,
+          789607625823.9922,
+          789608867303.4481
+        ],
+        "worst_seed_cost": 789610108782.9042
+      },
+      "paired_cost_ratios": [
+        1.004354811642672,
+        1.0043516534109034,
+        1.0043532325267874
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.0065214469300532,
+          1.0065192078310863,
+          1.0065203273805698
+        ],
+        "4": [
+          0.9993875311536055,
+          0.9993845638399466,
+          0.999386047496776
+        ],
+        "8": [
+          1.004354811642672,
+          1.0043516534109034,
+          1.0043532325267874
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              1235483525238.0952,
+              1235483525238.0952,
+              1235483525238.0952
+            ],
+            "worst_seed_cost": 1235483525238.0952
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              1163438989743.724,
+              1163438989743.724,
+              1163438989743.724
+            ],
+            "worst_seed_cost": 1163438989743.724
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              900241232814.9384,
+              900241232814.9384,
+              900241232814.9384
+            ],
+            "worst_seed_cost": 900241232814.9384
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              847690667452.5653,
+              847690667452.5653,
+              847690667452.5653
+            ],
+            "worst_seed_cost": 847690667452.5653
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              834936936950.1973,
+              834936936950.1973,
+              834936936950.1973
+            ],
+            "worst_seed_cost": 834936936950.1973
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              786186415029.4236,
+              786186415029.4236,
+              786186415029.4236
+            ],
+            "worst_seed_cost": 786186415029.4236
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              1171026295371.6926,
+              1171023690316.6526,
+              1171024992844.1726
+            ],
+            "worst_seed_cost": 1171026295371.6926
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              847171483327.3712,
+              847168967963.2751,
+              847170225645.3231
+            ],
+            "worst_seed_cost": 847171483327.3712
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              789610108782.9042,
+              789607625823.9922,
+              789608867303.4481
+            ],
+            "worst_seed_cost": 789610108782.9042
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          786186415029.4236,
+          786186415029.4236,
+          786186415029.4236
+        ],
+        "worst_seed_cost": 786186415029.4236
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          789610108782.9042,
+          789607625823.9922,
+          789608867303.4481
+        ],
+        "worst_seed_cost": 789610108782.9042
+      },
+      "paired_cost_ratios": [
+        1.004354811642672,
+        1.0043516534109034,
+        1.0043532325267874
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.0065214469300532,
+          1.0065192078310863,
+          1.0065203273805698
+        ],
+        "4": [
+          0.9993875311536055,
+          0.9993845638399466,
+          0.999386047496776
+        ],
+        "8": [
+          1.004354811642672,
+          1.0043516534109034,
+          1.0043532325267874
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              1235483525238.0952,
+              1235483525238.0952,
+              1235483525238.0952
+            ],
+            "worst_seed_cost": 1235483525238.0952
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              1163438989743.724,
+              1163438989743.724,
+              1163438989743.724
+            ],
+            "worst_seed_cost": 1163438989743.724
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              900241232814.9384,
+              900241232814.9384,
+              900241232814.9384
+            ],
+            "worst_seed_cost": 900241232814.9384
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              847690667452.5653,
+              847690667452.5653,
+              847690667452.5653
+            ],
+            "worst_seed_cost": 847690667452.5653
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              834936936950.1973,
+              834936936950.1973,
+              834936936950.1973
+            ],
+            "worst_seed_cost": 834936936950.1973
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              786186415029.4236,
+              786186415029.4236,
+              786186415029.4236
+            ],
+            "worst_seed_cost": 786186415029.4236
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              1171026295371.6926,
+              1171023690316.6526,
+              1171024992844.1726
+            ],
+            "worst_seed_cost": 1171026295371.6926
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              847171483327.3712,
+              847168967963.2751,
+              847170225645.3231
+            ],
+            "worst_seed_cost": 847171483327.3712
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              789610108782.9042,
+              789607625823.9922,
+              789608867303.4481
+            ],
+            "worst_seed_cost": 789610108782.9042
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          1081495849660.9442,
+          1081495849660.9442,
+          1081495849660.9442
+        ],
+        "worst_seed_cost": 1081495849660.9442
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          1095312010028.2234,
+          1095309527069.3114,
+          1095310768548.7675
+        ],
+        "worst_seed_cost": 1095312010028.2234
+      },
+      "paired_cost_ratios": [
+        1.0127750470532186,
+        1.0127727511970552,
+        1.012773899125137
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.0156364168121126,
+          1.015634812637211,
+          1.015635614724662
+        ],
+        "4": [
+          1.0078930050204735,
+          1.0078908539711011,
+          1.0078919294957873
+        ],
+        "8": [
+          1.0127750470532186,
+          1.0127727511970552,
+          1.012773899125137
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              1695966613724.31,
+              1695966613724.31,
+              1695966613724.31
+            ],
+            "worst_seed_cost": 1695966613724.31
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              1623922078229.939,
+              1623922078229.939,
+              1623922078229.939
+            ],
+            "worst_seed_cost": 1623922078229.939
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              1221916609918.1335,
+              1221916609918.1335,
+              1221916609918.1335
+            ],
+            "worst_seed_cost": 1221916609918.1335
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              1169366044555.7605,
+              1169366044555.7605,
+              1169366044555.7605
+            ],
+            "worst_seed_cost": 1169366044555.7605
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              1130246371581.718,
+              1130246371581.718,
+              1130246371581.718
+            ],
+            "worst_seed_cost": 1130246371581.718
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              1081495849660.9442,
+              1081495849660.9442,
+              1081495849660.9442
+            ],
+            "worst_seed_cost": 1081495849660.9442
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              1649314400715.5344,
+              1649311795660.4944,
+              1649313098188.0144
+            ],
+            "worst_seed_cost": 1649314400715.5344
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              1178595856616.2104,
+              1178593341252.1143,
+              1178594598934.1624
+            ],
+            "worst_seed_cost": 1178595856616.2104
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              1095312010028.2234,
+              1095309527069.3114,
+              1095310768548.7675
+            ],
+            "worst_seed_cost": 1095312010028.2234
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          1081495849660.9442,
+          1081495849660.9442,
+          1081495849660.9442
+        ],
+        "worst_seed_cost": 1081495849660.9442
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          1095312010028.2234,
+          1095309527069.3114,
+          1095310768548.7675
+        ],
+        "worst_seed_cost": 1095312010028.2234
+      },
+      "paired_cost_ratios": [
+        1.0127750470532186,
+        1.0127727511970552,
+        1.012773899125137
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.0156364168121126,
+          1.015634812637211,
+          1.015635614724662
+        ],
+        "4": [
+          1.0078930050204735,
+          1.0078908539711011,
+          1.0078919294957873
+        ],
+        "8": [
+          1.0127750470532186,
+          1.0127727511970552,
+          1.012773899125137
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              1695966613724.31,
+              1695966613724.31,
+              1695966613724.31
+            ],
+            "worst_seed_cost": 1695966613724.31
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              1623922078229.939,
+              1623922078229.939,
+              1623922078229.939
+            ],
+            "worst_seed_cost": 1623922078229.939
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              1221916609918.1335,
+              1221916609918.1335,
+              1221916609918.1335
+            ],
+            "worst_seed_cost": 1221916609918.1335
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              1169366044555.7605,
+              1169366044555.7605,
+              1169366044555.7605
+            ],
+            "worst_seed_cost": 1169366044555.7605
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              1130246371581.718,
+              1130246371581.718,
+              1130246371581.718
+            ],
+            "worst_seed_cost": 1130246371581.718
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              1081495849660.9442,
+              1081495849660.9442,
+              1081495849660.9442
+            ],
+            "worst_seed_cost": 1081495849660.9442
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              1649314400715.5344,
+              1649311795660.4944,
+              1649313098188.0144
+            ],
+            "worst_seed_cost": 1649314400715.5344
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              1178595856616.2104,
+              1178593341252.1143,
+              1178594598934.1624
+            ],
+            "worst_seed_cost": 1178595856616.2104
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              1095312010028.2234,
+              1095309527069.3114,
+              1095310768548.7675
+            ],
+            "worst_seed_cost": 1095312010028.2234
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "direct": {
+        "design": "broadcast_k8_a1",
+        "cluster": 8,
+        "method": "graph_sensitive",
+        "cost": [
+          1081495849660.9442,
+          1081495849660.9442,
+          1081495849660.9442
+        ],
+        "worst_seed_cost": 1081495849660.9442
+      },
+      "cc": {
+        "design": "broadcast_k8_a2",
+        "cluster": 8,
+        "method": "cc_sensitive",
+        "cost": [
+          1095312010028.2234,
+          1095309527069.3114,
+          1095310768548.7675
+        ],
+        "worst_seed_cost": 1095312010028.2234
+      },
+      "paired_cost_ratios": [
+        1.0127750470532186,
+        1.0127727511970552,
+        1.012773899125137
+      ],
+      "passes_all_old_seeds": false,
+      "matched_cluster_ratios": {
+        "1": [
+          1.0156364168121126,
+          1.015634812637211,
+          1.015635614724662
+        ],
+        "4": [
+          1.0078930050204735,
+          1.0078908539711011,
+          1.0078919294957873
+        ],
+        "8": [
+          1.0127750470532186,
+          1.0127727511970552,
+          1.012773899125137
+        ]
+      },
+      "all_options": {
+        "1": [
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "dense",
+            "cost": [
+              1695966613724.31,
+              1695966613724.31,
+              1695966613724.31
+            ],
+            "worst_seed_cost": 1695966613724.31
+          },
+          {
+            "design": "k1_a1",
+            "cluster": 1,
+            "method": "graph_sensitive",
+            "cost": [
+              1623922078229.939,
+              1623922078229.939,
+              1623922078229.939
+            ],
+            "worst_seed_cost": 1623922078229.939
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "dense",
+            "cost": [
+              1221916609918.1335,
+              1221916609918.1335,
+              1221916609918.1335
+            ],
+            "worst_seed_cost": 1221916609918.1335
+          },
+          {
+            "design": "broadcast_k4_a1",
+            "cluster": 4,
+            "method": "graph_sensitive",
+            "cost": [
+              1169366044555.7605,
+              1169366044555.7605,
+              1169366044555.7605
+            ],
+            "worst_seed_cost": 1169366044555.7605
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "dense",
+            "cost": [
+              1130246371581.718,
+              1130246371581.718,
+              1130246371581.718
+            ],
+            "worst_seed_cost": 1130246371581.718
+          },
+          {
+            "design": "broadcast_k8_a1",
+            "cluster": 8,
+            "method": "graph_sensitive",
+            "cost": [
+              1081495849660.9442,
+              1081495849660.9442,
+              1081495849660.9442
+            ],
+            "worst_seed_cost": 1081495849660.9442
+          }
+        ],
+        "2": [
+          {
+            "design": "k1_a2",
+            "cluster": 1,
+            "method": "cc_sensitive",
+            "cost": [
+              1649314400715.5344,
+              1649311795660.4944,
+              1649313098188.0144
+            ],
+            "worst_seed_cost": 1649314400715.5344
+          },
+          {
+            "design": "broadcast_k4_a2",
+            "cluster": 4,
+            "method": "cc_sensitive",
+            "cost": [
+              1178595856616.2104,
+              1178593341252.1143,
+              1178594598934.1624
+            ],
+            "worst_seed_cost": 1178595856616.2104
+          },
+          {
+            "design": "broadcast_k8_a2",
+            "cluster": 8,
+            "method": "cc_sensitive",
+            "cost": [
+              1095312010028.2234,
+              1095309527069.3114,
+              1095310768548.7675
+            ],
+            "worst_seed_cost": 1095312010028.2234
+          }
+        ]
+      }
+    }
+  ],
+  "new_quality_evaluations": 0,
+  "confirmation_opened": false,
+  "main_result_gate_pass": false,
+  "predecode_family_pending": true,
+  "scope": "Completed six-circuit broadcasting family on old 350M CC0.90/FFN0.935 quality frontier; 8x4 physical macro and 128x128 logical sensitivity."
+}

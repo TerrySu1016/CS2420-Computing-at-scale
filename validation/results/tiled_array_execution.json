@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "parent_endpoint_sha256": "ef76934b2000d84cb7a94bc6948560b7602062b45e02ae42e87efbd3e2578dc5",
+  "checks": [
+    {
+      "shape": [
+        136,
+        3072
+      ],
+      "tokens": 4,
+      "row_tile": 128,
+      "column_tile": 128,
+      "input_ports": 128,
+      "partial_ports": 128,
+      "accumulator_dtype": "float64",
+      "max_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "tiles": 24,
+      "partial_sum_reads": 6528,
+      "partial_sum_writes": 6528,
+      "compute_cycles": 4752,
+      "peak_partial_reads": 4,
+      "peak_partial_writes": 4
+    },
+    {
+      "shape": [
+        136,
+        3072
+      ],
+      "tokens": 4,
+      "row_tile": 128,
+      "column_tile": 128,
+      "input_ports": 128,
+      "partial_ports": 128,
+      "accumulator_dtype": "float32",
+      "max_abs_error": 4.356123099569231e-06,
+      "relative_l2_error": 6.352363944860277e-07,
+      "tiles": 24,
+      "partial_sum_reads": 6528,
+      "partial_sum_writes": 6528,
+      "compute_cycles": 4752,
+      "peak_partial_reads": 4,
+      "peak_partial_writes": 4
+    },
+    {
+      "shape": [
+        16,
+        3072
+      ],
+      "tokens": 129,
+      "row_tile": 8,
+      "column_tile": 64,
+      "input_ports": 64,
+      "partial_ports": 4,
+      "accumulator_dtype": "float64",
+      "max_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "tiles": 48,
+      "partial_sum_reads": 49536,
+      "partial_sum_writes": 49536,
+      "compute_cycles": 15696,
+      "peak_partial_reads": 4,
+      "peak_partial_writes": 4
+    },
+    {
+      "shape": [
+        16,
+        3072
+      ],
+      "tokens": 129,
+      "row_tile": 8,
+      "column_tile": 64,
+      "input_ports": 64,
+      "partial_ports": 4,
+      "accumulator_dtype": "float32",
+      "max_abs_error": 7.787355571053922e-06,
+      "relative_l2_error": 6.625645038379321e-07,
+      "tiles": 48,
+      "partial_sum_reads": 49536,
+      "partial_sum_writes": 49536,
+      "compute_cycles": 15696,
+      "peak_partial_reads": 4,
+      "peak_partial_writes": 4
+    }
+  ],
+  "source_sha256": {
+    "validation\\verify_tiled_array_execution.py": "c9a5f7baff761666f1ee42e12b6f35db163690d58b838f04462e08cd8aab874e",
+    "hardware\\tiled_weight_stationary.py": "813e7ab3a2ee086444485fd542ad4cfbab2e9310f819727cc68891ce6308290a",
+    "hardware\\weight_stationary_schedule.py": "906c4189be2375a741c0f6e0b8038c9929b81b60d72cf18c59988a58403fbe90",
+    "tests\\test_tiled_weight_stationary.py": "071547028ec3a1b951c26bd423638df27447fc4c8584c7193b449ae45c0152ca"
+  },
+  "scope": "Clocked full-input-width FC2 submatrices, bias and inter-tile partial-sum transfer; ideal independently banked ports.",
+  "unmeasured": [
+    "SRAM implementation/area",
+    "bank conflicts",
+    "physical clock/timing",
+    "nonlinear operations",
+    "whole-model latency"
+  ]
+}

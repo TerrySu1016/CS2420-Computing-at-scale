@@ -1,0 +1,1689 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-10T19:19:51.509390+00:00",
+  "launch_sha256": "dd114594cb79ec55af76bd618d66c8dcf086bf69f5fa3fd71ba23b849189ff63",
+  "main_launch_sha256": "1c3bdcca626e07be14d3457f909ff0037c26340f5417e8327237635ff84f8b83",
+  "previous_execution_sha256": "48337844982995e138b69763bdd9d90a77c49cb050ae3113316c547c4e3f84f6",
+  "serial_gpu_execution": true,
+  "result_based_recipe_branching": false,
+  "numerical_sources_changed": false,
+  "steps": [
+    {
+      "id": "opt_125m_seed5_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:28:07.844438+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed5_moments.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:36:05.169619+00:00",
+      "log_sha256": "90402e8476b2eab03660430e7ed220e37df610e171841aa659383e21397e9dd5",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_125m_seed5_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "5",
+        "--stage",
+        "scores"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:36:05.201770+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed5_scores.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:40:07.090713+00:00",
+      "log_sha256": "57b1e22d19d010adcf46951855abbc49deaf09d6b57f5d9fecf3bb9d9bff15cf",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:40:07.124200+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_obs_parallel_r08200_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:41:23.474956+00:00",
+      "log_sha256": "99a59c39f211d03a76924ed0b38e90bdc44846aadeb692a182c39d72853eac25",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:41:23.505021+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08250_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:41:51.609959+00:00",
+      "log_sha256": "99a59c39f211d03a76924ed0b38e90bdc44846aadeb692a182c39d72853eac25",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:41:51.618596+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08500_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:42:17.447878+00:00",
+      "log_sha256": "99a59c39f211d03a76924ed0b38e90bdc44846aadeb692a182c39d72853eac25",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_125m_seed6_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:42:17.458441+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed6_moments.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:50:40.334215+00:00",
+      "log_sha256": "aa7de67b3d2b51482d37207e54b06da0e4155bbe31095296f36a126cefee32d4",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_125m_seed6_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "6",
+        "--stage",
+        "scores"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:50:40.365364+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed6_scores.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:54:36.028255+00:00",
+      "log_sha256": "6c73bbd7988cccc27963c8659e3210250081fa76657e868239f595958c2b0c21",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:54:36.054894+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_obs_parallel_r08200_seed6_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:55:42.588483+00:00",
+      "log_sha256": "22b46226df77214d56cad8481f5a40b613c79a00b639b8b1fa2cba2e4b0aa57b",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:55:42.613268+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08250_seed6_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:56:00.159005+00:00",
+      "log_sha256": "22b46226df77214d56cad8481f5a40b613c79a00b639b8b1fa2cba2e4b0aa57b",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:56:00.167518+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08500_seed6_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:56:15.152081+00:00",
+      "log_sha256": "22b46226df77214d56cad8481f5a40b613c79a00b639b8b1fa2cba2e4b0aa57b",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_125m_seed7_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:56:15.161614+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed7_moments.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:04:34.365766+00:00",
+      "log_sha256": "cca8e9f7d26743e4c4526a0cdeefe1f65e79f27e4e52b319d080cff30b6d024d",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_125m_seed7_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "7",
+        "--stage",
+        "scores"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:04:34.393289+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed7_scores.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:08:17.734031+00:00",
+      "log_sha256": "9bab32efd7e2be14d3a0fb24dbdb7bc1c08658fbdb96254844650f5633d3bec8",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:08:17.762136+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_obs_parallel_r08200_seed7_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:09:31.677792+00:00",
+      "log_sha256": "0a8599451d26b70c9e459f458e04d0b12bd7958eb693beb243beb02198c7d98a",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:09:31.704543+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08250_seed7_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:09:56.529061+00:00",
+      "log_sha256": "0a8599451d26b70c9e459f458e04d0b12bd7958eb693beb243beb02198c7d98a",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:09:56.538331+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08500_seed7_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:10:20.631607+00:00",
+      "log_sha256": "0a8599451d26b70c9e459f458e04d0b12bd7958eb693beb243beb02198c7d98a",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_350m_seed5_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:10:20.643784+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_350m_seed5_moments.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:40:25.225939+00:00",
+      "log_sha256": "be19f3194d87583736feca2dbd9524e4bca05d5e7a316f95382e3df2c0881d36",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_350m_seed5_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "5",
+        "--stage",
+        "scores"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:40:25.258752+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_350m_seed5_scores.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:57:50.691507+00:00",
+      "log_sha256": "d0292c960768c1d71a0dd1fa3838790bd20fa64e8a31ed866457948ed71a28ea",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:57:50.719810+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt350m_obs_parallel_r08750_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T19:01:11.292010+00:00",
+      "log_sha256": "775c9aa2a106604d16fb392da734d9bd489749e67ab5587a6c86dc9edf84d768",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T19:06:11.627470+00:00",
+      "log_path": "validation\\logs\\main_campaign_continuation_v1\\opt350m_heads_ffn_r08750_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T19:06:50.308941+00:00",
+      "log_sha256": "775c9aa2a106604d16fb392da734d9bd489749e67ab5587a6c86dc9edf84d768"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T19:06:50.318393+00:00",
+      "log_path": "validation\\logs\\main_campaign_continuation_v1\\opt350m_heads_ffn_r09000_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T19:07:27.030415+00:00",
+      "log_sha256": "775c9aa2a106604d16fb392da734d9bd489749e67ab5587a6c86dc9edf84d768"
+    },
+    {
+      "id": "opt_350m_seed6_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T19:07:27.039566+00:00",
+      "log_path": "validation\\logs\\main_campaign_continuation_v1\\opt_350m_seed6_moments.log",
+      "returncode": null,
+      "finished_utc": "2026-11-10T19:37:17.417021+00:00",
+      "log_sha256": "59b102c1a899f4829e75f0ebce56bcdeca3451e8d5e52e6b0a891f074d8e9418",
+      "completion_evidence_path": ".cache/proposalc/main_confirmation/opt-350m/seed6/moments_manifest.json",
+      "completion_evidence_sha256": "5f5b6a0c0e529f0ddb434cd5a20626555c4c95ad8c597bd34557ec364c07460b",
+      "adopted_existing_child": true,
+      "exit_code_observed": false
+    },
+    {
+      "id": "opt_350m_seed6_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6",
+        "--stage",
+        "scores"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T19:37:23.990101+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt_350m_seed6_scores.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T19:52:23.531768+00:00",
+      "log_sha256": "34776e04b5bcb81c598c8f5c791628d37db5c1907275bcbaf9dff54b40172914"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T19:52:23.545967+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed6_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T19:55:19.513663+00:00",
+      "log_sha256": "a7ec40a6dd36da4bd02dad90fbc99639c35933001cf11c95af341529ffd1b9d1"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T19:55:19.536791+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed6_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T19:55:42.064965+00:00",
+      "log_sha256": "a7ec40a6dd36da4bd02dad90fbc99639c35933001cf11c95af341529ffd1b9d1"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T19:55:42.072002+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed6_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T19:56:03.052680+00:00",
+      "log_sha256": "a7ec40a6dd36da4bd02dad90fbc99639c35933001cf11c95af341529ffd1b9d1"
+    },
+    {
+      "id": "opt_350m_seed7_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T19:56:03.058682+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt_350m_seed7_moments.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:23:57.733569+00:00",
+      "log_sha256": "dfedf0ab72c71b7125ac1e3d2aa31cec706b570f4d7ece6e81ba041b196031e0"
+    },
+    {
+      "id": "opt_350m_seed7_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "7",
+        "--stage",
+        "scores"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:23:57.759679+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt_350m_seed7_scores.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:39:08.942221+00:00",
+      "log_sha256": "b5e7b625db93be30de01ce8b191bfe437986b2d6aef8527e99fde27ad4b7b677"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:39:08.966486+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed7_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:42:02.342818+00:00",
+      "log_sha256": "964ab7bf5d1fe70d1363825a83628a929406ba7182a28ec71adb3bb515c9dd51"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:42:02.364154+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed7_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:42:28.000338+00:00",
+      "log_sha256": "964ab7bf5d1fe70d1363825a83628a929406ba7182a28ec71adb3bb515c9dd51"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:42:28.007339+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed7_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:42:53.435612+00:00",
+      "log_sha256": "964ab7bf5d1fe70d1363825a83628a929406ba7182a28ec71adb3bb515c9dd51"
+    },
+    {
+      "id": "seal_evaluation",
+      "script": "validation/prepare_main_evaluation.py",
+      "args": [],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:42:53.443614+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\seal_evaluation.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:43:20.967447+00:00",
+      "log_sha256": "5b29248117847f8c81fa4f088d147ca36fbb134b415ab89209061021a6de60e2"
+    },
+    {
+      "id": "opt125m_dense_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_dense"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:43:20.992967+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_dense_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:43:48.516151+00:00",
+      "log_sha256": "94ca80da3e8568f97abaf023cb5ca2dea2954b11e651199179e9a812557e826f"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:43:48.537150+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_obs_parallel_r08200_seed5_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:44:23.933823+00:00",
+      "log_sha256": "1ca787453c8e67d5fb17bc8b35c8a32af6ae3b55fa9aa1e6e47b51698e62d0d0"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:44:23.952160+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_obs_parallel_r08200_seed6_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:44:57.758068+00:00",
+      "log_sha256": "931159b4992b27ae302a484f9e9c85d491b722aa7534c7ff8213536fdfdd8bdd"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:44:57.776702+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_obs_parallel_r08200_seed7_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:45:31.219071+00:00",
+      "log_sha256": "6724a04f148dd3049a37542e4d961e8b2657fd1e024d8cf114301a0a49470059"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:45:31.235541+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08250_seed5_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:45:55.061668+00:00",
+      "log_sha256": "75a754e025b9cb0ecbeddbe4871936f01aeaab327970115b7f308fc3070ee76b"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:45:55.088590+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08250_seed6_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:46:18.279526+00:00",
+      "log_sha256": "ed93dabf277a93974a64b43285df47a4709296318255857ab2166af3c795c85c"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:46:18.299644+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08250_seed7_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:46:42.176270+00:00",
+      "log_sha256": "dc7b12f1780829cc4b5ca36092d116b3bdf556ddcc1098932a99d1cb721605f9"
+    },
+    {
+      "id": "opt350m_dense_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_dense"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:46:42.195251+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_dense_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:47:06.431157+00:00",
+      "log_sha256": "985e5c200e6537eafb22b7decd525da599edb0ba6394fbf79af71c98e444ca8a"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:47:06.445685+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed5_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:48:41.259076+00:00",
+      "log_sha256": "c7f439ac710247e9d15a627151aa7b77acf331d747583837ce2024214f921a50"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:48:41.277626+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed6_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:50:06.090256+00:00",
+      "log_sha256": "d924397384d368691d5754de0d57c4af5fc312ae3cc607152569120c49d035a4"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:50:06.109256+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed7_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:51:34.984273+00:00",
+      "log_sha256": "799ca85ff7c311f371f0c03f9d1f9e71f0cc00d53460dd5ce958249b131a4086"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:51:35.005269+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed5_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:52:02.583877+00:00",
+      "log_sha256": "87d82256837680895655d6ccfdd99cda8f40e79c9c75d756a47695d47ce0e928"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:52:02.604974+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed6_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:52:30.652614+00:00",
+      "log_sha256": "902ef1e434e31cb8e2d3eaebee5549238b58a8d64953b5b026db43ce295d2c83"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:52:30.669637+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed7_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:53:00.784733+00:00",
+      "log_sha256": "463af2d2dcab54b3872975a2745262a36e0692bc84e0593477f5962e45604fd6"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:53:00.802847+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08500_seed5_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:53:25.114448+00:00",
+      "log_sha256": "c9c98b12df11224890be68f8e37c61cf01c45aa1ff0415af071f2ca48659f19a"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:53:25.127447+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08500_seed6_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:53:48.315591+00:00",
+      "log_sha256": "8422b0f489c2a5ede5a88d55b04812687527d7e68e02dfcb3ba2dd0018106c09"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:53:48.337597+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08500_seed7_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:54:11.700670+00:00",
+      "log_sha256": "e570b4232c3a356d12c117295874e578d5e6d28ba2e0f6e1d8ee0d649266ffb1"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:54:11.715691+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed5_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:54:37.408316+00:00",
+      "log_sha256": "7345e9653836832c480b75a322506d2b53fe2512146f7724b35de6c056ec5b89"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:54:37.427966+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed6_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:55:03.410610+00:00",
+      "log_sha256": "14026425163c7d4bea5569f62509b6190f31436f9fa78c55386b2d80aeb4738a"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:55:03.429623+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed7_cost.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:55:29.019911+00:00",
+      "log_sha256": "a8458c0df7c8c2a36438da9e1de4772bc386b941d4e0fa1326707ecf4f0a0375"
+    },
+    {
+      "id": "opt125m_dense_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_dense"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:55:29.036729+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_dense_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:56:57.275798+00:00",
+      "log_sha256": "7f4eae14d5287fadbcce4f9eba277e72cd7c5165081c6d57b1096961889287ff"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:56:57.297043+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_obs_parallel_r08200_seed5_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T20:58:29.980449+00:00",
+      "log_sha256": "6c04aadba6cbe9e46a9630fdcfc87a00876b43248f20ef63b72a685337619549"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T20:58:30.002709+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_obs_parallel_r08200_seed6_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:00:04.959529+00:00",
+      "log_sha256": "ce8c652ccf88f24b737807d0d17a6801e50e8481ae172be803504723c1cc8638"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:00:04.980401+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_obs_parallel_r08200_seed7_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:01:40.886873+00:00",
+      "log_sha256": "a05982d1e420b5c39b9c96df4bd6aa404bfc54802a22f7bacc42bfa30c4fbac1"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:01:40.904314+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08250_seed5_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:03:06.345862+00:00",
+      "log_sha256": "d9822b56055fd5d2a2f6b429dfb495129d73443cc048ed9ea6c99805d91908aa"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:03:06.367120+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08250_seed6_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:04:34.887076+00:00",
+      "log_sha256": "a5c4825788441357f411a72e3430b24fbc137746157f82d606034bb685ba4503"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:04:34.909802+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08250_seed7_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:06:00.387236+00:00",
+      "log_sha256": "7f8fe36015f6a18e81744d866482e8719772a057e239d6b649e4b220d8c0d750"
+    },
+    {
+      "id": "opt350m_dense_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_dense"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:06:00.410335+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_dense_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:09:19.529363+00:00",
+      "log_sha256": "072860ef7311eb22312fb690b0252938f2637d91b702fe7d27ae8d4fae08f658"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:09:19.551979+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed5_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:12:39.798777+00:00",
+      "log_sha256": "0e1cc699a3d538189e0883fbe056cb93245c6c153547f0c8fa268466e5222c66"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:12:39.823327+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed6_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:16:01.334575+00:00",
+      "log_sha256": "13a7e514e7e803e46854d18cb906aabc12ed7e57615b122870e56c3926281da9"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:16:01.360053+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed7_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:19:31.237401+00:00",
+      "log_sha256": "c662beb5d5416e4ddf423ff5ee0b0135a008620a2b4a950b4c23d2298bf43b85"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:19:31.256752+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed5_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:22:35.379940+00:00",
+      "log_sha256": "741637d7057655ff9dacc51dfab90fa0c4556e7883a6317d923f84748235207b"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:22:35.401395+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed6_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:25:38.492774+00:00",
+      "log_sha256": "466770ae0b684d599b66534b28d9e0225e61d8338c967284c715c3b1172511a7"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:25:38.502421+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed7_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:28:31.981425+00:00",
+      "log_sha256": "1b58bc14dd485f53f96d8f3f78da27d95f2581fdb188c8b205ed438342710d87"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:28:32.003362+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08500_seed5_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:30:02.072065+00:00",
+      "log_sha256": "cce123ef59c8c5b1b4d9033da91cb7dedc3e34f57d159af981421a52bd86260c"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:30:02.094648+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08500_seed6_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:31:33.001080+00:00",
+      "log_sha256": "3f49baf57621c87bf779eb47ad3d503c6dcf7fcce3130034a7c529177bef30a3"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:31:33.023139+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08500_seed7_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:33:01.860002+00:00",
+      "log_sha256": "b0c449df7772a68e7b6658ee0d8558143fc5e12a7daa4e00aa16c38dabd1773c"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:33:01.882680+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed5_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:35:58.897370+00:00",
+      "log_sha256": "7a9471ad81cc55081e3711da4485b8fa409c5c26324c36ff4c8aed3e562c3073"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:35:58.922496+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed6_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:39:02.817511+00:00",
+      "log_sha256": "79722e1a7a601b9d15eab59536759e48060ca0eef691fbf89204ae790ae81c1d"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:39:02.838239+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed7_ppl.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:42:00.904007+00:00",
+      "log_sha256": "08dae87e2f36cc6cd508e4804baaebb1cc01021b3cc0803bc75779f7cfa6a7e4"
+    },
+    {
+      "id": "opt125m_dense_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_dense"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:42:00.934227+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_dense_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:51:06.843140+00:00",
+      "log_sha256": "6697f716a61beea8c593f81473526dcf68774568571e12fa142c6e1585de4c68"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:51:06.868657+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_obs_parallel_r08200_seed5_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T21:59:08.059699+00:00",
+      "log_sha256": "9cbbbfb846dc4bfccc0ed4dcb50fb2b62bf58b32c78672f4340e5cb0135dff55"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T21:59:08.081759+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_obs_parallel_r08200_seed6_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T22:07:03.325323+00:00",
+      "log_sha256": "1316b97065987c651ce1260b1054373611ddf451cd211bbf4e895d21c455d334"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T22:07:03.357284+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_obs_parallel_r08200_seed7_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T22:14:52.464983+00:00",
+      "log_sha256": "cb59f4cc28f468e396ff3cb8ec42e592921aad811e3f9ab8f4d781aa9a12384b"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T22:14:52.490074+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08250_seed5_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T22:22:48.037050+00:00",
+      "log_sha256": "d78d293396a36bac771169640f0f9398bd8ab316d5120b2f93e30383181c54a8"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T22:22:48.066571+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08250_seed6_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T22:30:41.600801+00:00",
+      "log_sha256": "46425bcebd23d70189f0b89dd839355036e0baace8e6e6be7c1228b8fe4981e1"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T22:30:41.630618+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08250_seed7_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T22:38:41.311684+00:00",
+      "log_sha256": "353810271ff70cf7f09e0f6e79f101e0cd832340d1f8f4a996ca5651565dd279"
+    },
+    {
+      "id": "opt350m_dense_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_dense"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T22:38:41.336682+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_dense_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T22:50:59.573037+00:00",
+      "log_sha256": "aba12bda01d4a09aefef67d64ca365f2335694338a491aba0c588970381064db"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T22:50:59.605063+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed5_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T23:03:33.139717+00:00",
+      "log_sha256": "704d939345d2a697fdaa51aad73b8e2d19e65b91171c44b4ff503360d0012d99"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T23:03:33.169716+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed6_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T23:16:00.845176+00:00",
+      "log_sha256": "96e3e0dc80fcb04c9ffdaa323f96d0570b9346f21653a557aeb209934344dee3"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T23:16:00.861043+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_obs_parallel_r08750_seed7_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T23:28:29.370245+00:00",
+      "log_sha256": "084cc67746d90e4e8bfdacbef949107e5ea0ee42e965dbf7d8af890efff78ae3"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T23:28:29.398816+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed5_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T23:41:04.585562+00:00",
+      "log_sha256": "c09989f3abe9fe02d619327436551a1b1c89557f00d80baedc6788b2674d8df8"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T23:41:04.590558+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed6_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T23:53:43.514307+00:00",
+      "log_sha256": "087847d73105b3d62dec991d0ccb20d1a6033a1dd25f5993836b8a46d05c4ecf"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T23:53:43.538817+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r08750_seed7_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T00:06:21.318353+00:00",
+      "log_sha256": "0d105b7aef8b3085e3637a37ea28b9752e446b137238d32d28043b138b5335e9"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-11T00:06:21.346442+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08500_seed5_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T00:14:27.291233+00:00",
+      "log_sha256": "7ff8adbd39fdd679a57c3a4428cc0f4035407d5d1d4f0d5195b3fb032b55492c"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-11T00:14:27.318407+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08500_seed6_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T00:22:31.567226+00:00",
+      "log_sha256": "0d1c11f2f19d3d98fa9bfe81d1d7f0f2e782ef12fcbd8d6469f89d816b5d34a1"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-11T00:22:31.595505+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt125m_heads_ffn_r08500_seed7_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T00:30:32.685689+00:00",
+      "log_sha256": "473f38e0fa5f70928087fa1f00a1794150919c70815a4e7bea09df18b4e5b91e"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-11T00:30:32.714422+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed5_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T00:44:49.468770+00:00",
+      "log_sha256": "48c7c36ccace4c674b14a2f4cb72b6298e818174438518d511fd32b938182424"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-11T00:44:49.488757+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed6_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T00:59:16.691751+00:00",
+      "log_sha256": "7a6d5538bf8a4ca105907f5c5f9f369a04338855b9f668852989b64e6bffd2be"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-11T00:59:16.712289+00:00",
+      "interpreter": ".venv-lmeval\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\opt350m_heads_ffn_r09000_seed7_tasks.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T01:12:34.160499+00:00",
+      "log_sha256": "fcfcda75415d1d1b1658659916e5c22bf4f44b681784f095f492ba833a92cbcd"
+    },
+    {
+      "id": "analyze",
+      "script": "validation/analyze_main_confirmation.py",
+      "args": [],
+      "status": "completed",
+      "started_utc": "2026-11-11T01:12:34.178684+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\analyze.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T01:17:00.058755+00:00",
+      "log_sha256": "e8f47c5b380d63511e82005bcf301a13059b7c7ac634c9af9dcaa1ee5d69809a"
+    },
+    {
+      "id": "main_figure",
+      "script": "validation/plot_main_confirmation.py",
+      "args": [],
+      "status": "completed",
+      "started_utc": "2026-11-11T01:17:00.074755+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\main_figure.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T01:17:13.833855+00:00",
+      "log_sha256": "6cdb8f938b8e4045e84833c5a7048bf679d025f055fc79927e5e5cfd495f20cc"
+    },
+    {
+      "id": "main_report",
+      "script": "validation/render_main_confirmation_report.py",
+      "args": [],
+      "status": "completed",
+      "started_utc": "2026-11-11T01:17:13.854323+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\main_report.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T01:17:22.062663+00:00",
+      "log_sha256": "0fe02abb6c25e0833e1c964d302963da363171bdbcfa13b1cd17fab4f4dd466e"
+    },
+    {
+      "id": "break_even",
+      "script": "validation/analyze_main_break_even.py",
+      "args": [],
+      "status": "completed",
+      "started_utc": "2026-11-11T01:17:22.080037+00:00",
+      "interpreter": ".venv-validation\\Scripts\\python.exe",
+      "log_path": "validation\\logs\\main_campaign_continuation_v2\\break_even.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-11T01:17:29.713462+00:00",
+      "log_sha256": "bc0b862e42aacb858dfde9ab2416c6a32a58ee7078dfe69d39042badc40b9ad5"
+    }
+  ],
+  "controllers_retired_after_producer_exit": true,
+  "finished_utc": "2026-11-11T01:17:29.727462+00:00"
+}

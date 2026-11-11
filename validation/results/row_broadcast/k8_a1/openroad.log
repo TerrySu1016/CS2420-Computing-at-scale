@@ -1,0 +1,934 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+[WARNING IFP-0028] Core area lower left (2.000, 2.000) snapped to (2.090, 2.800).
+[INFO IFP-0001] Added 565 rows of 4167 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 796.000 796.000 ) um
+[INFO IFP-0101] Core BBox: (  2.090  2.800 ) ( 793.820 793.800 ) um
+[INFO IFP-0102] Core area:                       626258.430 um^2
+[INFO IFP-0103] Total instances area:            142657.928 um^2
+[INFO IFP-0104] Effective utilization:                0.228
+[INFO IFP-0105] Number of instances:                 116208
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 5672
+[INFO PPL-0002] Number of I/O             727
+[INFO PPL-0003] Number of I/O w/sink      723
+[INFO PPL-0004] Number of I/O w/o sink    4
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 306807.34 um.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  2.090  2.800 ) ( 793.820 793.800 ) um
+[INFO GPL-0036] Movable instances area:     142657.928 um^2
+[INFO GPL-0037] Total instances area:       142657.928 um^2
+[INFO GPL-0035] Pin density area adjust:     13730.626 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:            116208
+[INFO GPL-0007] Movable instances:              116208
+[INFO GPL-0008] Fixed instances:                     0
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                 123739
+[INFO GPL-0011] Number of pins:                 415602
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 796.000 796.000 ) um
+[INFO GPL-0013] Core BBox: (  2.090  2.800 ) ( 793.820 793.800 ) um
+[INFO GPL-0016] Core area:                  626258.430 um^2
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                626258.430 um^2
+[INFO GPL-0017] Fixed instances area:            0.000 um^2
+[INFO GPL-0018] Movable instances area:     156388.554 um^2
+[INFO GPL-0019] Utilization:                    24.972 %
+[INFO GPL-0020] Standard cells area:        156388.554 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 116208	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00038964 HPWL: 1672821260
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00011010 HPWL: 1255396274
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00009265 HPWL: 1251753735
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00006335 HPWL: 1247697632
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00003989 HPWL: 1241670015
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.00004208 HPWL: 1240814235
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00003634 HPWL: 1238596600
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00003407 HPWL: 1239184113
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00002498 HPWL: 1237902907
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00002925 HPWL: 1239036114
+[InitialPlace]  Iter: 11 conjugate gradient residual: 0.00003323 HPWL: 1237869055
+[InitialPlace]  Iter: 12 conjugate gradient residual: 0.00003159 HPWL: 1239075099
+[InitialPlace]  Iter: 13 conjugate gradient residual: 0.00002056 HPWL: 1237997238
+[InitialPlace]  Iter: 14 conjugate gradient residual: 0.00002725 HPWL: 1239235094
+[InitialPlace]  Iter: 15 conjugate gradient residual: 0.00001781 HPWL: 1238066093
+[InitialPlace]  Iter: 16 conjugate gradient residual: 0.00002643 HPWL: 1239250108
+[InitialPlace]  Iter: 17 conjugate gradient residual: 0.00002117 HPWL: 1238117382
+[InitialPlace]  Iter: 18 conjugate gradient residual: 0.00002218 HPWL: 1239338304
+[InitialPlace]  Iter: 19 conjugate gradient residual: 0.00001549 HPWL: 1238123584
+[InitialPlace]  Iter: 20 conjugate gradient residual: 0.00002593 HPWL: 1239323508
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.3000
+[INFO GPL-0024] Movable insts average area:      1.346 um^2
+[INFO GPL-0025] Ideal bin area:                  4.486 um^2
+[INFO GPL-0026] Ideal bin count:                139606
+[INFO GPL-0027] Total bin area:             626258.430 um^2
+[INFO GPL-0028] Bin count (X, Y):         256 ,    256
+[INFO GPL-0029] Bin size (W * H):       3.093 *  3.090 um
+[INFO GPL-0030] Number of bins:                  65536
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9921 |  4.688348e+05 |   +0.00% |  1.78e-16 |      
+       10 |   0.9636 |  5.941399e+05 |  +26.73% |  2.76e-16 |      
+       20 |   0.9487 |  6.247567e+05 |   +5.15% |  4.46e-16 |      
+       30 |   0.9373 |  6.770076e+05 |   +8.36% |  7.18e-16 |      
+       40 |   0.9302 |  7.176932e+05 |   +6.01% |  1.16e-15 |      
+       50 |   0.9266 |  7.401615e+05 |   +3.13% |  1.88e-15 |      
+       60 |   0.9243 |  7.453373e+05 |   +0.70% |  3.05e-15 |      
+       70 |   0.9207 |  7.459104e+05 |   +0.08% |  4.97e-15 |      
+       80 |   0.9167 |  7.507230e+05 |   +0.65% |  8.09e-15 |      
+       90 |   0.9130 |  7.613795e+05 |   +1.42% |  1.31e-14 |      
+      100 |   0.9095 |  7.746198e+05 |   +1.74% |  2.14e-14 |      
+      110 |   0.9066 |  7.878969e+05 |   +1.71% |  3.47e-14 |      
+      120 |   0.9047 |  8.001356e+05 |   +1.55% |  5.63e-14 |      
+      130 |   0.9033 |  8.118918e+05 |   +1.47% |  9.15e-14 |      
+      140 |   0.9028 |  8.235945e+05 |   +1.44% |  1.49e-13 |      
+      150 |   0.9024 |  8.348156e+05 |   +1.36% |  2.42e-13 |      
+      160 |   0.9016 |  8.451360e+05 |   +1.24% |  3.93e-13 |      
+      170 |   0.9009 |  8.545549e+05 |   +1.11% |  6.38e-13 |      
+      180 |   0.8998 |  8.635667e+05 |   +1.05% |  1.04e-12 |      
+      190 |   0.8974 |  8.731848e+05 |   +1.11% |  1.69e-12 |      
+      200 |   0.8941 |  8.848591e+05 |   +1.34% |  2.74e-12 |      
+      210 |   0.8893 |  9.007919e+05 |   +1.80% |  4.45e-12 |      
+      220 |   0.8820 |  9.239514e+05 |   +2.57% |  7.21e-12 |      
+      230 |   0.8704 |  9.582424e+05 |   +3.71% |  1.17e-11 |      
+      240 |   0.8541 |  1.006927e+06 |   +5.08% |  1.88e-11 |      
+      250 |   0.8335 |  1.071369e+06 |   +6.40% |  3.02e-11 |      
+      260 |   0.8102 |  1.148493e+06 |   +7.20% |  4.84e-11 |      
+      270 |   0.7845 |  1.223903e+06 |   +6.57% |  7.75e-11 |      
+      280 |   0.7571 |  1.295099e+06 |   +5.82% |  1.24e-10 |      
+      290 |   0.7292 |  1.383367e+06 |   +6.82% |  1.99e-10 |      
+      300 |   0.7060 |  1.449063e+06 |   +4.75% |  3.19e-10 |      
+      310 |   0.6816 |  1.455681e+06 |   +0.46% |  5.18e-10 |      
+      320 |   0.6527 |  1.494593e+06 |   +2.67% |  8.37e-10 |      
+      330 |   0.6223 |  1.498143e+06 |   +0.24% |  1.36e-09 |      
+      340 |   0.5874 |  1.497633e+06 |   -0.03% |  2.21e-09 |      
+      350 |   0.5467 |  1.521315e+06 |   +1.58% |  3.59e-09 |      
+      360 |   0.5072 |  1.556736e+06 |   +2.33% |  5.79e-09 |      
+      370 |   0.4631 |  1.571074e+06 |   +0.92% |  9.40e-09 |      
+      380 |   0.4202 |  1.561900e+06 |   -0.58% |  1.53e-08 |      
+      390 |   0.3721 |  1.575324e+06 |   +0.86% |  2.49e-08 |      
+      400 |   0.3280 |  1.577967e+06 |   +0.17% |  3.89e-08 |      
+      410 |   0.2922 |  1.577714e+06 |   -0.02% |  5.72e-08 |      
+      420 |   0.2569 |  1.581984e+06 |   +0.27% |  8.42e-08 |      
+      430 |   0.2258 |  1.586345e+06 |   +0.28% |  1.24e-07 |      
+      440 |   0.1978 |  1.591087e+06 |   +0.30% |  1.83e-07 |      
+      450 |   0.1728 |  1.595491e+06 |   +0.28% |  2.69e-07 |      
+      460 |   0.1504 |  1.599240e+06 |   +0.23% |  3.95e-07 |      
+      470 |   0.1300 |  1.602169e+06 |   +0.18% |  5.82e-07 |      
+      480 |   0.1128 |  1.605091e+06 |   +0.18% |  8.57e-07 |      
+      488 |   0.0996 |  1.607390e+06 |          |  1.21e-06 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 488
+[INFO GPL-1002] Placed Cell Area            156388.5540
+[INFO GPL-1003] Available Free Area         626258.4300
+[INFO GPL-1004] Minimum Feasible Density        0.2500 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.2775
+[INFO GPL-1008]     - For 80% usage of free space: 0.3121
+[INFO GPL-1009]     - For 50% usage of free space: 0.4994
+[INFO GPL-1014] Final placement area: 156388.55 (+0.00%)
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |    118207
+    final |     +4.2% |    1345 |    2535 |          2077 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 1352 slew violations.
+[INFO RSZ-0036] Found 1916 capacitance violations.
+[INFO RSZ-0039] Resized 1345 instances.
+[INFO RSZ-0038] Inserted 2535 buffers in 2077 nets.
+[INFO DPL-0006] Core area: 626258.43 um^2, Instances area: 148580.42 um^2, Utilization: 23.7%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                  118743
+Diamond Move Success:         118743 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement      78122.4 u
+average displacement        0.7 u
+max displacement            3.5 u
+original HPWL         1704145.2 u
+legalized HPWL        1748381.0 u
+delta HPWL                    3 %
+
+[INFO CTS-0050] Root buffer is BUF_X16.
+[INFO CTS-0051] Sink buffer is BUF_X16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    BUF_X4
+                    BUF_X8
+                    BUF_X16
+[INFO CTS-0049] Characterization buffer is BUF_X16.
+[INFO CTS-0007] Net "clk" found for clock "core_clk".
+[INFO CTS-0010]  Clock net "clk" has 1604 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 1604.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 14000  dbu (7 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 38 and max clustering diameter of 274.
+[INFO CTS-0019]  Total number of sinks after clustering: 80.
+[INFO CTS-0024]  Normalized sink region: [(1.68071, 9.7934), (101.296, 112.764)].
+[INFO CTS-0025]     Width:  99.6149.
+[INFO CTS-0026]     Height: 102.9707.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 40
+    Sub-region size: 99.6149 X 51.4853
+[INFO CTS-0034]     Segment length (rounded): 26.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 20
+    Sub-region size: 49.8075 X 51.4853
+[INFO CTS-0034]     Segment length (rounded): 24.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 10
+    Sub-region size: 49.8075 X 25.7427
+[INFO CTS-0034]     Segment length (rounded): 12.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 80.
+[INFO CTS-0018]     Created 91 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 4.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 4.
+[INFO CTS-0015]     Created 91 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 7:1, 8:3, 9:3, 10:7, 11:6, 12:3, 13:3, 14:6, 15:1, 16:4, 17:4, 18:1, 19:6, 20:2, 21:5, 22:4, 23:3, 24:1, 25:6, 26:3, 27:2, 28:4, 30:1, 31:4, 33:1, 34:1, 35:1, 38:2..
+[INFO CTS-0017]     Max level of the clock tree: 3.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 1679
+[INFO CTS-0100]  Leaf buffers 80
+[INFO CTS-0101]  Average sink wire length 923.41 um
+[INFO CTS-0102]  Path depth 3 - 4
+[INFO CTS-0207]  Dummy loads inserted 75
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0046] Found 107 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.117 |  -5.406 | _231641_/D
+    final |       0 |     196 |            0 |    +0.1% |   0.000 |   0.000 | _231894_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 196 hold buffers.
+[INFO DPL-0006] Core area: 626258.43 um^2, Instances area: 149682.72 um^2, Utilization: 23.9%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                  119105
+Diamond Move Success:         119105 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement        637.9 u
+average displacement        0.0 u
+max displacement            4.5 u
+original HPWL         1761713.3 u
+legalized HPWL        1762031.4 u
+delta HPWL                    0 %
+
+Design area 149683 um^2 24% utilization.
+worst slack max 2.33
+worst slack min -0.01
+tns max 0.00
+Startpoint: _232307_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _231931_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.04    0.04 ^ clkbuf_0_clk/Z (BUF_X16)
+   0.04    0.08 ^ clkbuf_1_0_0_clk/Z (BUF_X16)
+   0.06    0.13 ^ clkbuf_3_3_0_clk/Z (BUF_X16)
+   0.07    0.20 ^ clkbuf_leaf_53_clk/Z (BUF_X16)
+   0.00    0.20 ^ _232307_/CK (DFF_X1)
+   0.09    0.29 v _232307_/Q (DFF_X1)
+   0.13    0.42 v _123561_/ZN (OR4_X1)
+   0.13    0.55 ^ _123563_/ZN (NOR4_X1)
+   0.06    0.61 v _123569_/ZN (NAND4_X1)
+   0.14    0.75 v _123578_/ZN (OR4_X1)
+   0.14    0.89 v _123579_/ZN (OR4_X1)
+   0.16    1.04 ^ _123580_/ZN (NOR4_X2)
+   0.02    1.07 v _123602_/ZN (NOR4_X4)
+   0.06    1.13 v max_cap2012/Z (CLKBUF_X3)
+   0.06    1.18 v max_cap2011/Z (CLKBUF_X3)
+   0.06    1.24 ^ _123603_/ZN (OAI21_X1)
+   0.04    1.27 v _123604_/ZN (AOI22_X1)
+   0.10    1.38 v _123605_/ZN (OR3_X1)
+   0.13    1.51 ^ _123616_/ZN (NOR4_X1)
+   0.10    1.60 ^ _123632_/ZN (AND3_X1)
+   0.06    1.67 v _123633_/ZN (NAND2_X1)
+   0.07    1.73 ^ _123636_/ZN (OAI21_X1)
+   0.07    1.80 ^ _123639_/ZN (XNOR2_X1)
+   0.10    1.90 ^ _123685_/Z (XOR2_X1)
+   0.03    1.93 v _123690_/ZN (NAND3_X1)
+   0.05    1.98 ^ _123704_/ZN (NOR3_X1)
+   0.05    2.03 v _123705_/ZN (OAI21_X1)
+   0.15    2.18 v _123706_/ZN (OR3_X1)
+   0.11    2.29 ^ _123724_/ZN (OAI21_X4)
+   0.07    2.36 ^ max_cap1000/Z (BUF_X4)
+   0.08    2.44 ^ max_cap999/Z (BUF_X4)
+   0.07    2.51 v _124019_/Z (MUX2_X1)
+   0.07    2.58 v _124069_/Z (MUX2_X1)
+   0.06    2.64 ^ _124999_/ZN (OAI211_X1)
+   0.03    2.68 v _125174_/ZN (OAI211_X1)
+   0.04    2.72 ^ _125175_/ZN (OAI21_X1)
+   0.02    2.74 v _125177_/ZN (AOI22_X1)
+   0.05    2.78 ^ _125178_/ZN (OAI22_X1)
+   0.03    2.82 v _125179_/ZN (AOI21_X1)
+   0.08    2.90 ^ _125182_/ZN (OAI22_X1)
+   0.06    2.95 v _125195_/ZN (NAND4_X1)
+   0.11    3.06 ^ _125209_/ZN (NOR4_X1)
+   0.07    3.13 v _125224_/ZN (NAND4_X1)
+   0.14    3.26 ^ _125234_/ZN (NOR4_X1)
+   0.08    3.34 v _125240_/ZN (NAND4_X1)
+   0.14    3.48 ^ _125243_/ZN (NOR4_X1)
+   0.07    3.56 v _125252_/ZN (NAND4_X1)
+   0.12    3.68 ^ _125267_/ZN (NOR4_X1)
+   0.07    3.75 v _125296_/ZN (NAND4_X1)
+   0.12    3.87 v _125319_/ZN (OR4_X1)
+   0.12    3.99 v _125348_/ZN (OR4_X1)
+   0.16    4.14 ^ _125352_/ZN (NOR4_X1)
+   0.07    4.21 v _125357_/ZN (NAND4_X1)
+   0.13    4.34 ^ _125376_/ZN (NOR4_X1)
+   0.05    4.38 v _125398_/ZN (NAND4_X1)
+   0.06    4.44 ^ _125408_/ZN (NOR2_X1)
+   0.02    4.46 v _125409_/ZN (INV_X1)
+   0.09    4.54 ^ _125419_/ZN (NOR3_X1)
+   0.03    4.57 v _125423_/ZN (NAND2_X1)
+   0.03    4.60 ^ _125426_/ZN (NAND3_X1)
+   0.05    4.65 v _125432_/ZN (NAND4_X1)
+   0.14    4.79 ^ _125441_/ZN (NOR4_X1)
+   0.09    4.88 v _125461_/ZN (NAND4_X1)
+   0.17    5.05 ^ _204221_/ZN (NOR4_X1)
+   0.03    5.08 v _204233_/ZN (AOI211_X2)
+   0.06    5.14 v max_cap591/Z (CLKBUF_X3)
+   0.05    5.19 v max_cap590/Z (CLKBUF_X3)
+   0.05    5.25 v max_cap588/Z (CLKBUF_X3)
+   0.05    5.29 ^ _204255_/ZN (XNOR2_X1)
+   0.02    5.31 v _204256_/ZN (AOI21_X1)
+   0.06    5.38 ^ _204259_/ZN (OAI211_X1)
+   0.03    5.41 v _204508_/ZN (AOI22_X1)
+   0.05    5.46 ^ _204511_/ZN (OAI21_X1)
+   0.02    5.49 v _204517_/ZN (AOI21_X1)
+   0.11    5.59 v _204518_/ZN (OR3_X1)
+   0.07    5.66 v _204519_/ZN (XNOR2_X1)
+   0.09    5.75 ^ _204520_/ZN (NOR2_X1)
+   0.06    5.81 ^ max_cap317/Z (CLKBUF_X3)
+   0.02    5.84 v _205137_/ZN (AOI21_X1)
+   0.13    5.97 v _205138_/ZN (OR4_X1)
+   0.15    6.12 ^ _205141_/ZN (NOR4_X1)
+   0.08    6.20 v _205151_/ZN (NAND4_X1)
+   0.15    6.35 ^ _205154_/ZN (NOR4_X1)
+   0.09    6.44 ^ _205157_/ZN (AND4_X1)
+   0.08    6.52 ^ _205159_/ZN (AND4_X1)
+   0.05    6.57 v _205162_/ZN (NAND4_X1)
+   0.12    6.69 ^ _205283_/ZN (NOR4_X1)
+   0.08    6.77 ^ _205292_/Z (XOR2_X1)
+   0.08    6.85 ^ _205293_/ZN (AND4_X1)
+   0.04    6.89 ^ _205294_/ZN (OR2_X1)
+   0.13    7.01 ^ _205301_/Z (XOR2_X1)
+   0.02    7.03 v _205307_/ZN (OAI21_X1)
+   0.06    7.09 ^ _205312_/ZN (AOI211_X1)
+   0.06    7.15 v _205319_/ZN (OAI221_X1)
+   0.14    7.29 ^ _205323_/ZN (NOR2_X1)
+   0.08    7.37 v _205376_/ZN (OAI211_X1)
+   0.08    7.45 v _205511_/Z (MUX2_X1)
+   0.06    7.51 v _205512_/Z (MUX2_X1)
+   0.06    7.57 v _205583_/Z (MUX2_X1)
+   0.06    7.63 v _205585_/Z (MUX2_X1)
+   0.06    7.69 v _205588_/Z (MUX2_X1)
+   0.05    7.74 ^ _205589_/ZN (OAI22_X1)
+   0.04    7.78 ^ _205590_/ZN (AND2_X1)
+   0.00    7.78 ^ _231931_/D (DFF_X1)
+           7.78   data arrival time
+
+  10.00   10.00   clock core_clk (rise edge)
+   0.00   10.00   clock source latency
+   0.00   10.00 ^ clk (in)
+   0.04   10.04 ^ clkbuf_0_clk/Z (BUF_X16)
+   0.04   10.08 ^ clkbuf_1_0_0_clk/Z (BUF_X16)
+   0.06   10.13 ^ clkbuf_3_3_0_clk/Z (BUF_X16)
+   0.06   10.19 ^ clkbuf_leaf_47_clk/Z (BUF_X16)
+   0.00   10.19 ^ _231931_/CK (DFF_X1)
+  -0.05   10.14   clock uncertainty
+   0.00   10.14   clock reconvergence pessimism
+  -0.03   10.11   library setup time
+          10.11   data required time
+---------------------------------------------------------
+          10.11   data required time
+          -7.78   data arrival time
+---------------------------------------------------------
+           2.33   slack (MET)
+
+
+Startpoint: _232307_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _231930_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.04    0.04 ^ clkbuf_0_clk/Z (BUF_X16)
+   0.04    0.08 ^ clkbuf_1_0_0_clk/Z (BUF_X16)
+   0.06    0.13 ^ clkbuf_3_3_0_clk/Z (BUF_X16)
+   0.07    0.20 ^ clkbuf_leaf_53_clk/Z (BUF_X16)
+   0.00    0.20 ^ _232307_/CK (DFF_X1)
+   0.09    0.29 v _232307_/Q (DFF_X1)
+   0.13    0.42 v _123561_/ZN (OR4_X1)
+   0.13    0.55 ^ _123563_/ZN (NOR4_X1)
+   0.06    0.61 v _123569_/ZN (NAND4_X1)
+   0.14    0.75 v _123578_/ZN (OR4_X1)
+   0.14    0.89 v _123579_/ZN (OR4_X1)
+   0.16    1.04 ^ _123580_/ZN (NOR4_X2)
+   0.02    1.07 v _123602_/ZN (NOR4_X4)
+   0.06    1.13 v max_cap2012/Z (CLKBUF_X3)
+   0.06    1.18 v max_cap2011/Z (CLKBUF_X3)
+   0.06    1.24 ^ _123603_/ZN (OAI21_X1)
+   0.04    1.27 v _123604_/ZN (AOI22_X1)
+   0.10    1.38 v _123605_/ZN (OR3_X1)
+   0.13    1.51 ^ _123616_/ZN (NOR4_X1)
+   0.10    1.60 ^ _123632_/ZN (AND3_X1)
+   0.06    1.67 v _123633_/ZN (NAND2_X1)
+   0.07    1.73 ^ _123636_/ZN (OAI21_X1)
+   0.07    1.80 ^ _123639_/ZN (XNOR2_X1)
+   0.10    1.90 ^ _123685_/Z (XOR2_X1)
+   0.03    1.93 v _123690_/ZN (NAND3_X1)
+   0.05    1.98 ^ _123704_/ZN (NOR3_X1)
+   0.05    2.03 v _123705_/ZN (OAI21_X1)
+   0.15    2.18 v _123706_/ZN (OR3_X1)
+   0.11    2.29 ^ _123724_/ZN (OAI21_X4)
+   0.07    2.36 ^ max_cap1000/Z (BUF_X4)
+   0.08    2.44 ^ max_cap999/Z (BUF_X4)
+   0.07    2.51 v _124019_/Z (MUX2_X1)
+   0.07    2.58 v _124069_/Z (MUX2_X1)
+   0.06    2.64 ^ _124999_/ZN (OAI211_X1)
+   0.03    2.68 v _125174_/ZN (OAI211_X1)
+   0.04    2.72 ^ _125175_/ZN (OAI21_X1)
+   0.02    2.74 v _125177_/ZN (AOI22_X1)
+   0.05    2.78 ^ _125178_/ZN (OAI22_X1)
+   0.03    2.82 v _125179_/ZN (AOI21_X1)
+   0.08    2.90 ^ _125182_/ZN (OAI22_X1)
+   0.06    2.95 v _125195_/ZN (NAND4_X1)
+   0.11    3.06 ^ _125209_/ZN (NOR4_X1)
+   0.07    3.13 v _125224_/ZN (NAND4_X1)
+   0.14    3.26 ^ _125234_/ZN (NOR4_X1)
+   0.08    3.34 v _125240_/ZN (NAND4_X1)
+   0.14    3.48 ^ _125243_/ZN (NOR4_X1)
+   0.07    3.56 v _125252_/ZN (NAND4_X1)
+   0.12    3.68 ^ _125267_/ZN (NOR4_X1)
+   0.07    3.75 v _125296_/ZN (NAND4_X1)
+   0.12    3.87 v _125319_/ZN (OR4_X1)
+   0.12    3.99 v _125348_/ZN (OR4_X1)
+   0.16    4.14 ^ _125352_/ZN (NOR4_X1)
+   0.07    4.21 v _125357_/ZN (NAND4_X1)
+   0.13    4.34 ^ _125376_/ZN (NOR4_X1)
+   0.05    4.38 v _125398_/ZN (NAND4_X1)
+   0.06    4.44 ^ _125408_/ZN (NOR2_X1)
+   0.02    4.46 v _125409_/ZN (INV_X1)
+   0.09    4.54 ^ _125419_/ZN (NOR3_X1)
+   0.03    4.57 v _125423_/ZN (NAND2_X1)
+   0.03    4.60 ^ _125426_/ZN (NAND3_X1)
+   0.05    4.65 v _125432_/ZN (NAND4_X1)
+   0.14    4.79 ^ _125441_/ZN (NOR4_X1)
+   0.09    4.88 v _125461_/ZN (NAND4_X1)
+   0.17    5.05 ^ _204221_/ZN (NOR4_X1)
+   0.03    5.08 v _204233_/ZN (AOI211_X2)
+   0.06    5.14 v max_cap591/Z (CLKBUF_X3)
+   0.05    5.19 v max_cap590/Z (CLKBUF_X3)
+   0.05    5.25 v max_cap588/Z (CLKBUF_X3)
+   0.05    5.29 ^ _204255_/ZN (XNOR2_X1)
+   0.02    5.31 v _204256_/ZN (AOI21_X1)
+   0.06    5.38 ^ _204259_/ZN (OAI211_X1)
+   0.03    5.41 v _204508_/ZN (AOI22_X1)
+   0.05    5.46 ^ _204511_/ZN (OAI21_X1)
+   0.02    5.49 v _204517_/ZN (AOI21_X1)
+   0.11    5.59 v _204518_/ZN (OR3_X1)
+   0.07    5.66 v _204519_/ZN (XNOR2_X1)
+   0.09    5.75 ^ _204520_/ZN (NOR2_X1)
+   0.06    5.81 ^ max_cap317/Z (CLKBUF_X3)
+   0.02    5.84 v _205137_/ZN (AOI21_X1)
+   0.13    5.97 v _205138_/ZN (OR4_X1)
+   0.15    6.12 ^ _205141_/ZN (NOR4_X1)
+   0.08    6.20 v _205151_/ZN (NAND4_X1)
+   0.15    6.35 ^ _205154_/ZN (NOR4_X1)
+   0.09    6.44 ^ _205157_/ZN (AND4_X1)
+   0.08    6.52 ^ _205159_/ZN (AND4_X1)
+   0.05    6.57 v _205162_/ZN (NAND4_X1)
+   0.12    6.69 ^ _205283_/ZN (NOR4_X1)
+   0.08    6.77 ^ _205292_/Z (XOR2_X1)
+   0.08    6.85 ^ _205293_/ZN (AND4_X1)
+   0.04    6.89 ^ _205294_/ZN (OR2_X1)
+   0.13    7.01 ^ _205301_/Z (XOR2_X1)
+   0.02    7.03 v _205307_/ZN (OAI21_X1)
+   0.06    7.09 ^ _205312_/ZN (AOI211_X1)
+   0.06    7.15 v _205319_/ZN (OAI221_X1)
+   0.14    7.29 ^ _205323_/ZN (NOR2_X1)
+   0.08    7.37 v _205376_/ZN (OAI211_X1)
+   0.08    7.45 v _205377_/Z (MUX2_X1)
+   0.06    7.51 v _205378_/Z (MUX2_X1)
+   0.06    7.57 v _205574_/Z (MUX2_X1)
+   0.06    7.63 v _205577_/Z (MUX2_X1)
+   0.06    7.69 v _205580_/Z (MUX2_X1)
+   0.04    7.73 ^ _205581_/ZN (OAI22_X1)
+   0.04    7.77 ^ _205582_/ZN (AND2_X1)
+   0.00    7.77 ^ _231930_/D (DFF_X1)
+           7.77   data arrival time
+
+  10.00   10.00   clock core_clk (rise edge)
+   0.00   10.00   clock source latency
+   0.00   10.00 ^ clk (in)
+   0.04   10.04 ^ clkbuf_0_clk/Z (BUF_X16)
+   0.04   10.08 ^ clkbuf_1_0_0_clk/Z (BUF_X16)
+   0.06   10.13 ^ clkbuf_3_3_0_clk/Z (BUF_X16)
+   0.06   10.19 ^ clkbuf_leaf_47_clk/Z (BUF_X16)
+   0.00   10.19 ^ _231930_/CK (DFF_X1)
+  -0.05   10.14   clock uncertainty
+   0.00   10.14   clock reconvergence pessimism
+  -0.03   10.11   library setup time
+          10.11   data required time
+---------------------------------------------------------
+          10.11   data required time
+          -7.77   data arrival time
+---------------------------------------------------------
+           2.34   slack (MET)
+
+
+Startpoint: _232307_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _231929_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.04    0.04 ^ clkbuf_0_clk/Z (BUF_X16)
+   0.04    0.08 ^ clkbuf_1_0_0_clk/Z (BUF_X16)
+   0.06    0.13 ^ clkbuf_3_3_0_clk/Z (BUF_X16)
+   0.07    0.20 ^ clkbuf_leaf_53_clk/Z (BUF_X16)
+   0.00    0.20 ^ _232307_/CK (DFF_X1)
+   0.09    0.29 v _232307_/Q (DFF_X1)
+   0.13    0.42 v _123561_/ZN (OR4_X1)
+   0.13    0.55 ^ _123563_/ZN (NOR4_X1)
+   0.06    0.61 v _123569_/ZN (NAND4_X1)
+   0.14    0.75 v _123578_/ZN (OR4_X1)
+   0.14    0.89 v _123579_/ZN (OR4_X1)
+   0.16    1.04 ^ _123580_/ZN (NOR4_X2)
+   0.02    1.07 v _123602_/ZN (NOR4_X4)
+   0.06    1.13 v max_cap2012/Z (CLKBUF_X3)
+   0.06    1.18 v max_cap2011/Z (CLKBUF_X3)
+   0.06    1.24 ^ _123603_/ZN (OAI21_X1)
+   0.04    1.27 v _123604_/ZN (AOI22_X1)
+   0.10    1.38 v _123605_/ZN (OR3_X1)
+   0.13    1.51 ^ _123616_/ZN (NOR4_X1)
+   0.10    1.60 ^ _123632_/ZN (AND3_X1)
+   0.06    1.67 v _123633_/ZN (NAND2_X1)
+   0.07    1.73 ^ _123636_/ZN (OAI21_X1)
+   0.07    1.80 ^ _123639_/ZN (XNOR2_X1)
+   0.10    1.90 ^ _123685_/Z (XOR2_X1)
+   0.03    1.93 v _123690_/ZN (NAND3_X1)
+   0.05    1.98 ^ _123704_/ZN (NOR3_X1)
+   0.05    2.03 v _123705_/ZN (OAI21_X1)
+   0.15    2.18 v _123706_/ZN (OR3_X1)
+   0.11    2.29 ^ _123724_/ZN (OAI21_X4)
+   0.07    2.36 ^ max_cap1000/Z (BUF_X4)
+   0.08    2.44 ^ max_cap999/Z (BUF_X4)
+   0.07    2.51 v _124019_/Z (MUX2_X1)
+   0.07    2.58 v _124069_/Z (MUX2_X1)
+   0.06    2.64 ^ _124999_/ZN (OAI211_X1)
+   0.03    2.68 v _125174_/ZN (OAI211_X1)
+   0.04    2.72 ^ _125175_/ZN (OAI21_X1)
+   0.02    2.74 v _125177_/ZN (AOI22_X1)
+   0.05    2.78 ^ _125178_/ZN (OAI22_X1)
+   0.03    2.82 v _125179_/ZN (AOI21_X1)
+   0.08    2.90 ^ _125182_/ZN (OAI22_X1)
+   0.06    2.95 v _125195_/ZN (NAND4_X1)
+   0.11    3.06 ^ _125209_/ZN (NOR4_X1)
+   0.07    3.13 v _125224_/ZN (NAND4_X1)
+   0.14    3.26 ^ _125234_/ZN (NOR4_X1)
+   0.08    3.34 v _125240_/ZN (NAND4_X1)
+   0.14    3.48 ^ _125243_/ZN (NOR4_X1)
+   0.07    3.56 v _125252_/ZN (NAND4_X1)
+   0.12    3.68 ^ _125267_/ZN (NOR4_X1)
+   0.07    3.75 v _125296_/ZN (NAND4_X1)
+   0.12    3.87 v _125319_/ZN (OR4_X1)
+   0.12    3.99 v _125348_/ZN (OR4_X1)
+   0.16    4.14 ^ _125352_/ZN (NOR4_X1)
+   0.07    4.21 v _125357_/ZN (NAND4_X1)
+   0.13    4.34 ^ _125376_/ZN (NOR4_X1)
+   0.05    4.38 v _125398_/ZN (NAND4_X1)
+   0.06    4.44 ^ _125408_/ZN (NOR2_X1)
+   0.02    4.46 v _125409_/ZN (INV_X1)
+   0.09    4.54 ^ _125419_/ZN (NOR3_X1)
+   0.03    4.57 v _125423_/ZN (NAND2_X1)
+   0.03    4.60 ^ _125426_/ZN (NAND3_X1)
+   0.05    4.65 v _125432_/ZN (NAND4_X1)
+   0.14    4.79 ^ _125441_/ZN (NOR4_X1)
+   0.09    4.88 v _125461_/ZN (NAND4_X1)
+   0.17    5.05 ^ _204221_/ZN (NOR4_X1)
+   0.03    5.08 v _204233_/ZN (AOI211_X2)
+   0.06    5.14 v max_cap591/Z (CLKBUF_X3)
+   0.05    5.19 v max_cap590/Z (CLKBUF_X3)
+   0.05    5.25 v max_cap588/Z (CLKBUF_X3)
+   0.05    5.29 ^ _204255_/ZN (XNOR2_X1)
+   0.02    5.31 v _204256_/ZN (AOI21_X1)
+   0.06    5.38 ^ _204259_/ZN (OAI211_X1)
+   0.03    5.41 v _204508_/ZN (AOI22_X1)
+   0.05    5.46 ^ _204511_/ZN (OAI21_X1)
+   0.02    5.49 v _204517_/ZN (AOI21_X1)
+   0.11    5.59 v _204518_/ZN (OR3_X1)
+   0.07    5.66 v _204519_/ZN (XNOR2_X1)
+   0.09    5.75 ^ _204520_/ZN (NOR2_X1)
+   0.06    5.81 ^ max_cap317/Z (CLKBUF_X3)
+   0.02    5.84 v _205137_/ZN (AOI21_X1)
+   0.13    5.97 v _205138_/ZN (OR4_X1)
+   0.15    6.12 ^ _205141_/ZN (NOR4_X1)
+   0.08    6.20 v _205151_/ZN (NAND4_X1)
+   0.15    6.35 ^ _205154_/ZN (NOR4_X1)
+   0.09    6.44 ^ _205157_/ZN (AND4_X1)
+   0.08    6.52 ^ _205159_/ZN (AND4_X1)
+   0.05    6.57 v _205162_/ZN (NAND4_X1)
+   0.12    6.69 ^ _205283_/ZN (NOR4_X1)
+   0.08    6.77 ^ _205292_/Z (XOR2_X1)
+   0.08    6.85 ^ _205293_/ZN (AND4_X1)
+   0.04    6.89 ^ _205294_/ZN (OR2_X1)
+   0.13    7.01 ^ _205301_/Z (XOR2_X1)
+   0.02    7.03 v _205307_/ZN (OAI21_X1)
+   0.06    7.09 ^ _205312_/ZN (AOI211_X1)
+   0.06    7.15 v _205319_/ZN (OAI221_X1)
+   0.14    7.29 ^ _205323_/ZN (NOR2_X1)
+   0.08    7.37 v _205486_/ZN (OAI211_X1)
+   0.07    7.44 v _205533_/Z (MUX2_X1)
+   0.06    7.50 v _205563_/Z (MUX2_X1)
+   0.06    7.56 v _205565_/Z (MUX2_X1)
+   0.06    7.62 v _205566_/Z (MUX2_X1)
+   0.06    7.68 v _205571_/Z (MUX2_X1)
+   0.05    7.73 ^ _205572_/ZN (OAI22_X1)
+   0.04    7.77 ^ _205573_/ZN (AND2_X1)
+   0.00    7.77 ^ _231929_/D (DFF_X1)
+           7.77   data arrival time
+
+  10.00   10.00   clock core_clk (rise edge)
+   0.00   10.00   clock source latency
+   0.00   10.00 ^ clk (in)
+   0.04   10.04 ^ clkbuf_0_clk/Z (BUF_X16)
+   0.04   10.08 ^ clkbuf_1_0_0_clk/Z (BUF_X16)
+   0.06   10.13 ^ clkbuf_3_3_0_clk/Z (BUF_X16)
+   0.06   10.19 ^ clkbuf_leaf_47_clk/Z (BUF_X16)
+   0.00   10.20 ^ _231929_/CK (DFF_X1)
+  -0.05   10.15   clock uncertainty
+   0.00   10.15   clock reconvergence pessimism
+  -0.03   10.11   library setup time
+          10.11   data required time
+---------------------------------------------------------
+          10.11   data required time
+          -7.77   data arrival time
+---------------------------------------------------------
+           2.34   slack (MET)
+
+
+Startpoint: _232135_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _231836_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.04    0.04 ^ clkbuf_0_clk/Z (BUF_X16)
+   0.04    0.08 ^ clkbuf_1_0_0_clk/Z (BUF_X16)
+   0.05    0.13 ^ clkbuf_3_2_0_clk/Z (BUF_X16)
+   0.05    0.18 ^ clkbuf_leaf_59_clk/Z (BUF_X16)
+   0.00    0.18 ^ _232135_/CK (DFF_X1)
+   0.09    0.28 v _232135_/Q (DFF_X1)
+   0.13    0.41 v _171597_/ZN (OR4_X1)
+   0.13    0.54 ^ _171599_/ZN (NOR4_X1)
+   0.05    0.59 v _171605_/ZN (NAND4_X1)
+   0.14    0.73 v _171614_/ZN (OR4_X1)
+   0.14    0.87 v _171615_/ZN (OR4_X1)
+   0.16    1.03 ^ _171616_/ZN (NOR4_X2)
+   0.03    1.06 v _171638_/ZN (NOR4_X4)
+   0.04    1.10 v wire1960/Z (BUF_X4)
+   0.13    1.24 ^ _171639_/ZN (OAI21_X1)
+   0.09    1.32 v _171640_/ZN (AOI22_X1)
+   0.11    1.43 v _171641_/ZN (OR3_X1)
+   0.09    1.52 v _171650_/ZN (OR3_X1)
+   0.09    1.62 ^ _171669_/ZN (NOR4_X1)
+   0.08    1.70 v _171670_/ZN (NAND2_X1)
+   0.06    1.76 ^ _171674_/ZN (OAI21_X1)
+   0.05    1.82 ^ _171677_/ZN (XNOR2_X1)
+   0.10    1.92 ^ _171725_/Z (XOR2_X1)
+   0.03    1.95 v _171730_/ZN (NAND3_X1)
+   0.06    2.01 ^ _171744_/ZN (NOR3_X1)
+   0.05    2.06 v _171745_/ZN (OAI21_X1)
+   0.15    2.20 v _171746_/ZN (OR3_X1)
+   0.14    2.34 ^ _171763_/ZN (OAI21_X4)
+   0.08    2.42 ^ max_cap952/Z (BUF_X4)
+   0.07    2.50 v _172201_/Z (MUX2_X1)
+   0.07    2.56 v _172204_/Z (MUX2_X1)
+   0.08    2.64 ^ _172943_/ZN (OAI211_X1)
+   0.03    2.67 v _173185_/ZN (AOI21_X1)
+   0.08    2.75 ^ _173209_/ZN (NOR4_X1)
+   0.02    2.78 v _173210_/ZN (AOI21_X1)
+   0.04    2.81 ^ _173211_/ZN (OAI21_X1)
+   0.03    2.84 v _173219_/ZN (AOI21_X1)
+   0.04    2.88 ^ _173222_/ZN (OAI21_X1)
+   0.04    2.93 v _173236_/ZN (NAND4_X1)
+   0.11    3.04 ^ _173251_/ZN (NOR4_X1)
+   0.07    3.11 v _173266_/ZN (NAND4_X1)
+   0.14    3.25 ^ _173275_/ZN (NOR4_X1)
+   0.08    3.33 v _173281_/ZN (NAND4_X1)
+   0.14    3.47 ^ _173284_/ZN (NOR4_X1)
+   0.08    3.55 v _173293_/ZN (NAND4_X1)
+   0.12    3.66 ^ _173307_/ZN (NOR4_X1)
+   0.06    3.72 v _173336_/ZN (NAND4_X1)
+   0.12    3.84 ^ _173362_/ZN (NOR4_X1)
+   0.07    3.91 v _173375_/ZN (NAND4_X1)
+   0.13    4.04 ^ _173394_/ZN (NOR4_X1)
+   0.07    4.11 v _173400_/ZN (NAND4_X1)
+   0.13    4.24 ^ _173405_/ZN (NOR4_X1)
+   0.05    4.29 v _173426_/ZN (NAND4_X1)
+   0.05    4.34 ^ _173435_/ZN (NOR2_X1)
+   0.02    4.36 v _173436_/ZN (INV_X1)
+   0.08    4.44 ^ _173446_/ZN (NOR3_X1)
+   0.03    4.47 v _173450_/ZN (NAND2_X1)
+   0.05    4.52 ^ _173460_/ZN (OAI21_X1)
+   0.04    4.56 v _173464_/Z (XOR2_X1)
+   0.14    4.70 v _173467_/ZN (OR4_X1)
+   0.12    4.82 ^ _173487_/ZN (NOR4_X1)
+   0.08    4.91 v _173490_/ZN (NAND4_X1)
+   0.16    5.07 ^ _173503_/ZN (NOR4_X1)
+   0.08    5.14 ^ _201292_/ZN (OR4_X1)
+   0.05    5.19 ^ max_cap503/Z (BUF_X4)
+   0.07    5.26 ^ _201305_/Z (XOR2_X1)
+   0.03    5.29 v _201306_/ZN (AOI21_X1)
+   0.05    5.34 ^ _201307_/ZN (OAI21_X1)
+   0.03    5.38 v _201564_/ZN (AOI21_X1)
+   0.05    5.43 ^ _201565_/ZN (OAI21_X1)
+   0.02    5.45 v _201573_/ZN (AOI211_X1)
+   0.12    5.57 ^ _201574_/ZN (XNOR2_X1)
+   0.10    5.67 v _201577_/ZN (NAND2_X1)
+   0.10    5.77 ^ _202183_/ZN (AOI21_X1)
+   0.02    5.79 v _202185_/ZN (NOR2_X1)
+   0.13    5.92 ^ _202186_/ZN (NOR4_X1)
+   0.06    5.98 v _202189_/ZN (NAND4_X1)
+   0.13    6.11 v _202200_/ZN (OR4_X1)
+   0.10    6.21 ^ _202202_/ZN (NOR4_X1)
+   0.05    6.26 ^ max_cap253/Z (BUF_X1)
+   0.06    6.32 v _202205_/ZN (NAND4_X1)
+   0.15    6.47 v _202208_/ZN (OR4_X1)
+   0.13    6.60 v _202211_/ZN (OR4_X1)
+   0.11    6.71 ^ _202310_/ZN (NOR4_X1)
+   0.10    6.82 ^ _202318_/Z (XOR2_X1)
+   0.06    6.87 v _202321_/ZN (NAND4_X1)
+   0.09    6.96 ^ _202324_/ZN (AOI211_X1)
+   0.04    7.00 ^ _202342_/ZN (OR2_X1)
+   0.05    7.05 ^ _202344_/ZN (AND3_X1)
+   0.02    7.07 v _202349_/ZN (AOI21_X1)
+   0.08    7.15 ^ _202366_/ZN (NOR3_X2)
+   0.04    7.19 ^ max_cap101/Z (BUF_X4)
+   0.03    7.22 v _202367_/ZN (INV_X1)
+   0.12    7.34 ^ _202504_/ZN (AOI211_X1)
+   0.02    7.36 v _202559_/ZN (NOR2_X1)
+   0.06    7.41 ^ _202560_/ZN (AOI21_X1)
+   0.03    7.44 v _202561_/ZN (AOI21_X1)
+   0.06    7.50 v _202610_/Z (MUX2_X1)
+   0.06    7.56 v _202612_/Z (MUX2_X1)
+   0.06    7.61 v _202615_/Z (MUX2_X1)
+   0.05    7.67 ^ _202616_/ZN (OAI22_X1)
+   0.05    7.71 ^ _202617_/ZN (AND2_X1)
+   0.00    7.71 ^ _231836_/D (DFF_X1)
+           7.71   data arrival time
+
+  10.00   10.00   clock core_clk (rise edge)
+   0.00   10.00   clock source latency
+   0.00   10.00 ^ clk (in)
+   0.04   10.04 ^ clkbuf_0_clk/Z (BUF_X16)
+   0.04   10.08 ^ clkbuf_1_1_0_clk/Z (BUF_X16)
+   0.05   10.12 ^ clkbuf_3_4_0_clk/Z (BUF_X16)
+   0.05   10.18 ^ clkbuf_leaf_12_clk/Z (BUF_X16)
+   0.00   10.18 ^ _231836_/CK (DFF_X1)
+  -0.05   10.13   clock uncertainty
+   0.00   10.13   clock reconvergence pessimism
+  -0.03   10.10   library setup time
+          10.10   data required time
+---------------------------------------------------------
+          10.10   data required time
+          -7.71   data arrival time
+---------------------------------------------------------
+           2.38   slack (MET)
+
+
+Startpoint: _232307_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _231927_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.04    0.04 ^ clkbuf_0_clk/Z (BUF_X16)
+   0.04    0.08 ^ clkbuf_1_0_0_clk/Z (BUF_X16)
+   0.06    0.13 ^ clkbuf_3_3_0_clk/Z (BUF_X16)
+   0.07    0.20 ^ clkbuf_leaf_53_clk/Z (BUF_X16)
+   0.00    0.20 ^ _232307_/CK (DFF_X1)
+   0.09    0.29 v _232307_/Q (DFF_X1)
+   0.13    0.42 v _123561_/ZN (OR4_X1)
+   0.13    0.55 ^ _123563_/ZN (NOR4_X1)
+   0.06    0.61 v _123569_/ZN (NAND4_X1)
+   0.14    0.75 v _123578_/ZN (OR4_X1)
+   0.14    0.89 v _123579_/ZN (OR4_X1)
+   0.16    1.04 ^ _123580_/ZN (NOR4_X2)
+   0.02    1.07 v _123602_/ZN (NOR4_X4)
+   0.06    1.13 v max_cap2012/Z (CLKBUF_X3)
+   0.06    1.18 v max_cap2011/Z (CLKBUF_X3)
+   0.06    1.24 ^ _123603_/ZN (OAI21_X1)
+   0.04    1.27 v _123604_/ZN (AOI22_X1)
+   0.10    1.38 v _123605_/ZN (OR3_X1)
+   0.13    1.51 ^ _123616_/ZN (NOR4_X1)
+   0.10    1.60 ^ _123632_/ZN (AND3_X1)
+   0.06    1.67 v _123633_/ZN (NAND2_X1)
+   0.07    1.73 ^ _123636_/ZN (OAI21_X1)
+   0.07    1.80 ^ _123639_/ZN (XNOR2_X1)
+   0.10    1.90 ^ _123685_/Z (XOR2_X1)
+   0.03    1.93 v _123690_/ZN (NAND3_X1)
+   0.05    1.98 ^ _123704_/ZN (NOR3_X1)
+   0.05    2.03 v _123705_/ZN (OAI21_X1)
+   0.15    2.18 v _123706_/ZN (OR3_X1)
+   0.11    2.29 ^ _123724_/ZN (OAI21_X4)
+   0.07    2.36 ^ max_cap1000/Z (BUF_X4)
+   0.08    2.44 ^ max_cap999/Z (BUF_X4)
+   0.07    2.51 v _124019_/Z (MUX2_X1)
+   0.07    2.58 v _124069_/Z (MUX2_X1)
+   0.06    2.64 ^ _124999_/ZN (OAI211_X1)
+   0.03    2.68 v _125174_/ZN (OAI211_X1)
+   0.04    2.72 ^ _125175_/ZN (OAI21_X1)
+   0.02    2.74 v _125177_/ZN (AOI22_X1)
+   0.05    2.78 ^ _125178_/ZN (OAI22_X1)
+   0.03    2.82 v _125179_/ZN (AOI21_X1)
+   0.08    2.90 ^ _125182_/ZN (OAI22_X1)
+   0.06    2.95 v _125195_/ZN (NAND4_X1)
+   0.11    3.06 ^ _125209_/ZN (NOR4_X1)
+   0.07    3.13 v _125224_/ZN (NAND4_X1)
+   0.14    3.26 ^ _125234_/ZN (NOR4_X1)
+   0.08    3.34 v _125240_/ZN (NAND4_X1)
+   0.14    3.48 ^ _125243_/ZN (NOR4_X1)
+   0.07    3.56 v _125252_/ZN (NAND4_X1)
+   0.12    3.68 ^ _125267_/ZN (NOR4_X1)
+   0.07    3.75 v _125296_/ZN (NAND4_X1)
+   0.12    3.87 v _125319_/ZN (OR4_X1)
+   0.12    3.99 v _125348_/ZN (OR4_X1)
+   0.16    4.14 ^ _125352_/ZN (NOR4_X1)
+   0.07    4.21 v _125357_/ZN (NAND4_X1)
+   0.13    4.34 ^ _125376_/ZN (NOR4_X1)
+   0.05    4.38 v _125398_/ZN (NAND4_X1)
+   0.06    4.44 ^ _125408_/ZN (NOR2_X1)
+   0.02    4.46 v _125409_/ZN (INV_X1)
+   0.09    4.54 ^ _125419_/ZN (NOR3_X1)
+   0.03    4.57 v _125423_/ZN (NAND2_X1)
+   0.03    4.60 ^ _125426_/ZN (NAND3_X1)
+   0.05    4.65 v _125432_/ZN (NAND4_X1)
+   0.14    4.79 ^ _125441_/ZN (NOR4_X1)
+   0.09    4.88 v _125461_/ZN (NAND4_X1)
+   0.17    5.05 ^ _204221_/ZN (NOR4_X1)
+   0.03    5.08 v _204233_/ZN (AOI211_X2)
+   0.06    5.14 v max_cap591/Z (CLKBUF_X3)
+   0.05    5.19 v max_cap590/Z (CLKBUF_X3)
+   0.05    5.25 v max_cap588/Z (CLKBUF_X3)
+   0.05    5.29 ^ _204255_/ZN (XNOR2_X1)
+   0.02    5.31 v _204256_/ZN (AOI21_X1)
+   0.06    5.38 ^ _204259_/ZN (OAI211_X1)
+   0.03    5.41 v _204508_/ZN (AOI22_X1)
+   0.05    5.46 ^ _204511_/ZN (OAI21_X1)
+   0.02    5.49 v _204517_/ZN (AOI21_X1)
+   0.11    5.59 v _204518_/ZN (OR3_X1)
+   0.07    5.66 v _204519_/ZN (XNOR2_X1)
+   0.09    5.75 ^ _204520_/ZN (NOR2_X1)
+   0.06    5.81 ^ max_cap317/Z (CLKBUF_X3)
+   0.02    5.84 v _205137_/ZN (AOI21_X1)
+   0.13    5.97 v _205138_/ZN (OR4_X1)
+   0.15    6.12 ^ _205141_/ZN (NOR4_X1)
+   0.08    6.20 v _205151_/ZN (NAND4_X1)
+   0.15    6.35 ^ _205154_/ZN (NOR4_X1)
+   0.09    6.44 ^ _205157_/ZN (AND4_X1)
+   0.08    6.52 ^ _205159_/ZN (AND4_X1)
+   0.05    6.57 v _205162_/ZN (NAND4_X1)
+   0.12    6.69 ^ _205283_/ZN (NOR4_X1)
+   0.08    6.77 ^ _205292_/Z (XOR2_X1)
+   0.08    6.85 ^ _205293_/ZN (AND4_X1)
+   0.04    6.89 ^ _205294_/ZN (OR2_X1)
+   0.13    7.01 ^ _205301_/Z (XOR2_X1)
+   0.02    7.03 v _205307_/ZN (OAI21_X1)
+   0.06    7.09 ^ _205312_/ZN (AOI211_X1)
+   0.06    7.15 v _205319_/ZN (OAI221_X1)
+   0.14    7.29 ^ _205323_/ZN (NOR2_X1)
+   0.08    7.37 v _205376_/ZN (OAI211_X1)
+   0.08    7.45 v _205511_/Z (MUX2_X1)
+   0.06    7.51 v _205512_/Z (MUX2_X1)
+   0.05    7.56 ^ _205516_/ZN (OAI221_X1)
+   0.02    7.58 v _205517_/ZN (NAND2_X1)
+   0.02    7.61 ^ _205529_/ZN (OAI21_X1)
+   0.04    7.65 ^ _205537_/Z (MUX2_X1)
+   0.03    7.67 v _205538_/ZN (AOI22_X1)
+   0.05    7.72 ^ _205539_/ZN (NOR2_X1)
+   0.00    7.72 ^ _231927_/D (DFF_X1)
+           7.72   data arrival time
+
+  10.00   10.00   clock core_clk (rise edge)
+   0.00   10.00   clock source latency
+   0.00   10.00 ^ clk (in)
+   0.04   10.04 ^ clkbuf_0_clk/Z (BUF_X16)
+   0.04   10.08 ^ clkbuf_1_0_0_clk/Z (BUF_X16)
+   0.06   10.13 ^ clkbuf_3_3_0_clk/Z (BUF_X16)
+   0.06   10.19 ^ clkbuf_leaf_47_clk/Z (BUF_X16)
+   0.00   10.20 ^ _231927_/CK (DFF_X1)
+  -0.05   10.15   clock uncertainty
+   0.00   10.15   clock reconvergence pessimism
+  -0.04   10.11   library setup time
+          10.11   data required time
+---------------------------------------------------------
+          10.11   data required time
+          -7.72   data arrival time
+---------------------------------------------------------
+           2.39   slack (MET)
+
+

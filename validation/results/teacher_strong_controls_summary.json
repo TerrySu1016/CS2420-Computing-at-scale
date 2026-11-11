@@ -1,0 +1,361 @@
+{
+  "status": "audited",
+  "suite": "teacher",
+  "source_records_sha256": {
+    "validation/results/teacher_recovery.jsonl": "a2147b478aad0396f4c57a26538a06bf451b8b144f5a0d82e058d00370c65a4e",
+    "validation/teacher_recovery_launch.json": "367f1c6b8150e127654f67db8d3796028afdcc34867189a57395b7a2385c0656",
+    "validation/results/head_recovery.jsonl": "967cd76e8638f4185de109075f20f6195274b6ac24ae7042f46cec180695bc18",
+    "validation/head_recovery_launch.json": "0d10e3eb4d41ca1b5c823edda2639a507095f8083ae7561c2fd253fbe01d59f2",
+    "validation/results/slice_recovery.jsonl": "675ce365aec9d9fd9acf83c742bd01955f519684431dc1d245d1f30544914ff9",
+    "validation/slice_recovery_launch.json": "0a73ad04096f1809c37b7f757ab606f266eec2f620dc526475b918a3bc501f82"
+  },
+  "source_sha256": {
+    "validation\\summarize_recovered_controls.py": "957fd7fe3c8f9b2a0f23cdfd1c72118e67f26278db37779d844c78cdf45759f9"
+  },
+  "rows": [
+    {
+      "mode": "cc",
+      "objective": "kl",
+      "updates": 256,
+      "input_tokens": 1048576,
+      "quality": {
+        "validation": 32.557287047575144,
+        "c4_development": 25.29715966351955
+      },
+      "dense_ratios": {
+        "validation": 1.130350292814905,
+        "c4_development": 1.0871339498097776
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "4275f971bdfeb3649d0502dc367835c1d9019e9116eee8d0c0ab28816d5b65c6",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\cc_kl\\weights_256.pt",
+      "training_seconds": 335.815788900014
+    },
+    {
+      "mode": "graph_fine",
+      "objective": "kl",
+      "updates": 256,
+      "input_tokens": 1048576,
+      "quality": {
+        "validation": 34.06516718733103,
+        "c4_development": 26.715376023944437
+      },
+      "dense_ratios": {
+        "validation": 1.1827020982651626,
+        "c4_development": 1.148081153926805
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "18c7ad65ca788ad327a93b71af98bdef161688a110c6f0ae58de2562b620f31e",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\graph_fine_kl\\weights_256.pt",
+      "training_seconds": 377.92588540003635
+    },
+    {
+      "mode": "graph_kl",
+      "objective": "kl",
+      "updates": 256,
+      "input_tokens": 1048576,
+      "quality": {
+        "validation": 33.212189853616074,
+        "c4_development": 26.750606446803914
+      },
+      "dense_ratios": {
+        "validation": 1.1530877395036274,
+        "c4_development": 1.149595165352045
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "749eb0a535fecb8cd9f6bbb74e592bad13a5f1b9576cc255e225c627468e98f8",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\graph_kl_kl\\weights_256.pt",
+      "training_seconds": 194.08804649999365
+    },
+    {
+      "mode": "cc",
+      "objective": "ce",
+      "updates": 256,
+      "input_tokens": 1048576,
+      "quality": {
+        "validation": 33.55778242845749,
+        "c4_development": 25.356512810512346
+      },
+      "dense_ratios": {
+        "validation": 1.1650863027621636,
+        "c4_development": 1.0896846243511953
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "4863d1d19d04632ca25d950f3b62c0f834ca71570f537596a676a77b9613481b",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\cc_ce\\weights_256.pt",
+      "training_seconds": 181.24560290004592
+    },
+    {
+      "mode": "graph_heads",
+      "objective": "kl",
+      "updates": 256,
+      "input_tokens": 1048576,
+      "quality": {
+        "validation": 32.42525566598812,
+        "c4_development": 25.789096734666824
+      },
+      "dense_ratios": {
+        "validation": 1.1257663202431252,
+        "c4_development": 1.108274722067519
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "c08674e9507fea2f565b2963fe7023bda1f9fb49931450a52f06264a2c208373",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\graph_heads_kl\\weights_256.pt",
+      "training_seconds": 346.36092030000873
+    },
+    {
+      "mode": "slice512",
+      "objective": "kl",
+      "updates": 256,
+      "input_tokens": 1048576,
+      "quality": {
+        "validation": 47.88799717732802,
+        "c4_development": 44.75054179742097
+      },
+      "dense_ratios": {
+        "validation": 1.6626143189576255,
+        "c4_development": 1.923134213779526
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "5d92a458124e8d9189638b6a42ad66fcf1e5c980d39f9707e40e87e4cce978b0",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\slice512_kl\\weights_256.pt",
+      "training_seconds": 267.7588086000178
+    },
+    {
+      "mode": "cc",
+      "objective": "kl",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 32.146100279326475,
+        "c4_development": 25.20595001111317
+      },
+      "dense_ratios": {
+        "validation": 1.1160743771585324,
+        "c4_development": 1.083214256413356
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "a3f10ae7ea19c6111ae21b7bf5c9e582444bf156672228a0bca55fae0790849a",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\cc_kl\\weights_1024.pt",
+      "training_seconds": 1415.295919600001
+    },
+    {
+      "mode": "graph_fine",
+      "objective": "kl",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 33.11072436836692,
+        "c4_development": 26.146447385841483
+      },
+      "dense_ratios": {
+        "validation": 1.14956497850716,
+        "c4_development": 1.1236317040388522
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "706a9c2bae1a29401c1c9bc7326173fbbe82fd23d18788cc9355855aa094ad05",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\graph_fine_kl\\weights_1024.pt",
+      "training_seconds": 1354.6035947999917
+    },
+    {
+      "mode": "graph_kl",
+      "objective": "kl",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 32.41078208318388,
+        "c4_development": 26.158319038234694
+      },
+      "dense_ratios": {
+        "validation": 1.1252638146585245,
+        "c4_development": 1.1241418829098664
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "0912f20add2c89d1e18e487a6be141f17cce1f0af152be676b76bad71ef10fde",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\graph_kl_kl\\weights_1024.pt",
+      "training_seconds": 814.8877957999939
+    },
+    {
+      "mode": "cc",
+      "objective": "ce",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 34.105846380849336,
+        "c4_development": 25.428975730857683
+      },
+      "dense_ratios": {
+        "validation": 1.1841144314929803,
+        "c4_development": 1.0927986854496585
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "d3f8e2a7491b1d9339ae071c72c1f82a75db509dcb2683e43c9bd21aaaf13876",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\cc_ce\\weights_1024.pt",
+      "training_seconds": 1245.824891300057
+    },
+    {
+      "mode": "graph_heads",
+      "objective": "kl",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 31.903751897791466,
+        "c4_development": 25.400028302977812
+      },
+      "dense_ratios": {
+        "validation": 1.107660329525171,
+        "c4_development": 1.0915546828807354
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "749e497d0c2cb7a0b5441f733b3009771648703b0445023c6e57b61bfde1f41f",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\graph_heads_kl\\weights_1024.pt",
+      "training_seconds": 1262.8819712999975
+    },
+    {
+      "mode": "slice512",
+      "objective": "kl",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 46.71828925863823,
+        "c4_development": 40.68437034510601
+      },
+      "dense_ratios": {
+        "validation": 1.6220034509062782,
+        "c4_development": 1.7483923419505876
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "5ed2e5536eb5c7c443834c5451e51ef848b0b47606684f92eac072fd456d9b8b",
+      "endpoint_path": ".cache\\proposalc\\teacher_recovery\\slice512_kl\\weights_1024.pt",
+      "training_seconds": 1106.3564263000153
+    }
+  ],
+  "comparisons": [
+    {
+      "updates": 256,
+      "control": "graph_fine",
+      "ppl_ratios": {
+        "validation": 0.9557354252376407,
+        "c4_development": 0.9469138536865898
+      },
+      "descriptive_c4_95pct_interval": [
+        0.93406884739042,
+        0.9587754600042718
+      ],
+      "independent_pipeline_confirmation": false
+    },
+    {
+      "updates": 256,
+      "control": "graph_kl",
+      "ppl_ratios": {
+        "validation": 0.9802812518859059,
+        "c4_development": 0.9456667725954296
+      },
+      "descriptive_c4_95pct_interval": [
+        0.9347590315513449,
+        0.9561929955883812
+      ],
+      "independent_pipeline_confirmation": false
+    },
+    {
+      "updates": 256,
+      "control": "graph_heads",
+      "ppl_ratios": {
+        "validation": 1.0040718686368144,
+        "c4_development": 0.9809246102642288
+      },
+      "descriptive_c4_95pct_interval": [
+        0.9719618292430822,
+        0.9889145162806512
+      ],
+      "independent_pipeline_confirmation": false
+    },
+    {
+      "updates": 256,
+      "control": "slice512",
+      "ppl_ratios": {
+        "validation": 0.6798632009398169,
+        "c4_development": 0.5652928131694142
+      },
+      "descriptive_c4_95pct_interval": [
+        0.5376855297293257,
+        0.587940945698539
+      ],
+      "independent_pipeline_confirmation": false
+    },
+    {
+      "updates": 1024,
+      "control": "graph_fine",
+      "ppl_ratios": {
+        "validation": 0.9708667174324336,
+        "c4_development": 0.9640296304561208
+      },
+      "descriptive_c4_95pct_interval": [
+        0.952767256288299,
+        0.974875716078784
+      ],
+      "independent_pipeline_confirmation": false
+    },
+    {
+      "updates": 1024,
+      "control": "graph_kl",
+      "ppl_ratios": {
+        "validation": 0.9918335261649013,
+        "c4_development": 0.9635921166903164
+      },
+      "descriptive_c4_95pct_interval": [
+        0.9538374541356188,
+        0.9735804966270656
+      ],
+      "independent_pipeline_confirmation": false
+    },
+    {
+      "updates": 1024,
+      "control": "graph_heads",
+      "ppl_ratios": {
+        "validation": 1.0075962345216138,
+        "c4_development": 0.9923591308816814
+      },
+      "descriptive_c4_95pct_interval": [
+        0.984360534159012,
+        1.0001842988659657
+      ],
+      "independent_pipeline_confirmation": false
+    },
+    {
+      "updates": 1024,
+      "control": "slice512",
+      "ppl_ratios": {
+        "validation": 0.6880838487334519,
+        "c4_development": 0.619548730809969
+      },
+      "descriptive_c4_95pct_interval": [
+        0.5974034598099952,
+        0.6376899260035376
+      ],
+      "independent_pipeline_confirmation": false
+    }
+  ],
+  "gates": [
+    {
+      "updates": 256,
+      "quality_gate_pass": false,
+      "beats_every_control_on_both_datasets": false,
+      "strongest_control_by_geometric_mean": "graph_heads",
+      "cc_to_strongest_geometric_mean_ratio": 0.9924307564862362,
+      "two_percent_geometric_mean_advantage": false,
+      "complete_development_evidence_for_promotion": false
+    },
+    {
+      "updates": 1024,
+      "quality_gate_pass": false,
+      "beats_every_control_on_both_datasets": false,
+      "strongest_control_by_geometric_mean": "graph_heads",
+      "cc_to_strongest_geometric_mean_ratio": 0.9999486604668879,
+      "two_percent_geometric_mean_advantage": false,
+      "complete_development_evidence_for_promotion": false
+    }
+  ],
+  "confirmation_opened": false,
+  "main_result_gate_pass": false
+}

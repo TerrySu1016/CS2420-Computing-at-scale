@@ -1,0 +1,1224 @@
+{
+  "started_utc": "2026-11-10T19:52:35.526856+00:00",
+  "model": "opt-350m",
+  "seed": 6,
+  "parent_main_launch_sha256": "1c3bdcca626e07be14d3457f909ff0037c26340f5417e8327237635ff84f8b83",
+  "design": {
+    "name": "opt350m_obs_parallel_r08750_seed6",
+    "model_folder": "opt-350m",
+    "method": "cc_batch_obs",
+    "seed": 6,
+    "initializer": {
+      "kind": "cc_batch_obs",
+      "budget_ratio": 0.875
+    },
+    "recovery": {
+      "updates": 0
+    }
+  },
+  "stage": "initializer",
+  "moment_manifest_sha256": "5f5b6a0c0e529f0ddb434cd5a20626555c4c95ad8c597bd34557ec364c07460b",
+  "calibration_manifest_sha256": "396bd4b7a8a943ba84523bdfa2dd4794787f591ede1bd3b665031c5ce3d2d2f5",
+  "calibration_token_sha256": "6e012f96e3b4a08d2e6fa42c80000eb692ee53a1a9a24de220c6ec17e4f0de12",
+  "evaluation_data_read": false,
+  "status": "completed",
+  "recipe_complete": true,
+  "recovery_updates": 0,
+  "endpoint_path": ".cache\\proposalc\\main_confirmation\\opt-350m\\seed6\\initializers\\opt350m_obs_parallel_r08750_seed6.pt",
+  "endpoint_sha256": "3e6395bbfa02e24d880e876382a472c5750dd22c5825c2bf529799765b0daf12",
+  "candidate_scores_sha256": "e6ed8933ff4dfaf46494b2829caab88824e6d28567e47adefc21ad4278c0bd4a",
+  "construction": {
+    "layers": [
+      {
+        "key": "0.fc2",
+        "mask_sha256": "111e59467ecfac41137fffe182ac1cb36f3cf87509c52ff2df04811d1a02612b",
+        "weight_sha256": "86a009c8183a8025025ecb6e4a9af3204618898a5c47baf321063e797119258a",
+        "changed_survivors": 187540,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 164224,
+          "accepted_rows": 1024,
+          "changed_choices": 164224,
+          "anchored_before": 2.008714199066162,
+          "anchored_after": 1.8434009552001953,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2048
+      },
+      {
+        "key": "1.fc2",
+        "mask_sha256": "d7ffb173fa033ebff09e4a6ae6104ff432143d174b9facfed53e0ca401df9602",
+        "weight_sha256": "5e8b0c5cdb7676f0c732d4e6c756900ca262c30285358393f5cf23ace292fb96",
+        "changed_survivors": 189670,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 137738,
+          "accepted_rows": 1024,
+          "changed_choices": 137738,
+          "anchored_before": 2.123073101043701,
+          "anchored_after": 1.9861098527908325,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2048
+      },
+      {
+        "key": "2.fc2",
+        "mask_sha256": "54ef2aa58fb496af58044f1dba257292de62d1950690b836b2266e34f1b37793",
+        "weight_sha256": "f2ebef77295e6086d2f45e75075c0f60a352931e7874436caca29eecc4df6a33",
+        "changed_survivors": 159698,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 122776,
+          "accepted_rows": 1024,
+          "changed_choices": 122776,
+          "anchored_before": 2.4431915283203125,
+          "anchored_after": 2.3150153160095215,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2048
+      },
+      {
+        "key": "3.fc2",
+        "mask_sha256": "d708d206391891bd14149d08338768796d5b8b86bfd4f9f4529a07fa72e82524",
+        "weight_sha256": "9c7086a77ab2027d14be24e5d5761640ad808ad7e1cd4267e28c6e2bc634a69d",
+        "changed_survivors": 153503,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 113954,
+          "accepted_rows": 1024,
+          "changed_choices": 113954,
+          "anchored_before": 2.740940570831299,
+          "anchored_after": 2.6132454872131348,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2048
+      },
+      {
+        "key": "4.fc2",
+        "mask_sha256": "f9b3ccfc9e03c54212c0b612d84bbf0354ee2c6e6d3ee42d453a0f855cb779b6",
+        "weight_sha256": "23550ba8a34b1e090c96466da739fdd849ce9ef175f10d8824e2df53c4143596",
+        "changed_survivors": 155321,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 107535,
+          "accepted_rows": 1024,
+          "changed_choices": 107535,
+          "anchored_before": 3.1920101642608643,
+          "anchored_after": 3.049443244934082,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2048
+      },
+      {
+        "key": "5.fc2",
+        "mask_sha256": "86be588d85825195e0f49809db9e847f7166c7c1fbfff5443bdaef691b5b6d77",
+        "weight_sha256": "44b4949bc9904917457b7f86bedf659339f19725438597ffd6473a904d226bd8",
+        "changed_survivors": 158832,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 107808,
+          "accepted_rows": 1024,
+          "changed_choices": 107808,
+          "anchored_before": 3.157468795776367,
+          "anchored_after": 3.0211381912231445,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2048
+      },
+      {
+        "key": "6.fc2",
+        "mask_sha256": "aafa44ac4b708b2b701748c1dd24aeaf5d6b55516efcc7ac24685afa3b04d906",
+        "weight_sha256": "6bf4044982d1967d2e6a907e8621aed8776d712fd77b91eb55b9c62626cf9a45",
+        "changed_survivors": 164951,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 99784,
+          "accepted_rows": 1024,
+          "changed_choices": 99784,
+          "anchored_before": 3.627504348754883,
+          "anchored_after": 3.4816372394561768,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2048
+      },
+      {
+        "key": "7.fc2",
+        "mask_sha256": "4ed6311f3c56e6980519a75d8e9ba0ae3faf56473e7ba4aca848c734cf264109",
+        "weight_sha256": "7994f618552dc3b1ff39451a08219fb5bb3fcb3b5092390206313f82986aa3de",
+        "changed_survivors": 173638,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 92711,
+          "accepted_rows": 1024,
+          "changed_choices": 92711,
+          "anchored_before": 4.363533973693848,
+          "anchored_after": 4.199679851531982,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2048
+      },
+      {
+        "key": "8.fc2",
+        "mask_sha256": "5827626920769a51395290ef3907ba62db81d495bcece65fbeab31c688e32d8c",
+        "weight_sha256": "1c99d6b3ba625f69d53ec540c706450f67656569e849e908476558470243b467",
+        "changed_survivors": 141913,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 58915,
+          "accepted_rows": 1024,
+          "changed_choices": 58915,
+          "anchored_before": 4.867773056030273,
+          "anchored_after": 4.750391960144043,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2304
+      },
+      {
+        "key": "9.fc2",
+        "mask_sha256": "090d157e5221be73bd62f634e3dc5dcf2b56dc880e07dcbac85c9e1f5527b52f",
+        "weight_sha256": "079b515025ec6b1f212842f3f2d11d44e1c325075c1b5285353047411822ae12",
+        "changed_survivors": 137977,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 58543,
+          "accepted_rows": 1024,
+          "changed_choices": 58543,
+          "anchored_before": 4.744621276855469,
+          "anchored_after": 4.631801605224609,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2304
+      },
+      {
+        "key": "10.fc2",
+        "mask_sha256": "ca5a3c9a97b2ec7bee67a072a1a92fd5435348ee546e44664aeab5d08bf29210",
+        "weight_sha256": "d885532917182257751579ccce2a181c717a098594a9b0d3870e1bb1d7038c9a",
+        "changed_survivors": 133448,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 55892,
+          "accepted_rows": 1024,
+          "changed_choices": 55892,
+          "anchored_before": 5.082143783569336,
+          "anchored_after": 4.974569320678711,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2304
+      },
+      {
+        "key": "11.fc2",
+        "mask_sha256": "0aa0db783f83411f3056a6a00bfd9703c3e99eeecfdad7463753013d76e9a5f4",
+        "weight_sha256": "4912aaeff471f0eec5308520e48857527156fe5e9a5111be870695ed2ab615ed",
+        "changed_survivors": 98024,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 30862,
+          "accepted_rows": 1024,
+          "changed_choices": 30862,
+          "anchored_before": 4.311457633972168,
+          "anchored_after": 4.26278018951416,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2688
+      },
+      {
+        "key": "12.fc2",
+        "mask_sha256": "1c2f28b5cae2cd4aea86514fd0afcc3d1f09e161965df5d81f27c7fcb6d57ae4",
+        "weight_sha256": "a1e38e3159769e78b00669a0e95e999f83150b4226dc9288f6b2bfac08df59e5",
+        "changed_survivors": 97573,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 39399,
+          "accepted_rows": 1024,
+          "changed_choices": 39399,
+          "anchored_before": 4.975502967834473,
+          "anchored_after": 4.903951168060303,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2560
+      },
+      {
+        "key": "13.fc2",
+        "mask_sha256": "8d69df2bbcfcf669c862a12d7b477a47897b11da916d060ed2520dc0f188e84d",
+        "weight_sha256": "022e4c14fd96af26deafad8674abb8bf12d0442d170044949e7bbdad2da9ef78",
+        "changed_survivors": 97108,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 39404,
+          "accepted_rows": 1024,
+          "changed_choices": 39404,
+          "anchored_before": 5.541934967041016,
+          "anchored_after": 5.461921691894531,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2560
+      },
+      {
+        "key": "14.fc2",
+        "mask_sha256": "fb08047620817b4121861cf10c8994416a9223d3feba82d892c0ede674becef8",
+        "weight_sha256": "a109ff5f3968a6079c3950a1befd782ac9989457cbb4dc88d596697bfdca9225",
+        "changed_survivors": 82457,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 32153,
+          "accepted_rows": 1024,
+          "changed_choices": 32153,
+          "anchored_before": 4.815309047698975,
+          "anchored_after": 4.759875774383545,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2688
+      },
+      {
+        "key": "15.fc2",
+        "mask_sha256": "1702681773e41dddc02e69dd8fec73982d81c6ad693715dad546df38e54c7e81",
+        "weight_sha256": "2eaf7deba1f9820bd203dea7ca528c597c80c7f939cb3829013af9e50fbefee5",
+        "changed_survivors": 83550,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 32691,
+          "accepted_rows": 1024,
+          "changed_choices": 32691,
+          "anchored_before": 4.647220134735107,
+          "anchored_after": 4.592414855957031,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2688
+      },
+      {
+        "key": "16.fc2",
+        "mask_sha256": "40ca220d4baa0529607a2af33f544d5f3c68eab04280db3af90ca4db96b89717",
+        "weight_sha256": "aabafc4abfabbff6c4ae11e4e85da7c45aafcab4fdff6d7c32af46cf48068595",
+        "changed_survivors": 82274,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 32864,
+          "accepted_rows": 1024,
+          "changed_choices": 32864,
+          "anchored_before": 4.455790996551514,
+          "anchored_after": 4.402520656585693,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2688
+      },
+      {
+        "key": "17.fc2",
+        "mask_sha256": "d0c07f7bffaca823f083f4462314c7655a6c45e7b3e3b4a4f08dad2932126ba1",
+        "weight_sha256": "a333b2ea5eca1ee5938ab8011187ab867281b81f93907eabc5d8b346d01d9b54",
+        "changed_survivors": 75793,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 26161,
+          "accepted_rows": 1024,
+          "changed_choices": 26161,
+          "anchored_before": 3.652143955230713,
+          "anchored_after": 3.6174964904785156,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2816
+      },
+      {
+        "key": "18.fc2",
+        "mask_sha256": "5539abcaf29b9adbf68cb53145684ba8ddca28443055e686ea104799bdd314a8",
+        "weight_sha256": "280f953df3df1ee2bdbca72cbed9935918e711b7f30e6ce35298d192a2017355",
+        "changed_survivors": 55746,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 15440,
+          "accepted_rows": 1024,
+          "changed_choices": 15440,
+          "anchored_before": 2.6305465698242188,
+          "anchored_after": 2.6162519454956055,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 3072
+      },
+      {
+        "key": "19.fc2",
+        "mask_sha256": "db354ab24dd7c545f87ccc59666ef60cbcbcd8e71227841b9fd600f7fcdedb08",
+        "weight_sha256": "a11b59aceb4a9e6ba3caf6f28f85e75d3330490e3d2b98e160d46446dc10a11a",
+        "changed_survivors": 74608,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 20005,
+          "accepted_rows": 1024,
+          "changed_choices": 20005,
+          "anchored_before": 2.830435037612915,
+          "anchored_after": 2.809931516647339,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 2944
+      },
+      {
+        "key": "20.fc2",
+        "mask_sha256": "fdcb27134111d1a58e3d260b196d3525efa6a81d8f598135a177faae09a379e2",
+        "weight_sha256": "31ac58c9177786ac362078c2700d664a1f15bee837624f59398e1e21e60752e3",
+        "changed_survivors": 67009,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 14913,
+          "accepted_rows": 1024,
+          "changed_choices": 14913,
+          "anchored_before": 2.516789436340332,
+          "anchored_after": 2.502197265625,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 3072
+      },
+      {
+        "key": "21.fc2",
+        "mask_sha256": "53127a854191b83ca703c2f1069a864872abab6af0ebc52a21d2f21e5ac0d065",
+        "weight_sha256": "bfc7f31c13fd1dc29c05018e947c8896dad62769901dd0e4919127d013fb1bc9",
+        "changed_survivors": 70309,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 10560,
+          "accepted_rows": 1024,
+          "changed_choices": 10560,
+          "anchored_before": 2.3290281295776367,
+          "anchored_after": 2.318502187728882,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 3200
+      },
+      {
+        "key": "22.fc2",
+        "mask_sha256": "90d8474ee2d776440a115d3ca9bb6e5b228fc300f7d95e2bd1b477a46b2e9936",
+        "weight_sha256": "2d2e15f22be22cc8428c3effff014a3fb11be975d9d9a03eba0d4030615b0609",
+        "changed_survivors": 64635,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 6033,
+          "accepted_rows": 1020,
+          "changed_choices": 6033,
+          "anchored_before": 2.309321403503418,
+          "anchored_after": 2.3042492866516113,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 3328
+      },
+      {
+        "key": "23.fc2",
+        "mask_sha256": "1e87459191887eba17372af4b5e6552e0874c0f3b77b4d41d58cf8fca670232a",
+        "weight_sha256": "654bce2effcac894f9e594395f0345d4e3c8793bfdff09d7410507b53ae66daa",
+        "changed_survivors": 40824,
+        "solver": {
+          "cap": 4096,
+          "proposed_flips": 493,
+          "accepted_rows": 401,
+          "changed_choices": 492,
+          "anchored_before": 0.5131548643112183,
+          "anchored_after": 0.5129200220108032,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 3840
+      }
+    ],
+    "allocation": {
+      "0.self_attn.k_proj": 1024,
+      "0.self_attn.v_proj": 1024,
+      "0.self_attn.q_proj": 1024,
+      "0.self_attn.out_proj": 1024,
+      "0.fc1": 1024,
+      "0.fc2": 2048,
+      "1.self_attn.k_proj": 1024,
+      "1.self_attn.v_proj": 1024,
+      "1.self_attn.q_proj": 1024,
+      "1.self_attn.out_proj": 1024,
+      "1.fc1": 1024,
+      "1.fc2": 2048,
+      "2.self_attn.k_proj": 1024,
+      "2.self_attn.v_proj": 1024,
+      "2.self_attn.q_proj": 1024,
+      "2.self_attn.out_proj": 1024,
+      "2.fc1": 1024,
+      "2.fc2": 2048,
+      "3.self_attn.k_proj": 1024,
+      "3.self_attn.v_proj": 1024,
+      "3.self_attn.q_proj": 1024,
+      "3.self_attn.out_proj": 1024,
+      "3.fc1": 1024,
+      "3.fc2": 2048,
+      "4.self_attn.k_proj": 1024,
+      "4.self_attn.v_proj": 1024,
+      "4.self_attn.q_proj": 1024,
+      "4.self_attn.out_proj": 1024,
+      "4.fc1": 1024,
+      "4.fc2": 2048,
+      "5.self_attn.k_proj": 1024,
+      "5.self_attn.v_proj": 1024,
+      "5.self_attn.q_proj": 1024,
+      "5.self_attn.out_proj": 1024,
+      "5.fc1": 1024,
+      "5.fc2": 2048,
+      "6.self_attn.k_proj": 1024,
+      "6.self_attn.v_proj": 1024,
+      "6.self_attn.q_proj": 1024,
+      "6.self_attn.out_proj": 1024,
+      "6.fc1": 1024,
+      "6.fc2": 2048,
+      "7.self_attn.k_proj": 1024,
+      "7.self_attn.v_proj": 1024,
+      "7.self_attn.q_proj": 1024,
+      "7.self_attn.out_proj": 1024,
+      "7.fc1": 1024,
+      "7.fc2": 2048,
+      "8.self_attn.k_proj": 1024,
+      "8.self_attn.v_proj": 1024,
+      "8.self_attn.q_proj": 1024,
+      "8.self_attn.out_proj": 1024,
+      "8.fc1": 1024,
+      "8.fc2": 2304,
+      "9.self_attn.k_proj": 1024,
+      "9.self_attn.v_proj": 1024,
+      "9.self_attn.q_proj": 1024,
+      "9.self_attn.out_proj": 1024,
+      "9.fc1": 1024,
+      "9.fc2": 2304,
+      "10.self_attn.k_proj": 1024,
+      "10.self_attn.v_proj": 1024,
+      "10.self_attn.q_proj": 1024,
+      "10.self_attn.out_proj": 1024,
+      "10.fc1": 1024,
+      "10.fc2": 2304,
+      "11.self_attn.k_proj": 1024,
+      "11.self_attn.v_proj": 1024,
+      "11.self_attn.q_proj": 1024,
+      "11.self_attn.out_proj": 1024,
+      "11.fc1": 1024,
+      "11.fc2": 2688,
+      "12.self_attn.k_proj": 1024,
+      "12.self_attn.v_proj": 1024,
+      "12.self_attn.q_proj": 1024,
+      "12.self_attn.out_proj": 1024,
+      "12.fc1": 1024,
+      "12.fc2": 2560,
+      "13.self_attn.k_proj": 1024,
+      "13.self_attn.v_proj": 1024,
+      "13.self_attn.q_proj": 1024,
+      "13.self_attn.out_proj": 1024,
+      "13.fc1": 1024,
+      "13.fc2": 2560,
+      "14.self_attn.k_proj": 1024,
+      "14.self_attn.v_proj": 1024,
+      "14.self_attn.q_proj": 1024,
+      "14.self_attn.out_proj": 1024,
+      "14.fc1": 1024,
+      "14.fc2": 2688,
+      "15.self_attn.k_proj": 1024,
+      "15.self_attn.v_proj": 1024,
+      "15.self_attn.q_proj": 1024,
+      "15.self_attn.out_proj": 1024,
+      "15.fc1": 1024,
+      "15.fc2": 2688,
+      "16.self_attn.k_proj": 1024,
+      "16.self_attn.v_proj": 1024,
+      "16.self_attn.q_proj": 1024,
+      "16.self_attn.out_proj": 1024,
+      "16.fc1": 1024,
+      "16.fc2": 2688,
+      "17.self_attn.k_proj": 1024,
+      "17.self_attn.v_proj": 1024,
+      "17.self_attn.q_proj": 1024,
+      "17.self_attn.out_proj": 1024,
+      "17.fc1": 1024,
+      "17.fc2": 2816,
+      "18.self_attn.k_proj": 1024,
+      "18.self_attn.v_proj": 1024,
+      "18.self_attn.q_proj": 1024,
+      "18.self_attn.out_proj": 1024,
+      "18.fc1": 1024,
+      "18.fc2": 3072,
+      "19.self_attn.k_proj": 1024,
+      "19.self_attn.v_proj": 1024,
+      "19.self_attn.q_proj": 1024,
+      "19.self_attn.out_proj": 1024,
+      "19.fc1": 1024,
+      "19.fc2": 2944,
+      "20.self_attn.k_proj": 1024,
+      "20.self_attn.v_proj": 1024,
+      "20.self_attn.q_proj": 1024,
+      "20.self_attn.out_proj": 1024,
+      "20.fc1": 1024,
+      "20.fc2": 3072,
+      "21.self_attn.k_proj": 1024,
+      "21.self_attn.v_proj": 1024,
+      "21.self_attn.q_proj": 1024,
+      "21.self_attn.out_proj": 1024,
+      "21.fc1": 1024,
+      "21.fc2": 3200,
+      "22.self_attn.k_proj": 1024,
+      "22.self_attn.v_proj": 1024,
+      "22.self_attn.q_proj": 1024,
+      "22.self_attn.out_proj": 1024,
+      "22.fc1": 1024,
+      "22.fc2": 3328,
+      "23.self_attn.k_proj": 1024,
+      "23.self_attn.v_proj": 1024,
+      "23.self_attn.q_proj": 1024,
+      "23.self_attn.out_proj": 1024,
+      "23.fc1": 1024,
+      "23.fc2": 3840
+    },
+    "choice": null,
+    "decoder_tiles": 16128,
+    "tile_cap": 16128,
+    "decoder_shapes": {
+      "0.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "0.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "0.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "0.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "0.fc1": [
+        4096,
+        1024
+      ],
+      "0.fc2": [
+        1024,
+        4096
+      ],
+      "1.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "1.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "1.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "1.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "1.fc1": [
+        4096,
+        1024
+      ],
+      "1.fc2": [
+        1024,
+        4096
+      ],
+      "2.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "2.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "2.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "2.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "2.fc1": [
+        4096,
+        1024
+      ],
+      "2.fc2": [
+        1024,
+        4096
+      ],
+      "3.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "3.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "3.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "3.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "3.fc1": [
+        4096,
+        1024
+      ],
+      "3.fc2": [
+        1024,
+        4096
+      ],
+      "4.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "4.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "4.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "4.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "4.fc1": [
+        4096,
+        1024
+      ],
+      "4.fc2": [
+        1024,
+        4096
+      ],
+      "5.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "5.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "5.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "5.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "5.fc1": [
+        4096,
+        1024
+      ],
+      "5.fc2": [
+        1024,
+        4096
+      ],
+      "6.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "6.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "6.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "6.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "6.fc1": [
+        4096,
+        1024
+      ],
+      "6.fc2": [
+        1024,
+        4096
+      ],
+      "7.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "7.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "7.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "7.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "7.fc1": [
+        4096,
+        1024
+      ],
+      "7.fc2": [
+        1024,
+        4096
+      ],
+      "8.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "8.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "8.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "8.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "8.fc1": [
+        4096,
+        1024
+      ],
+      "8.fc2": [
+        1024,
+        4096
+      ],
+      "9.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "9.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "9.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "9.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "9.fc1": [
+        4096,
+        1024
+      ],
+      "9.fc2": [
+        1024,
+        4096
+      ],
+      "10.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "10.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "10.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "10.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "10.fc1": [
+        4096,
+        1024
+      ],
+      "10.fc2": [
+        1024,
+        4096
+      ],
+      "11.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "11.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "11.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "11.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "11.fc1": [
+        4096,
+        1024
+      ],
+      "11.fc2": [
+        1024,
+        4096
+      ],
+      "12.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "12.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "12.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "12.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "12.fc1": [
+        4096,
+        1024
+      ],
+      "12.fc2": [
+        1024,
+        4096
+      ],
+      "13.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "13.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "13.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "13.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "13.fc1": [
+        4096,
+        1024
+      ],
+      "13.fc2": [
+        1024,
+        4096
+      ],
+      "14.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "14.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "14.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "14.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "14.fc1": [
+        4096,
+        1024
+      ],
+      "14.fc2": [
+        1024,
+        4096
+      ],
+      "15.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "15.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "15.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "15.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "15.fc1": [
+        4096,
+        1024
+      ],
+      "15.fc2": [
+        1024,
+        4096
+      ],
+      "16.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "16.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "16.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "16.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "16.fc1": [
+        4096,
+        1024
+      ],
+      "16.fc2": [
+        1024,
+        4096
+      ],
+      "17.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "17.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "17.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "17.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "17.fc1": [
+        4096,
+        1024
+      ],
+      "17.fc2": [
+        1024,
+        4096
+      ],
+      "18.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "18.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "18.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "18.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "18.fc1": [
+        4096,
+        1024
+      ],
+      "18.fc2": [
+        1024,
+        4096
+      ],
+      "19.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "19.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "19.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "19.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "19.fc1": [
+        4096,
+        1024
+      ],
+      "19.fc2": [
+        1024,
+        4096
+      ],
+      "20.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "20.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "20.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "20.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "20.fc1": [
+        4096,
+        1024
+      ],
+      "20.fc2": [
+        1024,
+        4096
+      ],
+      "21.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "21.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "21.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "21.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "21.fc1": [
+        4096,
+        1024
+      ],
+      "21.fc2": [
+        1024,
+        4096
+      ],
+      "22.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "22.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "22.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "22.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "22.fc1": [
+        4096,
+        1024
+      ],
+      "22.fc2": [
+        1024,
+        4096
+      ],
+      "23.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "23.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "23.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "23.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "23.fc1": [
+        4096,
+        1024
+      ],
+      "23.fc2": [
+        1024,
+        4096
+      ]
+    },
+    "heads_per_block": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "endpoint_format": "packed_linears",
+    "support_cleanup_applied": false
+  },
+  "seconds": 161.34134939999785,
+  "peak_allocated_MiB": 2039.07470703125,
+  "finished_utc": "2026-11-10T19:55:18.480908+00:00"
+}

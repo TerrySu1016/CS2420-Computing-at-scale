@@ -1,0 +1,2058 @@
+{
+  "started_utc": "2026-11-10T09:00:28.093226+00:00",
+  "source_sha256": {
+    "validation\\run_head_ffn_baseline.py": "33adee93cc841da482a55fb8b4d025b535d5905ae62470578589316776ee97d6",
+    "ccpack\\attention_compaction.py": "dc8a294b1ed69e6c4dc0807498ae638a493d6b2c493fc81842cf5ab73976ea3e",
+    "tests\\test_attention_compaction.py": "721a1e82881d239b296f64f539712cb04ba29723888fea0540751e30181df84c",
+    "tests\\test_head_ffn_allocator.py": "b1ae936b87946cffac1f4c46cde3899383965237b73c08dc557943565e52680c",
+    "validation\\HEAD_FFN_BASELINE_PROTOCOL.md": "c28a538c3f936f1e446d331eafab5a145852321addeb615a0d77b0e12aa4dcf8",
+    "validation\\run_phase3.py": "23dd5075bb6305caca617d442f9518221c6e6255c93b856967d9d2c8305d7fe4",
+    "validation\\run_phase4_curves.py": "f91736b55af2df1f34415a88250625b5f6ab29a8ef898ec912e8493d97c4cfab",
+    "ccpack\\dual_ls.py": "cf75ba4259f0781174a51debaa1c87ee8cdfa212d9d00167a306d4debeaa4f95",
+    "validation\\run_opt.py": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3"
+  },
+  "development_only": true,
+  "gradient_recovery": false,
+  "config": {
+    "mode": "graph_heads",
+    "seed": 0,
+    "decoder_tile_cap": 4008
+  },
+  "ffn_candidate_file_sha256": "faa71623811a90a90f2ca303350c4a6b879cd566299fd8cf3db9fc1be8a5b9a9",
+  "calibration_sha256": "7013d868a2a189b79d7a055d75ee1b9d31cea987db61a03dd83b26ac9b4ad8e8",
+  "choice": {
+    "decoder_tiles": 4008,
+    "proxy": 0.0946397390751178,
+    "choices": [
+      {
+        "block": 0,
+        "width": 2816,
+        "heads": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "decoder_tiles": 360,
+        "proxy": 0.00930712242307288,
+        "ffn_proxy": 0.003696661195014824,
+        "head_proxy": 0.005610461228058055
+      },
+      {
+        "block": 1,
+        "width": 2304,
+        "heads": [
+          0,
+          5,
+          7,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 288,
+        "proxy": 0.00794349701071461,
+        "ffn_proxy": 0.004311299593013615,
+        "head_proxy": 0.0036321974177009955
+      },
+      {
+        "block": 2,
+        "width": 1536,
+        "heads": [
+          0,
+          1,
+          4,
+          6,
+          8,
+          9
+        ],
+        "decoder_tiles": 216,
+        "proxy": 0.01570464597862991,
+        "ffn_proxy": 0.00949043470458048,
+        "head_proxy": 0.00621421127404943
+      },
+      {
+        "block": 3,
+        "width": 1536,
+        "heads": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "decoder_tiles": 240,
+        "proxy": 0.005152068284222365,
+        "ffn_proxy": 0.0008463916247305663,
+        "head_proxy": 0.004305676659491799
+      },
+      {
+        "block": 4,
+        "width": 1536,
+        "heads": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "decoder_tiles": 240,
+        "proxy": 0.01603962812421668,
+        "ffn_proxy": 0.011081925021419888,
+        "head_proxy": 0.004957703102796789
+      },
+      {
+        "block": 5,
+        "width": 2304,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11
+        ],
+        "decoder_tiles": 336,
+        "proxy": 0.009884504625017781,
+        "ffn_proxy": 0.00700582920391209,
+        "head_proxy": 0.0028786754211056914
+      },
+      {
+        "block": 6,
+        "width": 2304,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          11
+        ],
+        "decoder_tiles": 336,
+        "proxy": 0.011217127703803599,
+        "ffn_proxy": 0.008031508000408315,
+        "head_proxy": 0.003185619703395284
+      },
+      {
+        "block": 7,
+        "width": 2304,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 360,
+        "proxy": 0.008616448174861797,
+        "ffn_proxy": 0.008616448174861797,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 8,
+        "width": 2816,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 408,
+        "proxy": 0.0022935699371227007,
+        "ffn_proxy": 0.0022935699371227007,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 9,
+        "width": 2816,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 408,
+        "proxy": 0.0027406009700755318,
+        "ffn_proxy": 0.0027406009700755318,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 10,
+        "width": 2816,
+        "heads": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "decoder_tiles": 384,
+        "proxy": 0.00574052584337996,
+        "ffn_proxy": 0.0036315866939370437,
+        "head_proxy": 0.0021089391494429166
+      },
+      {
+        "block": 11,
+        "width": 3072,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 432,
+        "proxy": 0.0,
+        "ffn_proxy": 0.0,
+        "head_proxy": 0.0
+      }
+    ]
+  },
+  "pure_ffn_proxy_control": {
+    "decoder_tiles": 4008,
+    "proxy": 0.13399086582497613,
+    "choices": [
+      {
+        "block": 0,
+        "width": 3072,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 432,
+        "proxy": 0.0,
+        "ffn_proxy": 0.0,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 1,
+        "width": 1536,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 288,
+        "proxy": 0.016179791294515102,
+        "ffn_proxy": 0.016179791294515102,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 2,
+        "width": 1536,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 288,
+        "proxy": 0.00949043470458048,
+        "ffn_proxy": 0.00949043470458048,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 3,
+        "width": 1536,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 288,
+        "proxy": 0.0008463916247305663,
+        "ffn_proxy": 0.0008463916247305663,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 4,
+        "width": 1536,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 288,
+        "proxy": 0.011081925021419888,
+        "ffn_proxy": 0.011081925021419888,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 5,
+        "width": 1536,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 288,
+        "proxy": 0.02090802514296831,
+        "ffn_proxy": 0.02090802514296831,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 6,
+        "width": 1536,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 288,
+        "proxy": 0.02401904507736258,
+        "ffn_proxy": 0.02401904507736258,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 7,
+        "width": 1536,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 288,
+        "proxy": 0.025058136889861162,
+        "ffn_proxy": 0.025058136889861162,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 8,
+        "width": 2304,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 360,
+        "proxy": 0.010717814421516893,
+        "ffn_proxy": 0.010717814421516893,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 9,
+        "width": 2304,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 360,
+        "proxy": 0.01205771495408411,
+        "ffn_proxy": 0.01205771495408411,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 10,
+        "width": 2816,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 408,
+        "proxy": 0.0036315866939370437,
+        "ffn_proxy": 0.0036315866939370437,
+        "head_proxy": 0.0
+      },
+      {
+        "block": 11,
+        "width": 3072,
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "decoder_tiles": 432,
+        "proxy": 0.0,
+        "ffn_proxy": 0.0,
+        "head_proxy": 0.0
+      }
+    ]
+  },
+  "head_candidates": [
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          11
+        ],
+        "head_proxy": 0.0028430992845695194,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 2.2248697860050015e-05,
+          "max_constraint_solve_relative_residual": 7.732111271252506e-07,
+          "kept_kkt_relative_residual": 1.180283959456574e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "head_proxy": 0.005610461228058055,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 2.2248697860050015e-05,
+          "max_constraint_solve_relative_residual": 8.909769348974805e-07,
+          "kept_kkt_relative_residual": 1.7312564182248025e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "head_proxy": 0.014334353394023837,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 2.2248697860050015e-05,
+          "max_constraint_solve_relative_residual": 1.5211240906864987e-06,
+          "kept_kkt_relative_residual": 5.100705493532587e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0006519714893584841,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 1.1221511158510111e-05,
+          "max_constraint_solve_relative_residual": 6.3635634433012456e-06,
+          "kept_kkt_relative_residual": 3.1186775117930665e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.001365468618480473,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 1.1221511158510111e-05,
+          "max_constraint_solve_relative_residual": 5.056050213170238e-06,
+          "kept_kkt_relative_residual": 6.262752094698953e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          5,
+          7,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0036321974177009955,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 1.1221511158510111e-05,
+          "max_constraint_solve_relative_residual": 3.448424422458629e-06,
+          "kept_kkt_relative_residual": 6.119403224147391e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "head_proxy": 0.001431087680747,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 1.970077573787421e-05,
+          "max_constraint_solve_relative_residual": 5.076007596471754e-07,
+          "kept_kkt_relative_residual": 2.65290680090402e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "head_proxy": 0.002860231890102451,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 1.970077573787421e-05,
+          "max_constraint_solve_relative_residual": 5.872516908311809e-07,
+          "kept_kkt_relative_residual": 5.279863444229704e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          1,
+          4,
+          6,
+          8,
+          9
+        ],
+        "head_proxy": 0.00621421127404943,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 1.970077573787421e-05,
+          "max_constraint_solve_relative_residual": 6.165886929920816e-07,
+          "kept_kkt_relative_residual": 6.997632908678497e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "head_proxy": 0.0017946244512730596,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 1.5196952517726459e-05,
+          "max_constraint_solve_relative_residual": 2.7052746531808225e-07,
+          "kept_kkt_relative_residual": 2.013537994116632e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "head_proxy": 0.004305676659491799,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 1.5196952517726459e-05,
+          "max_constraint_solve_relative_residual": 1.2474588402255904e-06,
+          "kept_kkt_relative_residual": 6.703086228299071e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9
+        ],
+        "head_proxy": 0.008506377797681177,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 1.5196952517726459e-05,
+          "max_constraint_solve_relative_residual": 1.1887640312124859e-06,
+          "kept_kkt_relative_residual": 7.547410518782272e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "head_proxy": 0.00239474270092419,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 2.170578227378428e-05,
+          "max_constraint_solve_relative_residual": 2.3529113946096913e-07,
+          "kept_kkt_relative_residual": 2.042661719769967e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "head_proxy": 0.004957703102796789,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 2.170578227378428e-05,
+          "max_constraint_solve_relative_residual": 2.9673705626009905e-07,
+          "kept_kkt_relative_residual": 3.2201415933741373e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          1,
+          2,
+          6,
+          7,
+          8,
+          9
+        ],
+        "head_proxy": 0.008969307739267596,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 2.170578227378428e-05,
+          "max_constraint_solve_relative_residual": 5.029680778534384e-07,
+          "kept_kkt_relative_residual": 5.87859744882735e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11
+        ],
+        "head_proxy": 0.0028786754211056914,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 3.865715552819893e-05,
+          "max_constraint_solve_relative_residual": 1.768542432500908e-07,
+          "kept_kkt_relative_residual": 1.0841622355428626e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          11
+        ],
+        "head_proxy": 0.0071470391753247495,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 3.865715552819893e-05,
+          "max_constraint_solve_relative_residual": 2.0547966528283723e-07,
+          "kept_kkt_relative_residual": 2.0742679396335006e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          11
+        ],
+        "head_proxy": 0.01387565904381104,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 3.865715552819893e-05,
+          "max_constraint_solve_relative_residual": 2.7654525069920055e-07,
+          "kept_kkt_relative_residual": 4.972301326233719e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          11
+        ],
+        "head_proxy": 0.003185619703395284,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 4.1354815039085224e-05,
+          "max_constraint_solve_relative_residual": 1.810739291840946e-07,
+          "kept_kkt_relative_residual": 1.33088235543255e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          8,
+          10,
+          11
+        ],
+        "head_proxy": 0.008519172606581178,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 4.1354815039085224e-05,
+          "max_constraint_solve_relative_residual": 2.329432504666329e-07,
+          "kept_kkt_relative_residual": 2.2384340070402686e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          10,
+          11
+        ],
+        "head_proxy": 0.016105714229967864,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 4.1354815039085224e-05,
+          "max_constraint_solve_relative_residual": 2.9992807526468823e-07,
+          "kept_kkt_relative_residual": 3.860965307467268e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.004590609810179946,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 8.036417420953512e-05,
+          "max_constraint_solve_relative_residual": 2.7703612204277306e-07,
+          "kept_kkt_relative_residual": 1.5154751054069493e-06,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.010455678171161099,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 8.036417420953512e-05,
+          "max_constraint_solve_relative_residual": 3.0413113449867524e-07,
+          "kept_kkt_relative_residual": 1.5568576827718061e-06,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          1,
+          5,
+          6,
+          8,
+          9,
+          11
+        ],
+        "head_proxy": 0.017891207903725493,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 8.036417420953512e-05,
+          "max_constraint_solve_relative_residual": 3.5710877455130685e-07,
+          "kept_kkt_relative_residual": 1.8583630208013346e-06,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.005483934168968191,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 8.355943282367662e-05,
+          "max_constraint_solve_relative_residual": 2.300967025803402e-07,
+          "kept_kkt_relative_residual": 3.148481368953071e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ],
+        "head_proxy": 0.013334170311441873,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 8.355943282367662e-05,
+          "max_constraint_solve_relative_residual": 2.762029680525302e-07,
+          "kept_kkt_relative_residual": 4.919998559671512e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "head_proxy": 0.024505011988489814,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 8.355943282367662e-05,
+          "max_constraint_solve_relative_residual": 4.6195168579288293e-07,
+          "kept_kkt_relative_residual": 7.361837219832523e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0057595211632174865,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 0.00011865440319525078,
+          "max_constraint_solve_relative_residual": 2.49978825195285e-07,
+          "kept_kkt_relative_residual": 2.475310338923009e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.012985130774724407,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 0.00011865440319525078,
+          "max_constraint_solve_relative_residual": 3.091219866746542e-07,
+          "kept_kkt_relative_residual": 4.903831154479121e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          2,
+          4,
+          6,
+          7,
+          9,
+          11
+        ],
+        "head_proxy": 0.017395514494393242,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 0.00011865440319525078,
+          "max_constraint_solve_relative_residual": 8.579511927564454e-07,
+          "kept_kkt_relative_residual": 7.524109832957038e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "head_proxy": 0.0021089391494429166,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 0.00010061548528028652,
+          "max_constraint_solve_relative_residual": 4.4800336240768956e-07,
+          "kept_kkt_relative_residual": 2.182158311825333e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "head_proxy": 0.007332492195721306,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 0.00010061548528028652,
+          "max_constraint_solve_relative_residual": 4.683101622049435e-07,
+          "kept_kkt_relative_residual": 3.0822818075648684e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8
+        ],
+        "head_proxy": 0.010630247458400643,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 0.00010061548528028652,
+          "max_constraint_solve_relative_residual": 5.864962986379396e-07,
+          "kept_kkt_relative_residual": 5.532531872631807e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ],
+    [
+      {
+        "heads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "head_proxy": 0.0,
+        "removed_heads": 0
+      },
+      {
+        "heads": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11
+        ],
+        "head_proxy": 0.003726192185419562,
+        "removed_heads": 2,
+        "solver": {
+          "removed": 128,
+          "damping": 0.0001529597502667457,
+          "max_constraint_solve_relative_residual": 2.0879305395737902e-07,
+          "kept_kkt_relative_residual": 5.142061354490579e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          11
+        ],
+        "head_proxy": 0.007776169756970641,
+        "removed_heads": 4,
+        "solver": {
+          "removed": 256,
+          "damping": 0.0001529597502667457,
+          "max_constraint_solve_relative_residual": 3.874952767546347e-07,
+          "kept_kkt_relative_residual": 6.332949169518542e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "heads": [
+          2,
+          3,
+          4,
+          5,
+          8,
+          11
+        ],
+        "head_proxy": 0.014177161080987499,
+        "removed_heads": 6,
+        "solver": {
+          "removed": 384,
+          "damping": 0.0001529597502667457,
+          "max_constraint_solve_relative_residual": 4.883013957623916e-07,
+          "kept_kkt_relative_residual": 1.0043219162980677e-06,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      }
+    ]
+  ],
+  "candidate_scoring_seconds": 60.904540200019255,
+  "hardware": {
+    "tiles": 4008,
+    "head_tiles": 2358,
+    "linear_total_tiles": 6366,
+    "shapes": {
+      "0.self_attn.k_proj": [
+        512,
+        768
+      ],
+      "0.self_attn.v_proj": [
+        512,
+        768
+      ],
+      "0.self_attn.q_proj": [
+        512,
+        768
+      ],
+      "0.self_attn.out_proj": [
+        768,
+        512
+      ],
+      "0.fc1": [
+        2816,
+        768
+      ],
+      "0.fc2": [
+        768,
+        2816
+      ],
+      "1.self_attn.k_proj": [
+        384,
+        768
+      ],
+      "1.self_attn.v_proj": [
+        384,
+        768
+      ],
+      "1.self_attn.q_proj": [
+        384,
+        768
+      ],
+      "1.self_attn.out_proj": [
+        768,
+        384
+      ],
+      "1.fc1": [
+        2304,
+        768
+      ],
+      "1.fc2": [
+        768,
+        2304
+      ],
+      "2.self_attn.k_proj": [
+        384,
+        768
+      ],
+      "2.self_attn.v_proj": [
+        384,
+        768
+      ],
+      "2.self_attn.q_proj": [
+        384,
+        768
+      ],
+      "2.self_attn.out_proj": [
+        768,
+        384
+      ],
+      "2.fc1": [
+        1536,
+        768
+      ],
+      "2.fc2": [
+        768,
+        1536
+      ],
+      "3.self_attn.k_proj": [
+        512,
+        768
+      ],
+      "3.self_attn.v_proj": [
+        512,
+        768
+      ],
+      "3.self_attn.q_proj": [
+        512,
+        768
+      ],
+      "3.self_attn.out_proj": [
+        768,
+        512
+      ],
+      "3.fc1": [
+        1536,
+        768
+      ],
+      "3.fc2": [
+        768,
+        1536
+      ],
+      "4.self_attn.k_proj": [
+        512,
+        768
+      ],
+      "4.self_attn.v_proj": [
+        512,
+        768
+      ],
+      "4.self_attn.q_proj": [
+        512,
+        768
+      ],
+      "4.self_attn.out_proj": [
+        768,
+        512
+      ],
+      "4.fc1": [
+        1536,
+        768
+      ],
+      "4.fc2": [
+        768,
+        1536
+      ],
+      "5.self_attn.k_proj": [
+        640,
+        768
+      ],
+      "5.self_attn.v_proj": [
+        640,
+        768
+      ],
+      "5.self_attn.q_proj": [
+        640,
+        768
+      ],
+      "5.self_attn.out_proj": [
+        768,
+        640
+      ],
+      "5.fc1": [
+        2304,
+        768
+      ],
+      "5.fc2": [
+        768,
+        2304
+      ],
+      "6.self_attn.k_proj": [
+        640,
+        768
+      ],
+      "6.self_attn.v_proj": [
+        640,
+        768
+      ],
+      "6.self_attn.q_proj": [
+        640,
+        768
+      ],
+      "6.self_attn.out_proj": [
+        768,
+        640
+      ],
+      "6.fc1": [
+        2304,
+        768
+      ],
+      "6.fc2": [
+        768,
+        2304
+      ],
+      "7.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "7.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "7.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "7.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "7.fc1": [
+        2304,
+        768
+      ],
+      "7.fc2": [
+        768,
+        2304
+      ],
+      "8.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "8.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "8.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "8.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "8.fc1": [
+        2816,
+        768
+      ],
+      "8.fc2": [
+        768,
+        2816
+      ],
+      "9.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "9.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "9.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "9.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "9.fc1": [
+        2816,
+        768
+      ],
+      "9.fc2": [
+        768,
+        2816
+      ],
+      "10.self_attn.k_proj": [
+        640,
+        768
+      ],
+      "10.self_attn.v_proj": [
+        640,
+        768
+      ],
+      "10.self_attn.q_proj": [
+        640,
+        768
+      ],
+      "10.self_attn.out_proj": [
+        768,
+        640
+      ],
+      "10.fc1": [
+        2816,
+        768
+      ],
+      "10.fc2": [
+        768,
+        2816
+      ],
+      "11.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "11.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "11.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "11.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "11.fc1": [
+        3072,
+        768
+      ],
+      "11.fc2": [
+        768,
+        3072
+      ]
+    },
+    "heads_per_block": [
+      8,
+      6,
+      6,
+      8,
+      8,
+      10,
+      10,
+      12,
+      12,
+      12,
+      10,
+      12
+    ],
+    "dynamic_attention_and_kv_cost_omitted": true
+  },
+  "after": {
+    "validation": {
+      "ppl": 35.67522498037953,
+      "official_fp16_ce_ppl": 35.67531126419072,
+      "nll_nats": 3.574456469730668,
+      "windows": 122,
+      "scored_tokens": 249734,
+      "dropped_tail_tokens": 1193,
+      "window_nll": [
+        3.2739295978108207,
+        3.518351217101246,
+        3.3959152303676112,
+        3.2871277421989498,
+        3.549281580132511,
+        3.2532796184202493,
+        2.8651205937805324,
+        3.5688779502015144,
+        3.370253152479238,
+        3.327967805401197,
+        3.7581633850604543,
+        4.089003629549341,
+        3.8645571739893745,
+        3.766656664096849,
+        2.7739901857138496,
+        3.4643941114283097,
+        3.420326907517098,
+        3.8758296249084023,
+        3.434185555462262,
+        3.746434855123351,
+        3.634479621473498,
+        3.2873483871213973,
+        3.4445136461132146,
+        3.4374169898021494,
+        3.485597730672936,
+        3.35774246610894,
+        3.513554515754763,
+        3.672788589246458,
+        3.597806050012213,
+        3.3453796714704445,
+        3.2979436370297996,
+        3.758103274227528,
+        3.644844685057401,
+        3.598185797813874,
+        3.376724846955911,
+        3.5596113405288228,
+        3.5839776960185636,
+        3.3912828796714702,
+        3.598560059309355,
+        3.6296702777692964,
+        3.9552565492183684,
+        3.8576682817079875,
+        3.6160826056424034,
+        3.4070882121702493,
+        3.840080376770884,
+        3.427986029479116,
+        3.38256561622191,
+        3.584630804989008,
+        3.2330864336529066,
+        3.557659408204079,
+        3.787948302775403,
+        3.5290383030043966,
+        3.5973838429714218,
+        3.6031542443972886,
+        3.341834802073156,
+        3.7457249748106984,
+        3.456008411700049,
+        3.5383998496275035,
+        3.3951302115138007,
+        3.693343870221666,
+        3.628229287524426,
+        3.575447205514167,
+        3.692032404509648,
+        3.611532788074011,
+        3.7748710956582805,
+        3.6334040669272105,
+        3.6828695575842696,
+        3.7991842578315826,
+        4.0814220314789935,
+        3.5798033326209087,
+        3.533629864206766,
+        3.568169978169272,
+        3.724781120236932,
+        3.6122054569186615,
+        3.8939723623748166,
+        3.8591297859672693,
+        3.2934839857107963,
+        3.1791923012335124,
+        3.4057645811706156,
+        3.6109369275158767,
+        3.4586439854818027,
+        3.627374377900586,
+        3.4954389712841962,
+        3.5104096696384954,
+        3.659152255969101,
+        3.637531915989863,
+        3.2066858512457252,
+        3.670822344818637,
+        3.605082323216903,
+        3.8827115996733026,
+        3.7278837456491205,
+        3.6981391403578407,
+        3.3878992599688567,
+        3.621923613443454,
+        3.6849963361016123,
+        3.747065541798974,
+        3.702653177668539,
+        3.52916973581766,
+        3.611300693469101,
+        3.6132502404433318,
+        2.9282240874603076,
+        3.567732504885198,
+        3.62351488077064,
+        3.6615588361016123,
+        3.42283128702064,
+        3.679421294882755,
+        3.858046121229238,
+        3.810401130083659,
+        3.7734332063690768,
+        3.6201393712597705,
+        3.6719248538257205,
+        3.844230171058256,
+        3.7335227142617247,
+        3.614905435164265,
+        3.966567881350757,
+        3.575092503892892,
+        3.408654194781998,
+        3.550049185927577,
+        3.2944269147685636,
+        3.8007225703773817,
+        3.917562286272594,
+        3.5732808301783097
+      ],
+      "evaluation_seconds": 23.56780359998811
+    },
+    "c4_development": {
+      "ppl": 27.079065894564835,
+      "official_fp16_ce_ppl": 27.07799251032489,
+      "nll_nats": 3.2987609531568443,
+      "windows": 64,
+      "scored_tokens": 131008,
+      "dropped_tail_tokens": 0,
+      "window_nll": [
+        3.3706181111077185,
+        3.190064728871519,
+        3.368176466322667,
+        3.248530385548974,
+        1.5920967135594772,
+        3.3983454254702004,
+        3.303212399242794,
+        5.282798092482902,
+        3.4187749984733755,
+        3.4506611714551783,
+        3.350466669974353,
+        3.550258858237665,
+        3.2864541192140937,
+        3.2558142918753052,
+        3.6805719879702004,
+        2.9249955155410357,
+        3.3440767930202737,
+        3.528352037661822,
+        3.8690235042898142,
+        3.518856672874939,
+        4.219486596238398,
+        3.986953086834392,
+        3.6642337681668296,
+        3.740047124984734,
+        3.2814861497007817,
+        3.6626556202674645,
+        3.6077469982749144,
+        2.6275528021189545,
+        3.1318881766762336,
+        3.10958872740596,
+        3.4518497916157793,
+        3.0130986752717392,
+        2.795594782379702,
+        3.4630852696018564,
+        3.4702515781478995,
+        3.7250122607016367,
+        3.1878291783707864,
+        3.1293947697850513,
+        3.41147916539448,
+        3.794851984229971,
+        3.279033770838422,
+        2.0520166230306547,
+        3.2565733104085246,
+        3.511755961468002,
+        2.652156499984734,
+        3.3478640140296774,
+        3.579958141869199,
+        3.3118962677851735,
+        3.078064412096971,
+        2.9728294264472397,
+        3.722554156998046,
+        2.335611184049829,
+        2.8088847627625793,
+        3.0725888399945043,
+        3.2965558401013677,
+        4.231724398510015,
+        3.2768485512335124,
+        3.2403028345597216,
+        3.231574121427699,
+        2.9507148418417195,
+        3.2428716185271127,
+        1.553727515686065,
+        3.329899223711529,
+        3.378459235313874
+      ],
+      "evaluation_seconds": 12.214674199989531
+    }
+  },
+  "validation_sha256": "201e09ba963f5e8e3b1727e537083e4df6d9499b5bfe47683b17cfea18295511",
+  "development_c4_sha256": "bdc88d5325cf8ebc9aa6fa9d53afbd05175d98ebdc9c69fee1ae5bf77f26b73d",
+  "endpoint_path": ".cache\\proposalc\\diverse_recovery\\head_ffn_initial.pt",
+  "endpoint_sha256": "fed92ff5d2d4a74e02650634e32d9d67b9bd9e4510ff75346bafef8a96394e6e",
+  "status": "completed",
+  "finished_utc": "2026-11-10T09:02:17.651034+00:00"
+}

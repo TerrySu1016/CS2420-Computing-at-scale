@@ -1,0 +1,133 @@
+{
+  "status": "audited",
+  "source_ledger_sha256": "122c5f3b8e39287d4a9df3d58b0dddd6adf40f8fe4a77070f027c0b4d596acf9",
+  "source_sha256": {
+    "validation\\analyze_scale13_quality.py": "f5bfbc63567e45f73450a8a82bb1f2817299148eb218aa3ae72d77781490f9d2",
+    "validation\\paired_inference.py": "f5db40e068f3ee2d47550cf04b8f2fde9fe8e0d6194af3509e138ad3123c04b8"
+  },
+  "stage": "Post-outcome descriptive development analysis, not preregistered confirmation",
+  "new_quality_evaluations": 0,
+  "confirmation_opened": false,
+  "comparisons": [
+    {
+      "rho": 0.9,
+      "cc_wt_ppl": 14.930201968868746,
+      "graph_wt_ppl": 15.034334587015499,
+      "cc_c4_ppl": 14.588403986812473,
+      "graph_c4_ppl": 14.57212267065922,
+      "estimate_candidate_minus_reference": 0.0011166682986439684,
+      "nominal_95_percentile_interval": [
+        -0.0017913151206653164,
+        0.0037371900527722957
+      ],
+      "bonferroni_family_95_percentile_interval": [
+        -0.0022492630515497034,
+        0.004083482148767316
+      ],
+      "family_size": 2,
+      "per_contrast_confidence": 0.975,
+      "replicates": 50000,
+      "rng_seed": 24221110,
+      "scale": "nll",
+      "resampling_unit": "document",
+      "units": 64,
+      "pipelines": 1,
+      "pipeline_ids": [
+        0
+      ],
+      "per_pipeline_delta": [
+        0.0011166682986439684
+      ],
+      "per_pipeline_candidate_mean": [
+        2.6802269656540534
+      ],
+      "per_pipeline_reference_mean": [
+        2.6791102973554093
+      ],
+      "per_pipeline_nominal_95_document_or_item_intervals": [
+        [
+          -0.0017913151206653164,
+          0.0037371900527722957
+        ]
+      ],
+      "population_of_pipeline_seeds_inference": false,
+      "conditional_on_fixed_pipelines": true,
+      "scope": "Approximate unit-sampling uncertainty for the average of these fixed pipelines; pipeline spread is descriptive.",
+      "ppl_geometric_mean_ratio": 1.0011172920048246,
+      "ppl_ratio_nominal_95_interval": [
+        0.998210288326696,
+        1.0037441820549513
+      ],
+      "ppl_ratio_family_95_interval": [
+        0.9977532646450811,
+        1.0040918309221512
+      ],
+      "per_pipeline_ppl_ratio": [
+        1.0011172920048246
+      ]
+    },
+    {
+      "rho": 0.875,
+      "cc_wt_ppl": 15.299361179870937,
+      "graph_wt_ppl": 15.499060179218462,
+      "cc_c4_ppl": 14.821252823673712,
+      "graph_c4_ppl": 14.844995795589892,
+      "estimate_candidate_minus_reference": -0.0016006726897164515,
+      "nominal_95_percentile_interval": [
+        -0.0067169341332864296,
+        0.002942459235030621
+      ],
+      "bonferroni_family_95_percentile_interval": [
+        -0.007494828173400206,
+        0.003490590746366637
+      ],
+      "family_size": 2,
+      "per_contrast_confidence": 0.975,
+      "replicates": 50000,
+      "rng_seed": 24221110,
+      "scale": "nll",
+      "resampling_unit": "document",
+      "units": 64,
+      "pipelines": 1,
+      "pipeline_ids": [
+        0
+      ],
+      "per_pipeline_delta": [
+        -0.0016006726897164515
+      ],
+      "per_pipeline_candidate_mean": [
+        2.6960621523053456
+      ],
+      "per_pipeline_reference_mean": [
+        2.6976628249950627
+      ],
+      "per_pipeline_nominal_95_document_or_item_intervals": [
+        [
+          -0.0067169341332864296,
+          0.002942459235030621
+        ]
+      ],
+      "population_of_pipeline_seeds_inference": false,
+      "conditional_on_fixed_pipelines": true,
+      "scope": "Approximate unit-sampling uncertainty for the average of these fixed pipelines; pipeline spread is descriptive.",
+      "ppl_geometric_mean_ratio": 0.9984006077035588,
+      "ppl_ratio_nominal_95_interval": [
+        0.9933055740452755,
+        1.002946792517332
+      ],
+      "ppl_ratio_family_95_interval": [
+        0.9925331880154074,
+        1.0034966899527924
+      ],
+      "per_pipeline_ppl_ratio": [
+        0.9984006077035588
+      ]
+    }
+  ],
+  "main_result_gate_pass": false,
+  "limitations": [
+    "One compression seed and only 64 documents.",
+    "Historical compensated FFN-only controls; no refined head/FFN comparison.",
+    "The two-budget interval does not correct selection among the broader research history."
+  ]
+}

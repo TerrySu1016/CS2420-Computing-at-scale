@@ -1,0 +1,50 @@
+{
+  "original_sha256": "f05fc356ce23d9765df778fb8b9bb40146ce651af592225382b96959f19aea7d",
+  "runner_sha256": "837a67886cebc053a54873c75df5c4d3dbf8d8a3b423426528b54db63e84dbb5",
+  "probe_sha256": "847298a1e450dd16df5ad29a31e548ec3e1ef3bd20609b211304b4c6a856bbcd",
+  "runner_substitutions": [
+    [
+      "from validation.context_recovery_ops import aligned_teacher_kl",
+      "from validation.checkpointed_context_loss import aligned_teacher_kl"
+    ],
+    [
+      "context_control_launch.json",
+      "context_control_memory_launch.json"
+    ],
+    [
+      "context_controls.jsonl",
+      "context_controls_memory.jsonl"
+    ],
+    [
+      "CACHE/'context_recovery'",
+      "CACHE/'context_memory_recovery'"
+    ]
+  ],
+  "probe_substitutions": [
+    [
+      "context_control_memory_launch.json",
+      "context_memory_probe_launch.json"
+    ],
+    [
+      "context_controls_memory.jsonl",
+      "context_memory_probe.jsonl"
+    ],
+    [
+      "CACHE/'context_memory_recovery'",
+      "CACHE/'context_memory_probe'"
+    ],
+    [
+      "choices=[256,1024]",
+      "choices=[8]"
+    ],
+    [
+      "(step+1)%16==0",
+      "(step+1)%2==0"
+    ],
+    [
+      "training_seconds_including_teacher=elapsed,wall_seconds=",
+      "training_seconds_including_teacher=elapsed+time.perf_counter()-interval,wall_seconds="
+    ]
+  ],
+  "training_loop_otherwise_identical": true
+}

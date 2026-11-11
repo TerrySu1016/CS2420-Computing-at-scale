@@ -1,0 +1,10 @@
+{
+  "status": "reviewed_execution_interruption",
+  "prior_record": "validation/results/context_memory_interruption.json",
+  "correction": "Earlier samples showed update 2, but the final sample before termination showed zero-based update 159, microbatch 1. The stall had recovered. The decision to stop was not updated after this last sample, so interruption was unnecessary.",
+  "inference_limit": "Neither persistent paging nor out-of-memory was demonstrated. The observed slowdown was transient. No recovery quality checkpoint at update 256 or 1024 existed.",
+  "retention": "The interrupted log, sampled stacks, original code, launch and cancellation row remain intact. A resumed run must restart from the exact initializer because no continuation checkpoint was saved.",
+  "loss_memory_test": "Three exact CPU loss/gradient/RNG tests passed. The strict less-than-half saved-storage test failed: 2121696 versus 4218816 bytes. This is 49.71 percent saving, not strictly more than half. The revised check will account explicitly for shared indices and unscored positions.",
+  "quality_gate_changed": false,
+  "new_heldout_quality_used_to_choose_restart": false
+}

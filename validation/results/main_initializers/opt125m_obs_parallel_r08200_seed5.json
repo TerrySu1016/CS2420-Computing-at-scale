@@ -1,0 +1,816 @@
+{
+  "started_utc": "2026-11-10T17:40:27.567217+00:00",
+  "model": "opt-125m",
+  "seed": 5,
+  "parent_main_launch_sha256": "1c3bdcca626e07be14d3457f909ff0037c26340f5417e8327237635ff84f8b83",
+  "design": {
+    "name": "opt125m_obs_parallel_r08200_seed5",
+    "model_folder": "opt-125m",
+    "method": "cc_batch_obs",
+    "seed": 5,
+    "initializer": {
+      "kind": "cc_batch_obs",
+      "budget_ratio": 0.82
+    },
+    "recovery": {
+      "updates": 0
+    }
+  },
+  "stage": "initializer",
+  "moment_manifest_sha256": "6d484721fa263632cb91993175f1631d78cbe3c4a1fc1a78db69d6d1c85a37a7",
+  "calibration_manifest_sha256": "396bd4b7a8a943ba84523bdfa2dd4794787f591ede1bd3b665031c5ce3d2d2f5",
+  "calibration_token_sha256": "085f9d216e8c7a02934b4312db2ddc433582117d19cee6a31cacfc41bdf3b57d",
+  "evaluation_data_read": false,
+  "status": "completed",
+  "recipe_complete": true,
+  "recovery_updates": 0,
+  "endpoint_path": ".cache\\proposalc\\main_confirmation\\opt-125m\\seed5\\initializers\\opt125m_obs_parallel_r08200_seed5.pt",
+  "endpoint_sha256": "9e2a8e096aef6a2c314cfc6e21bda1a46ff23abd68f2387a82ad096a211e6691",
+  "candidate_scores_sha256": "1016b22d98a28d81354c00b80b30995f1066727c19d14cdd146a026c014f2451",
+  "construction": {
+    "layers": [
+      {
+        "key": "0.self_attn.out_proj",
+        "mask_sha256": "219e602f3bff13cff1962547789f24fcf1f8ce013af64e63870011fc1424b873",
+        "weight_sha256": "5d29f343837ee7a5fff507cff4f9d5be17e160041b56c5df56f7899dc6432344",
+        "changed_survivors": 4865,
+        "solver": {
+          "cap": 768,
+          "proposed_flips": 501,
+          "accepted_rows": 356,
+          "changed_choices": 500,
+          "anchored_before": 0.00022065122902859002,
+          "anchored_after": 0.00022002201876603067,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 640
+      },
+      {
+        "key": "0.fc2",
+        "mask_sha256": "f18746233ddfed15161212cde909959c87e19a0aa2a8ab46008c1c215dc6a081",
+        "weight_sha256": "07cdf6cf194452a689a9cda75a79955d69e9116f7f02264a89e92105b4c947d6",
+        "changed_survivors": 121592,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 59385,
+          "accepted_rows": 768,
+          "changed_choices": 59385,
+          "anchored_before": 0.0383768193423748,
+          "anchored_after": 0.036287661641836166,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "1.self_attn.k_proj",
+        "mask_sha256": "de320bdb88e2505025efa1a985294e15b6c45f0326b9e45da749a0a639c03fdf",
+        "weight_sha256": "d0b158649f4256f2eb9351af883035355b145cc2835215677c71f04b648040de",
+        "changed_survivors": 3804,
+        "solver": {
+          "cap": 768,
+          "proposed_flips": 1736,
+          "accepted_rows": 675,
+          "changed_choices": 1736,
+          "anchored_before": 3.478780746459961,
+          "anchored_after": 3.448671817779541,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 640
+      },
+      {
+        "key": "1.self_attn.out_proj",
+        "mask_sha256": "65bf93b6473c606e1ae6ccb6afcd31247b83fad6691dbaf8d1cbd1bae1e2a900",
+        "weight_sha256": "628c8d109faa7d1d88458bbbc3034040607148cb8edd0e3a890742b6f8855cd2",
+        "changed_survivors": 20021,
+        "solver": {
+          "cap": 768,
+          "proposed_flips": 11355,
+          "accepted_rows": 768,
+          "changed_choices": 11355,
+          "anchored_before": 0.001700658816844225,
+          "anchored_after": 0.001573153305798769,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 384
+      },
+      {
+        "key": "1.fc2",
+        "mask_sha256": "c22462fe5ba8d7b322825c9d2c569ec55a644186901923213c6452f258fcb02e",
+        "weight_sha256": "2d643ee4fba6629801a95de541bd7fab7b8fe78763af091190bd3b78cf92f395",
+        "changed_survivors": 75518,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 51999,
+          "accepted_rows": 767,
+          "changed_choices": 51888,
+          "anchored_before": 0.019729482010006905,
+          "anchored_after": 0.01916046254336834,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "2.self_attn.out_proj",
+        "mask_sha256": "88c1c16f913cd5dfdd588edb9bd761c9f8b670de3b07aab6f4806a03c233f89c",
+        "weight_sha256": "3bbfb226e67c1ba4159e81d13620249eede91e1f2a4307011b3c7638b0b5f372",
+        "changed_survivors": 6077,
+        "solver": {
+          "cap": 768,
+          "proposed_flips": 813,
+          "accepted_rows": 500,
+          "changed_choices": 813,
+          "anchored_before": 0.00115870195440948,
+          "anchored_after": 0.0011539701372385025,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 640
+      },
+      {
+        "key": "2.fc2",
+        "mask_sha256": "4dc1b0bc0a4e48a98a711db44c626186093110419dcb87908a03056f3660babb",
+        "weight_sha256": "b356bf00c2f38efb2e724ec4ff9f46d6827dd93356fd5ab8a930cd76877eb136",
+        "changed_survivors": 58207,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 36717,
+          "accepted_rows": 764,
+          "changed_choices": 36428,
+          "anchored_before": 0.015634454786777496,
+          "anchored_after": 0.015316318720579147,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "3.self_attn.k_proj",
+        "mask_sha256": "119a7c37a180fa3ec82559c5a982facdb5275c9cc6de71d2550dba29180061b8",
+        "weight_sha256": "72dec2eebdf810e6f7dea885dcf96d138cacea33e459bc23e826d5121de3ebb2",
+        "changed_survivors": 4255,
+        "solver": {
+          "cap": 768,
+          "proposed_flips": 1969,
+          "accepted_rows": 695,
+          "changed_choices": 1969,
+          "anchored_before": 6.252776145935059,
+          "anchored_after": 6.200399398803711,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 640
+      },
+      {
+        "key": "3.self_attn.q_proj",
+        "mask_sha256": "cf0ecfdf14c845a24f9674a6095dc3d83932bc30cac34c3fb8a860495a872722",
+        "weight_sha256": "0adf975c9e9f910e3c02d181ec414e10bf181cc6525b913ab00f97bd4d6bd2e2",
+        "changed_survivors": 3992,
+        "solver": {
+          "cap": 768,
+          "proposed_flips": 2073,
+          "accepted_rows": 711,
+          "changed_choices": 2073,
+          "anchored_before": 5.992685317993164,
+          "anchored_after": 5.933357238769531,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 640
+      },
+      {
+        "key": "3.self_attn.out_proj",
+        "mask_sha256": "2f5d394fd38e3be53dbbbcbb9114a252e65f0c7a5d1a6c8d0acc544262b99280",
+        "weight_sha256": "6482453cf7f594e258cb821550c182029a515a1b4aa7a348a7a477243822f181",
+        "changed_survivors": 5850,
+        "solver": {
+          "cap": 768,
+          "proposed_flips": 1403,
+          "accepted_rows": 652,
+          "changed_choices": 1403,
+          "anchored_before": 0.0038332012481987476,
+          "anchored_after": 0.0038085193373262882,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 640
+      },
+      {
+        "key": "3.fc2",
+        "mask_sha256": "4a8edfb2d989d1ace4742cdc4b2db55499bf3524bfec0cbec3bca7e7a9742111",
+        "weight_sha256": "ca7644885ee6e3c49066ffe0addeba7d1d5d2b2bb09eb0ab00b90ee449b6c2d8",
+        "changed_survivors": 33190,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 11223,
+          "accepted_rows": 767,
+          "changed_choices": 11192,
+          "anchored_before": 0.0013474079314619303,
+          "anchored_after": 0.0013335378607735038,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "4.fc2",
+        "mask_sha256": "461f6562d8638af67244df93dd3738a0afa78ca253b32a1948cf424051bab6ca",
+        "weight_sha256": "e8273262cc572ba24dedb4ffcbe55ee429ee820079af993c4a513ffe5f14ca27",
+        "changed_survivors": 69485,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 41859,
+          "accepted_rows": 768,
+          "changed_choices": 41859,
+          "anchored_before": 0.03580068051815033,
+          "anchored_after": 0.03496461361646652,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "5.self_attn.q_proj",
+        "mask_sha256": "1102224cb529ebe691991e6fa8a1198fa136c7883ef439dad6d68303aa2205c5",
+        "weight_sha256": "05059191ae6e4b9e10b076e3bb45cc31b17c4bf5912b4275dcefd397b5339d29",
+        "changed_survivors": 3355,
+        "solver": {
+          "cap": 768,
+          "proposed_flips": 1927,
+          "accepted_rows": 702,
+          "changed_choices": 1927,
+          "anchored_before": 11.162921905517578,
+          "anchored_after": 11.068004608154297,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 640
+      },
+      {
+        "key": "5.fc2",
+        "mask_sha256": "e57b25ecce0473290af8a5b7f80273362dfdfa15957e299607b610f4b3b3d82e",
+        "weight_sha256": "46a3d6404fd4e1ed9a6a7d42c7e625d73f55df31f91bf3532f74d1faf142edd7",
+        "changed_survivors": 103410,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 47289,
+          "accepted_rows": 768,
+          "changed_choices": 47289,
+          "anchored_before": 0.08120265603065491,
+          "anchored_after": 0.0787503570318222,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "6.self_attn.q_proj",
+        "mask_sha256": "5445b3cd7adcf28623a4f331141ebd4cb4f79a553c626d43107e49b12a26b180",
+        "weight_sha256": "38b13a5bbfdad62e602b3942d4a27169ee3cf6cc3d9079e90c5ffec5c6216675",
+        "changed_survivors": 3320,
+        "solver": {
+          "cap": 768,
+          "proposed_flips": 2128,
+          "accepted_rows": 708,
+          "changed_choices": 2128,
+          "anchored_before": 11.308734893798828,
+          "anchored_after": 11.198062896728516,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 640
+      },
+      {
+        "key": "6.fc2",
+        "mask_sha256": "8fb716c64c1c2f799a2e29d9409bc3e736fba570e9842169ecd8bec888da9e43",
+        "weight_sha256": "ae67a46fde42bce0c94dba68d218bfe93065b5932fb7e22bdb0335f96ad7d10b",
+        "changed_survivors": 116472,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 48244,
+          "accepted_rows": 768,
+          "changed_choices": 48244,
+          "anchored_before": 0.11690326035022736,
+          "anchored_after": 0.1131749153137207,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "7.fc2",
+        "mask_sha256": "17e98f89846b90202cad80ced12aaf52b9aae258cbd3b5ce5f736f0788a0865e",
+        "weight_sha256": "37d531adc93252804bdfc8ded9dac5d219c380c824f2b24559ec485f273013ef",
+        "changed_survivors": 116061,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 48536,
+          "accepted_rows": 768,
+          "changed_choices": 48536,
+          "anchored_before": 0.16041651368141174,
+          "anchored_after": 0.15510013699531555,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "8.fc2",
+        "mask_sha256": "015d312014fd9ad8813c936dcb1573b76c0a915c3f8153cb17d3d27f23562b9e",
+        "weight_sha256": "bfb26f91088d70e4daab13c218abf400b35cae3c95de5c54a1ead8ba315e56ab",
+        "changed_survivors": 109827,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 50253,
+          "accepted_rows": 768,
+          "changed_choices": 50253,
+          "anchored_before": 0.26785433292388916,
+          "anchored_after": 0.25817275047302246,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "9.fc2",
+        "mask_sha256": "6b1472e376394996af65984930347cdc8cec8f2f25d1cfcaacfc247cbb41c6b0",
+        "weight_sha256": "778832362bb94e27946875a4c98c1d130e5436a6474699c13d1d998f9946b239",
+        "changed_survivors": 108049,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 49076,
+          "accepted_rows": 768,
+          "changed_choices": 49076,
+          "anchored_before": 0.44079530239105225,
+          "anchored_after": 0.4248111844062805,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "10.self_attn.k_proj",
+        "mask_sha256": "1d601321b26ac0357b56dd8dcf89d0c582c325eddb775a0534dd7f3d8040d4dd",
+        "weight_sha256": "565fdb5e2b0ff33a508e77163065aed56241fa62d2bfd5b739243e9ea97d688f",
+        "changed_survivors": 2907,
+        "solver": {
+          "cap": 768,
+          "proposed_flips": 1695,
+          "accepted_rows": 682,
+          "changed_choices": 1693,
+          "anchored_before": 13.367993354797363,
+          "anchored_after": 13.278108596801758,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 640
+      },
+      {
+        "key": "10.fc2",
+        "mask_sha256": "ecb4c9ee58ec2c0f482a91e5c3433e808ebfdbf3a9fa3ac6d3f463ee371b948f",
+        "weight_sha256": "85a8872f377c4e8b7e0d76b634f75c6546dcdf32ef0db7ed31398d5217a56df1",
+        "changed_survivors": 116406,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 44944,
+          "accepted_rows": 768,
+          "changed_choices": 44944,
+          "anchored_before": 0.6718795299530029,
+          "anchored_after": 0.6485769748687744,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      },
+      {
+        "key": "11.fc2",
+        "mask_sha256": "c9fd4147d0a93ebd474fb4dac1e95b4fa33ba04f173e09082cc675027d29b1eb",
+        "weight_sha256": "eef823dd689c6b1fc7616f295b9ab711ebff8502df42dcb2d58324041a947181",
+        "changed_survivors": 131199,
+        "solver": {
+          "cap": 3072,
+          "proposed_flips": 39695,
+          "accepted_rows": 768,
+          "changed_choices": 39695,
+          "anchored_before": 0.6640133857727051,
+          "anchored_after": 0.6431887149810791,
+          "fits": 2,
+          "global_optimum_claimed": false,
+          "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+        },
+        "packed_columns": 1536
+      }
+    ],
+    "allocation": {
+      "0.self_attn.k_proj": 768,
+      "0.self_attn.v_proj": 768,
+      "0.self_attn.q_proj": 768,
+      "0.self_attn.out_proj": 640,
+      "0.fc1": 768,
+      "0.fc2": 1536,
+      "1.self_attn.k_proj": 640,
+      "1.self_attn.v_proj": 768,
+      "1.self_attn.q_proj": 768,
+      "1.self_attn.out_proj": 384,
+      "1.fc1": 768,
+      "1.fc2": 1536,
+      "2.self_attn.k_proj": 768,
+      "2.self_attn.v_proj": 768,
+      "2.self_attn.q_proj": 768,
+      "2.self_attn.out_proj": 640,
+      "2.fc1": 768,
+      "2.fc2": 1536,
+      "3.self_attn.k_proj": 640,
+      "3.self_attn.v_proj": 768,
+      "3.self_attn.q_proj": 640,
+      "3.self_attn.out_proj": 640,
+      "3.fc1": 768,
+      "3.fc2": 1536,
+      "4.self_attn.k_proj": 768,
+      "4.self_attn.v_proj": 768,
+      "4.self_attn.q_proj": 768,
+      "4.self_attn.out_proj": 768,
+      "4.fc1": 768,
+      "4.fc2": 1536,
+      "5.self_attn.k_proj": 768,
+      "5.self_attn.v_proj": 768,
+      "5.self_attn.q_proj": 640,
+      "5.self_attn.out_proj": 768,
+      "5.fc1": 768,
+      "5.fc2": 1536,
+      "6.self_attn.k_proj": 768,
+      "6.self_attn.v_proj": 768,
+      "6.self_attn.q_proj": 640,
+      "6.self_attn.out_proj": 768,
+      "6.fc1": 768,
+      "6.fc2": 1536,
+      "7.self_attn.k_proj": 768,
+      "7.self_attn.v_proj": 768,
+      "7.self_attn.q_proj": 768,
+      "7.self_attn.out_proj": 768,
+      "7.fc1": 768,
+      "7.fc2": 1536,
+      "8.self_attn.k_proj": 768,
+      "8.self_attn.v_proj": 768,
+      "8.self_attn.q_proj": 768,
+      "8.self_attn.out_proj": 768,
+      "8.fc1": 768,
+      "8.fc2": 1536,
+      "9.self_attn.k_proj": 768,
+      "9.self_attn.v_proj": 768,
+      "9.self_attn.q_proj": 768,
+      "9.self_attn.out_proj": 768,
+      "9.fc1": 768,
+      "9.fc2": 1536,
+      "10.self_attn.k_proj": 640,
+      "10.self_attn.v_proj": 768,
+      "10.self_attn.q_proj": 768,
+      "10.self_attn.out_proj": 768,
+      "10.fc1": 768,
+      "10.fc2": 1536,
+      "11.self_attn.k_proj": 768,
+      "11.self_attn.v_proj": 768,
+      "11.self_attn.q_proj": 768,
+      "11.self_attn.out_proj": 768,
+      "11.fc1": 768,
+      "11.fc2": 1536
+    },
+    "choice": null,
+    "decoder_tiles": 4248,
+    "tile_cap": 4248,
+    "decoder_shapes": {
+      "0.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "0.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "0.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "0.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "0.fc1": [
+        3072,
+        768
+      ],
+      "0.fc2": [
+        768,
+        3072
+      ],
+      "1.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "1.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "1.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "1.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "1.fc1": [
+        3072,
+        768
+      ],
+      "1.fc2": [
+        768,
+        3072
+      ],
+      "2.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "2.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "2.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "2.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "2.fc1": [
+        3072,
+        768
+      ],
+      "2.fc2": [
+        768,
+        3072
+      ],
+      "3.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "3.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "3.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "3.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "3.fc1": [
+        3072,
+        768
+      ],
+      "3.fc2": [
+        768,
+        3072
+      ],
+      "4.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "4.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "4.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "4.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "4.fc1": [
+        3072,
+        768
+      ],
+      "4.fc2": [
+        768,
+        3072
+      ],
+      "5.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "5.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "5.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "5.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "5.fc1": [
+        3072,
+        768
+      ],
+      "5.fc2": [
+        768,
+        3072
+      ],
+      "6.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "6.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "6.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "6.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "6.fc1": [
+        3072,
+        768
+      ],
+      "6.fc2": [
+        768,
+        3072
+      ],
+      "7.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "7.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "7.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "7.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "7.fc1": [
+        3072,
+        768
+      ],
+      "7.fc2": [
+        768,
+        3072
+      ],
+      "8.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "8.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "8.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "8.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "8.fc1": [
+        3072,
+        768
+      ],
+      "8.fc2": [
+        768,
+        3072
+      ],
+      "9.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "9.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "9.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "9.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "9.fc1": [
+        3072,
+        768
+      ],
+      "9.fc2": [
+        768,
+        3072
+      ],
+      "10.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "10.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "10.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "10.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "10.fc1": [
+        3072,
+        768
+      ],
+      "10.fc2": [
+        768,
+        3072
+      ],
+      "11.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "11.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "11.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "11.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "11.fc1": [
+        3072,
+        768
+      ],
+      "11.fc2": [
+        768,
+        3072
+      ]
+    },
+    "heads_per_block": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "endpoint_format": "packed_linears",
+    "support_cleanup_applied": false
+  },
+  "seconds": 53.601663600013126,
+  "peak_allocated_MiB": 1041.73388671875,
+  "finished_utc": "2026-11-10T17:41:22.251688+00:00"
+}

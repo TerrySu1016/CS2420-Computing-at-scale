@@ -1,0 +1,62 @@
+{
+  "status": "failed",
+  "started_utc": "2026-11-10T17:25:33.471424+00:00",
+  "launch_sha256": "644ccabdec2426c33f7a0edeed5e12adef38874fcc326933e32ea3f88d18be84",
+  "quality_result_based_branching": false,
+  "steps": [
+    {
+      "id": "select",
+      "script": "validation/select_main_confirmation_v2.py",
+      "args": [],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:26:53.768964+00:00",
+      "log_path": "validation\\logs\\main_dispatch_v3\\select.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:27:08.166102+00:00",
+      "log_sha256": "64370dc701972f8cfd1a7b9d1548762c2fa1734c518a8398ea4179a07929e03b"
+    },
+    {
+      "id": "freeze",
+      "script": "validation/prepare_main_confirmation_v4.py",
+      "args": [
+        "--selection",
+        "validation/main_development_selection.json"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:27:08.185978+00:00",
+      "log_path": "validation\\logs\\main_dispatch_v3\\freeze.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:27:31.656470+00:00",
+      "log_sha256": "b0d4a1c690659f1c981492b1043eb1cd464310da1b42967075a0312100658151"
+    },
+    {
+      "id": "development_figure",
+      "script": "validation/plot_development_boundary.py",
+      "args": [],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:27:31.678199+00:00",
+      "log_path": "validation\\logs\\main_dispatch_v3\\development_figure.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:27:53.173836+00:00",
+      "log_sha256": "2e2133d8743f25398cef88e764db4c6b8f0d71223799d68eafd9c6a152250874"
+    },
+    {
+      "id": "campaign",
+      "script": "validation/run_main_campaign.py",
+      "args": [],
+      "status": "failed",
+      "started_utc": "2026-11-10T17:27:53.190947+00:00",
+      "log_path": "validation\\logs\\main_dispatch_v3\\campaign.log",
+      "returncode": 1,
+      "finished_utc": "2026-11-10T19:02:02.952921+00:00",
+      "log_sha256": "90e78a0b70c223da570f559d3b3f2baed4dea2e8fbb9012a4b96dcfed5df4ddd"
+    }
+  ],
+  "prerequisite_sha256": {
+    "validation/results/refined_development_frontier.json": "dabb095b8f3ef2ce2907137b4b1320c50e740de18eeb1d5b741e5ae8ac40e521",
+    "validation/results/refined_service_sensitivities.json": "40739580993a496304673b1717bd0cb930a36c14e54ddfc624b0cfa08e346006"
+  },
+  "error": "RuntimeError('Review retained dispatch failure: campaign')",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\CS2420\\Project\\validation\\run_main_dispatch_v3.py\", line 67, in main\n    raise RuntimeError('Review retained dispatch failure: ' + tag)\nRuntimeError: Review retained dispatch failure: campaign\n",
+  "finished_utc": "2026-11-10T19:02:02.983645+00:00"
+}

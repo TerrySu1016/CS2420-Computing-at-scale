@@ -1,0 +1,4 @@
+read_liberty -lib /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_verilog /mnt/d/CS2420/Project/validation/results/post_route_hold/k1_a1/physical.v
+hierarchy -check -top fp16_ws_tile
+write_json /tmp/proposalc_final_netlist_certificate_20261110/k1_a1/gate.json

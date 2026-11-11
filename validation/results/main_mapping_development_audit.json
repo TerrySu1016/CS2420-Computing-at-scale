@@ -1,0 +1,767 @@
+{
+  "status": "passed",
+  "started_utc": "2026-11-10T13:29:40.347436+00:00",
+  "source_records_sha256": {
+    "validation\\results\\cheap_finalist_builds.jsonl": "9833dcb191a02a176b41473d7b89586e9faafe99cf823d79fd1b0b7ce6c46310"
+  },
+  "source_sha256": {
+    "validation\\audit_main_mapping_development.py": "e61d0976e1ab3c69f57b742beab55a3d70752aa8011b90efad8909d1ee50158a",
+    "validation\\main_endpoint_cost.py": "45199b141e3a6079a6dba823ea605f29de128c712730781e2169fd341f2e3efe",
+    "hardware\\weight_stationary_schedule.py": "906c4189be2375a741c0f6e0b8038c9929b81b60d72cf18c59988a58403fbe90"
+  },
+  "new_quality_evaluations": 0,
+  "confirmation_opened": false,
+  "endpoints": [
+    {
+      "config": {
+        "method": "obs_parallel",
+        "rho": 0.75,
+        "seed": 1
+      },
+      "endpoint_sha256": "bc6770897e997e2d7d6fd7dcd15180273cca53343af6fd0c1915eb40dfb5c0fb",
+      "checks": {
+        "0.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 6.67572021484375e-06,
+          "max_error_to_tolerance": 0.019646761938929558,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "0.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.7220458984375e-06,
+          "max_error_to_tolerance": 0.03753980994224548,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "0.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 3.5762786865234375e-06,
+          "max_error_to_tolerance": 0.003448803909122944,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "0.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 7.152557373046875e-06,
+          "max_error_to_tolerance": 0.017143120989203453,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "1.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 4.291534423828125e-06,
+          "max_error_to_tolerance": 0.015312825329601765,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "1.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 3.814697265625e-06,
+          "max_error_to_tolerance": 0.012122646905481815,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "1.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.7881393432617188e-06,
+          "max_error_to_tolerance": 0.004278482403606176,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "1.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 6.67572021484375e-06,
+          "max_error_to_tolerance": 0.01704367995262146,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "2.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 4.76837158203125e-06,
+          "max_error_to_tolerance": 0.02370011992752552,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "2.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 4.76837158203125e-06,
+          "max_error_to_tolerance": 0.012753630056977272,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "2.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 8.344650268554688e-07,
+          "max_error_to_tolerance": 0.005089452490210533,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "2.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 7.152557373046875e-06,
+          "max_error_to_tolerance": 0.02072024904191494,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "3.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.245208740234375e-06,
+          "max_error_to_tolerance": 0.0130996685475111,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "3.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 3.5762786865234375e-06,
+          "max_error_to_tolerance": 0.012353415600955486,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "3.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.3113021850585938e-06,
+          "max_error_to_tolerance": 0.0057912468910217285,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "3.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.0967254638671875e-05,
+          "max_error_to_tolerance": 0.021976135671138763,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "4.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.245208740234375e-06,
+          "max_error_to_tolerance": 0.021395530551671982,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "4.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.7220458984375e-06,
+          "max_error_to_tolerance": 0.012598555535078049,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "4.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 8.344650268554688e-07,
+          "max_error_to_tolerance": 0.005052134860306978,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "4.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.245208740234375e-06,
+          "max_error_to_tolerance": 0.02028515748679638,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "5.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 4.76837158203125e-06,
+          "max_error_to_tolerance": 0.019648604094982147,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "5.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.245208740234375e-06,
+          "max_error_to_tolerance": 0.012160570360720158,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "5.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.430511474609375e-06,
+          "max_error_to_tolerance": 0.005601540207862854,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "5.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.7220458984375e-06,
+          "max_error_to_tolerance": 0.026182863861322403,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "6.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.245208740234375e-06,
+          "max_error_to_tolerance": 0.016781896352767944,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "6.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 4.5299530029296875e-06,
+          "max_error_to_tolerance": 0.01567683182656765,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "6.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.430511474609375e-06,
+          "max_error_to_tolerance": 0.004451135639101267,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "6.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 7.62939453125e-06,
+          "max_error_to_tolerance": 0.02243189513683319,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "7.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.245208740234375e-06,
+          "max_error_to_tolerance": 0.028392428532242775,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "7.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.7220458984375e-06,
+          "max_error_to_tolerance": 0.024976415559649467,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "7.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.6689300537109375e-06,
+          "max_error_to_tolerance": 0.004603629000484943,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "7.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.7220458984375e-06,
+          "max_error_to_tolerance": 0.026003336533904076,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "8.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.245208740234375e-06,
+          "max_error_to_tolerance": 0.016288787126541138,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "8.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 3.6954879760742188e-06,
+          "max_error_to_tolerance": 0.015910929068922997,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "8.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.430511474609375e-06,
+          "max_error_to_tolerance": 0.00840524211525917,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "8.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 7.3909759521484375e-06,
+          "max_error_to_tolerance": 0.02148265577852726,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "9.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 6.67572021484375e-06,
+          "max_error_to_tolerance": 0.02289275825023651,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "9.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 4.76837158203125e-06,
+          "max_error_to_tolerance": 0.014101664535701275,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "9.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.7881393432617188e-06,
+          "max_error_to_tolerance": 0.007896320894360542,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "9.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.049041748046875e-05,
+          "max_error_to_tolerance": 0.02081490308046341,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "10.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 3.337860107421875e-06,
+          "max_error_to_tolerance": 0.013834074139595032,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "10.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 4.76837158203125e-06,
+          "max_error_to_tolerance": 0.013204804621636868,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "10.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.7881393432617188e-06,
+          "max_error_to_tolerance": 0.0076219467446208,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "10.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 8.58306884765625e-06,
+          "max_error_to_tolerance": 0.03572290390729904,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "11.self_attn.k_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 4.291534423828125e-06,
+          "max_error_to_tolerance": 0.02045213244855404,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "11.self_attn.q_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.245208740234375e-06,
+          "max_error_to_tolerance": 0.014793983660638332,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "11.self_attn.out_proj": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 3.814697265625e-06,
+          "max_error_to_tolerance": 0.007200927939265966,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "11.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 9.5367431640625e-06,
+          "max_error_to_tolerance": 0.030195560306310654,
+          "full_model_rtl_arithmetic_equivalence": false
+        }
+      }
+    },
+    {
+      "config": {
+        "method": "obs_parallel",
+        "rho": 0.875,
+        "seed": 0
+      },
+      "endpoint_sha256": "8d7a9522b69ba6c32aedc1a78c2316bb7d5acaa9dd2ef9a3e1a91b3589475b3f",
+      "checks": {
+        "0.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 9.059906005859375e-06,
+          "max_error_to_tolerance": 0.03479830548167229,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "1.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.1444091796875e-05,
+          "max_error_to_tolerance": 0.024544764310121536,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "2.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.0067901611328125e-06,
+          "max_error_to_tolerance": 0.02344382181763649,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "3.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 7.152557373046875e-06,
+          "max_error_to_tolerance": 0.018217111006379128,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "4.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 7.62939453125e-06,
+          "max_error_to_tolerance": 0.030367311090230942,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "5.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.2874603271484375e-05,
+          "max_error_to_tolerance": 0.020093290135264397,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "6.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 7.62939453125e-06,
+          "max_error_to_tolerance": 0.040431082248687744,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "7.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 7.867813110351562e-06,
+          "max_error_to_tolerance": 0.02734425850212574,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "8.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 6.9141387939453125e-06,
+          "max_error_to_tolerance": 0.04967455193400383,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "9.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.049041748046875e-05,
+          "max_error_to_tolerance": 0.02305600978434086,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "10.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.7642974853515625e-05,
+          "max_error_to_tolerance": 0.03310098871588707,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "11.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 3.4332275390625e-05,
+          "max_error_to_tolerance": 0.04207031428813934,
+          "full_model_rtl_arithmetic_equivalence": false
+        }
+      }
+    },
+    {
+      "config": {
+        "method": "obs_parallel",
+        "rho": 0.875,
+        "seed": 1
+      },
+      "endpoint_sha256": "590fc539decb729a1785120a42e799be891e0ea073a4cb933adbe5437953d810",
+      "checks": {
+        "0.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.1444091796875e-05,
+          "max_error_to_tolerance": 0.03462057188153267,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "1.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 6.67572021484375e-06,
+          "max_error_to_tolerance": 0.01704367995262146,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "2.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 7.152557373046875e-06,
+          "max_error_to_tolerance": 0.02072024904191494,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "3.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.0967254638671875e-05,
+          "max_error_to_tolerance": 0.021976135671138763,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "4.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 5.245208740234375e-06,
+          "max_error_to_tolerance": 0.02028515748679638,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "5.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 6.67572021484375e-06,
+          "max_error_to_tolerance": 0.019881626591086388,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "6.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 8.58306884765625e-06,
+          "max_error_to_tolerance": 0.025343624874949455,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "7.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 6.198883056640625e-06,
+          "max_error_to_tolerance": 0.031898584216833115,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "8.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.0967254638671875e-05,
+          "max_error_to_tolerance": 0.022847596555948257,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "9.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 1.0967254638671875e-05,
+          "max_error_to_tolerance": 0.02758336253464222,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "10.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 7.987022399902344e-06,
+          "max_error_to_tolerance": 0.033870670944452286,
+          "full_model_rtl_arithmetic_equivalence": false
+        },
+        "11.fc2": {
+          "status": "passed",
+          "input_probes": 3,
+          "rng_seed": 242140,
+          "absolute_tolerance": 8e-05,
+          "relative_tolerance": 0.0004,
+          "max_absolute_error": 4.57763671875e-05,
+          "max_error_to_tolerance": 0.03793250769376755,
+          "full_model_rtl_arithmetic_equivalence": false
+        }
+      }
+    }
+  ],
+  "finished_utc": "2026-11-10T13:30:00.550857+00:00"
+}

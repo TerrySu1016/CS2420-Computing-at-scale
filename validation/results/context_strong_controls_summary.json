@@ -1,0 +1,177 @@
+{
+  "status": "audited",
+  "suite": "context",
+  "source_records_sha256": {
+    "validation/results/context_recovery_summary.json": "553dd846a2900f019bb13943630b775d6478275902bfbd84bdf4d2a84dee2630",
+    "validation/results/context_recovery.jsonl": "bbfbc1d7e34bd542d3fa18aaf8fe7daff535b2afe1900034a95569cf9a222e52",
+    "validation/context_recovery_launch.json": "d6be3df0e1cc8ff4025fce673311420b9242389935ad117620d387022c822705",
+    "validation/results/context_controls.jsonl": "ac1996248029a7231435018a300a7603500313c435a75293127cbab5bf67e623",
+    "validation/context_control_launch.json": "c54733bd792db633cee115e64d06ac620a0c364e6c0e69c015243c70097639e1",
+    "validation/results/context_controls_memory.jsonl": "683436d6381df126d4905448f23fcf4fb68020b07afdb5c45eb61deedb5cd14a",
+    "validation/context_control_memory_launch.json": "993a0dfc41fc084cf84aaac8bfd717d381b60756f4efd55ee75207701215d541",
+    "validation/results/checkpointed_context_loss_gpu.json": "e5de2c877ecc6518d6807bb3f3bfc72517f2978622b3f81c7896833534c49175",
+    "validation/results/context_memory_interruption_review.json": "295c6b96bdbed8508fc62927033efedfadc1966523f7c1fc96ca04e5b8585dee"
+  },
+  "source_sha256": {
+    "validation\\summarize_recovered_controls_memory.py": "fa762c926f3ebb557a38ac2cbd1c94805435e433f83448e5b10097b57530ec6a"
+  },
+  "rows": [
+    {
+      "mode": "cc",
+      "objective": "kl",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 31.602612711739255,
+        "c4_development": 24.97950144161869
+      },
+      "dense_ratios": {
+        "validation": 1.0972051350664083,
+        "c4_development": 1.0734827319632685
+      },
+      "quality_gate_pass": true,
+      "endpoint_sha256": "795c79817163b5cc6783d08f23137f400b006ab64ba88060e73fb00e6591f83a",
+      "endpoint_path": ".cache\\proposalc\\context_recovery\\cc_c2048\\weights_1024.pt",
+      "training_seconds": 2767.762373100035
+    },
+    {
+      "mode": "graph_fine",
+      "objective": "kl",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 32.69637267440559,
+        "c4_development": 26.135192402670146
+      },
+      "dense_ratios": {
+        "validation": 1.1351791803934186,
+        "c4_development": 1.1231480262476359
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "e495aa8aa79a51a151fb000493e80b5f84ee23208676020afd88e97306dda916",
+      "endpoint_path": ".cache\\proposalc\\context_recovery\\graph_fine_c2048\\weights_1024.pt",
+      "training_seconds": 1430.0738862999715
+    },
+    {
+      "mode": "graph_kl",
+      "objective": "kl",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 32.246216983908774,
+        "c4_development": 26.09987133527628
+      },
+      "dense_ratios": {
+        "validation": 1.1195503100940651,
+        "c4_development": 1.1216301194146894
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "dfa4520b8186d34af3c7efab71bc2fa8e8c7076ae9c84b9b1d12e8a417882243",
+      "endpoint_path": ".cache\\proposalc\\context_recovery\\graph_kl_c2048\\weights_1024.pt",
+      "training_seconds": 1715.8739444999956
+    },
+    {
+      "mode": "graph_heads",
+      "objective": "kl",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 31.496444567888698,
+        "c4_development": 25.29926382180615
+      },
+      "dense_ratios": {
+        "validation": 1.0935191033551748,
+        "c4_development": 1.087224375056705
+      },
+      "quality_gate_pass": true,
+      "endpoint_sha256": "ccc3139554131b4b6089074f977dbaeb003241eec38d132c63c217637c2f53b2",
+      "endpoint_path": ".cache\\proposalc\\context_memory_recovery\\graph_heads_c2048\\weights_1024.pt",
+      "training_seconds": 1381.3752802999807
+    },
+    {
+      "mode": "slice512",
+      "objective": "kl",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "quality": {
+        "validation": 42.677056958418056,
+        "c4_development": 36.069984371851255
+      },
+      "dense_ratios": {
+        "validation": 1.4816966708231647,
+        "c4_development": 1.5500912000130842
+      },
+      "quality_gate_pass": false,
+      "endpoint_sha256": "3002b744dc2fa795b3f791a4039071669074a9942eb7e7a8d98f655a0bfebb69",
+      "endpoint_path": ".cache\\proposalc\\context_memory_recovery\\slice512_c2048\\weights_1024.pt",
+      "training_seconds": 2282.2941353999777
+    }
+  ],
+  "comparisons": [
+    {
+      "updates": 1024,
+      "control": "graph_fine",
+      "ppl_ratios": {
+        "validation": 0.9665479723528317,
+        "c4_development": 0.9557802772887418
+      },
+      "descriptive_c4_95pct_interval": [
+        0.945399013193638,
+        0.9653972249453541
+      ],
+      "independent_pipeline_confirmation": false
+    },
+    {
+      "updates": 1024,
+      "control": "graph_kl",
+      "ppl_ratios": {
+        "validation": 0.9800409371278905,
+        "c4_development": 0.9570737388217194
+      },
+      "descriptive_c4_95pct_interval": [
+        0.9484316896895166,
+        0.9653660616271316
+      ],
+      "independent_pipeline_confirmation": false
+    },
+    {
+      "updates": 1024,
+      "control": "graph_heads",
+      "ppl_ratios": {
+        "validation": 1.003370797729938,
+        "c4_development": 0.987360802968826
+      },
+      "descriptive_c4_95pct_interval": [
+        0.9801759812005408,
+        0.9940622430525048
+      ],
+      "independent_pipeline_confirmation": false
+    },
+    {
+      "updates": 1024,
+      "control": "slice512",
+      "ppl_ratios": {
+        "validation": 0.7405059056094456,
+        "c4_development": 0.6925287569881097
+      },
+      "descriptive_c4_95pct_interval": [
+        0.6778101644668083,
+        0.70632826926706
+      ],
+      "independent_pipeline_confirmation": false
+    }
+  ],
+  "gates": [
+    {
+      "updates": 1024,
+      "quality_gate_pass": true,
+      "beats_every_control_on_both_datasets": false,
+      "strongest_control_by_geometric_mean": "graph_heads",
+      "cc_to_strongest_geometric_mean_ratio": 0.995333610666345,
+      "two_percent_geometric_mean_advantage": false,
+      "complete_development_evidence_for_promotion": false
+    }
+  ],
+  "confirmation_opened": false,
+  "main_result_gate_pass": false
+}

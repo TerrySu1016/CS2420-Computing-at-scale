@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "script": "validation/audit_scale13_execution.py",
+  "classification": "Reporting-schema error, not a model or hardware failure",
+  "exception": "KeyError: 'eligible'",
+  "location": "main(), designs eligibility assertion",
+  "observed_completed_layouts": ["dense|1.0", "graph|0.9", "cc|0.9", "graph|0.875", "cc|0.875"],
+  "last_reported_cost_seconds": 699.7080601999769,
+  "execution_exit_code": 1,
+  "cause": "The broadcast summary stores area_um2 and relies on audited source records for eligibility; it does not contain eligible or final_area_um2 design fields.",
+  "quality_evaluations": 0,
+  "main_confirmation_opened": false,
+  "preservation": "Original script remains unchanged. No incomplete numerical table is promoted. The original tool transcript retains the traceback."
+}

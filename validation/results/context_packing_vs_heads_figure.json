@@ -1,0 +1,58 @@
+{
+  "status": "plotted_completed_trajectories",
+  "development_only": true,
+  "new_model_evaluations": 0,
+  "main_result_gate_pass": false,
+  "rows": [
+    {
+      "method": "CC",
+      "updates": 256,
+      "input_tokens": 1048576,
+      "endpoint_sha256": "454358c49a031c5edbb88d59196fa4313157ba1d54c55b56e903cbdccaabf2df",
+      "ppl": {
+        "validation": 32.321874146991455,
+        "c4_development": 25.275716258150727
+      },
+      "passes_both_development_limits": false
+    },
+    {
+      "method": "CC",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "endpoint_sha256": "795c79817163b5cc6783d08f23137f400b006ab64ba88060e73fb00e6591f83a",
+      "ppl": {
+        "validation": 31.602612711739255,
+        "c4_development": 24.97950144161869
+      },
+      "passes_both_development_limits": true
+    },
+    {
+      "method": "Heads + FFN",
+      "updates": 256,
+      "input_tokens": 1048576,
+      "endpoint_sha256": "2cbfca9956496a8c7b60ad98c0f834cd9a09f893f54f9b172b6dc9f7153f54ab",
+      "ppl": {
+        "validation": 32.38739726926102,
+        "c4_development": 25.853286047047533
+      },
+      "passes_both_development_limits": false
+    },
+    {
+      "method": "Heads + FFN",
+      "updates": 1024,
+      "input_tokens": 4194304,
+      "endpoint_sha256": "ccc3139554131b4b6089074f977dbaeb003241eec38d132c63c217637c2f53b2",
+      "ppl": {
+        "validation": 31.496444567888698,
+        "c4_development": 25.29926382180615
+      },
+      "passes_both_development_limits": true
+    }
+  ],
+  "source_record_sha256": {
+    "CC": "9bca6f6c40345d32b853654af19f72e68c79bd5d71b31cb9279bcfbcc3567b68",
+    "Heads + FFN": "95deabc3be767f9db3f8cb4f8dfea27170bf5475b69ac242a135f7aa83099bbb"
+  },
+  "source_hash_scope": "Canonical completed records; append-only parent ledgers may grow.",
+  "plot_source_sha256": "d13b0424bb9b22ec6455db77a64be46810bb89f9ac8e2b0843d0b0356b6c1316"
+}

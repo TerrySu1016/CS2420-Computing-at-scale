@@ -1,0 +1,2040 @@
+{
+  "started_utc": "2026-11-10T19:55:51.643123+00:00",
+  "model": "opt-350m",
+  "seed": 6,
+  "parent_main_launch_sha256": "1c3bdcca626e07be14d3457f909ff0037c26340f5417e8327237635ff84f8b83",
+  "design": {
+    "name": "opt350m_heads_ffn_r09000_seed6",
+    "model_folder": "opt-350m",
+    "method": "heads_ffn",
+    "seed": 6,
+    "initializer": {
+      "kind": "heads_ffn",
+      "budget_ratio": 0.9
+    },
+    "recovery": {
+      "updates": 0
+    }
+  },
+  "stage": "initializer",
+  "moment_manifest_sha256": "5f5b6a0c0e529f0ddb434cd5a20626555c4c95ad8c597bd34557ec364c07460b",
+  "calibration_manifest_sha256": "396bd4b7a8a943ba84523bdfa2dd4794787f591ede1bd3b665031c5ce3d2d2f5",
+  "calibration_token_sha256": "6e012f96e3b4a08d2e6fa42c80000eb692ee53a1a9a24de220c6ec17e4f0de12",
+  "evaluation_data_read": false,
+  "status": "completed",
+  "recipe_complete": true,
+  "recovery_updates": 0,
+  "endpoint_path": ".cache\\proposalc\\main_confirmation\\opt-350m\\seed6\\initializers\\opt350m_heads_ffn_r09000_seed6.pt",
+  "endpoint_sha256": "34dea119e80b710b2ddd25281ef4901013654ad8d305d1dacabe378eca015877",
+  "candidate_scores_sha256": "e6ed8933ff4dfaf46494b2829caab88824e6d28567e47adefc21ad4278c0bd4a",
+  "construction": {
+    "layers": [
+      {
+        "block": 0,
+        "choice": {
+          "block": 0,
+          "width": 2944,
+          "heads": [
+            0,
+            2,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "decoder_tiles": 496,
+          "proxy": 0.0016187858655998728,
+          "ffn_proxy": 0.0015314265150207394,
+          "head_proxy": 8.735935057913334e-05
+        },
+        "head_solver": {
+          "removed": 512,
+          "damping": 2.259049409758518e-07,
+          "max_constraint_solve_relative_residual": 1.932794475578703e-05,
+          "kept_kkt_relative_residual": 4.386994021388091e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        },
+        "ffn": {
+          "width": 2944,
+          "selected_indices_sha256": "ac92b35f9b9c53a7f382beeb42fb45f320198e8a17ad8d049ef31b284375c51c",
+          "up_weight_sha256": "2d76ae4eb56731163c711e0b7cdc325508d6493570191697bccf9e2588b584fa",
+          "down_weight_sha256": "c7980fd52ccab0bc740d182fedadbada90057a1b5dfaea5d4fd0148f6621f981",
+          "graph_equivalence_checked": true,
+          "max_abs_error": 9.5367431640625e-07
+        }
+      },
+      {
+        "block": 1,
+        "choice": {
+          "block": 1,
+          "width": 2048,
+          "heads": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "decoder_tiles": 448,
+          "proxy": 0.003677646806495447,
+          "ffn_proxy": 0.002849672484686157,
+          "head_proxy": 0.0008279743218092902
+        },
+        "head_solver": {
+          "removed": 256,
+          "damping": 0.00030737361521460116,
+          "max_constraint_solve_relative_residual": 5.966165304016613e-07,
+          "kept_kkt_relative_residual": 8.29215991871024e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        },
+        "ffn": {
+          "width": 2048,
+          "selected_indices_sha256": "f4bbc88b1a43893366ecc3cc4f4a1c615f532cc7f852758c2a118250e933a23f",
+          "up_weight_sha256": "ab30da40ed8c77d00dd8ef3da16216d0194c17312080fd610f3437aba8ed8230",
+          "down_weight_sha256": "2ac334e63cb495f6eda4c79cf70a6128257651d237ceb54f1c2ebcd755d14313",
+          "graph_equivalence_checked": true,
+          "max_abs_error": 1.9073486328125e-06
+        }
+      },
+      {
+        "block": 2,
+        "choice": {
+          "block": 2,
+          "width": 2560,
+          "heads": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 512,
+          "proxy": 0.0025852775721231583,
+          "ffn_proxy": 0.0019255040671165011,
+          "head_proxy": 0.000659773505006657
+        },
+        "head_solver": {
+          "removed": 256,
+          "damping": 0.00022495455050375313,
+          "max_constraint_solve_relative_residual": 4.984844395039545e-07,
+          "kept_kkt_relative_residual": 5.305686272549792e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        },
+        "ffn": {
+          "width": 2560,
+          "selected_indices_sha256": "918e624b0935234053c65807c3bf9185c8ad48c6def5fbdf7c7b8cfabd2ea095",
+          "up_weight_sha256": "bbc8eb858efe00aafa8c2f01dc5228d974c1edd249851e3d261d44e80009630f",
+          "down_weight_sha256": "4e43d9869c9022476feb83c84158c94dfd147c004911a4e6c0728c6a3b015017",
+          "graph_equivalence_checked": true,
+          "max_abs_error": 1.1920928955078125e-06
+        }
+      },
+      {
+        "block": 3,
+        "choice": {
+          "block": 3,
+          "width": 3072,
+          "heads": [
+            3,
+            5,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "decoder_tiles": 512,
+          "proxy": 0.002752329376182675,
+          "ffn_proxy": 0.001282478796894165,
+          "head_proxy": 0.0014698505792885101
+        },
+        "head_solver": {
+          "removed": 512,
+          "damping": 0.00019388967484701425,
+          "max_constraint_solve_relative_residual": 1.1474641041786526e-06,
+          "kept_kkt_relative_residual": 1.2957482340425486e-06,
+          "precision": "FP32 solve; cast to input weight dtype"
+        },
+        "ffn": {
+          "width": 3072,
+          "selected_indices_sha256": "cacc6ca9bc43ece922cfae6679f093d09ea95d20543742653f8c7b211689be3c",
+          "up_weight_sha256": "648cf74a99e9921c86053b698f83cfba56e9d2222fc014df111fe2b904897bae",
+          "down_weight_sha256": "0a28f53ea8990ddef34447ceb54b48990ba01afa06406ac8c1eba883c5badffe",
+          "graph_equivalence_checked": true,
+          "max_abs_error": 9.5367431640625e-07
+        }
+      },
+      {
+        "block": 4,
+        "choice": {
+          "block": 4,
+          "width": 3072,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "decoder_tiles": 608,
+          "proxy": 0.0018458503900613578,
+          "ffn_proxy": 0.0014444879221156219,
+          "head_proxy": 0.0004013624679457358
+        },
+        "head_solver": {
+          "removed": 128,
+          "damping": 0.0003163963556289673,
+          "max_constraint_solve_relative_residual": 6.377649128808116e-07,
+          "kept_kkt_relative_residual": 2.2684046996346297e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        },
+        "ffn": {
+          "width": 3072,
+          "selected_indices_sha256": "9e9a85ee9b9c852367b4c06155c0c0e8322d8e927d3657ca4abc6a2f0aac3ef8",
+          "up_weight_sha256": "55e8410ff674cec047b571b7fe0ecd4e69806885588e2e922b1c5741dadce8b7",
+          "down_weight_sha256": "ea4485a496e99c3000f69b9edc54eefb5e9e3a95778eb4666dc8cb7c25179f07",
+          "graph_equivalence_checked": true,
+          "max_abs_error": 1.9073486328125e-06
+        }
+      },
+      {
+        "block": 5,
+        "choice": {
+          "block": 5,
+          "width": 3200,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            9,
+            11,
+            12,
+            14,
+            15
+          ],
+          "decoder_tiles": 592,
+          "proxy": 0.0018468428724802556,
+          "ffn_proxy": 0.001535698001668345,
+          "head_proxy": 0.0003111448708119105
+        },
+        "head_solver": {
+          "removed": 256,
+          "damping": 0.0002555574174039066,
+          "max_constraint_solve_relative_residual": 3.84727718483191e-06,
+          "kept_kkt_relative_residual": 7.466032343472762e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        },
+        "ffn": {
+          "width": 3200,
+          "selected_indices_sha256": "4cb3df85e2ce1449d372bb1d8035ce262dbd4e7e789f0f24c417b670147b7f57",
+          "up_weight_sha256": "097922b1ff0d740fd870bbbb69e3f34e706d245637fea2836a61b8bbfe4a8304",
+          "down_weight_sha256": "85c7fa58cfc87a75a576e9a0c900836d4d28294668fd7f11b33abe158634abb1",
+          "graph_equivalence_checked": true,
+          "max_abs_error": 9.5367431640625e-07
+        }
+      },
+      {
+        "block": 6,
+        "choice": {
+          "block": 6,
+          "width": 3712,
+          "heads": [
+            0,
+            1,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 656,
+          "proxy": 0.0011532397064483626,
+          "ffn_proxy": 0.0006342573891224137,
+          "head_proxy": 0.0005189823173259489
+        },
+        "head_solver": {
+          "removed": 256,
+          "damping": 0.0003745502617675811,
+          "max_constraint_solve_relative_residual": 4.7133048042269365e-07,
+          "kept_kkt_relative_residual": 5.685409405487007e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        },
+        "ffn": {
+          "width": 3712,
+          "selected_indices_sha256": "7e714cb6d916b515538c548b222db09464ef2140c55a93b9f82021ff8af97241",
+          "up_weight_sha256": "29c7f4f44d01af8b2e168bd86e4879f5f3d3bc5c97b10578a88dd5c827480ea3",
+          "down_weight_sha256": "37dff28081f32ce1f267fa92222f995617888a7110560123bed3eeb77380a931",
+          "graph_equivalence_checked": true,
+          "max_abs_error": 9.5367431640625e-07
+        }
+      },
+      {
+        "block": 7,
+        "choice": {
+          "block": 7,
+          "width": 3712,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 656,
+          "proxy": 0.001430393567897514,
+          "ffn_proxy": 0.0006390305920256075,
+          "head_proxy": 0.0007913629758719066
+        },
+        "head_solver": {
+          "removed": 256,
+          "damping": 0.0004748493665829301,
+          "max_constraint_solve_relative_residual": 8.484755085191864e-07,
+          "kept_kkt_relative_residual": 5.014170483264024e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        },
+        "ffn": {
+          "width": 3712,
+          "selected_indices_sha256": "18315c041f2cfe3e62662001d2fd8701fd8f91bdbde64c30a9aed88c33c3c6a5",
+          "up_weight_sha256": "25c79e0d01aa8eae89b670fefa457ed93cd010e26449c4679e9bb1248994c2af",
+          "down_weight_sha256": "650bd94ac1ae3bc6f80f0e5219e5699c2a6daa94ea2c3ecc304891757562c9df",
+          "graph_equivalence_checked": true,
+          "max_abs_error": 1.9073486328125e-06
+        }
+      },
+      {
+        "block": 8,
+        "choice": {
+          "block": 8,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "decoder_tiles": 736,
+          "proxy": 0.00044093332305718003,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.00044093332305718003
+        },
+        "head_solver": {
+          "removed": 128,
+          "damping": 0.0005976121174171567,
+          "max_constraint_solve_relative_residual": 2.5297256911471777e-07,
+          "kept_kkt_relative_residual": 2.4036225454437954e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "block": 9,
+        "choice": {
+          "block": 9,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      },
+      {
+        "block": 10,
+        "choice": {
+          "block": 10,
+          "width": 3968,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 752,
+          "proxy": 0.00023219983116643978,
+          "ffn_proxy": 0.00023219983116643978,
+          "head_proxy": 0.0
+        },
+        "ffn": {
+          "width": 3968,
+          "selected_indices_sha256": "6297be532b2ebddc02903c981aacc60dfd7a0e6b27486eaa09069b0803df4529",
+          "up_weight_sha256": "ac86d2b7e8331f62869d146435c1a5d5ce9bf672a55a434ac12e0be9b590ff21",
+          "down_weight_sha256": "02ce0b9f866727450534be4ccb37c4c72bff102e8f2f19628d3b405e24291ce1",
+          "graph_equivalence_checked": true,
+          "max_abs_error": 7.152557373046875e-07
+        }
+      },
+      {
+        "block": 11,
+        "choice": {
+          "block": 11,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 736,
+          "proxy": 0.0004241268944885158,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0004241268944885158
+        },
+        "head_solver": {
+          "removed": 128,
+          "damping": 0.0005883836420252919,
+          "max_constraint_solve_relative_residual": 4.1120293303720246e-07,
+          "kept_kkt_relative_residual": 2.572888604390755e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "block": 12,
+        "choice": {
+          "block": 12,
+          "width": 3968,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 752,
+          "proxy": 0.00023590823942335878,
+          "ffn_proxy": 0.00023590823942335878,
+          "head_proxy": 0.0
+        },
+        "ffn": {
+          "width": 3968,
+          "selected_indices_sha256": "f09ff93c570f802f29cd7df7062d2bd560d891fc2eb87a2dc39934e01de5dd6f",
+          "up_weight_sha256": "337eb6007d887b936818346a09fc143543bc99bb876956144701287b02082d21",
+          "down_weight_sha256": "d73495d07afa51339638925b6168f6781a94ebca811ff671a50378016d5bb0c9",
+          "graph_equivalence_checked": true,
+          "max_abs_error": 1.9073486328125e-06
+        }
+      },
+      {
+        "block": 13,
+        "choice": {
+          "block": 13,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      },
+      {
+        "block": 14,
+        "choice": {
+          "block": 14,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      },
+      {
+        "block": 15,
+        "choice": {
+          "block": 15,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      },
+      {
+        "block": 16,
+        "choice": {
+          "block": 16,
+          "width": 4096,
+          "heads": [
+            0,
+            2,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 704,
+          "proxy": 0.0008514349139102156,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0008514349139102156
+        },
+        "head_solver": {
+          "removed": 256,
+          "damping": 0.0004099674697499722,
+          "max_constraint_solve_relative_residual": 8.852618975652149e-07,
+          "kept_kkt_relative_residual": 2.5110239221248776e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "block": 17,
+        "choice": {
+          "block": 17,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      },
+      {
+        "block": 18,
+        "choice": {
+          "block": 18,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      },
+      {
+        "block": 19,
+        "choice": {
+          "block": 19,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 736,
+          "proxy": 0.000356448524912276,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.000356448524912276
+        },
+        "head_solver": {
+          "removed": 128,
+          "damping": 0.0004621748230420053,
+          "max_constraint_solve_relative_residual": 1.6781958720457624e-06,
+          "kept_kkt_relative_residual": 2.50272876201052e-07,
+          "precision": "FP32 solve; cast to input weight dtype"
+        }
+      },
+      {
+        "block": 20,
+        "choice": {
+          "block": 20,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      },
+      {
+        "block": 21,
+        "choice": {
+          "block": 21,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      },
+      {
+        "block": 22,
+        "choice": {
+          "block": 22,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      },
+      {
+        "block": 23,
+        "choice": {
+          "block": 23,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      }
+    ],
+    "allocation": null,
+    "choice": {
+      "decoder_tiles": 16576,
+      "proxy": 0.01945141788424663,
+      "choices": [
+        {
+          "block": 0,
+          "width": 2944,
+          "heads": [
+            0,
+            2,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "decoder_tiles": 496,
+          "proxy": 0.0016187858655998728,
+          "ffn_proxy": 0.0015314265150207394,
+          "head_proxy": 8.735935057913334e-05
+        },
+        {
+          "block": 1,
+          "width": 2048,
+          "heads": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "decoder_tiles": 448,
+          "proxy": 0.003677646806495447,
+          "ffn_proxy": 0.002849672484686157,
+          "head_proxy": 0.0008279743218092902
+        },
+        {
+          "block": 2,
+          "width": 2560,
+          "heads": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 512,
+          "proxy": 0.0025852775721231583,
+          "ffn_proxy": 0.0019255040671165011,
+          "head_proxy": 0.000659773505006657
+        },
+        {
+          "block": 3,
+          "width": 3072,
+          "heads": [
+            3,
+            5,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "decoder_tiles": 512,
+          "proxy": 0.002752329376182675,
+          "ffn_proxy": 0.001282478796894165,
+          "head_proxy": 0.0014698505792885101
+        },
+        {
+          "block": 4,
+          "width": 3072,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ],
+          "decoder_tiles": 608,
+          "proxy": 0.0018458503900613578,
+          "ffn_proxy": 0.0014444879221156219,
+          "head_proxy": 0.0004013624679457358
+        },
+        {
+          "block": 5,
+          "width": 3200,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            9,
+            11,
+            12,
+            14,
+            15
+          ],
+          "decoder_tiles": 592,
+          "proxy": 0.0018468428724802556,
+          "ffn_proxy": 0.001535698001668345,
+          "head_proxy": 0.0003111448708119105
+        },
+        {
+          "block": 6,
+          "width": 3712,
+          "heads": [
+            0,
+            1,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 656,
+          "proxy": 0.0011532397064483626,
+          "ffn_proxy": 0.0006342573891224137,
+          "head_proxy": 0.0005189823173259489
+        },
+        {
+          "block": 7,
+          "width": 3712,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 656,
+          "proxy": 0.001430393567897514,
+          "ffn_proxy": 0.0006390305920256075,
+          "head_proxy": 0.0007913629758719066
+        },
+        {
+          "block": 8,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "decoder_tiles": 736,
+          "proxy": 0.00044093332305718003,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.00044093332305718003
+        },
+        {
+          "block": 9,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 10,
+          "width": 3968,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 752,
+          "proxy": 0.00023219983116643978,
+          "ffn_proxy": 0.00023219983116643978,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 11,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 736,
+          "proxy": 0.0004241268944885158,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0004241268944885158
+        },
+        {
+          "block": 12,
+          "width": 3968,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 752,
+          "proxy": 0.00023590823942335878,
+          "ffn_proxy": 0.00023590823942335878,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 13,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 14,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 15,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 16,
+          "width": 4096,
+          "heads": [
+            0,
+            2,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 704,
+          "proxy": 0.0008514349139102156,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0008514349139102156
+        },
+        {
+          "block": 17,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 18,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 19,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 736,
+          "proxy": 0.000356448524912276,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.000356448524912276
+        },
+        {
+          "block": 20,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 21,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 22,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        },
+        {
+          "block": 23,
+          "width": 4096,
+          "heads": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "decoder_tiles": 768,
+          "proxy": 0.0,
+          "ffn_proxy": 0.0,
+          "head_proxy": 0.0
+        }
+      ]
+    },
+    "decoder_tiles": 16576,
+    "tile_cap": 16576,
+    "decoder_shapes": {
+      "0.self_attn.k_proj": [
+        512,
+        1024
+      ],
+      "0.self_attn.v_proj": [
+        512,
+        1024
+      ],
+      "0.self_attn.q_proj": [
+        512,
+        1024
+      ],
+      "0.self_attn.out_proj": [
+        1024,
+        512
+      ],
+      "0.fc1": [
+        2944,
+        1024
+      ],
+      "0.fc2": [
+        1024,
+        2944
+      ],
+      "1.self_attn.k_proj": [
+        768,
+        1024
+      ],
+      "1.self_attn.v_proj": [
+        768,
+        1024
+      ],
+      "1.self_attn.q_proj": [
+        768,
+        1024
+      ],
+      "1.self_attn.out_proj": [
+        1024,
+        768
+      ],
+      "1.fc1": [
+        2048,
+        1024
+      ],
+      "1.fc2": [
+        1024,
+        2048
+      ],
+      "2.self_attn.k_proj": [
+        768,
+        1024
+      ],
+      "2.self_attn.v_proj": [
+        768,
+        1024
+      ],
+      "2.self_attn.q_proj": [
+        768,
+        1024
+      ],
+      "2.self_attn.out_proj": [
+        1024,
+        768
+      ],
+      "2.fc1": [
+        2560,
+        1024
+      ],
+      "2.fc2": [
+        1024,
+        2560
+      ],
+      "3.self_attn.k_proj": [
+        512,
+        1024
+      ],
+      "3.self_attn.v_proj": [
+        512,
+        1024
+      ],
+      "3.self_attn.q_proj": [
+        512,
+        1024
+      ],
+      "3.self_attn.out_proj": [
+        1024,
+        512
+      ],
+      "3.fc1": [
+        3072,
+        1024
+      ],
+      "3.fc2": [
+        1024,
+        3072
+      ],
+      "4.self_attn.k_proj": [
+        896,
+        1024
+      ],
+      "4.self_attn.v_proj": [
+        896,
+        1024
+      ],
+      "4.self_attn.q_proj": [
+        896,
+        1024
+      ],
+      "4.self_attn.out_proj": [
+        1024,
+        896
+      ],
+      "4.fc1": [
+        3072,
+        1024
+      ],
+      "4.fc2": [
+        1024,
+        3072
+      ],
+      "5.self_attn.k_proj": [
+        768,
+        1024
+      ],
+      "5.self_attn.v_proj": [
+        768,
+        1024
+      ],
+      "5.self_attn.q_proj": [
+        768,
+        1024
+      ],
+      "5.self_attn.out_proj": [
+        1024,
+        768
+      ],
+      "5.fc1": [
+        3200,
+        1024
+      ],
+      "5.fc2": [
+        1024,
+        3200
+      ],
+      "6.self_attn.k_proj": [
+        768,
+        1024
+      ],
+      "6.self_attn.v_proj": [
+        768,
+        1024
+      ],
+      "6.self_attn.q_proj": [
+        768,
+        1024
+      ],
+      "6.self_attn.out_proj": [
+        1024,
+        768
+      ],
+      "6.fc1": [
+        3712,
+        1024
+      ],
+      "6.fc2": [
+        1024,
+        3712
+      ],
+      "7.self_attn.k_proj": [
+        768,
+        1024
+      ],
+      "7.self_attn.v_proj": [
+        768,
+        1024
+      ],
+      "7.self_attn.q_proj": [
+        768,
+        1024
+      ],
+      "7.self_attn.out_proj": [
+        1024,
+        768
+      ],
+      "7.fc1": [
+        3712,
+        1024
+      ],
+      "7.fc2": [
+        1024,
+        3712
+      ],
+      "8.self_attn.k_proj": [
+        896,
+        1024
+      ],
+      "8.self_attn.v_proj": [
+        896,
+        1024
+      ],
+      "8.self_attn.q_proj": [
+        896,
+        1024
+      ],
+      "8.self_attn.out_proj": [
+        1024,
+        896
+      ],
+      "8.fc1": [
+        4096,
+        1024
+      ],
+      "8.fc2": [
+        1024,
+        4096
+      ],
+      "9.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "9.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "9.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "9.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "9.fc1": [
+        4096,
+        1024
+      ],
+      "9.fc2": [
+        1024,
+        4096
+      ],
+      "10.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "10.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "10.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "10.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "10.fc1": [
+        3968,
+        1024
+      ],
+      "10.fc2": [
+        1024,
+        3968
+      ],
+      "11.self_attn.k_proj": [
+        896,
+        1024
+      ],
+      "11.self_attn.v_proj": [
+        896,
+        1024
+      ],
+      "11.self_attn.q_proj": [
+        896,
+        1024
+      ],
+      "11.self_attn.out_proj": [
+        1024,
+        896
+      ],
+      "11.fc1": [
+        4096,
+        1024
+      ],
+      "11.fc2": [
+        1024,
+        4096
+      ],
+      "12.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "12.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "12.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "12.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "12.fc1": [
+        3968,
+        1024
+      ],
+      "12.fc2": [
+        1024,
+        3968
+      ],
+      "13.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "13.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "13.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "13.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "13.fc1": [
+        4096,
+        1024
+      ],
+      "13.fc2": [
+        1024,
+        4096
+      ],
+      "14.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "14.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "14.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "14.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "14.fc1": [
+        4096,
+        1024
+      ],
+      "14.fc2": [
+        1024,
+        4096
+      ],
+      "15.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "15.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "15.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "15.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "15.fc1": [
+        4096,
+        1024
+      ],
+      "15.fc2": [
+        1024,
+        4096
+      ],
+      "16.self_attn.k_proj": [
+        768,
+        1024
+      ],
+      "16.self_attn.v_proj": [
+        768,
+        1024
+      ],
+      "16.self_attn.q_proj": [
+        768,
+        1024
+      ],
+      "16.self_attn.out_proj": [
+        1024,
+        768
+      ],
+      "16.fc1": [
+        4096,
+        1024
+      ],
+      "16.fc2": [
+        1024,
+        4096
+      ],
+      "17.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "17.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "17.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "17.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "17.fc1": [
+        4096,
+        1024
+      ],
+      "17.fc2": [
+        1024,
+        4096
+      ],
+      "18.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "18.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "18.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "18.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "18.fc1": [
+        4096,
+        1024
+      ],
+      "18.fc2": [
+        1024,
+        4096
+      ],
+      "19.self_attn.k_proj": [
+        896,
+        1024
+      ],
+      "19.self_attn.v_proj": [
+        896,
+        1024
+      ],
+      "19.self_attn.q_proj": [
+        896,
+        1024
+      ],
+      "19.self_attn.out_proj": [
+        1024,
+        896
+      ],
+      "19.fc1": [
+        4096,
+        1024
+      ],
+      "19.fc2": [
+        1024,
+        4096
+      ],
+      "20.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "20.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "20.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "20.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "20.fc1": [
+        4096,
+        1024
+      ],
+      "20.fc2": [
+        1024,
+        4096
+      ],
+      "21.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "21.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "21.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "21.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "21.fc1": [
+        4096,
+        1024
+      ],
+      "21.fc2": [
+        1024,
+        4096
+      ],
+      "22.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "22.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "22.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "22.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "22.fc1": [
+        4096,
+        1024
+      ],
+      "22.fc2": [
+        1024,
+        4096
+      ],
+      "23.self_attn.k_proj": [
+        1024,
+        1024
+      ],
+      "23.self_attn.v_proj": [
+        1024,
+        1024
+      ],
+      "23.self_attn.q_proj": [
+        1024,
+        1024
+      ],
+      "23.self_attn.out_proj": [
+        1024,
+        1024
+      ],
+      "23.fc1": [
+        4096,
+        1024
+      ],
+      "23.fc2": [
+        1024,
+        4096
+      ]
+    },
+    "heads_per_block": [
+      8,
+      12,
+      12,
+      8,
+      14,
+      12,
+      12,
+      12,
+      14,
+      16,
+      16,
+      14,
+      16,
+      16,
+      16,
+      16,
+      12,
+      16,
+      16,
+      14,
+      16,
+      16,
+      16,
+      16
+    ],
+    "endpoint_format": "decoder_state",
+    "support_cleanup_applied": false
+  },
+  "seconds": 9.090054900036193,
+  "peak_allocated_MiB": 888.31640625,
+  "finished_utc": "2026-11-10T19:56:02.246267+00:00"
+}

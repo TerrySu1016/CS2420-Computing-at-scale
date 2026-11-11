@@ -1,0 +1,1237 @@
+{
+  "status": "running",
+  "started_utc": "2026-11-10T19:06:11.613914+00:00",
+  "launch_sha256": "13d22ac32e6f5cb610943ee89ac0cfd50a6ea1a15e3437a42ffa1c0f233d030d",
+  "main_launch_sha256": "1c3bdcca626e07be14d3457f909ff0037c26340f5417e8327237635ff84f8b83",
+  "previous_campaign_sha256": "2953304fbb8ae144638e5f06d1045496a4fbac721a78ad8cd4229a9b59402a84",
+  "serial_gpu_execution": true,
+  "result_based_recipe_branching": false,
+  "numerical_sources_changed": false,
+  "inherited_steps": 18,
+  "steps": [
+    {
+      "id": "opt_125m_seed5_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:28:07.844438+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed5_moments.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:36:05.169619+00:00",
+      "log_sha256": "90402e8476b2eab03660430e7ed220e37df610e171841aa659383e21397e9dd5",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_125m_seed5_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "5",
+        "--stage",
+        "scores"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:36:05.201770+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed5_scores.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:40:07.090713+00:00",
+      "log_sha256": "57b1e22d19d010adcf46951855abbc49deaf09d6b57f5d9fecf3bb9d9bff15cf",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:40:07.124200+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_obs_parallel_r08200_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:41:23.474956+00:00",
+      "log_sha256": "99a59c39f211d03a76924ed0b38e90bdc44846aadeb692a182c39d72853eac25",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:41:23.505021+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08250_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:41:51.609959+00:00",
+      "log_sha256": "99a59c39f211d03a76924ed0b38e90bdc44846aadeb692a182c39d72853eac25",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:41:51.618596+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08500_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:42:17.447878+00:00",
+      "log_sha256": "99a59c39f211d03a76924ed0b38e90bdc44846aadeb692a182c39d72853eac25",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_125m_seed6_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:42:17.458441+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed6_moments.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:50:40.334215+00:00",
+      "log_sha256": "aa7de67b3d2b51482d37207e54b06da0e4155bbe31095296f36a126cefee32d4",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_125m_seed6_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "6",
+        "--stage",
+        "scores"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:50:40.365364+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed6_scores.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:54:36.028255+00:00",
+      "log_sha256": "6c73bbd7988cccc27963c8659e3210250081fa76657e868239f595958c2b0c21",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:54:36.054894+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_obs_parallel_r08200_seed6_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:55:42.588483+00:00",
+      "log_sha256": "22b46226df77214d56cad8481f5a40b613c79a00b639b8b1fa2cba2e4b0aa57b",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:55:42.613268+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08250_seed6_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:56:00.159005+00:00",
+      "log_sha256": "22b46226df77214d56cad8481f5a40b613c79a00b639b8b1fa2cba2e4b0aa57b",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed6"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:56:00.167518+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08500_seed6_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T17:56:15.152081+00:00",
+      "log_sha256": "22b46226df77214d56cad8481f5a40b613c79a00b639b8b1fa2cba2e4b0aa57b",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_125m_seed7_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T17:56:15.161614+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed7_moments.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:04:34.365766+00:00",
+      "log_sha256": "cca8e9f7d26743e4c4526a0cdeefe1f65e79f27e4e52b319d080cff30b6d024d",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_125m_seed7_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "7",
+        "--stage",
+        "scores"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:04:34.393289+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_125m_seed7_scores.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:08:17.734031+00:00",
+      "log_sha256": "9bab32efd7e2be14d3a0fb24dbdb7bc1c08658fbdb96254844650f5633d3bec8",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:08:17.762136+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_obs_parallel_r08200_seed7_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:09:31.677792+00:00",
+      "log_sha256": "0a8599451d26b70c9e459f458e04d0b12bd7958eb693beb243beb02198c7d98a",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:09:31.704543+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08250_seed7_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:09:56.529061+00:00",
+      "log_sha256": "0a8599451d26b70c9e459f458e04d0b12bd7958eb693beb243beb02198c7d98a",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-125m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed7"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:09:56.538331+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt125m_heads_ffn_r08500_seed7_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:10:20.631607+00:00",
+      "log_sha256": "0a8599451d26b70c9e459f458e04d0b12bd7958eb693beb243beb02198c7d98a",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_350m_seed5_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:10:20.643784+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_350m_seed5_moments.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:40:25.225939+00:00",
+      "log_sha256": "be19f3194d87583736feca2dbd9524e4bca05d5e7a316f95382e3df2c0881d36",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt_350m_seed5_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "5",
+        "--stage",
+        "scores"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:40:25.258752+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt_350m_seed5_scores.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T18:57:50.691507+00:00",
+      "log_sha256": "d0292c960768c1d71a0dd1fa3838790bd20fa64e8a31ed866457948ed71a28ea",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T18:57:50.719810+00:00",
+      "log_path": "validation\\logs\\main_campaign\\opt350m_obs_parallel_r08750_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T19:01:11.292010+00:00",
+      "log_sha256": "775c9aa2a106604d16fb392da734d9bd489749e67ab5587a6c86dc9edf84d768",
+      "inherited_completed_step": true
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T19:06:11.627470+00:00",
+      "log_path": "validation\\logs\\main_campaign_continuation_v1\\opt350m_heads_ffn_r08750_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T19:06:50.308941+00:00",
+      "log_sha256": "775c9aa2a106604d16fb392da734d9bd489749e67ab5587a6c86dc9edf84d768"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed5_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "5",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed5"
+      ],
+      "status": "completed",
+      "started_utc": "2026-11-10T19:06:50.318393+00:00",
+      "log_path": "validation\\logs\\main_campaign_continuation_v1\\opt350m_heads_ffn_r09000_seed5_initializer.log",
+      "returncode": 0,
+      "finished_utc": "2026-11-10T19:07:27.030415+00:00",
+      "log_sha256": "775c9aa2a106604d16fb392da734d9bd489749e67ab5587a6c86dc9edf84d768"
+    },
+    {
+      "id": "opt_350m_seed6_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6"
+      ],
+      "status": "running",
+      "started_utc": "2026-11-10T19:07:27.039566+00:00",
+      "log_path": "validation\\logs\\main_campaign_continuation_v1\\opt_350m_seed6_moments.log"
+    },
+    {
+      "id": "opt_350m_seed6_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6",
+        "--stage",
+        "scores"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed6_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt_350m_seed7_moments",
+      "script": "validation/prepare_main_moments.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt_350m_seed7_scores",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "7",
+        "--stage",
+        "scores"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed7_initializer",
+      "script": "validation/build_main_initializers.py",
+      "args": [
+        "--model",
+        "opt-350m",
+        "--seed",
+        "7",
+        "--stage",
+        "initializer",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "seal_evaluation",
+      "script": "validation/prepare_main_evaluation.py",
+      "args": [],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_dense_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_dense"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_dense_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_dense"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed5_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed6_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed7_cost",
+      "script": "validation/evaluate_main_endpoint_cost.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_dense_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_dense"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_dense_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_dense"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed5_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed6_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed7_ppl",
+      "script": "validation/evaluate_main_endpoint_ppl.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_dense_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_dense"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_obs_parallel_r08200_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_obs_parallel_r08200_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08250_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08250_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_dense_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_dense"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_obs_parallel_r08750_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_obs_parallel_r08750_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r08750_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r08750_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt125m_heads_ffn_r08500_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt125m_heads_ffn_r08500_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed5_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed6_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "opt350m_heads_ffn_r09000_seed7_tasks",
+      "script": "validation/evaluate_confirmed_endpoint_tasks.py",
+      "args": [
+        "--launch",
+        "validation/main_endpoint_evaluation_launch.json",
+        "--name",
+        "opt350m_heads_ffn_r09000_seed7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "analyze",
+      "script": "validation/analyze_main_confirmation.py",
+      "args": [],
+      "status": "pending"
+    },
+    {
+      "id": "main_figure",
+      "script": "validation/plot_main_confirmation.py",
+      "args": [],
+      "status": "pending"
+    },
+    {
+      "id": "main_report",
+      "script": "validation/render_main_confirmation_report.py",
+      "args": [],
+      "status": "pending"
+    },
+    {
+      "id": "break_even",
+      "script": "validation/analyze_main_break_even.py",
+      "args": [],
+      "status": "pending"
+    }
+  ]
+}

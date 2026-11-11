@@ -1,0 +1,50 @@
+{
+  "status": "frozen",
+  "created_utc": "2026-11-10T19:05:45.810656+00:00",
+  "one_time_only": true,
+  "numerical_sources_changed": false,
+  "reserved_predictions_read": false,
+  "previous_campaign": "validation/results/main_campaign_execution.json",
+  "pinned_files": {
+    "validation/main_confirmation_launch.json": "1c3bdcca626e07be14d3457f909ff0037c26340f5417e8327237635ff84f8b83",
+    "validation/results/main_campaign_execution.json": "2953304fbb8ae144638e5f06d1045496a4fbac721a78ad8cd4229a9b59402a84",
+    "validation/main_dispatch_v3_launch.json": "644ccabdec2426c33f7a0edeed5e12adef38874fcc326933e32ea3f88d18be84",
+    "validation/results/main_dispatch_v3_execution.json": "44e469d6969f57b786e5f617c9710faffdd3b33d941f590e771a95bcddda6cb6",
+    "validation/results/main_execution_failures/native_cuda_attempt1/incomplete_receipt.json": "6523cc615e8c43721978ae0ddc54f1e4f48fb1fccca9be4baa07bd95325c4f67",
+    "validation/results/main_execution_failures/native_cuda_attempt1/windows_event_1000.xml": "120ee43c202649711a86a79a1c5b9f6adc5510503b8868c8dfc5ef90d9268e8c",
+    "validation/logs/main_campaign/opt350m_heads_ffn_r08750_seed5_initializer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "validation/resume_main_campaign_v1.py": "dd0160906b5ba6a5e6b3b025d807f7b4af2dd6684b1a83f22efcd74bef486535",
+    "validation/MAIN_NATIVE_FAILURE_CONTINUATION.md": "a441e69e576754dc11bef17a77788bf174069b9c2c27da0b5eb02a28b4e8fb8a"
+  },
+  "retry_receipt_path": "validation/results/main_initializers/opt350m_heads_ffn_r08750_seed5.json",
+  "archived_receipt_path": "validation/results/main_execution_failures/native_cuda_attempt1/incomplete_receipt.json",
+  "failed_endpoint_path": ".cache/proposalc/main_confirmation/opt-350m/seed5/initializers/opt350m_heads_ffn_r08750_seed5.pt",
+  "failure": {
+    "returncode": 3221226505,
+    "hex": "0xc0000409",
+    "faulting_module": "nvcuda64.dll",
+    "module_version": "32.0.15.9608",
+    "event_utc": "2026-11-10T19:01:40Z",
+    "python_exception_reported": false,
+    "out_of_memory_reported": false
+  },
+  "inherited_completed_steps": 18,
+  "remaining_original_steps": 74,
+  "report_steps": [
+    [
+      "main_figure",
+      "validation/plot_main_confirmation.py",
+      []
+    ],
+    [
+      "main_report",
+      "validation/render_main_confirmation_report.py",
+      []
+    ],
+    [
+      "break_even",
+      "validation/analyze_main_break_even.py",
+      []
+    ]
+  ]
+}

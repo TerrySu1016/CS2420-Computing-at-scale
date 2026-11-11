@@ -1,0 +1,1266 @@
+{
+  "status": "audited",
+  "source_records_sha256": {
+    "validation\\results\\strong_control_schedule_v2.json": "e3da19162ed47447191ebbb72c583214c2c2afd522eec39f1f1c5d6df8101fd7",
+    "validation\\results\\connected_tile_summary.json": "88d5e1f84eda278cbc367ec891f61e8452a7a194e4364a0c7c7c940e26b5f3dc"
+  },
+  "analysis_source_sha256": {
+    "validation\\summarize_strong_control_schedule.py": "30fce8ea3bd2eb7fe9d68044aa65f3981fd819171ea211795dd9b5c7a3aa0df7"
+  },
+  "physical_records": {
+    "1": {
+      "record_sha256": "57a094264ae58b6c45839720868864ea181711d30c19e8fd7711340b4307aafa",
+      "record": {
+        "source_sha256": {
+          "hardware/run_post_route_hold.py": "a4f03aad22248180995152950eaabfd303ce6396bb3d86819b588ce864afe338",
+          "hardware/post_route_hold_flow.tcl": "e494a976e74f267767301ed26b06add4c2215f0020ebbbb496c25898f9b1a674",
+          "hardware/POST_ROUTE_HOLD_EXTENSION.md": "db505a2517570b93b739763c5ac0cec8980fb5bf844602ab37137834a547d7fa",
+          "hardware/run_fp_mac.py": "cbbf11bea376329ec21affe04cb6195d27f09a3c15bcd5b061cf4252d61a2349"
+        },
+        "parent_record_sha256": "709d8fc2862890f3236fca254485a91307b13c684cd0e9f8c40251baedeb7487",
+        "parent_directory": "validation/results/ws_tile_v3/a1",
+        "parent_database_sha256": "7eb57bacfcaccffe5a3bea94c75c744abc7c9aecbf0efacc1aafbcd67bc6811e",
+        "parent_sdc_sha256": "249a2ad6ee629869d158e349c26228cc003e0fe36f3358a8c0b008baaf083261",
+        "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+        "started_unix": 1794300113.2650654,
+        "label": "k1_a1",
+        "status": "completed",
+        "physical": {
+          "cell_area_um2": 156754.86399993696,
+          "cell_count": 125399,
+          "clock_period_ns": 10.0,
+          "setup_slack_ns": 2.724087,
+          "hold_slack_ns": 0.050478,
+          "repair_passes": 3,
+          "repair_margin_ns": 0.05,
+          "parasitics": "global-route estimate"
+        },
+        "electrical_report": "",
+        "electrical_checks_passed": true,
+        "timing_closed": true,
+        "physical_netlist_sha256": "1c4357b785e1bfad966854c21e39de5ea488d4c5d302f88139903c6a2b0d1e7d",
+        "finished_unix": 1794300404.653653
+      }
+    },
+    "2": {
+      "record_sha256": "4845dda9efd99109761733b25b2d244bfd3e8ae1fe050ae4f3a181c14df75e2b",
+      "record": {
+        "source_sha256": {
+          "hardware/run_post_route_hold.py": "a4f03aad22248180995152950eaabfd303ce6396bb3d86819b588ce864afe338",
+          "hardware/post_route_hold_flow.tcl": "e494a976e74f267767301ed26b06add4c2215f0020ebbbb496c25898f9b1a674",
+          "hardware/POST_ROUTE_HOLD_EXTENSION.md": "db505a2517570b93b739763c5ac0cec8980fb5bf844602ab37137834a547d7fa",
+          "hardware/run_fp_mac.py": "cbbf11bea376329ec21affe04cb6195d27f09a3c15bcd5b061cf4252d61a2349"
+        },
+        "parent_record_sha256": "dfce6bbaf77dd80261e226336c2ea64a1af5fe18ff6d19b2be9d34318b11a200",
+        "parent_directory": "validation/results/ws_tile_v3/a2",
+        "parent_database_sha256": "6ffb2257be5a57819e57264220ec204da3d3c8d3f8460783d22e04de589b2635",
+        "parent_sdc_sha256": "a41b06b60554cd18bb20c29aee8a1d0db4d258b410004a3b3e6d2fc3ac02d808",
+        "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+        "started_unix": 1794300406.215363,
+        "label": "k1_a2",
+        "status": "completed",
+        "physical": {
+          "cell_area_um2": 162815.93999994613,
+          "cell_count": 127987,
+          "clock_period_ns": 10.0,
+          "setup_slack_ns": 2.745211,
+          "hold_slack_ns": 0.05017,
+          "repair_passes": 3,
+          "repair_margin_ns": 0.05,
+          "parasitics": "global-route estimate"
+        },
+        "electrical_report": "",
+        "electrical_checks_passed": true,
+        "timing_closed": true,
+        "physical_netlist_sha256": "9c223e55238ccedf997650d0a2d50734adc8f4ff0ba6edd847ea63c75807068c",
+        "finished_unix": 1794300698.132414
+      }
+    }
+  },
+  "linear_records": 162,
+  "workload_records": 936,
+  "opt125_fixed_layout_costs": [
+    {
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "cluster": 1,
+      "method_cycles": {
+        "dense": 3607818,
+        "cc": 3056334,
+        "graph_fine": 3014154,
+        "graph_kl": 3008058,
+        "graph_heads": 2985138,
+        "slice512": 2955002
+      },
+      "quality_matched": false
+    },
+    {
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "cluster": 1,
+      "method_cycles": {
+        "dense": 22584498,
+        "cc": 22079358,
+        "graph_fine": 19825074,
+        "graph_kl": 19726818,
+        "graph_heads": 17516898,
+        "slice512": 19520162
+      },
+      "quality_matched": false
+    },
+    {
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "cluster": 1,
+      "method_cycles": {
+        "dense": 2961642,
+        "cc": 2478636,
+        "graph_fine": 2511234,
+        "graph_kl": 2511234,
+        "graph_heads": 2495934,
+        "slice512": 2468338
+      },
+      "quality_matched": false
+    },
+    {
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "cluster": 1,
+      "method_cycles": {
+        "dense": 4063242,
+        "cc": 3580236,
+        "graph_fine": 3612834,
+        "graph_kl": 3612834,
+        "graph_heads": 3368034,
+        "slice512": 3569938
+      },
+      "quality_matched": false
+    }
+  ],
+  "opt350_development_frontier": [
+    {
+      "cluster": 1,
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 10958060,
+          "graph_cycles": 10731228,
+          "baseline_with_dense_fallback_cycles": 10731228,
+          "allowable_area_premium": -0.02070001441861058
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 10964172,
+          "graph_cycles": 10731228,
+          "baseline_with_dense_fallback_cycles": 10731228,
+          "allowable_area_premium": -0.021245927189029845
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 10957740,
+          "graph_cycles": 10734300,
+          "baseline_with_dense_fallback_cycles": 10734300,
+          "allowable_area_premium": -0.02039106604099017
+        }
+      ],
+      "minimum_allowable_area_premium": -0.021245927189029845,
+      "maximum_allowable_area_premium": -0.02039106604099017
+    },
+    {
+      "cluster": 1,
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 9479628,
+          "graph_cycles": 9626748,
+          "baseline_with_dense_fallback_cycles": 9626748,
+          "allowable_area_premium": 0.015519596338590569
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 9481604,
+          "graph_cycles": 9626748,
+          "baseline_with_dense_fallback_cycles": 9626748,
+          "allowable_area_premium": 0.015307958442474456
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 9482588,
+          "graph_cycles": 9628780,
+          "baseline_with_dense_fallback_cycles": 9628780,
+          "allowable_area_premium": 0.015416888300957554
+        }
+      ],
+      "minimum_allowable_area_premium": 0.015307958442474456,
+      "maximum_allowable_area_premium": 0.015519596338590569
+    },
+    {
+      "cluster": 1,
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 9315772,
+          "graph_cycles": 9626748,
+          "baseline_with_dense_fallback_cycles": 9626748,
+          "allowable_area_premium": 0.03338166713397461
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 9315756,
+          "graph_cycles": 9626748,
+          "baseline_with_dense_fallback_cycles": 9626748,
+          "allowable_area_premium": 0.03338344198796106
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 9316780,
+          "graph_cycles": 9628780,
+          "baseline_with_dense_fallback_cycles": 9628780,
+          "allowable_area_premium": 0.033487964726010455
+        }
+      ],
+      "minimum_allowable_area_premium": 0.03338166713397461,
+      "maximum_allowable_area_premium": 0.033487964726010455
+    },
+    {
+      "cluster": 1,
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 119289004,
+          "graph_cycles": 113203260,
+          "baseline_with_dense_fallback_cycles": 113203260,
+          "allowable_area_premium": -0.051016806209564836
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 119358036,
+          "graph_cycles": 113203260,
+          "baseline_with_dense_fallback_cycles": 113203260,
+          "allowable_area_premium": -0.051565660815665604
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 119392124,
+          "graph_cycles": 113267788,
+          "baseline_with_dense_fallback_cycles": 113267788,
+          "allowable_area_premium": -0.051295979959281035
+        }
+      ],
+      "minimum_allowable_area_premium": -0.051565660815665604,
+      "maximum_allowable_area_premium": -0.051016806209564836
+    },
+    {
+      "cluster": 1,
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 70941620,
+          "graph_cycles": 68494428,
+          "baseline_with_dense_fallback_cycles": 68494428,
+          "allowable_area_premium": -0.034495857297873966
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 70968660,
+          "graph_cycles": 68494428,
+          "baseline_with_dense_fallback_cycles": 68494428,
+          "allowable_area_premium": -0.03486372717196573
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 70967372,
+          "graph_cycles": 68527180,
+          "baseline_with_dense_fallback_cycles": 68527180,
+          "allowable_area_premium": -0.034384702874442064
+        }
+      ],
+      "minimum_allowable_area_premium": -0.03486372717196573,
+      "maximum_allowable_area_premium": -0.034384702874442064
+    },
+    {
+      "cluster": 1,
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 66954652,
+          "graph_cycles": 68494428,
+          "baseline_with_dense_fallback_cycles": 68494428,
+          "allowable_area_premium": 0.022997296737499395
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 66954636,
+          "graph_cycles": 68494428,
+          "baseline_with_dense_fallback_cycles": 68494428,
+          "allowable_area_premium": 0.022997541200881155
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 66971020,
+          "graph_cycles": 68527180,
+          "baseline_with_dense_fallback_cycles": 68527180,
+          "allowable_area_premium": 0.02323631923181102
+        }
+      ],
+      "minimum_allowable_area_premium": 0.022997296737499395,
+      "maximum_allowable_area_premium": 0.02323631923181102
+    },
+    {
+      "cluster": 1,
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7192332,
+          "graph_cycles": 7422028,
+          "baseline_with_dense_fallback_cycles": 7422028,
+          "allowable_area_premium": 0.03193623431176418
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7192316,
+          "graph_cycles": 7422028,
+          "baseline_with_dense_fallback_cycles": 7422028,
+          "allowable_area_premium": 0.031938529953355665
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7192324,
+          "graph_cycles": 7422028,
+          "baseline_with_dense_fallback_cycles": 7422028,
+          "allowable_area_premium": 0.03193738213128339
+        }
+      ],
+      "minimum_allowable_area_premium": 0.03193623431176418,
+      "maximum_allowable_area_premium": 0.031938529953355665
+    },
+    {
+      "cluster": 1,
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7192332,
+          "graph_cycles": 7422028,
+          "baseline_with_dense_fallback_cycles": 7422028,
+          "allowable_area_premium": 0.03193623431176418
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7192316,
+          "graph_cycles": 7422028,
+          "baseline_with_dense_fallback_cycles": 7422028,
+          "allowable_area_premium": 0.031938529953355665
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7192324,
+          "graph_cycles": 7422028,
+          "baseline_with_dense_fallback_cycles": 7422028,
+          "allowable_area_premium": 0.03193738213128339
+        }
+      ],
+      "minimum_allowable_area_premium": 0.03193623431176418,
+      "maximum_allowable_area_premium": 0.031938529953355665
+    },
+    {
+      "cluster": 1,
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7192332,
+          "graph_cycles": 7422028,
+          "baseline_with_dense_fallback_cycles": 7422028,
+          "allowable_area_premium": 0.03193623431176418
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7192316,
+          "graph_cycles": 7422028,
+          "baseline_with_dense_fallback_cycles": 7422028,
+          "allowable_area_premium": 0.031938529953355665
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7192324,
+          "graph_cycles": 7422028,
+          "baseline_with_dense_fallback_cycles": 7422028,
+          "allowable_area_premium": 0.03193738213128339
+        }
+      ],
+      "minimum_allowable_area_premium": 0.03193623431176418,
+      "maximum_allowable_area_premium": 0.031938529953355665
+    },
+    {
+      "cluster": 1,
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 10129932,
+          "graph_cycles": 10359628,
+          "baseline_with_dense_fallback_cycles": 10359628,
+          "allowable_area_premium": 0.02267497945692032
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 10129916,
+          "graph_cycles": 10359628,
+          "baseline_with_dense_fallback_cycles": 10359628,
+          "allowable_area_premium": 0.022676594751624757
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 10129924,
+          "graph_cycles": 10359628,
+          "baseline_with_dense_fallback_cycles": 10359628,
+          "allowable_area_premium": 0.022675787103634715
+        }
+      ],
+      "minimum_allowable_area_premium": 0.02267497945692032,
+      "maximum_allowable_area_premium": 0.022676594751624757
+    },
+    {
+      "cluster": 1,
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 10129932,
+          "graph_cycles": 10359628,
+          "baseline_with_dense_fallback_cycles": 10359628,
+          "allowable_area_premium": 0.02267497945692032
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 10129916,
+          "graph_cycles": 10359628,
+          "baseline_with_dense_fallback_cycles": 10359628,
+          "allowable_area_premium": 0.022676594751624757
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 10129924,
+          "graph_cycles": 10359628,
+          "baseline_with_dense_fallback_cycles": 10359628,
+          "allowable_area_premium": 0.022675787103634715
+        }
+      ],
+      "minimum_allowable_area_premium": 0.02267497945692032,
+      "maximum_allowable_area_premium": 0.022676594751624757
+    },
+    {
+      "cluster": 1,
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 10129932,
+          "graph_cycles": 10359628,
+          "baseline_with_dense_fallback_cycles": 10359628,
+          "allowable_area_premium": 0.02267497945692032
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 10129916,
+          "graph_cycles": 10359628,
+          "baseline_with_dense_fallback_cycles": 10359628,
+          "allowable_area_premium": 0.022676594751624757
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 10129924,
+          "graph_cycles": 10359628,
+          "baseline_with_dense_fallback_cycles": 10359628,
+          "allowable_area_premium": 0.022675787103634715
+        }
+      ],
+      "minimum_allowable_area_premium": 0.02267497945692032,
+      "maximum_allowable_area_premium": 0.022676594751624757
+    },
+    {
+      "cluster": 4,
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 9154508,
+          "graph_cycles": 8864700,
+          "baseline_with_dense_fallback_cycles": 8864700,
+          "allowable_area_premium": -0.03165740856854349
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 9160620,
+          "graph_cycles": 8864700,
+          "baseline_with_dense_fallback_cycles": 8864700,
+          "allowable_area_premium": -0.032303490375105604
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 9154188,
+          "graph_cycles": 8867772,
+          "baseline_with_dense_fallback_cycles": 8867772,
+          "allowable_area_premium": -0.03128797442219888
+        }
+      ],
+      "minimum_allowable_area_premium": -0.032303490375105604,
+      "maximum_allowable_area_premium": -0.03128797442219888
+    },
+    {
+      "cluster": 4,
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7676076,
+          "graph_cycles": 7760220,
+          "baseline_with_dense_fallback_cycles": 7760220,
+          "allowable_area_premium": 0.010961850820653707
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7678052,
+          "graph_cycles": 7760220,
+          "baseline_with_dense_fallback_cycles": 7760220,
+          "allowable_area_premium": 0.010701672768040682
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7679036,
+          "graph_cycles": 7762252,
+          "baseline_with_dense_fallback_cycles": 7762252,
+          "allowable_area_premium": 0.01083677690793472
+        }
+      ],
+      "minimum_allowable_area_premium": 0.010701672768040682,
+      "maximum_allowable_area_premium": 0.010961850820653707
+    },
+    {
+      "cluster": 4,
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7512220,
+          "graph_cycles": 7760220,
+          "baseline_with_dense_fallback_cycles": 7760220,
+          "allowable_area_premium": 0.03301287768462591
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7512204,
+          "graph_cycles": 7760220,
+          "baseline_with_dense_fallback_cycles": 7760220,
+          "allowable_area_premium": 0.03301507786529756
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7513228,
+          "graph_cycles": 7762252,
+          "baseline_with_dense_fallback_cycles": 7762252,
+          "allowable_area_premium": 0.033144741514566034
+        }
+      ],
+      "minimum_allowable_area_premium": 0.03301287768462591,
+      "maximum_allowable_area_premium": 0.033144741514566034
+    },
+    {
+      "cluster": 4,
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 116656012,
+          "graph_cycles": 110507292,
+          "baseline_with_dense_fallback_cycles": 110507292,
+          "allowable_area_premium": -0.05270812789314283
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 116725044,
+          "graph_cycles": 110507292,
+          "baseline_with_dense_fallback_cycles": 110507292,
+          "allowable_area_premium": -0.05326836287163872
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 116759132,
+          "graph_cycles": 110571820,
+          "baseline_with_dense_fallback_cycles": 110571820,
+          "allowable_area_premium": -0.05299210343564387
+        }
+      ],
+      "minimum_allowable_area_premium": -0.05326836287163872,
+      "maximum_allowable_area_premium": -0.05270812789314283
+    },
+    {
+      "cluster": 4,
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 68308628,
+          "graph_cycles": 65798460,
+          "baseline_with_dense_fallback_cycles": 65798460,
+          "allowable_area_premium": -0.03674745158107995
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 68335668,
+          "graph_cycles": 65798460,
+          "baseline_with_dense_fallback_cycles": 65798460,
+          "allowable_area_premium": -0.03712860464025902
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 68334380,
+          "graph_cycles": 65831212,
+          "baseline_with_dense_fallback_cycles": 65831212,
+          "allowable_area_premium": -0.03663116574702219
+        }
+      ],
+      "minimum_allowable_area_premium": -0.03712860464025902,
+      "maximum_allowable_area_premium": -0.03663116574702219
+    },
+    {
+      "cluster": 4,
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 64321660,
+          "graph_cycles": 65798460,
+          "baseline_with_dense_fallback_cycles": 65798460,
+          "allowable_area_premium": 0.022959606452942927
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 64321644,
+          "graph_cycles": 65798460,
+          "baseline_with_dense_fallback_cycles": 65798460,
+          "allowable_area_premium": 0.022959860914002705
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 64338028,
+          "graph_cycles": 65831212,
+          "baseline_with_dense_fallback_cycles": 65831212,
+          "allowable_area_premium": 0.023208420376204186
+        }
+      ],
+      "minimum_allowable_area_premium": 0.022959606452942927,
+      "maximum_allowable_area_premium": 0.023208420376204186
+    },
+    {
+      "cluster": 4,
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 5388780,
+          "graph_cycles": 5555500,
+          "baseline_with_dense_fallback_cycles": 5555500,
+          "allowable_area_premium": 0.030938357104947745
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 5388764,
+          "graph_cycles": 5555500,
+          "baseline_with_dense_fallback_cycles": 5555500,
+          "allowable_area_premium": 0.03094141810626705
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 5388772,
+          "graph_cycles": 5555500,
+          "baseline_with_dense_fallback_cycles": 5555500,
+          "allowable_area_premium": 0.030939887603335325
+        }
+      ],
+      "minimum_allowable_area_premium": 0.030938357104947745,
+      "maximum_allowable_area_premium": 0.03094141810626705
+    },
+    {
+      "cluster": 4,
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 5388780,
+          "graph_cycles": 5555500,
+          "baseline_with_dense_fallback_cycles": 5555500,
+          "allowable_area_premium": 0.030938357104947745
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 5388764,
+          "graph_cycles": 5555500,
+          "baseline_with_dense_fallback_cycles": 5555500,
+          "allowable_area_premium": 0.03094141810626705
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 5388772,
+          "graph_cycles": 5555500,
+          "baseline_with_dense_fallback_cycles": 5555500,
+          "allowable_area_premium": 0.030939887603335325
+        }
+      ],
+      "minimum_allowable_area_premium": 0.030938357104947745,
+      "maximum_allowable_area_premium": 0.03094141810626705
+    },
+    {
+      "cluster": 4,
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 5388780,
+          "graph_cycles": 5555500,
+          "baseline_with_dense_fallback_cycles": 5555500,
+          "allowable_area_premium": 0.030938357104947745
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 5388764,
+          "graph_cycles": 5555500,
+          "baseline_with_dense_fallback_cycles": 5555500,
+          "allowable_area_premium": 0.03094141810626705
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 5388772,
+          "graph_cycles": 5555500,
+          "baseline_with_dense_fallback_cycles": 5555500,
+          "allowable_area_premium": 0.030939887603335325
+        }
+      ],
+      "minimum_allowable_area_premium": 0.030938357104947745,
+      "maximum_allowable_area_premium": 0.03094141810626705
+    },
+    {
+      "cluster": 4,
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7496940,
+          "graph_cycles": 7663660,
+          "baseline_with_dense_fallback_cycles": 7663660,
+          "allowable_area_premium": 0.022238406603227512
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7496924,
+          "graph_cycles": 7663660,
+          "baseline_with_dense_fallback_cycles": 7663660,
+          "allowable_area_premium": 0.02224058827327058
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7496932,
+          "graph_cycles": 7663660,
+          "baseline_with_dense_fallback_cycles": 7663660,
+          "allowable_area_premium": 0.022239497437084976
+        }
+      ],
+      "minimum_allowable_area_premium": 0.022238406603227512,
+      "maximum_allowable_area_premium": 0.02224058827327058
+    },
+    {
+      "cluster": 4,
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7496940,
+          "graph_cycles": 7663660,
+          "baseline_with_dense_fallback_cycles": 7663660,
+          "allowable_area_premium": 0.022238406603227512
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7496924,
+          "graph_cycles": 7663660,
+          "baseline_with_dense_fallback_cycles": 7663660,
+          "allowable_area_premium": 0.02224058827327058
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7496932,
+          "graph_cycles": 7663660,
+          "baseline_with_dense_fallback_cycles": 7663660,
+          "allowable_area_premium": 0.022239497437084976
+        }
+      ],
+      "minimum_allowable_area_premium": 0.022238406603227512,
+      "maximum_allowable_area_premium": 0.02224058827327058
+    },
+    {
+      "cluster": 4,
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7496940,
+          "graph_cycles": 7663660,
+          "baseline_with_dense_fallback_cycles": 7663660,
+          "allowable_area_premium": 0.022238406603227512
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7496924,
+          "graph_cycles": 7663660,
+          "baseline_with_dense_fallback_cycles": 7663660,
+          "allowable_area_premium": 0.02224058827327058
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7496932,
+          "graph_cycles": 7663660,
+          "baseline_with_dense_fallback_cycles": 7663660,
+          "allowable_area_premium": 0.022239497437084976
+        }
+      ],
+      "minimum_allowable_area_premium": 0.022238406603227512,
+      "maximum_allowable_area_premium": 0.02224058827327058
+    },
+    {
+      "cluster": 8,
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 8853916,
+          "graph_cycles": 8553612,
+          "baseline_with_dense_fallback_cycles": 8553612,
+          "allowable_area_premium": -0.03391764728736979
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 8860028,
+          "graph_cycles": 8553612,
+          "baseline_with_dense_fallback_cycles": 8553612,
+          "allowable_area_premium": -0.03458408935050772
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 8853596,
+          "graph_cycles": 8556684,
+          "baseline_with_dense_fallback_cycles": 8556684,
+          "allowable_area_premium": -0.03353575202663417
+        }
+      ],
+      "minimum_allowable_area_premium": -0.03458408935050772,
+      "maximum_allowable_area_premium": -0.03353575202663417
+    },
+    {
+      "cluster": 8,
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7375484,
+          "graph_cycles": 7449132,
+          "baseline_with_dense_fallback_cycles": 7449132,
+          "allowable_area_premium": 0.00998551417100213
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7377460,
+          "graph_cycles": 7449132,
+          "baseline_with_dense_fallback_cycles": 7449132,
+          "allowable_area_premium": 0.009714996760402661
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7378444,
+          "graph_cycles": 7451164,
+          "baseline_with_dense_fallback_cycles": 7451164,
+          "allowable_area_premium": 0.0098557365211418
+        }
+      ],
+      "minimum_allowable_area_premium": 0.009714996760402661,
+      "maximum_allowable_area_premium": 0.00998551417100213
+    },
+    {
+      "cluster": 8,
+      "kind": "prefill",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7211628,
+          "graph_cycles": 7449132,
+          "baseline_with_dense_fallback_cycles": 7449132,
+          "allowable_area_premium": 0.032933479097923435
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7211612,
+          "graph_cycles": 7449132,
+          "baseline_with_dense_fallback_cycles": 7449132,
+          "allowable_area_premium": 0.03293577080963317
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7212636,
+          "graph_cycles": 7451164,
+          "baseline_with_dense_fallback_cycles": 7451164,
+          "allowable_area_premium": 0.03307084954793216
+        }
+      ],
+      "minimum_allowable_area_premium": 0.032933479097923435,
+      "maximum_allowable_area_premium": 0.03307084954793216
+    },
+    {
+      "cluster": 8,
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 116217180,
+          "graph_cycles": 110057964,
+          "baseline_with_dense_fallback_cycles": 110057964,
+          "allowable_area_premium": -0.05299746560706431
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 116286212,
+          "graph_cycles": 110057964,
+          "baseline_with_dense_fallback_cycles": 110057964,
+          "allowable_area_premium": -0.05355964299533633
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 116320300,
+          "graph_cycles": 110122492,
+          "baseline_with_dense_fallback_cycles": 110122492,
+          "allowable_area_premium": -0.05328225597767544
+        }
+      ],
+      "minimum_allowable_area_premium": -0.05355964299533633,
+      "maximum_allowable_area_premium": -0.05299746560706431
+    },
+    {
+      "cluster": 8,
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 67869796,
+          "graph_cycles": 65349132,
+          "baseline_with_dense_fallback_cycles": 65349132,
+          "allowable_area_premium": -0.03713970202592032
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 67896836,
+          "graph_cycles": 65349132,
+          "baseline_with_dense_fallback_cycles": 65349132,
+          "allowable_area_premium": -0.03752316234588604
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 67895548,
+          "graph_cycles": 65381884,
+          "baseline_with_dense_fallback_cycles": 65381884,
+          "allowable_area_premium": -0.03702251582091953
+        }
+      ],
+      "minimum_allowable_area_premium": -0.03752316234588604,
+      "maximum_allowable_area_premium": -0.03702251582091953
+    },
+    {
+      "cluster": 8,
+      "kind": "prefill",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 63882828,
+          "graph_cycles": 65349132,
+          "baseline_with_dense_fallback_cycles": 65349132,
+          "allowable_area_premium": 0.022953022680836765
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 63882812,
+          "graph_cycles": 65349132,
+          "baseline_with_dense_fallback_cycles": 65349132,
+          "allowable_area_premium": 0.022953278888224293
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 63899196,
+          "graph_cycles": 65381884,
+          "baseline_with_dense_fallback_cycles": 65381884,
+          "allowable_area_premium": 0.023203547036804606
+        }
+      ],
+      "minimum_allowable_area_premium": 0.022953022680836765,
+      "maximum_allowable_area_premium": 0.023203547036804606
+    },
+    {
+      "cluster": 8,
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 5088188,
+          "graph_cycles": 5244412,
+          "baseline_with_dense_fallback_cycles": 5244412,
+          "allowable_area_premium": 0.03070326803962442
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 5088172,
+          "graph_cycles": 5244412,
+          "baseline_with_dense_fallback_cycles": 5244412,
+          "allowable_area_premium": 0.030706509135304483
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 5088180,
+          "graph_cycles": 5244412,
+          "baseline_with_dense_fallback_cycles": 5244412,
+          "allowable_area_premium": 0.03070488858491638
+        }
+      ],
+      "minimum_allowable_area_premium": 0.03070326803962442,
+      "maximum_allowable_area_premium": 0.030706509135304483
+    },
+    {
+      "cluster": 8,
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 5088188,
+          "graph_cycles": 5244412,
+          "baseline_with_dense_fallback_cycles": 5244412,
+          "allowable_area_premium": 0.03070326803962442
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 5088172,
+          "graph_cycles": 5244412,
+          "baseline_with_dense_fallback_cycles": 5244412,
+          "allowable_area_premium": 0.030706509135304483
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 5088180,
+          "graph_cycles": 5244412,
+          "baseline_with_dense_fallback_cycles": 5244412,
+          "allowable_area_premium": 0.03070488858491638
+        }
+      ],
+      "minimum_allowable_area_premium": 0.03070326803962442,
+      "maximum_allowable_area_premium": 0.030706509135304483
+    },
+    {
+      "cluster": 8,
+      "kind": "decode",
+      "length": 128,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 5088188,
+          "graph_cycles": 5244412,
+          "baseline_with_dense_fallback_cycles": 5244412,
+          "allowable_area_premium": 0.03070326803962442
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 5088172,
+          "graph_cycles": 5244412,
+          "baseline_with_dense_fallback_cycles": 5244412,
+          "allowable_area_premium": 0.030706509135304483
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 5088180,
+          "graph_cycles": 5244412,
+          "baseline_with_dense_fallback_cycles": 5244412,
+          "allowable_area_premium": 0.03070488858491638
+        }
+      ],
+      "minimum_allowable_area_premium": 0.03070326803962442,
+      "maximum_allowable_area_premium": 0.030706509135304483
+    },
+    {
+      "cluster": 8,
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 64,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7058108,
+          "graph_cycles": 7214332,
+          "baseline_with_dense_fallback_cycles": 7214332,
+          "allowable_area_premium": 0.022133976980799996
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7058092,
+          "graph_cycles": 7214332,
+          "baseline_with_dense_fallback_cycles": 7214332,
+          "allowable_area_premium": 0.02213629405794082
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7058100,
+          "graph_cycles": 7214332,
+          "baseline_with_dense_fallback_cycles": 7214332,
+          "allowable_area_premium": 0.022135135518057236
+        }
+      ],
+      "minimum_allowable_area_premium": 0.022133976980799996,
+      "maximum_allowable_area_premium": 0.02213629405794082
+    },
+    {
+      "cluster": 8,
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 128,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7058108,
+          "graph_cycles": 7214332,
+          "baseline_with_dense_fallback_cycles": 7214332,
+          "allowable_area_premium": 0.022133976980799996
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7058092,
+          "graph_cycles": 7214332,
+          "baseline_with_dense_fallback_cycles": 7214332,
+          "allowable_area_premium": 0.02213629405794082
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7058100,
+          "graph_cycles": 7214332,
+          "baseline_with_dense_fallback_cycles": 7214332,
+          "allowable_area_premium": 0.022135135518057236
+        }
+      ],
+      "minimum_allowable_area_premium": 0.022133976980799996,
+      "maximum_allowable_area_premium": 0.02213629405794082
+    },
+    {
+      "cluster": 8,
+      "kind": "decode",
+      "length": 2048,
+      "input_words_per_cycle": 256,
+      "seed_pairs": [
+        {
+          "seed": 0,
+          "cc_cycles": 7058108,
+          "graph_cycles": 7214332,
+          "baseline_with_dense_fallback_cycles": 7214332,
+          "allowable_area_premium": 0.022133976980799996
+        },
+        {
+          "seed": 1,
+          "cc_cycles": 7058092,
+          "graph_cycles": 7214332,
+          "baseline_with_dense_fallback_cycles": 7214332,
+          "allowable_area_premium": 0.02213629405794082
+        },
+        {
+          "seed": 2,
+          "cc_cycles": 7058100,
+          "graph_cycles": 7214332,
+          "baseline_with_dense_fallback_cycles": 7214332,
+          "allowable_area_premium": 0.022135135518057236
+        }
+      ],
+      "minimum_allowable_area_premium": 0.022133976980799996,
+      "maximum_allowable_area_premium": 0.02213629405794082
+    }
+  ],
+  "k1_repaired_area_premium": 0.03866595169902731,
+  "k1_cross_scale_sensitivity_passes": 0,
+  "confirmation_opened": false,
+  "main_result_gate_pass": false
+}

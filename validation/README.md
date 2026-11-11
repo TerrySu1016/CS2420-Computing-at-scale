@@ -2,6 +2,45 @@
 
 The original preliminary scripts and 31 JSON records are preserved. This directory contains executable validation, pinned upstream source snapshots and append-only result ledgers. The first pilot is documented in [the phase 1 report](./VALIDATION_REPORT.md) and [its tables](./RESULT_TABLES.md). The follow-up is documented in [the phase 2 report](./PHASE2_REPORT.md) and [phase 2 tables](./PHASE2_RESULT_TABLES.md). See [the research plan](../ProposalC_Research_Plan.md) for the broader questions; execution prioritizes validation without assigning team roles.
 
+## Completed main-result campaign
+
+The [completed manuscript](../ProposalC_Paper_Main_Result.md),
+[full confirmation report](MAIN_CONFIRMATION_REPORT.md) and
+[claim-to-evidence map](PAPER_CLAIM_EVIDENCE_MAP.md) supersede the historical
+stage summaries below. All 20 independent endpoints, 60 PPL evaluations,
+60 full-task evaluations and 40 paired contrasts are complete. All 144
+actual workload-cost ratios exceed one, but quality qualification differs
+between the primary and prespecified secondary comparisons.
+
+The 125M primary structural control fails one official-C4 point. Its
+prespecified wider control and CC pass all quality/task gates, while CC
+costs 0.91?1.16% more at prefill 128 / B=256. The 350M primary comparison
+passes PPL criteria and costs 3.28?3.56% more; some task intervals remain
+inconclusive. This is a scoped feasibility boundary, not a whole-chip
+accelerator win or proof that all CC methods fail.
+
+The [main launch](main_confirmation_launch.json),
+[secondary-control extension](MAIN_QUALITY_MARGIN_CONTROL_EXTENSION.md) and
+[decision protocol](FINAL_CONFIRMATION_DECISION_PROTOCOL.md) were fixed
+before new construction and predictions. The
+[completed active execution](results/main_campaign_continuation_v2_execution.json)
+retains all 95 steps. The [original native failure](MAIN_NATIVE_FAILURE_CONTINUATION.md)
+and [interpreter-routing correction](MAIN_TASK_ENVIRONMENT_CONTINUATION.md)
+remain preserved; no result-based retuning occurred.
+
+The [CPU evidence replay](results/main_artifact_reproduction.json) passed
+all sixty raw identities, forty paired calculations and 144 cost ratios.
+The [reproduction guide](ARTIFACT_REPRODUCTION.md) describes archive
+verification/restoration and the distinction between stored-evidence replay
+and a full clean-machine reproduction. Large text records and twenty
+certified netlists are stored as gzip archives with exact original hashes.
+
+The one-time dispatch and continuations refuse to overwrite evidence.
+Do not restart them against this directory. All current model work completed
+on the existing 6 GB GPU without rental.
+
+## Historical stage summaries
+
 **Current stage: the declared Phase 4 campaign is complete.** Start with [the consolidated report](./PHASE4_REPORT.md), [the Chinese discussion brief](../ProposalC_Phase4_Discussion_Brief_zh.md), or [the English working manuscript](../ProposalC_Paper_Draft.md). The campaign contains 129 new completed PPL evaluations plus 21 explicit references, 15 full downstream task evaluations and 20 primary hardware configurations. The [research position](../ProposalC_Phase4_Evidence_and_Paper_Plan.md) links the individual protocols and reports. OPT-125M has equal measured +5%/+10% frontier costs for the two primary methods; OPT-350M CC passes at 90% in all three development seeds, with the baseline falling back to dense on the limited tested grid. No full-chip acceleration or submission-ready paper is claimed.
 
 Protocol snapshots retain their original execution chronology; the consolidated report gives the current completion status. Failed attempts, failed quality gates and explicit historical references remain distinct.

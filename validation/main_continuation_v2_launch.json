@@ -1,0 +1,105 @@
+{
+  "status": "frozen",
+  "created_utc": "2026-11-10T19:19:28.885146+00:00",
+  "one_time_only": true,
+  "numerical_sources_changed": false,
+  "reserved_predictions_read": false,
+  "previous_execution": "validation/results/main_campaign_continuation_v1_execution.json",
+  "pinned_files": {
+    "validation/main_confirmation_launch.json": "1c3bdcca626e07be14d3457f909ff0037c26340f5417e8327237635ff84f8b83",
+    "validation/main_continuation_v1_launch.json": "13d22ac32e6f5cb610943ee89ac0cfd50a6ea1a15e3437a42ffa1c0f233d030d",
+    "validation/results/main_campaign_continuation_v1_execution.json": "48337844982995e138b69763bdd9d90a77c49cb050ae3113316c547c4e3f84f6",
+    "validation/results/main_environment_takeover.json": "6010fa1ff426313d9961f0f967ad2310df2ccb3eaae0f7e61d144f879294b478",
+    "validation/results/main_task_environment_preflight.json": "daedae265301f3c68de5858995c5c4619854993d250357f0a07f42f909374b6e",
+    "validation/resume_main_campaign_v2.py": "09784704c69f8a80d8708da9fce3e87ef4a7e83a268f48b94ef0af8de878966a",
+    "validation/MAIN_TASK_ENVIRONMENT_CONTINUATION.md": "1c68321d5824dc4b6aaeb8d00739ccca5ad0daeaf6e2e3c69919ecd2e03e56af"
+  },
+  "adopted_processes": [
+    {
+      "pid": 17820,
+      "create_time": 1794337647.047966,
+      "command": [
+        "D:\\CS2420\\Project\\.venv-validation\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-X",
+        "faulthandler",
+        "-u",
+        "validation/prepare_main_moments.py",
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6"
+      ],
+      "executable": "D:\\CS2420\\Project\\.venv-validation\\Scripts\\python.exe"
+    },
+    {
+      "pid": 49792,
+      "create_time": 1794337647.07876,
+      "command": [
+        "D:\\conda\\python.exe",
+        "-X",
+        "utf8",
+        "-X",
+        "faulthandler",
+        "-u",
+        "validation/prepare_main_moments.py",
+        "--model",
+        "opt-350m",
+        "--seed",
+        "6"
+      ],
+      "executable": "D:\\conda\\python.exe"
+    }
+  ],
+  "suspended_controllers": [
+    {
+      "pid": 47100,
+      "create_time": 1794337553.8752947,
+      "command": [
+        "D:\\conda\\python.exe",
+        "-X",
+        "utf8",
+        "-X",
+        "faulthandler",
+        "-u",
+        "validation/resume_main_campaign_v1.py"
+      ],
+      "executable": "D:\\conda\\python.exe"
+    },
+    {
+      "pid": 8140,
+      "create_time": 1794337553.8453512,
+      "command": [
+        "D:\\CS2420\\Project\\.venv-validation\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-X",
+        "faulthandler",
+        "-u",
+        "validation/resume_main_campaign_v1.py"
+      ],
+      "executable": "D:\\CS2420\\Project\\.venv-validation\\Scripts\\python.exe"
+    }
+  ],
+  "adopted_receipt_path": ".cache/proposalc/main_confirmation/opt-350m/seed6/moments_manifest.json",
+  "main_interpreter": ".venv-validation/Scripts/python.exe",
+  "task_interpreter": ".venv-lmeval/Scripts/python.exe",
+  "report_steps": [
+    [
+      "main_figure",
+      "validation/plot_main_confirmation.py",
+      []
+    ],
+    [
+      "main_report",
+      "validation/render_main_confirmation_report.py",
+      []
+    ],
+    [
+      "break_even",
+      "validation/analyze_main_break_even.py",
+      []
+    ]
+  ]
+}
