@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Activation-Aware Column Combining: Full Test</title>
+<link rel="stylesheet" href="../report_style.css"></head>
+<body>
+
+<h1>Activation-Aware Column Combining: Full Test on OPT-125M, 1.3B and 6.7B</h1>
+<div class="meta"><b>Course:</b> Computing at Scale (CS 2420), Group 5 project, internal results note<br>
+<b>Date:</b> November 22, 2026 &nbsp;·&nbsp; <b>Code:</b> <code>dynamic_cc/</code> on branch <code>dynamic-cc-activation-aware</code></div>
+
+<h2>1. Summary</h2>
+{{SUMMARY}}
+
+<h2>2. Idea</h2>
+<p>Column combining (CC) packs several sparse weight columns into one systolic-array line. Our current pipeline
+does it <b>statically</b>: in every group of α columns, each cell keeps one weight and the rest are pruned for good,
+then least squares (LS) repairs the survivors. At α=2 that already costs several perplexity points, and at α≥4 it collapses.</p>
+<p>The new version is <b>dynamic</b> and uses the model's activations instead of pruning weights. OPT's FFN uses ReLU,
+so the inputs to <code>fc2</code> (the FFN down-projection) are <b>exactly zero</b> for most neurons on any token.
+{{FIRE}} If the α neurons that share a line almost never fire on the same token, the line only ever needs
+<i>one</i> input per token. So each cell stores all α weights, logic at the array edge forwards the one active input
+plus a log₂α-bit tag, and the cell multiplies by the weight the tag selects (Figure 1). This is exact whenever at most one
+neuron of the group fires. When two or more fire (a <i>conflict</i>), we keep the input with the largest |x|·‖W<sub>:,j</sub>‖
+and drop the others for that token. Groups are chosen once, offline, from calibration activations: a greedy packing puts
+neurons that rarely fire together into the same group. No weight is changed and nothing is retrained.</p>
+<img src="../diagram.svg" style="width:100%">
+<p class="cap"><b>Figure 1.</b> Static CC (left) permanently prunes all but one weight per cell. Dynamic CC (right) keeps every
+weight and, per token, sends only the neuron that fired. The input line carries one value plus a small tag, which also answers
+the "how do α inputs reach each cell" question for this design: they don't, only one does.</p>
+
+<h2>3. Setup</h2>
+<ul>
+<li><b>Models:</b> OPT-125M, OPT-1.3B, OPT-6.7B (all ReLU FFNs), FP16 on one free Colab T4 GPU (16 GB). No paid compute.</li>
+<li><b>Calibration:</b> team convention (<code>validation/run_opt.py</code>): C4 train shard 00000, 128 × 2048-token windows,
+seeds 0/1/2, moments from the dense model. OPT-6.7B: 64 windows, seed 0 only (GPU memory and time).</li>
+<li><b>Quality:</b> WikiText-2 validation perplexity (team metric, 122 × 2048 windows) and three zero-shot tasks
+(PIQA acc, HellaSwag acc_norm, ARC-easy acc_norm; lm-eval-harness, seed-0 models; full test sets on 125M, first 1,000 examples per task on 1.3B; the 6.7B zero-shot run did not finish before the free Colab session ended).
+Dense OPT-125M reproduces exactly: val 28.80, test 27.66 (published 27.66).</li>
+<li><b>Gate:</b> the team's quality gate, ≤ +10% perplexity over dense (✓ in tables).</li>
+<li><b>Methods at equal array cells on fc2:</b>
+ <ul>
+ <li><i>Dynamic CC, co-firing groups</i> (new), α = 2, 4, 8.</li>
+ <li><i>Dynamic CC, fixed blocks</i>: same per-token rule, groups are neighbouring neurons. This is the closest prior work (S2TA, HPCA 2022, keeps the top activations in fixed blocks) without its fine-tuning.</li>
+ <li><i>Dynamic CC, random groups</i>.</li>
+ <li><i>Static CC + repair</i> (team method): official RIA groups via <code>ccpack.ria_groups</code>, keep the best Wanda score per row and group, then repair. Repair is exact anchored row LS (<code>ccpack.row_ls</code>) on 125M and the team's fixed-mask OBS update (<code>ccpack.fixed_mask_obs</code>) on 1.3B.</li>
+ <li><i>2:4 sparsity + repair</i> (Wanda score, no permutation, same repair).</li>
+ </ul></li>
+<li><b>Full-model settings:</b> fc2 at α=4 or 8 (dynamic vs static) plus static CC pairs + repair on Q/K/O (62.5% cells) or
+Q/K/V/O (54.2% cells).</li>
+<li><b>Cells:</b> array cells used by all decoder linear layers, relative to dense. fc2 is one third of them, so α=2/4/8 on fc2
+gives 83.3% / 75% / 70.8%. <b>Stored weights</b> is listed separately because dynamic CC keeps every weight.</li>
+</ul>
+
+<h2>4. Results</h2>
+<h3>4.1 fc2 only: quality at equal array cells</h3>
+{{TFC2}}
+<p class="cap"><b>Table 1.</b> WikiText-2 validation perplexity (lower is better) and change vs dense; ✓ = within the +10% gate. "Cells" = array cells for all decoder linear layers, relative to dense; "Stored wts" = weights kept in memory. OPT-125M and 1.3B: mean ± sd over 3 calibration seeds (fixed blocks: 1 run, independent of calibration). OPT-6.7B: seed 0, 64 calibration windows, dynamic CC only. OPT-1.3B static baselines use fixed-mask OBS repair.</p>
+<img src="{{FIG1}}">
+<p class="cap"><b>Figure 2.</b> Perplexity vs array cells (log scale). Dashed line: +10% gate.</p>
+{{RESULTS_TEXT}}
+
+<h3>4.2 Zero-shot accuracy</h3>
+{{TLM}}
+<p class="cap"><b>Table 2.</b> Zero-shot accuracy (%), seed-0 models. OPT-125M: full test sets (s.e. ≈ ±1.1 / ±0.5 / ±1.0). OPT-1.3B: first 1,000 examples per task (s.e. ≈ ±1.5). OPT-6.7B: not completed (Colab session ended).</p>
+{{LM_TEXT}}
+
+<h3>4.3 Why the grouping matters</h3>
+{{TCONF}}
+<p class="cap"><b>Table 3.</b> Share of nonzero fc2 inputs dropped by conflicts, WikiText-2 validation, averaged over layers and seeds.</p>
+{{CONF_TEXT}}
+
+<h3>4.4 Whole model</h3>
+{{TFULL}}
+<p class="cap"><b>Table 4.</b> WikiText-2 val PPL when the attention projections are also compressed with static CC pairs + repair. Mean ± sd over 3 seeds.</p>
+{{FULL_TEXT}}
+
+<h2>5. Hardware estimate</h2>
+{{THW}}
+<p class="cap"><b>Table 5.</b> First-order estimate for all decoder linear layers, OPT-1.3B shapes (other sizes differ by ≤0.01×). Cell area uses the team's Nangate45 FP16 PE (4954 µm²) and its measured
+α-input selector overhead (+4.1/8.3/19.4% for α=2/4/8). A dynamic cell also pays (α−1) extra 16-bit weight registers (+1.5% each).
+Prefill speedups use the SCALE-Sim weight-stationary fold model with T=2048 tokens; a dynamic cell needs α× longer to load its weights.
+"Serialized" charges the measured per-tile conflict cycles instead of dropping.</p>
+{{HW_TEXT}}
+
+<h2>6. Limitations</h2>
+{{LIMITS}}
+
+<h2>7. Suggested next steps</h2>
+{{NEXT}}
+
+<p class="small" style="margin-top:14pt">Reproduce: <code>python dynamic_cc/dyncc_full.py --model facebook/opt-1.3b --seeds 0 1 2 --static --baselines --full --fast-ria --repair obs</code>
+(see <code>dynamic_cc/README.md</code>). <code>dynamic_cc/test_packed.py</code> checks that the simulated hook equals an explicit packed-array computation (max error 9e-16).</p>
+</body></html>

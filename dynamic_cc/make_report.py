@@ -294,6 +294,10 @@ def build(template):
                  THW=table_hw(data))
     for m in data:
         parts[f'T_{m.replace("-", "_").replace(".", "p")}'] = table_fc2(m, data[m])
+    caps = {'opt-1.3b': ('T13', 'Table 1b. OPT-1.3B, mean ± sd over 3 calibration seeds where shown (repair: fixed-mask OBS).'),
+            'opt-6.7b': ('T67', 'Table 1c. OPT-6.7B, seed 0, 64 calibration windows (dynamic CC only; static baselines did not fit the time/GPU budget).')}
+    for m, (key, cap) in caps.items():
+        parts[key] = (table_fc2(m, data[m]) + f'<p class="cap"><b>{cap.split(".")[0]}.</b>{cap.split(".", 1)[1]}</p>') if m in data else ''
     html = Path(template).read_text()
     for k, v in parts.items():
         html = html.replace('{{' + k + '}}', v)
@@ -308,8 +312,137 @@ def pdf():
                    check=True, capture_output=True)
 
 
+# ---------------------------------------------------------------- compact tables (override the long ones)
+SHORT = {
+    'dense': 'Dense', 'dyn-coact-a2': 'Dynamic, co-firing groups α=2', 'dyn-coact-a4': 'Dynamic, co-firing groups α=4',
+    'dyn-coact-a8': 'Dynamic, co-firing groups α=8', 'dyn-contig-a2': 'Dynamic, fixed blocks α=2', 'dyn-contig-a4': 'Dynamic, fixed blocks α=4',
+    'dyn-contig-a8': 'Dynamic, fixed blocks α=8', 'dyn-random-a2': 'Dynamic, random groups α=2', 'dyn-random-a4': 'Dynamic, random groups α=4',
+    'dyn-random-a8': 'Dynamic, random groups α=8', 'static-a2': 'Static CC + repair α=2 (team)', 'static-a4': 'Static CC + repair α=4',
+    'static-a8': 'Static CC + repair α=8', 'nm24': '2:4 + repair', 'full62-dyn': 'fc2 dynamic α=4 + Q/K/O static pairs',
+    'full62-static': 'fc2 static α=4 + Q/K/O static pairs',
+}
+
+
+def table_fc2_all(data):
+    ms = [m for m in MODELS if m in data]
+    ppl = {m: agg([r for r in data[m] if r.get('kind') == 'ppl'], 'wikitext2_val_ppl') for m in ms}
+    h = ['<table><tr><th>fc2 method (all layers)</th><th class=r>Cells</th><th class=r>Stored wts</th>' +
+         ''.join(f'<th class=r>{NICE[m]}</th>' for m in ms) + '</tr>']
+    for c in FC2_ORDER:
+        if not any(c in ppl[m] for m in ms):
+            continue
+        r0 = next(ppl[m][c]['rows'][0] for m in ms if c in ppl[m])
+        cells = []
+        for m in ms:
+            if c not in ppl[m]:
+                cells.append('<td class=r>—</td>'); continue
+            a = ppl[m][c]; rel = 100 * (a['mean'] / ppl[m]['dense']['mean'] - 1)
+            sd = f' ± {a["sd"]:.2f}' if a['n'] > 1 else ''
+            mark = '' if c == 'dense' else f' <span class=small>({rel:+.1f}%{"✓" if rel <= 10 else ""})</span>'
+            cells.append(f'<td class=r>{a["mean"]:.2f}{sd}{mark}</td>')
+        cls = ' class=hl' if c.startswith('dyn-coact') else ''
+        h.append(f'<tr{cls}><td>{SHORT[c]}</td><td class=r>{100 * r0["cells_frac"]:.1f}%</td>'
+                 f'<td class=r>{100 * r0["stored_weights_frac"]:.0f}%</td>' + ''.join(cells) + '</tr>')
+    h.append('</table>')
+    return '\n'.join(h)
+
+
+def table_conflicts(data):  # noqa: F811  compact version
+    h = ['<table><tr><th>Model</th><th>Grouping</th><th class=r>Inputs dropped α=2</th><th class=r>α=4</th><th class=r>α=8</th>'
+         '<th class=r>Energy dropped α=4</th><th class=r>Groups active/token α=4</th></tr>']
+    for m, rows in data.items():
+        pr = [r for r in rows if r.get('kind') == 'ppl']
+        for grp, name in [('coact', 'co-firing (ours)'), ('contig', 'fixed blocks'), ('random', 'random')]:
+            vals = []
+            for a in (2, 4, 8):
+                rs = [r for r in pr if r['config'] == f'dyn-{grp}-a{a}']
+                vals.append(f'{100 * stt.mean(r["dropped_fraction_of_active_inputs"] for r in rs):.1f}%' if rs else '—')
+            rs4 = [r for r in pr if r['config'] == f'dyn-{grp}-a4']
+            if not rs4:
+                continue
+            e4 = 100 * stt.mean(r['dropped_energy_fraction'] for r in rs4)
+            g4 = 100 * stt.mean(r['group_activity'] for r in rs4)
+            cls = ' class=hl' if grp == 'coact' else ''
+            h.append(f'<tr{cls}><td>{NICE[m]}</td><td>{name}</td>' + ''.join(f'<td class=r>{v}</td>' for v in vals) +
+                     f'<td class=r>{e4:.2f}%</td><td class=r>{g4:.1f}%</td></tr>')
+    h.append('</table>')
+    return '\n'.join(h)
+
+
+def table_hw(data):  # noqa: F811  compact version: one model (numbers are near-identical across models)
+    m = 'opt-1.3b' if 'opt-1.3b' in data else next(iter(data))
+    pr = {}
+    for r in data[m]:
+        if r.get('kind') == 'ppl':
+            pr.setdefault(r['config'], r)
+    h = ['<table><tr><th>Method</th><th class=r>Cells</th><th class=r>Cell area (est.)</th><th class=r>Stored weights</th>'
+         '<th class=r>Prefill speedup 128×128</th><th class=r>conflicts serialized</th><th class=r>32×32</th></tr>']
+    for c in ['dyn-coact-a2', 'dyn-coact-a4', 'dyn-coact-a8', 'static-a2', 'static-a4', 'nm24', 'full62-dyn']:
+        if c not in pr:
+            continue
+        tab = cm.table([pr[c]], m)
+        t128 = [x for x in tab if x['R'] == 128 and x['T'] == 2048][0]
+        t32 = [x for x in tab if x['R'] == 32 and x['T'] == 2048][0]
+        cls = ' class=hl' if 'dyn' in c else ''
+        ser = f'{t128["speedup_serialize"]:.2f}×' if 'dyn' in c else '—'
+        h.append(f'<tr{cls}><td>{SHORT[c]}</td><td class=r>{100 * t128["cells"]:.1f}%</td><td class=r>{100 * t128["area"]:.1f}%</td>'
+                 f'<td class=r>{100 * t128["stored_weights"]:.1f}%</td><td class=r>{t128["speedup_drop"]:.2f}×</td>'
+                 f'<td class=r>{ser}</td><td class=r>{t32["speedup_drop"]:.2f}×</td></tr>')
+    h.append('</table>')
+    return '\n'.join(h)
+
+
+def table_lmeval(data):  # noqa: F811  compact
+    metrics = [('piqa/acc', 'PIQA'), ('hellaswag/acc_norm', 'HellaSwag'), ('arc_easy/acc_norm', 'ARC-e')]
+    h = ['<table><tr><th>Model</th><th>Method</th>' + ''.join(f'<th class=r>{n}</th>' for _, n in metrics) + '<th class=r>Mean</th></tr>']
+    order = ['dense', 'dyn-coact-a2', 'dyn-coact-a4', 'dyn-coact-a8', 'dyn-contig-a4', 'static-a4', 'nm24', 'full62-dyn', 'full62-static']
+    for m, rows in data.items():
+        lm = {r['config']: r for r in rows if r.get('kind') == 'lmeval'}
+        for c in order:
+            if c not in lm:
+                continue
+            r = lm[c]; vals = [100 * r.get(k, float('nan')) for k, _ in metrics]
+            cls = ' class=hl' if 'dyn' in c else ''
+            h.append(f'<tr{cls}><td>{NICE[m]}</td><td>{SHORT[c]}</td>' + ''.join(f'<td class=r>{v:.1f}</td>' for v in vals) +
+                     f'<td class=r>{sum(vals) / len(vals):.1f}</td></tr>')
+    h.append('</table>')
+    return '\n'.join(h)
+
+
+def table_full(data):  # noqa: F811  compact: models as columns
+    ms = [m for m in MODELS if m in data and any(r['config'] == 'full62-dyn' for r in data[m])]
+    ppl = {m: agg([r for r in data[m] if r.get('kind') == 'ppl'], 'wikitext2_val_ppl') for m in ms}
+    lab = {'dyn-coact-a4': 'fc2 dynamic α=4, attention dense', 'static-a4': 'fc2 static α=4, attention dense',
+           'full62-dyn': 'fc2 dynamic α=4 + Q/K/O static pairs', 'full62-static': 'fc2 static α=4 + Q/K/O static pairs',
+           'full54-dyn': 'fc2 dynamic α=8 + Q/K/V/O static pairs', 'full54-static': 'fc2 static α=8 + Q/K/V/O static pairs'}
+    h = ['<table><tr><th>Setting</th><th class=r>Cells</th><th class=r>Stored wts</th>' + ''.join(f'<th class=r>{NICE[m]}</th>' for m in ms) + '</tr>']
+    for c in lab:
+        r0 = ppl[ms[0]][c]['rows'][0]
+        cells = []
+        for m in ms:
+            a = ppl[m][c]; rel = 100 * (a['mean'] / ppl[m]['dense']['mean'] - 1)
+            cells.append(f'<td class=r>{a["mean"]:.2f} ± {a["sd"]:.2f} <span class=small>({rel:+.0f}%{"✓" if rel <= 10 else ""})</span></td>')
+        cls = ' class=hl' if 'dyn' in c else ''
+        h.append(f'<tr{cls}><td>{lab[c]}</td><td class=r>{100 * r0["cells_frac"]:.1f}%</td><td class=r>{100 * r0["stored_weights_frac"]:.0f}%</td>' + ''.join(cells) + '</tr>')
+    h.append('</table>')
+    return '\n'.join(h)
+
+
+_build_orig = build
+
+
+def build(template):  # noqa: F811
+    c = _build_orig(template)
+    html = (OUT / 'report.html').read_text()
+    html = html.replace('{{TFC2}}', table_fc2_all(load()))
+    (OUT / 'report.html').write_text(html)
+    return c
+
+
 if __name__ == '__main__':
     c = build(sys.argv[1] if len(sys.argv) > 1 else HERE / 'report_template.html')
     print(json.dumps(c, indent=1, default=str)[:4000])
     if '--pdf' in sys.argv:
         pdf()
+
+

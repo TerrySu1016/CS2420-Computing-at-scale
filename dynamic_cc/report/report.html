@@ -1,54 +1,210 @@
-<html><head><link rel=stylesheet href="../report_style.css"></head><body><img src="fig_ppl_vs_cells.png"><img src="fig_conflicts.png"><table><tr><th>Method (fc2 only, all layers)</th><th class=r>Array cells</th><th class=r>Stored weights</th><th class=r>WikiText-2 val PPL</th><th class=r>vs dense</th></tr>
-<tr><td>Dense (no compression)</td><td class=r>100.0%</td><td class=r>100.0%</td><td class=r>28.80</td><td class=r>—</td></tr>
-<tr class=hl><td>Dynamic CC, co-firing groups, α=2</td><td class=r>83.3%</td><td class=r>100.0%</td><td class=r>28.84 ± 0.02</td><td class=r>+0.1% ✓</td></tr>
-<tr><td>Static CC + repair, α=2 (team method)</td><td class=r>83.3%</td><td class=r>83.3%</td><td class=r>32.50 ± 0.65</td><td class=r>+12.8%</td></tr>
-<tr><td>2:4 sparsity + repair</td><td class=r>83.3%</td><td class=r>83.3%</td><td class=r>30.29 ± 0.31</td><td class=r>+5.2% ✓</td></tr>
-<tr><td>Dynamic CC, fixed blocks (S2TA-style), α=2</td><td class=r>83.3%</td><td class=r>100.0%</td><td class=r>29.22</td><td class=r>+1.5% ✓</td></tr>
-<tr><td>Dynamic CC, random groups, α=2</td><td class=r>83.3%</td><td class=r>100.0%</td><td class=r>29.23 ± 0.12</td><td class=r>+1.5% ✓</td></tr>
-<tr class=hl><td>Dynamic CC, co-firing groups, α=4</td><td class=r>75.0%</td><td class=r>100.0%</td><td class=r>29.01 ± 0.02</td><td class=r>+0.7% ✓</td></tr>
-<tr><td>Static CC + repair, α=4</td><td class=r>75.0%</td><td class=r>75.0%</td><td class=r>46.87 ± 0.56</td><td class=r>+62.7%</td></tr>
-<tr><td>Dynamic CC, fixed blocks (S2TA-style), α=4</td><td class=r>75.0%</td><td class=r>100.0%</td><td class=r>29.99</td><td class=r>+4.1% ✓</td></tr>
-<tr><td>Dynamic CC, random groups, α=4</td><td class=r>75.0%</td><td class=r>100.0%</td><td class=r>30.06 ± 0.10</td><td class=r>+4.4% ✓</td></tr>
-<tr class=hl><td>Dynamic CC, co-firing groups, α=8</td><td class=r>70.8%</td><td class=r>100.0%</td><td class=r>29.69 ± 0.16</td><td class=r>+3.1% ✓</td></tr>
-<tr><td>Static CC + repair, α=8</td><td class=r>70.8%</td><td class=r>70.8%</td><td class=r>80.94 ± 0.58</td><td class=r>+181.0%</td></tr>
-<tr><td>Dynamic CC, fixed blocks (S2TA-style), α=8</td><td class=r>70.8%</td><td class=r>100.0%</td><td class=r>31.96</td><td class=r>+11.0%</td></tr>
-<tr><td>Dynamic CC, random groups, α=8</td><td class=r>70.8%</td><td class=r>100.0%</td><td class=r>32.02 ± 0.07</td><td class=r>+11.2%</td></tr>
-</table><table><tr><th>Model</th><th>Setting</th><th class=r>Array cells</th><th class=r>Stored weights</th><th class=r>WT-2 val PPL</th><th class=r>vs dense</th></tr>
-<tr class=hl><td>OPT-125M</td><td>fc2 dynamic α=4 (rest dense)</td><td class=r>75.0%</td><td class=r>100.0%</td><td class=r>29.01 ± 0.02</td><td class=r>+0.7% ✓</td></tr>
-<tr><td>OPT-125M</td><td>fc2 static α=4 (rest dense)</td><td class=r>75.0%</td><td class=r>75.0%</td><td class=r>46.87 ± 0.56</td><td class=r>+62.7%</td></tr>
-<tr class=hl><td>OPT-125M</td><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>87.5%</td><td class=r>40.88 ± 0.11</td><td class=r>+41.9%</td></tr>
-<tr><td>OPT-125M</td><td>fc2 static α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>62.5%</td><td class=r>68.78 ± 1.33</td><td class=r>+138.8%</td></tr>
-<tr class=hl><td>OPT-125M</td><td>fc2 dynamic α=8 + Q/K/V/O static pairs</td><td class=r>54.2%</td><td class=r>83.3%</td><td class=r>50.05 ± 1.24</td><td class=r>+73.8%</td></tr>
-<tr><td>OPT-125M</td><td>fc2 static α=8 + Q/K/V/O static pairs</td><td class=r>54.2%</td><td class=r>54.2%</td><td class=r>170.28 ± 16.07</td><td class=r>+491.2%</td></tr>
-</table><table><tr><th>Model</th><th>Method</th><th class=r>PIQA acc</th><th class=r>HellaSwag acc_norm</th><th class=r>ARC-e acc_norm</th><th class=r>Mean</th></tr>
-<tr><td>OPT-125M</td><td>Dense (no compression)</td><td class=r>62.8</td><td class=r>31.6</td><td class=r>40.0</td><td class=r>44.8</td></tr>
-<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=2</td><td class=r>62.7</td><td class=r>31.7</td><td class=r>39.9</td><td class=r>44.8</td></tr>
-<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=4</td><td class=r>62.9</td><td class=r>31.5</td><td class=r>40.2</td><td class=r>44.9</td></tr>
-<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=8</td><td class=r>62.4</td><td class=r>31.5</td><td class=r>39.6</td><td class=r>44.5</td></tr>
-<tr><td>OPT-125M</td><td>Dynamic CC, fixed blocks (S2TA-style), α=4</td><td class=r>62.2</td><td class=r>31.1</td><td class=r>39.4</td><td class=r>44.2</td></tr>
-<tr><td>OPT-125M</td><td>Static CC + repair, α=2 (team method)</td><td class=r>62.0</td><td class=r>31.0</td><td class=r>38.7</td><td class=r>43.9</td></tr>
-<tr><td>OPT-125M</td><td>Static CC + repair, α=4</td><td class=r>60.2</td><td class=r>30.4</td><td class=r>36.2</td><td class=r>42.3</td></tr>
-<tr><td>OPT-125M</td><td>2:4 sparsity + repair</td><td class=r>62.8</td><td class=r>30.8</td><td class=r>39.2</td><td class=r>44.2</td></tr>
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Activation-Aware Column Combining: Full Test</title>
+<link rel="stylesheet" href="../report_style.css"></head>
+<body>
+
+<h1>Activation-Aware Column Combining: Full Test on OPT-125M, 1.3B and 6.7B</h1>
+<div class="meta"><b>Course:</b> Computing at Scale (CS 2420), Group 5 project, internal results note<br>
+<b>Date:</b> November 22, 2026 &nbsp;·&nbsp; <b>Code:</b> <code>dynamic_cc/</code> on branch <code>dynamic-cc-activation-aware</code></div>
+
+<h2>1. Summary</h2>
+
+<div class="box">
+<ul>
+<li><b>What we tested.</b> A new form of column combining that uses ReLU activation sparsity instead of weight pruning:
+groups of α fc2 inputs share one array line, and each token sends only the input that fired. Run on OPT-125M, 1.3B and 6.7B
+on a free Colab T4, against the team's static CC + repair, 2:4 sparsity + repair, and two weaker groupings, with 3 calibration seeds
+on 125M and 1.3B.</li>
+<li><b>Main result.</b> At <b>75% of array cells</b> (fc2 at α=4), dynamic CC stays within <b>+0.7% / +0.1% / +0.2%</b> of dense perplexity
+on OPT-125M / 1.3B / 6.7B (29.01, 15.15, 11.13 vs 28.80, 15.13, 11.11), with zero-shot accuracy unchanged within noise (125M, 1.3B).
+At the same cell count, static CC + repair is +63% / +120%. 2:4 + repair is +5.2% / +2.6% while using <i>more</i> cells (83%).
+Every dynamic CC setting with co-firing groups passes the team's +10% gate, up to α=8 (70.8% cells: +3.1% / +1.5% / +1.0%).</li>
+<li><b>Grouping matters.</b> Packing neurons that rarely fire together drops about 3× fewer nonzero inputs than random or fixed blocks
+(OPT-1.3B, α=4: 3.2% vs 9.1%). Fixed blocks are the closest prior work, S2TA-style. At α=8 on OPT-125M this is the difference between passing (+3.1%) and failing (+11%) the gate.</li>
+<li><b>Honest limits.</b> (1) Dynamic CC keeps every weight: it saves array cells, multipliers and compute energy, <b>not weight memory</b>,
+so it does not speed up memory-bound batch-1 decoding. (2) It only applies where inputs are exact zeros (ReLU fc2). The attention projections
+still need static methods, and adding static pairs there breaks the gate (+42% at 62.5% cells). (3) Cell area and speed are first-order estimates
+(about 1.31× prefill at α=4), not RTL.</li>
+<li><b>Recommendation.</b> Use dynamic CC on fc2 as the project's main positive result, framed as "compute cells, not memory".
+Pair it with dense or carefully allocated attention, and synthesize one dynamic cell with the team's Nangate45 flow before the final report.</li>
+</ul></div>
+
+<h2>2. Idea</h2>
+<p>Column combining (CC) packs several sparse weight columns into one systolic-array line. Our current pipeline
+does it <b>statically</b>: in every group of α columns, each cell keeps one weight and the rest are pruned for good,
+then least squares (LS) repairs the survivors. At α=2 that already costs several perplexity points, and at α≥4 it collapses.</p>
+<p>The new version is <b>dynamic</b> and uses the model's activations instead of pruning weights. OPT's FFN uses ReLU,
+so the inputs to <code>fc2</code> (the FFN down-projection) are <b>exactly zero</b> for most neurons on any token.
+We measured it on C4: on average only <b>6.1% / 3.9% / 3.2%</b> of fc2 inputs are nonzero on a token in OPT-125M / 1.3B / 6.7B
+(per-layer range 0.2% to 9.4%; the early layers of OPT-6.7B fire below 1%). If the α neurons that share a line almost never fire on the same token, the line only ever needs
+<i>one</i> input per token. So each cell stores all α weights, logic at the array edge forwards the one active input
+plus a log₂α-bit tag, and the cell multiplies by the weight the tag selects (Figure 1). This is exact whenever at most one
+neuron of the group fires. When two or more fire (a <i>conflict</i>), we keep the input with the largest |x|·‖W<sub>:,j</sub>‖
+and drop the others for that token. Groups are chosen once, offline, from calibration activations: a greedy packing puts
+neurons that rarely fire together into the same group. No weight is changed and nothing is retrained.</p>
+<img src="../diagram.svg" style="width:100%">
+<p class="cap"><b>Figure 1.</b> Static CC (left) permanently prunes all but one weight per cell. Dynamic CC (right) keeps every
+weight and, per token, sends only the neuron that fired. The input line carries one value plus a small tag, which also answers
+the "how do α inputs reach each cell" question for this design: they don't, only one does.</p>
+
+<h2>3. Setup</h2>
+<ul>
+<li><b>Models:</b> OPT-125M, OPT-1.3B, OPT-6.7B (all ReLU FFNs), FP16 on one free Colab T4 GPU (16 GB). No paid compute.</li>
+<li><b>Calibration:</b> team convention (<code>validation/run_opt.py</code>): C4 train shard 00000, 128 × 2048-token windows,
+seeds 0/1/2, moments from the dense model. OPT-6.7B: 64 windows, seed 0 only (GPU memory and time).</li>
+<li><b>Quality:</b> WikiText-2 validation perplexity (team metric, 122 × 2048 windows) and three zero-shot tasks
+(PIQA acc, HellaSwag acc_norm, ARC-easy acc_norm; lm-eval-harness, seed-0 models; full test sets on 125M, first 1,000 examples per task on 1.3B; the 6.7B zero-shot run did not finish before the free Colab session ended).
+Dense OPT-125M reproduces exactly: val 28.80, test 27.66 (published 27.66).</li>
+<li><b>Gate:</b> the team's quality gate, ≤ +10% perplexity over dense (✓ in tables).</li>
+<li><b>Methods at equal array cells on fc2:</b>
+ <ul>
+ <li><i>Dynamic CC, co-firing groups</i> (new), α = 2, 4, 8.</li>
+ <li><i>Dynamic CC, fixed blocks</i>: same per-token rule, groups are neighbouring neurons. This is the closest prior work (S2TA, HPCA 2022, keeps the top activations in fixed blocks) without its fine-tuning.</li>
+ <li><i>Dynamic CC, random groups</i>.</li>
+ <li><i>Static CC + repair</i> (team method): official RIA groups via <code>ccpack.ria_groups</code>, keep the best Wanda score per row and group, then repair. Repair is exact anchored row LS (<code>ccpack.row_ls</code>) on 125M and the team's fixed-mask OBS update (<code>ccpack.fixed_mask_obs</code>) on 1.3B.</li>
+ <li><i>2:4 sparsity + repair</i> (Wanda score, no permutation, same repair).</li>
+ </ul></li>
+<li><b>Full-model settings:</b> fc2 at α=4 or 8 (dynamic vs static) plus static CC pairs + repair on Q/K/O (62.5% cells) or
+Q/K/V/O (54.2% cells).</li>
+<li><b>Cells:</b> array cells used by all decoder linear layers, relative to dense. fc2 is one third of them, so α=2/4/8 on fc2
+gives 83.3% / 75% / 70.8%. <b>Stored weights</b> is listed separately because dynamic CC keeps every weight.</li>
+</ul>
+
+<h2>4. Results</h2>
+<h3>4.1 fc2 only: quality at equal array cells</h3>
+<table><tr><th>fc2 method (all layers)</th><th class=r>Cells</th><th class=r>Stored wts</th><th class=r>OPT-125M</th><th class=r>OPT-1.3B</th><th class=r>OPT-6.7B</th></tr>
+<tr><td>Dense</td><td class=r>100.0%</td><td class=r>100%</td><td class=r>28.80</td><td class=r>15.13</td><td class=r>11.11</td></tr>
+<tr class=hl><td>Dynamic, co-firing groups α=2</td><td class=r>83.3%</td><td class=r>100%</td><td class=r>28.84 ± 0.02 <span class=small>(+0.1%✓)</span></td><td class=r>15.14 ± 0.01 <span class=small>(+0.1%✓)</span></td><td class=r>11.11 <span class=small>(-0.1%✓)</span></td></tr>
+<tr><td>Static CC + repair α=2 (team)</td><td class=r>83.3%</td><td class=r>83%</td><td class=r>32.50 ± 0.65 <span class=small>(+12.8%)</span></td><td class=r>17.09 ± 0.32 <span class=small>(+13.0%)</span></td><td class=r>—</td></tr>
+<tr><td>2:4 + repair</td><td class=r>83.3%</td><td class=r>83%</td><td class=r>30.29 ± 0.31 <span class=small>(+5.2%✓)</span></td><td class=r>15.52 ± 0.24 <span class=small>(+2.6%✓)</span></td><td class=r>—</td></tr>
+<tr><td>Dynamic, fixed blocks α=2</td><td class=r>83.3%</td><td class=r>100%</td><td class=r>29.22 <span class=small>(+1.5%✓)</span></td><td class=r>15.22 <span class=small>(+0.6%✓)</span></td><td class=r>—</td></tr>
+<tr><td>Dynamic, random groups α=2</td><td class=r>83.3%</td><td class=r>100%</td><td class=r>29.23 ± 0.12 <span class=small>(+1.5%✓)</span></td><td class=r>15.24 ± 0.03 <span class=small>(+0.8%✓)</span></td><td class=r>—</td></tr>
+<tr class=hl><td>Dynamic, co-firing groups α=4</td><td class=r>75.0%</td><td class=r>100%</td><td class=r>29.01 ± 0.02 <span class=small>(+0.7%✓)</span></td><td class=r>15.15 ± 0.02 <span class=small>(+0.1%✓)</span></td><td class=r>11.13 <span class=small>(+0.2%✓)</span></td></tr>
+<tr><td>Static CC + repair α=4</td><td class=r>75.0%</td><td class=r>75%</td><td class=r>46.87 ± 0.56 <span class=small>(+62.7%)</span></td><td class=r>33.23 ± 1.87 <span class=small>(+119.7%)</span></td><td class=r>—</td></tr>
+<tr><td>Dynamic, fixed blocks α=4</td><td class=r>75.0%</td><td class=r>100%</td><td class=r>29.99 <span class=small>(+4.1%✓)</span></td><td class=r>15.48 <span class=small>(+2.4%✓)</span></td><td class=r>11.28 <span class=small>(+1.5%✓)</span></td></tr>
+<tr><td>Dynamic, random groups α=4</td><td class=r>75.0%</td><td class=r>100%</td><td class=r>30.06 ± 0.10 <span class=small>(+4.4%✓)</span></td><td class=r>15.49 ± 0.06 <span class=small>(+2.4%✓)</span></td><td class=r>11.30 <span class=small>(+1.6%✓)</span></td></tr>
+<tr class=hl><td>Dynamic, co-firing groups α=8</td><td class=r>70.8%</td><td class=r>100%</td><td class=r>29.69 ± 0.16 <span class=small>(+3.1%✓)</span></td><td class=r>15.35 ± 0.03 <span class=small>(+1.5%✓)</span></td><td class=r>11.23 <span class=small>(+1.0%✓)</span></td></tr>
+<tr><td>Static CC + repair α=8</td><td class=r>70.8%</td><td class=r>71%</td><td class=r>80.94 ± 0.58 <span class=small>(+181.0%)</span></td><td class=r>237.88 ± 44.36 <span class=small>(+1472.7%)</span></td><td class=r>—</td></tr>
+<tr><td>Dynamic, fixed blocks α=8</td><td class=r>70.8%</td><td class=r>100%</td><td class=r>31.96 <span class=small>(+11.0%)</span></td><td class=r>15.99 <span class=small>(+5.7%✓)</span></td><td class=r>—</td></tr>
+<tr><td>Dynamic, random groups α=8</td><td class=r>70.8%</td><td class=r>100%</td><td class=r>32.02 ± 0.07 <span class=small>(+11.2%)</span></td><td class=r>16.03 ± 0.05 <span class=small>(+6.0%✓)</span></td><td class=r>—</td></tr>
+</table>
+<p class="cap"><b>Table 1.</b> WikiText-2 validation perplexity (lower is better) and change vs dense; ✓ = within the +10% gate. "Cells" = array cells for all decoder linear layers, relative to dense; "Stored wts" = weights kept in memory. OPT-125M and 1.3B: mean ± sd over 3 calibration seeds (fixed blocks: 1 run, independent of calibration). OPT-6.7B: seed 0, 64 calibration windows, dynamic CC only. OPT-1.3B static baselines use fixed-mask OBS repair.</p>
+<img src="fig_ppl_vs_cells.png">
+<p class="cap"><b>Figure 2.</b> Perplexity vs array cells (log scale). Dashed line: +10% gate.</p>
+
+<ul>
+<li><b>Dynamic CC with co-firing groups is nearly free up to α=4</b> on all three models. Seed-to-seed spread is tiny (±0.02 PPL),
+and the cost shrinks with model size (α=8: +3.1% → +1.5% → +1.0%), because larger OPTs fire fewer neurons per token.</li>
+<li><b>Static CC + repair</b> (the team's method, applied uniformly to fc2) passes nothing at these cell counts: +12.8% / +13.0% already at α=2,
+and it collapses at α=8. This matches the team's earlier finding that one-shot static CC needs careful per-layer allocation to stay under the gate.
+For reference, the team's best tuned allocation reached 35.70 PPL (+24%) at its 75% weight budget on OPT-125M. Note that budget counts stored weights, while ours counts cells.</li>
+<li><b>2:4 + repair</b> is the strongest static baseline (+5.2% / +2.6% at 83% cells), but dynamic CC at α=4 is better and uses fewer cells (75%).</li>
+<li><b>Same rule, worse groups:</b> random and fixed-block groupings lose 2–4× more quality than co-firing groups at every α.</li>
+</ul>
+
+<h3>4.2 Zero-shot accuracy</h3>
+<table><tr><th>Model</th><th>Method</th><th class=r>PIQA</th><th class=r>HellaSwag</th><th class=r>ARC-e</th><th class=r>Mean</th></tr>
+<tr><td>OPT-125M</td><td>Dense</td><td class=r>62.8</td><td class=r>31.6</td><td class=r>40.0</td><td class=r>44.8</td></tr>
+<tr class=hl><td>OPT-125M</td><td>Dynamic, co-firing groups α=2</td><td class=r>62.7</td><td class=r>31.7</td><td class=r>39.9</td><td class=r>44.8</td></tr>
+<tr class=hl><td>OPT-125M</td><td>Dynamic, co-firing groups α=4</td><td class=r>62.9</td><td class=r>31.5</td><td class=r>40.2</td><td class=r>44.9</td></tr>
+<tr class=hl><td>OPT-125M</td><td>Dynamic, co-firing groups α=8</td><td class=r>62.4</td><td class=r>31.5</td><td class=r>39.6</td><td class=r>44.5</td></tr>
+<tr class=hl><td>OPT-125M</td><td>Dynamic, fixed blocks α=4</td><td class=r>62.2</td><td class=r>31.1</td><td class=r>39.4</td><td class=r>44.2</td></tr>
+<tr><td>OPT-125M</td><td>Static CC + repair α=4</td><td class=r>60.2</td><td class=r>30.4</td><td class=r>36.2</td><td class=r>42.3</td></tr>
+<tr><td>OPT-125M</td><td>2:4 + repair</td><td class=r>62.8</td><td class=r>30.8</td><td class=r>39.2</td><td class=r>44.2</td></tr>
 <tr class=hl><td>OPT-125M</td><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>61.6</td><td class=r>30.4</td><td class=r>39.5</td><td class=r>43.9</td></tr>
 <tr><td>OPT-125M</td><td>fc2 static α=4 + Q/K/O static pairs</td><td class=r>59.7</td><td class=r>29.3</td><td class=r>35.9</td><td class=r>41.6</td></tr>
-</table><table><tr><th>Model</th><th>Grouping</th><th class=r>α</th><th class=r>Groups active / token</th><th class=r>Conflict rate (of active groups)</th><th class=r>Nonzero inputs dropped</th><th class=r>Dropped |x|·‖w‖ energy</th></tr>
-<tr class=hl><td>OPT-125M</td><td>co-firing (ours)</td><td class=r>2</td><td class=r>12.2%</td><td class=r>0.6%</td><td class=r>0.63%</td><td class=r>0.07%</td></tr>
-<tr><td>OPT-125M</td><td>fixed blocks (S2TA-style)</td><td class=r>2</td><td class=r>11.7%</td><td class=r>4.6%</td><td class=r>4.40%</td><td class=r>1.07%</td></tr>
-<tr><td>OPT-125M</td><td>random</td><td class=r>2</td><td class=r>11.8%</td><td class=r>4.5%</td><td class=r>4.34%</td><td class=r>1.04%</td></tr>
-<tr class=hl><td>OPT-125M</td><td>co-firing (ours)</td><td class=r>4</td><td class=r>23.5%</td><td class=r>3.8%</td><td class=r>3.83%</td><td class=r>0.48%</td></tr>
-<tr><td>OPT-125M</td><td>fixed blocks (S2TA-style)</td><td class=r>4</td><td class=r>21.7%</td><td class=r>13.0%</td><td class=r>12.31%</td><td class=r>3.14%</td></tr>
-<tr><td>OPT-125M</td><td>random</td><td class=r>4</td><td class=r>21.8%</td><td class=r>12.7%</td><td class=r>12.03%</td><td class=r>3.06%</td></tr>
-<tr class=hl><td>OPT-125M</td><td>co-firing (ours)</td><td class=r>8</td><td class=r>42.6%</td><td class=r>13.2%</td><td class=r>13.36%</td><td class=r>2.19%</td></tr>
-<tr><td>OPT-125M</td><td>fixed blocks (S2TA-style)</td><td class=r>8</td><td class=r>37.5%</td><td class=r>26.7%</td><td class=r>24.99%</td><td class=r>6.83%</td></tr>
-<tr><td>OPT-125M</td><td>random</td><td class=r>8</td><td class=r>37.6%</td><td class=r>26.7%</td><td class=r>24.95%</td><td class=r>7.05%</td></tr>
-</table><table><tr><th>Model</th><th>Method</th><th class=r>Cells</th><th class=r>Cell-area (est.)</th><th class=r>Stored weights</th><th class=r>Prefill speedup 128×128</th><th class=r>…if conflicts serialized</th><th class=r>Prefill speedup 32×32</th></tr>
-<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=2</td><td class=r>83.3%</td><td class=r>84.3%</td><td class=r>100.0%</td><td class=r>1.20×</td><td class=r>1.19×</td><td class=r>1.20×</td></tr>
-<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=4</td><td class=r>75.0%</td><td class=r>76.1%</td><td class=r>100.0%</td><td class=r>1.33×</td><td class=r>1.29×</td><td class=r>1.33×</td></tr>
-<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=8</td><td class=r>70.8%</td><td class=r>72.1%</td><td class=r>100.0%</td><td class=r>1.41×</td><td class=r>1.35×</td><td class=r>1.41×</td></tr>
-<tr><td>OPT-125M</td><td>Static CC + repair, α=2 (team method)</td><td class=r>83.3%</td><td class=r>84.0%</td><td class=r>83.3%</td><td class=r>1.20×</td><td class=r>—</td><td class=r>1.20×</td></tr>
-<tr><td>OPT-125M</td><td>Static CC + repair, α=4</td><td class=r>75.0%</td><td class=r>75.7%</td><td class=r>75.0%</td><td class=r>1.33×</td><td class=r>—</td><td class=r>1.33×</td></tr>
-<tr><td>OPT-125M</td><td>Static CC + repair, α=8</td><td class=r>70.8%</td><td class=r>71.6%</td><td class=r>70.8%</td><td class=r>1.41×</td><td class=r>—</td><td class=r>1.41×</td></tr>
-<tr><td>OPT-125M</td><td>2:4 sparsity + repair</td><td class=r>83.3%</td><td class=r>84.7%</td><td class=r>83.3%</td><td class=r>1.20×</td><td class=r>—</td><td class=r>1.20×</td></tr>
-<tr class=hl><td>OPT-125M</td><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>64.1%</td><td class=r>87.5%</td><td class=r>1.60×</td><td class=r>1.54×</td><td class=r>1.60×</td></tr>
-<tr><td>OPT-125M</td><td>fc2 static α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>63.7%</td><td class=r>62.5%</td><td class=r>1.60×</td><td class=r>—</td><td class=r>1.60×</td></tr>
-</table></body></html>
+<tr><td>OPT-1.3B</td><td>Dense</td><td class=r>71.2</td><td class=r>51.9</td><td class=r>52.1</td><td class=r>58.4</td></tr>
+<tr class=hl><td>OPT-1.3B</td><td>Dynamic, co-firing groups α=4</td><td class=r>71.7</td><td class=r>52.1</td><td class=r>52.8</td><td class=r>58.9</td></tr>
+<tr class=hl><td>OPT-1.3B</td><td>Dynamic, co-firing groups α=8</td><td class=r>70.9</td><td class=r>51.7</td><td class=r>52.6</td><td class=r>58.4</td></tr>
+<tr><td>OPT-1.3B</td><td>Static CC + repair α=4</td><td class=r>67.4</td><td class=r>47.6</td><td class=r>46.7</td><td class=r>53.9</td></tr>
+<tr><td>OPT-1.3B</td><td>2:4 + repair</td><td class=r>71.7</td><td class=r>51.0</td><td class=r>50.6</td><td class=r>57.8</td></tr>
+<tr class=hl><td>OPT-1.3B</td><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>69.6</td><td class=r>50.2</td><td class=r>46.4</td><td class=r>55.4</td></tr>
+</table>
+<p class="cap"><b>Table 2.</b> Zero-shot accuracy (%), seed-0 models. OPT-125M: full test sets (s.e. ≈ ±1.1 / ±0.5 / ±1.0). OPT-1.3B: first 1,000 examples per task (s.e. ≈ ±1.5). OPT-6.7B: not completed (Colab session ended).</p>
+<p>Zero-shot accuracy follows perplexity. Dynamic CC is within about ±0.7 points of dense on every task at α=2–8
+(mean 44.9 vs 44.8 on 125M; 58.9 vs 58.4 on 1.3B; the OPT-6.7B zero-shot run did not finish before the free Colab session ended). Static CC at α=4 loses 2.5 points (125M) and 4.5 points (1.3B), and 2:4 loses 0.6 points on both.
+OPT-125M uses the full test sets. OPT-1.3B uses the first 1,000 examples per task, to fit the free GPU time (standard error about ±1.4 to 1.6 points).</p>
+
+<h3>4.3 Why the grouping matters</h3>
+<table><tr><th>Model</th><th>Grouping</th><th class=r>Inputs dropped α=2</th><th class=r>α=4</th><th class=r>α=8</th><th class=r>Energy dropped α=4</th><th class=r>Groups active/token α=4</th></tr>
+<tr class=hl><td>OPT-125M</td><td>co-firing (ours)</td><td class=r>0.6%</td><td class=r>3.8%</td><td class=r>13.4%</td><td class=r>0.48%</td><td class=r>23.5%</td></tr>
+<tr><td>OPT-125M</td><td>fixed blocks</td><td class=r>4.4%</td><td class=r>12.3%</td><td class=r>25.0%</td><td class=r>3.14%</td><td class=r>21.7%</td></tr>
+<tr><td>OPT-125M</td><td>random</td><td class=r>4.3%</td><td class=r>12.0%</td><td class=r>25.0%</td><td class=r>3.06%</td><td class=r>21.8%</td></tr>
+<tr class=hl><td>OPT-1.3B</td><td>co-firing (ours)</td><td class=r>0.6%</td><td class=r>3.2%</td><td class=r>11.2%</td><td class=r>0.82%</td><td class=r>15.2%</td></tr>
+<tr><td>OPT-1.3B</td><td>fixed blocks</td><td class=r>3.1%</td><td class=r>9.1%</td><td class=r>19.9%</td><td class=r>2.74%</td><td class=r>14.5%</td></tr>
+<tr><td>OPT-1.3B</td><td>random</td><td class=r>3.2%</td><td class=r>9.2%</td><td class=r>20.0%</td><td class=r>2.77%</td><td class=r>14.5%</td></tr>
+<tr class=hl><td>OPT-6.7B</td><td>co-firing (ours)</td><td class=r>0.7%</td><td class=r>3.5%</td><td class=r>10.9%</td><td class=r>0.94%</td><td class=r>12.1%</td></tr>
+<tr><td>OPT-6.7B</td><td>fixed blocks</td><td class=r>—</td><td class=r>7.6%</td><td class=r>—</td><td class=r>2.38%</td><td class=r>11.7%</td></tr>
+<tr><td>OPT-6.7B</td><td>random</td><td class=r>—</td><td class=r>7.6%</td><td class=r>—</td><td class=r>2.37%</td><td class=r>11.8%</td></tr>
+</table>
+<p class="cap"><b>Table 3.</b> Share of nonzero fc2 inputs dropped by conflicts, WikiText-2 validation, averaged over layers and seeds.</p>
+<p>With co-firing groups, a group has two or more active inputs on only 3–4% of the tokens where it is active at α=4,
+and the inputs that do get dropped are small: under 1% of the |x|·‖w‖ energy on 1.3B and 6.7B. Random and fixed-block groups conflict 2–3.5× more often.
+Serializing conflicts instead of dropping them would be exact but expensive. In a 128-line tile running in lockstep, any conflict on any line stalls the whole tile,
+which costs 28–36% extra cycles at α=4. Dropping is therefore the right default, and the quality numbers above already include it.</p>
+
+<h3>4.4 Whole model</h3>
+<table><tr><th>Setting</th><th class=r>Cells</th><th class=r>Stored wts</th><th class=r>OPT-125M</th><th class=r>OPT-1.3B</th></tr>
+<tr class=hl><td>fc2 dynamic α=4, attention dense</td><td class=r>75.0%</td><td class=r>100%</td><td class=r>29.01 ± 0.02 <span class=small>(+1%✓)</span></td><td class=r>15.15 ± 0.02 <span class=small>(+0%✓)</span></td></tr>
+<tr><td>fc2 static α=4, attention dense</td><td class=r>75.0%</td><td class=r>75%</td><td class=r>46.87 ± 0.56 <span class=small>(+63%)</span></td><td class=r>33.23 ± 1.87 <span class=small>(+120%)</span></td></tr>
+<tr class=hl><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>88%</td><td class=r>40.88 ± 0.11 <span class=small>(+42%)</span></td><td class=r>21.40 ± 0.19 <span class=small>(+42%)</span></td></tr>
+<tr><td>fc2 static α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>62%</td><td class=r>68.78 ± 1.33 <span class=small>(+139%)</span></td><td class=r>54.03 ± 5.29 <span class=small>(+257%)</span></td></tr>
+<tr class=hl><td>fc2 dynamic α=8 + Q/K/V/O static pairs</td><td class=r>54.2%</td><td class=r>83%</td><td class=r>50.05 ± 1.24 <span class=small>(+74%)</span></td><td class=r>24.83 ± 0.19 <span class=small>(+64%)</span></td></tr>
+<tr><td>fc2 static α=8 + Q/K/V/O static pairs</td><td class=r>54.2%</td><td class=r>54%</td><td class=r>170.28 ± 16.07 <span class=small>(+491%)</span></td><td class=r>669.55 ± 202.56 <span class=small>(+4326%)</span></td></tr>
+</table>
+<p class="cap"><b>Table 4.</b> WikiText-2 val PPL when the attention projections are also compressed with static CC pairs + repair. Mean ± sd over 3 seeds.</p>
+<p>fc2 is one third of the linear-layer cells, so fc2 alone can reach at most about 71% of cells. To go lower, we also paired the attention
+projections with static CC + repair. That breaks the gate for both fc2 variants: 62.5% cells gives +42% PPL even with dynamic fc2. Still, dynamic fc2 roughly halves the damage
+compared with static fc2 (+42% vs +139% on 125M; +42% vs +257% on 1.3B). Attention inputs are dense LayerNorm outputs with no exact zeros, so the dynamic trick does not
+apply there. <b>The whole-model target below about 70% cells therefore depends on a better attention method</b>, for example the team's sensitivity-based tile allocation,
+which we did not reimplement here.</p>
+
+<h2>5. Hardware estimate</h2>
+<table><tr><th>Method</th><th class=r>Cells</th><th class=r>Cell area (est.)</th><th class=r>Stored weights</th><th class=r>Prefill speedup 128×128</th><th class=r>conflicts serialized</th><th class=r>32×32</th></tr>
+<tr class=hl><td>Dynamic, co-firing groups α=2</td><td class=r>83.3%</td><td class=r>84.3%</td><td class=r>100.0%</td><td class=r>1.19×</td><td class=r>1.18×</td><td class=r>1.20×</td></tr>
+<tr class=hl><td>Dynamic, co-firing groups α=4</td><td class=r>75.0%</td><td class=r>76.1%</td><td class=r>100.0%</td><td class=r>1.31×</td><td class=r>1.28×</td><td class=r>1.33×</td></tr>
+<tr class=hl><td>Dynamic, co-firing groups α=8</td><td class=r>70.8%</td><td class=r>72.1%</td><td class=r>100.0%</td><td class=r>1.38×</td><td class=r>1.33×</td><td class=r>1.40×</td></tr>
+<tr><td>Static CC + repair α=2 (team)</td><td class=r>83.3%</td><td class=r>84.0%</td><td class=r>83.3%</td><td class=r>1.20×</td><td class=r>—</td><td class=r>1.20×</td></tr>
+<tr><td>Static CC + repair α=4</td><td class=r>75.0%</td><td class=r>75.7%</td><td class=r>75.0%</td><td class=r>1.33×</td><td class=r>—</td><td class=r>1.33×</td></tr>
+<tr><td>2:4 + repair</td><td class=r>83.3%</td><td class=r>84.7%</td><td class=r>83.3%</td><td class=r>1.20×</td><td class=r>—</td><td class=r>1.20×</td></tr>
+<tr class=hl><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>64.1%</td><td class=r>87.5%</td><td class=r>1.57×</td><td class=r>1.52×</td><td class=r>1.59×</td></tr>
+</table>
+<p class="cap"><b>Table 5.</b> First-order estimate for all decoder linear layers, OPT-1.3B shapes (other sizes differ by ≤0.01×). Cell area uses the team's Nangate45 FP16 PE (4954 µm²) and its measured
+α-input selector overhead (+4.1/8.3/19.4% for α=2/4/8). A dynamic cell also pays (α−1) extra 16-bit weight registers (+1.5% each).
+Prefill speedups use the SCALE-Sim weight-stationary fold model with T=2048 tokens; a dynamic cell needs α× longer to load its weights.
+"Serialized" charges the measured per-tile conflict cycles instead of dropping.</p>
+
+<ul>
+<li><b>Area.</b> A dynamic cell stores α weights and picks one with a tag. Our estimate is +5.6% / +12.6% / +29.6% cell area for α=2/4/8, versus +4.1% / +8.3% / +19.4%
+for a static CC cell (the team's measured selector). Even so, fc2 at α=4 needs only 0.25 × 1.126 ≈ 28% of the dense fc2 array area, and the whole linear-layer array about 76%.</li>
+<li><b>Input delivery (Kung's question).</b> Static CC must route α inputs to every cell. Dynamic CC sends <b>one value plus a log₂α-bit tag</b> per line per token.
+The per-group "pick the active input" logic sits once at the array edge and is shared by all columns of that line.</li>
+<li><b>Speed.</b> Prefill and batched execution, which are compute-bound, improve in proportion to cells: an estimated 1.31× at α=4 and 1.38× at α=8 on a 128×128 array.
+That includes the α× longer weight fill per fold, and drops to 1.27× / 1.32× if conflicts are serialized. Unlike GPU activation-sparsity methods, it should not degrade
+with batching, because each token picks its own input inside the array (not yet tested in simulation).</li>
+<li><b>Memory.</b> Stored weights stay at 100%, so weight traffic per token is unchanged and batch-1 decode, which is limited by memory bandwidth, gets <b>no</b> speedup.
+Static CC and 2:4 do shrink weight memory. This is the main trade-off to state clearly in the report.</li>
+</ul>
+
+<h2>6. Limitations</h2>
+<ul>
+<li><b>Not a memory saving.</b> The comparison is at equal array cells. At equal stored weights, dynamic CC saves nothing.</li>
+<li><b>ReLU only.</b> OPT has exact zeros at fc2. Modern SwiGLU models (Llama, Qwen) do not. They would need ReLU-fied checkpoints (e.g., ProSparse-Llama-2-7B, about 89% zeros) or activation thresholding (TEAL/CATS-style). Untested.</li>
+<li><b>Hardware is estimated.</b> The cell area adds register cost to the team's measured selector, and cycles use the SCALE-Sim fold model. There is no RTL, no power numbers, and no edge-logic design yet.</li>
+<li><b>Baseline settings.</b> RIA groups were computed without RIA's LSA refinement (too slow on a T4). OPT-1.3B static baselines used the team's fixed-mask OBS repair instead of exact row LS. Static CC was applied uniformly, not with the team's tuned per-layer allocation. All of these could make the static numbers somewhat pessimistic. The team's own tuned 75% result (35.70) is quoted for reference.</li>
+<li><b>Coverage.</b> OPT-6.7B: 1 seed, 64 calibration windows, dynamic CC only. Zero-shot on 1.3B used 1,000 examples per task. The 6.7B zero-shot run did not finish before the free Colab session ended. lm-eval 0.4.13 (the team pinned 0.4.4, which no longer loads these datasets on current Colab). Calibration is dense (non-sequential), as in the team pipeline.</li>
+<li><b>Novelty.</b> The closest prior work is S2TA (HPCA 2022): per-block activation top-k, fixed contiguous blocks, fine-tuned CNNs. LLM activation-sparsity methods (Deja Vu, TEAL, CATS) target GPUs and CPUs, and the team's literature note lists activation-routing work (arXiv 2602.06183). We found no prior work that packs co-firing-disjoint neurons onto shared systolic lines without retraining, but a deeper search is needed before claiming it.</li>
+</ul>
+
+<h2>7. Suggested next steps</h2>
+<ol>
+<li><b>Monday slides:</b> Figure 1 + Table 1 headline (three models at 75% cells) + the memory caveat. These alone answer "what is new" and "how do inputs reach the cell".</li>
+<li><b>Whole model:</b> combine dynamic fc2 (α=4–8) with the team's sensitivity-allocated attention CC and compare at matched cells against the team's 30.23 / 35.70 points.</li>
+<li><b>Hardware:</b> synthesize one dynamic cell (α weights + tag mux) and the edge selector with the existing Nangate45 flow. Replace the estimates in Table 5.</li>
+<li><b>Generality:</b> one SwiGLU model with ReLU-fication or thresholding (e.g., ProSparse-Llama-2-7B) on Colab.</li>
+<li><b>Rigor:</b> official C4-validation PPL and full zero-shot sets for 1.3B/6.7B, plus 2 more 6.7B seeds if GPU time allows.</li>
+</ol>
+
+<p class="small" style="margin-top:14pt">Reproduce: <code>python dynamic_cc/dyncc_full.py --model facebook/opt-1.3b --seeds 0 1 2 --static --baselines --full --fast-ria --repair obs</code>
+(see <code>dynamic_cc/README.md</code>). <code>dynamic_cc/test_packed.py</code> checks that the simulated hook equals an explicit packed-array computation (max error 9e-16).</p>
+</body></html>
