@@ -40,7 +40,7 @@ from torch import nn
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from ccpack.torch_methods import ria_groups, row_ls  # noqa: E402  (team code, unchanged)
+from ccpack.torch_methods import fixed_mask_obs, ria_groups, row_ls  # noqa: E402  (team code, unchanged)
 
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
@@ -82,6 +82,8 @@ def c4_calibration(tok, seed, n, seqlen, cache_dir):
         off = rng.randint(0, ids.shape[1] - seqlen - 1)
         samples.append(ids[:, off:off + seqlen])
     calib = torch.cat(samples, 0)
+    del c4_calibration.texts   # ~several GB of Python strings; Colab has ~12 GB RAM
+    import gc; gc.collect()
     torch.save(calib, path)
     return calib
 
@@ -249,10 +251,15 @@ def nm_24(W, H, sdev):
     return ls(Wf, Hf, keep.view_as(Wf))
 
 
+REPAIR = {'mode': 'ls'}
+
+
 def ls(Wf, Hf, keep):
+    if REPAIR['mode'] == 'obs':   # team's fixed-mask SparseGPT-style OBS update (one factorization per layer)
+        return fixed_mask_obs(Wf, Hf, keep, eta=.01).half()   # stays on GPU when solving on CUDA (CPU RAM is small on Colab)
     m = int(keep.sum(1)[0])
     rows = max(1, min(64, int(6e8 // (m * m * 4))))
-    return row_ls(Wf, Hf, keep, eta=.01, batch_rows=rows).half().cpu()
+    return row_ls(Wf, Hf, keep, eta=.01, batch_rows=rows).half()
 
 
 @torch.no_grad()
@@ -427,6 +434,8 @@ def main():
     p.add_argument('--baselines', action='store_true', help='random and contiguous (S2TA-style) grouping')
     p.add_argument('--full', action='store_true', help='full-model settings (attention pairs + LS)')
     p.add_argument('--fast-ria', action='store_true', help='RIA without LSA refinement')
+    p.add_argument('--repair', choices=['ls', 'obs'], default='ls',
+                   help='ls = exact anchored row LS (ccpack.row_ls); obs = fixed-mask OBS (ccpack.fixed_mask_obs)')
     p.add_argument('--lmeval', default='', help='comma list of config names to run zero-shot tasks on (first seed)')
     p.add_argument('--lmeval-tasks', default='piqa,hellaswag,arc_easy')
     p.add_argument('--lmeval-limit', type=int, default=None)
@@ -436,6 +445,7 @@ def main():
     p.add_argument('--out', default='')
     p.add_argument('--cache', default=str(ROOT / '.cache' / 'dyncc'))
     args = p.parse_args()
+    REPAIR['mode'] = args.repair
     if args.full:
         args.static = True
         assert 4 in args.alphas and 8 in args.alphas, 'full-model settings use alpha 4 and 8'
@@ -464,7 +474,8 @@ def main():
     only = set(s for s in args.only.split(',') if s)
 
     def write(row):
-        row.update(model=args.model, calib=f'{args.calib} {args.ncalib}x{args.seqlen}')
+        row.update(model=args.model, calib=f'{args.calib} {args.ncalib}x{args.seqlen}', repair=args.repair,
+                   ria='heuristic (no LSA)' if args.fast_ria else 'LSA')
         with open(out, 'a') as f:
             f.write(json.dumps(row) + '\n')
         print('RESULT ' + json.dumps({k: v for k, v in row.items() if k != 'per_layer_dropped_inputs'}), flush=True)

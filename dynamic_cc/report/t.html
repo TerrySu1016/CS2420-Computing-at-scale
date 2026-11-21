@@ -1,0 +1,54 @@
+<html><head><link rel=stylesheet href="../report_style.css"></head><body><img src="fig_ppl_vs_cells.png"><img src="fig_conflicts.png"><table><tr><th>Method (fc2 only, all layers)</th><th class=r>Array cells</th><th class=r>Stored weights</th><th class=r>WikiText-2 val PPL</th><th class=r>vs dense</th></tr>
+<tr><td>Dense (no compression)</td><td class=r>100.0%</td><td class=r>100.0%</td><td class=r>28.80</td><td class=r>—</td></tr>
+<tr class=hl><td>Dynamic CC, co-firing groups, α=2</td><td class=r>83.3%</td><td class=r>100.0%</td><td class=r>28.84 ± 0.02</td><td class=r>+0.1% ✓</td></tr>
+<tr><td>Static CC + repair, α=2 (team method)</td><td class=r>83.3%</td><td class=r>83.3%</td><td class=r>32.50 ± 0.65</td><td class=r>+12.8%</td></tr>
+<tr><td>2:4 sparsity + repair</td><td class=r>83.3%</td><td class=r>83.3%</td><td class=r>30.29 ± 0.31</td><td class=r>+5.2% ✓</td></tr>
+<tr><td>Dynamic CC, fixed blocks (S2TA-style), α=2</td><td class=r>83.3%</td><td class=r>100.0%</td><td class=r>29.22</td><td class=r>+1.5% ✓</td></tr>
+<tr><td>Dynamic CC, random groups, α=2</td><td class=r>83.3%</td><td class=r>100.0%</td><td class=r>29.23 ± 0.12</td><td class=r>+1.5% ✓</td></tr>
+<tr class=hl><td>Dynamic CC, co-firing groups, α=4</td><td class=r>75.0%</td><td class=r>100.0%</td><td class=r>29.01 ± 0.02</td><td class=r>+0.7% ✓</td></tr>
+<tr><td>Static CC + repair, α=4</td><td class=r>75.0%</td><td class=r>75.0%</td><td class=r>46.87 ± 0.56</td><td class=r>+62.7%</td></tr>
+<tr><td>Dynamic CC, fixed blocks (S2TA-style), α=4</td><td class=r>75.0%</td><td class=r>100.0%</td><td class=r>29.99</td><td class=r>+4.1% ✓</td></tr>
+<tr><td>Dynamic CC, random groups, α=4</td><td class=r>75.0%</td><td class=r>100.0%</td><td class=r>30.06 ± 0.10</td><td class=r>+4.4% ✓</td></tr>
+<tr class=hl><td>Dynamic CC, co-firing groups, α=8</td><td class=r>70.8%</td><td class=r>100.0%</td><td class=r>29.69 ± 0.16</td><td class=r>+3.1% ✓</td></tr>
+<tr><td>Static CC + repair, α=8</td><td class=r>70.8%</td><td class=r>70.8%</td><td class=r>80.94 ± 0.58</td><td class=r>+181.0%</td></tr>
+<tr><td>Dynamic CC, fixed blocks (S2TA-style), α=8</td><td class=r>70.8%</td><td class=r>100.0%</td><td class=r>31.96</td><td class=r>+11.0%</td></tr>
+<tr><td>Dynamic CC, random groups, α=8</td><td class=r>70.8%</td><td class=r>100.0%</td><td class=r>32.02 ± 0.07</td><td class=r>+11.2%</td></tr>
+</table><table><tr><th>Model</th><th>Setting</th><th class=r>Array cells</th><th class=r>Stored weights</th><th class=r>WT-2 val PPL</th><th class=r>vs dense</th></tr>
+<tr class=hl><td>OPT-125M</td><td>fc2 dynamic α=4 (rest dense)</td><td class=r>75.0%</td><td class=r>100.0%</td><td class=r>29.01 ± 0.02</td><td class=r>+0.7% ✓</td></tr>
+<tr><td>OPT-125M</td><td>fc2 static α=4 (rest dense)</td><td class=r>75.0%</td><td class=r>75.0%</td><td class=r>46.87 ± 0.56</td><td class=r>+62.7%</td></tr>
+<tr class=hl><td>OPT-125M</td><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>87.5%</td><td class=r>40.88 ± 0.11</td><td class=r>+41.9%</td></tr>
+<tr><td>OPT-125M</td><td>fc2 static α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>62.5%</td><td class=r>68.78 ± 1.33</td><td class=r>+138.8%</td></tr>
+<tr class=hl><td>OPT-125M</td><td>fc2 dynamic α=8 + Q/K/V/O static pairs</td><td class=r>54.2%</td><td class=r>83.3%</td><td class=r>50.05 ± 1.24</td><td class=r>+73.8%</td></tr>
+<tr><td>OPT-125M</td><td>fc2 static α=8 + Q/K/V/O static pairs</td><td class=r>54.2%</td><td class=r>54.2%</td><td class=r>170.28 ± 16.07</td><td class=r>+491.2%</td></tr>
+</table><table><tr><th>Model</th><th>Method</th><th class=r>PIQA acc</th><th class=r>HellaSwag acc_norm</th><th class=r>ARC-e acc_norm</th><th class=r>Mean</th></tr>
+<tr><td>OPT-125M</td><td>Dense (no compression)</td><td class=r>62.8</td><td class=r>31.6</td><td class=r>40.0</td><td class=r>44.8</td></tr>
+<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=2</td><td class=r>62.7</td><td class=r>31.7</td><td class=r>39.9</td><td class=r>44.8</td></tr>
+<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=4</td><td class=r>62.9</td><td class=r>31.5</td><td class=r>40.2</td><td class=r>44.9</td></tr>
+<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=8</td><td class=r>62.4</td><td class=r>31.5</td><td class=r>39.6</td><td class=r>44.5</td></tr>
+<tr><td>OPT-125M</td><td>Dynamic CC, fixed blocks (S2TA-style), α=4</td><td class=r>62.2</td><td class=r>31.1</td><td class=r>39.4</td><td class=r>44.2</td></tr>
+<tr><td>OPT-125M</td><td>Static CC + repair, α=2 (team method)</td><td class=r>62.0</td><td class=r>31.0</td><td class=r>38.7</td><td class=r>43.9</td></tr>
+<tr><td>OPT-125M</td><td>Static CC + repair, α=4</td><td class=r>60.2</td><td class=r>30.4</td><td class=r>36.2</td><td class=r>42.3</td></tr>
+<tr><td>OPT-125M</td><td>2:4 sparsity + repair</td><td class=r>62.8</td><td class=r>30.8</td><td class=r>39.2</td><td class=r>44.2</td></tr>
+<tr class=hl><td>OPT-125M</td><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>61.6</td><td class=r>30.4</td><td class=r>39.5</td><td class=r>43.9</td></tr>
+<tr><td>OPT-125M</td><td>fc2 static α=4 + Q/K/O static pairs</td><td class=r>59.7</td><td class=r>29.3</td><td class=r>35.9</td><td class=r>41.6</td></tr>
+</table><table><tr><th>Model</th><th>Grouping</th><th class=r>α</th><th class=r>Groups active / token</th><th class=r>Conflict rate (of active groups)</th><th class=r>Nonzero inputs dropped</th><th class=r>Dropped |x|·‖w‖ energy</th></tr>
+<tr class=hl><td>OPT-125M</td><td>co-firing (ours)</td><td class=r>2</td><td class=r>12.2%</td><td class=r>0.6%</td><td class=r>0.63%</td><td class=r>0.07%</td></tr>
+<tr><td>OPT-125M</td><td>fixed blocks (S2TA-style)</td><td class=r>2</td><td class=r>11.7%</td><td class=r>4.6%</td><td class=r>4.40%</td><td class=r>1.07%</td></tr>
+<tr><td>OPT-125M</td><td>random</td><td class=r>2</td><td class=r>11.8%</td><td class=r>4.5%</td><td class=r>4.34%</td><td class=r>1.04%</td></tr>
+<tr class=hl><td>OPT-125M</td><td>co-firing (ours)</td><td class=r>4</td><td class=r>23.5%</td><td class=r>3.8%</td><td class=r>3.83%</td><td class=r>0.48%</td></tr>
+<tr><td>OPT-125M</td><td>fixed blocks (S2TA-style)</td><td class=r>4</td><td class=r>21.7%</td><td class=r>13.0%</td><td class=r>12.31%</td><td class=r>3.14%</td></tr>
+<tr><td>OPT-125M</td><td>random</td><td class=r>4</td><td class=r>21.8%</td><td class=r>12.7%</td><td class=r>12.03%</td><td class=r>3.06%</td></tr>
+<tr class=hl><td>OPT-125M</td><td>co-firing (ours)</td><td class=r>8</td><td class=r>42.6%</td><td class=r>13.2%</td><td class=r>13.36%</td><td class=r>2.19%</td></tr>
+<tr><td>OPT-125M</td><td>fixed blocks (S2TA-style)</td><td class=r>8</td><td class=r>37.5%</td><td class=r>26.7%</td><td class=r>24.99%</td><td class=r>6.83%</td></tr>
+<tr><td>OPT-125M</td><td>random</td><td class=r>8</td><td class=r>37.6%</td><td class=r>26.7%</td><td class=r>24.95%</td><td class=r>7.05%</td></tr>
+</table><table><tr><th>Model</th><th>Method</th><th class=r>Cells</th><th class=r>Cell-area (est.)</th><th class=r>Stored weights</th><th class=r>Prefill speedup 128×128</th><th class=r>…if conflicts serialized</th><th class=r>Prefill speedup 32×32</th></tr>
+<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=2</td><td class=r>83.3%</td><td class=r>84.3%</td><td class=r>100.0%</td><td class=r>1.20×</td><td class=r>1.19×</td><td class=r>1.20×</td></tr>
+<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=4</td><td class=r>75.0%</td><td class=r>76.1%</td><td class=r>100.0%</td><td class=r>1.33×</td><td class=r>1.29×</td><td class=r>1.33×</td></tr>
+<tr class=hl><td>OPT-125M</td><td>Dynamic CC, co-firing groups, α=8</td><td class=r>70.8%</td><td class=r>72.1%</td><td class=r>100.0%</td><td class=r>1.41×</td><td class=r>1.35×</td><td class=r>1.41×</td></tr>
+<tr><td>OPT-125M</td><td>Static CC + repair, α=2 (team method)</td><td class=r>83.3%</td><td class=r>84.0%</td><td class=r>83.3%</td><td class=r>1.20×</td><td class=r>—</td><td class=r>1.20×</td></tr>
+<tr><td>OPT-125M</td><td>Static CC + repair, α=4</td><td class=r>75.0%</td><td class=r>75.7%</td><td class=r>75.0%</td><td class=r>1.33×</td><td class=r>—</td><td class=r>1.33×</td></tr>
+<tr><td>OPT-125M</td><td>Static CC + repair, α=8</td><td class=r>70.8%</td><td class=r>71.6%</td><td class=r>70.8%</td><td class=r>1.41×</td><td class=r>—</td><td class=r>1.41×</td></tr>
+<tr><td>OPT-125M</td><td>2:4 sparsity + repair</td><td class=r>83.3%</td><td class=r>84.7%</td><td class=r>83.3%</td><td class=r>1.20×</td><td class=r>—</td><td class=r>1.20×</td></tr>
+<tr class=hl><td>OPT-125M</td><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>64.1%</td><td class=r>87.5%</td><td class=r>1.60×</td><td class=r>1.54×</td><td class=r>1.60×</td></tr>
+<tr><td>OPT-125M</td><td>fc2 static α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>63.7%</td><td class=r>62.5%</td><td class=r>1.60×</td><td class=r>—</td><td class=r>1.60×</td></tr>
+</table></body></html>

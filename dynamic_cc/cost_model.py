@@ -4,7 +4,8 @@ Per decoder layer GEMMs: q,k,v,o (K=d, N=d), fc1 (K=d, N=F), fc2 (K=F, N=d).
 Weight-stationary R x C array; the input dim K maps to array rows (lines), so
 column combining shrinks K. Cycles use the SCALE-Sim WS analytic form
     (2R + C + T - 2) * ceil(K'/R) * ceil(N/C)
-with T tokens streamed per weight fold (T=2048 prefill; T=1 decode).
+with T tokens streamed per weight fold (T=2048 prefill; T=1 decode). Dynamic CC cells hold alpha
+weights, so the weight-fill term becomes alpha*R (decode, T=1, is fill-bound: no gain there).
 For dynamic CC with conflicts *serialized* instead of dropped, each (token, tile)
 needs max_k cycles, so a tile fold streams T*(1+e) cycles, e measured on WikiText-2.
 
@@ -52,8 +53,10 @@ def parse(cfg):
     return kind, int(cfg.split('-a')[-1]), []
 
 
-def cycles(K, N, R, C, T):
-    return (2 * R + C + T - 2) * math.ceil(K / R) * math.ceil(N / C)
+def cycles(K, N, R, C, T, wpc=1):
+    """SCALE-Sim WS fold cost; the 2R term is R cycles to shift weights in + R of skew.
+    Dynamic CC cells hold wpc=alpha weights, so filling a fold takes wpc*R cycles."""
+    return (wpc * R + R + C + T - 2) * math.ceil(K / R) * math.ceil(N / C)
 
 
 def model_cost(model, cfg, R, T, e=0.0):
@@ -66,11 +69,12 @@ def model_cost(model, cfg, R, T, e=0.0):
             ca = cell_area(kind, a)
             w = K * N if kind == 'dyn' else K * N / a
             Tt = T * (1 + e) if kind == 'dyn' else T
+            wpc = a if kind == 'dyn' else 1
         elif name in pairs:
-            Kp, ca, w, Tt = K // 2, cell_area('static', 2), K * N / 2, T
+            Kp, ca, w, Tt, wpc = K // 2, cell_area('static', 2), K * N / 2, T, 1
         else:
-            Kp, ca, w, Tt = K, 1.0, K * N, T
-        tot['cycles'] += cycles(Kp, N, R, R, Tt)
+            Kp, ca, w, Tt, wpc = K, 1.0, K * N, T, 1
+        tot['cycles'] += cycles(Kp, N, R, R, Tt, wpc)
         tot['cells'] += Kp * N
         tot['area'] += Kp * N * ca
         tot['weights'] += w
