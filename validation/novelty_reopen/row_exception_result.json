@@ -1,0 +1,1823 @@
+{
+  "started_utc": "2026-11-12T02:50:47.614143+00:00",
+  "status": "completed",
+  "launch_sha256": "05252648f0dccf8b1fc57d8e3b95abc205590b64adcc0c15294db8f13bb782f1",
+  "development_only": true,
+  "gradient_updates": 0,
+  "new_ppl_evaluations": 0,
+  "hardware_cost_measured": false,
+  "records": [
+    {
+      "model": "opt-125m",
+      "block": 0,
+      "shape": [
+        768,
+        3072
+      ],
+      "retained_per_row": 1920,
+      "groups_sha256": "b32baa345867665f3588b19427d074800e3cd4a8c34aaf16f83feaf91dfafb2a",
+      "calibration_h_sha256": "436687898b9ffe6f10e9c77dca3ad0e13aa454aca86ea074a8200aa675c091b6",
+      "development_h_sha256": "b2fa482f3282fcdd0720b2dab501a2ff83b7e0f194def3824683954d53bf2b9a",
+      "development_input_rows": 16384,
+      "proxies": [
+        {
+          "k": 8,
+          "exceptions_per_block": 0,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.0975206617731601,
+          "strict_shared_proxy": 0.09752066165674478,
+          "independent_proxy": 0.04885104298591614,
+          "selector_bits": 110592,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 0.125,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 1,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.0883386765490286,
+          "strict_shared_proxy": 0.09752066165674478,
+          "independent_proxy": 0.04885104298591614,
+          "selector_bits": 221184,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 288,
+          "logical_selector_count_ratio": 0.25,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.0800418084836565,
+          "strict_shared_proxy": 0.09752066165674478,
+          "independent_proxy": 0.04885104298591614,
+          "selector_bits": 331776,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 480,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 4,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.06499858619645238,
+          "strict_shared_proxy": 0.09752066165674478,
+          "independent_proxy": 0.04885104298591614,
+          "selector_bits": 552960,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 672,
+          "logical_selector_count_ratio": 0.625,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 8,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.04885104627464898,
+          "strict_shared_proxy": 0.09752066165674478,
+          "independent_proxy": 0.04885104298591614,
+          "selector_bits": 884736,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 1.0,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "uniform",
+          "isolated_pair_proxy": 0.0822387469233945,
+          "strict_shared_proxy": 0.09752066165674478,
+          "independent_proxy": 0.04885104298591614,
+          "selector_bits": 331776,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 480,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        }
+      ],
+      "fits": [
+        {
+          "method": "shared_e0",
+          "ls_fits": 1,
+          "seconds": 1.239216900023166,
+          "mask_sha256": "52ce7d8cb256fdc30962716ae7e05b00a6a54d97b46504c021d503285af19f3b",
+          "weight_sha256": "08071e67328ecba892c6d74841de6604a73fba969107e10ee923759c5d93671b",
+          "exception_rows_sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 8.388698006456252e-06,
+            "max_constraint_solve_relative_residual": 3.8912020272618975e-07,
+            "kept_kkt_relative_residual": 3.780717605650352e-08,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 0,
+            "policy": "greedy",
+            "isolated_pair_proxy": 0.0975206617731601,
+            "strict_shared_proxy": 0.09752066165674478,
+            "independent_proxy": 0.04885104298591614,
+            "selector_bits": 110592,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 0.125,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.05314713716506958,
+            "energy": 10.363636016845703,
+            "nmse": 0.0051282327050738655
+          },
+          "development": {
+            "error": 0.057034701108932495,
+            "energy": 10.202467918395996,
+            "nmse": 0.005590284778655725
+          }
+        },
+        {
+          "method": "exceptions_e2",
+          "ls_fits": 1,
+          "seconds": 1.1657426999881864,
+          "mask_sha256": "22b08651248e44ec3a1feceacc2233d5c586810744cdb17a58c35b602cc27a89",
+          "weight_sha256": "155ce84f098fbe9d630c33c17f15c417dc96aa9b6f30d61f1b13adce7ce118f2",
+          "exception_rows_sha256": "f7f5311b218808c0f667b692374006272bfba0a7c520cf164fae901a1dc9cdbe",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 8.388698006456252e-06,
+            "max_constraint_solve_relative_residual": 3.8536742863470863e-07,
+            "kept_kkt_relative_residual": 3.492093014756392e-08,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "greedy",
+            "isolated_pair_proxy": 0.0800418084836565,
+            "strict_shared_proxy": 0.09752066165674478,
+            "independent_proxy": 0.04885104298591614,
+            "selector_bits": 331776,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 480,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.043124888092279434,
+            "energy": 10.363636016845703,
+            "nmse": 0.004161173551655186
+          },
+          "development": {
+            "error": 0.046206098049879074,
+            "energy": 10.202467918395996,
+            "nmse": 0.004528913829424074
+          }
+        },
+        {
+          "method": "independent_e8",
+          "ls_fits": 1,
+          "seconds": 1.1572121999925002,
+          "mask_sha256": "889f11c7bbdeccfdee8ee41e431727154f12f3aeebdb98be7cf7e8b5e9c72217",
+          "weight_sha256": "628cccfc0ec993978932128f695665c4f2ccd85ff8eb98595ddc4f8bbe0d730d",
+          "exception_rows_sha256": "1b1c08af714b3f3f6f5cafb74783b571dc82d6ac612ecffbe816df938117b099",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 8.388698006456252e-06,
+            "max_constraint_solve_relative_residual": 3.9136111240622995e-07,
+            "kept_kkt_relative_residual": 2.778049967844254e-08,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 8,
+            "policy": "greedy",
+            "isolated_pair_proxy": 0.04885104627464898,
+            "strict_shared_proxy": 0.09752066165674478,
+            "independent_proxy": 0.04885104298591614,
+            "selector_bits": 884736,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 1.0,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.02583949640393257,
+            "energy": 10.363636016845703,
+            "nmse": 0.0024932848241612728
+          },
+          "development": {
+            "error": 0.027752093970775604,
+            "energy": 10.202467918395996,
+            "nmse": 0.0027201353822182577
+          }
+        },
+        {
+          "method": "uniform_e2",
+          "ls_fits": 1,
+          "seconds": 1.1651249999995343,
+          "mask_sha256": "c1a251676acb8bedaaf6868d5102e60c98ba125a8a2933817a07740138d7b44d",
+          "weight_sha256": "8d81a89b33139c619001589981bb028150fb064176d4de3b3b6c40e99f5a2cc5",
+          "exception_rows_sha256": "0cd6012c7ba2c28e3c61b6db6169230616bc4ed8d118230da42f9728dba7ea3b",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 8.388698006456252e-06,
+            "max_constraint_solve_relative_residual": 3.8582962247346586e-07,
+            "kept_kkt_relative_residual": 3.917193325264634e-08,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "uniform",
+            "isolated_pair_proxy": 0.0822387469233945,
+            "strict_shared_proxy": 0.09752066165674478,
+            "independent_proxy": 0.04885104298591614,
+            "selector_bits": 331776,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 480,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.04443340003490448,
+            "energy": 10.363636016845703,
+            "nmse": 0.004287433480168509
+          },
+          "development": {
+            "error": 0.04759615287184715,
+            "energy": 10.202467918395996,
+            "nmse": 0.004665160748609351
+          }
+        },
+        {
+          "method": "obs_two_fit",
+          "ls_fits": 2,
+          "seconds": 2.285083700029645,
+          "mask_sha256": "c3ec7d682f130a34d3d31cd6681c93289f6ebfe3c634407f24e4d57400abbc20",
+          "weight_sha256": "a4c528d9963b785a1e6f290cb13e4685d25b20c72135c4a59ca076bee3a1c78a",
+          "exception_rows_sha256": "1b1c08af714b3f3f6f5cafb74783b571dc82d6ac612ecffbe816df938117b099",
+          "diagnostics": {
+            "cap": 3072,
+            "proposed_flips": 27829,
+            "accepted_rows": 768,
+            "changed_choices": 27829,
+            "anchored_before": 0.027725521475076675,
+            "anchored_after": 0.027023522183299065,
+            "fits": 2,
+            "global_optimum_claimed": false,
+            "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+          },
+          "selector_accounting": null,
+          "calibration": {
+            "error": 0.02484562247991562,
+            "energy": 10.363636016845703,
+            "nmse": 0.0023973847054769184
+          },
+          "development": {
+            "error": 0.026692606508731842,
+            "energy": 10.202467918395996,
+            "nmse": 0.002616289188285767
+          }
+        }
+      ],
+      "endpoint_path": ".cache\\proposalc\\row_exception_screen\\opt-125m_block0.pt",
+      "endpoint_sha256": "bd9645c247b3ac5504878b22b1aabbd1d9b56b84a3cb35dd5e78d741f1fc0457"
+    },
+    {
+      "model": "opt-125m",
+      "block": 5,
+      "shape": [
+        768,
+        3072
+      ],
+      "retained_per_row": 1920,
+      "groups_sha256": "91a126d2ad9ec1df8fecd95a0c0e5e9a970c1ac2c28a0393718725c0819436ef",
+      "calibration_h_sha256": "c6d2c987f756c1901d4d94f75b60087c5d02bf36710f737c0409b3c82627880a",
+      "development_h_sha256": "0ebab3adf2d74c805c60c2dd1729088cedfececc0fdc425d1397a82d49e60672",
+      "development_input_rows": 16384,
+      "proxies": [
+        {
+          "k": 8,
+          "exceptions_per_block": 0,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.13453743187710643,
+          "strict_shared_proxy": 0.1345374317606911,
+          "independent_proxy": 0.073691725730896,
+          "selector_bits": 110592,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 0.125,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 1,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.12383904866874218,
+          "strict_shared_proxy": 0.1345374317606911,
+          "independent_proxy": 0.073691725730896,
+          "selector_bits": 221184,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 288,
+          "logical_selector_count_ratio": 0.25,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.11391703487606719,
+          "strict_shared_proxy": 0.1345374317606911,
+          "independent_proxy": 0.073691725730896,
+          "selector_bits": 331776,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 480,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 4,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.09538057056488469,
+          "strict_shared_proxy": 0.1345374317606911,
+          "independent_proxy": 0.073691725730896,
+          "selector_bits": 552960,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 672,
+          "logical_selector_count_ratio": 0.625,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 8,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.07369173195911571,
+          "strict_shared_proxy": 0.1345374317606911,
+          "independent_proxy": 0.073691725730896,
+          "selector_bits": 884736,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 1.0,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "uniform",
+          "isolated_pair_proxy": 0.11577532859519124,
+          "strict_shared_proxy": 0.1345374317606911,
+          "independent_proxy": 0.073691725730896,
+          "selector_bits": 331776,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 480,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        }
+      ],
+      "fits": [
+        {
+          "method": "shared_e0",
+          "ls_fits": 1,
+          "seconds": 1.1569989999989048,
+          "mask_sha256": "16497e9aaadb2848e4e12200abd4bf88662a76f4c3ac5a4ca60ab61659893769",
+          "weight_sha256": "b8074f0a813dcd0d4092a5fd0f2fb6853940b45aeb780e42d36d1da58579aa17",
+          "exception_rows_sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 1.2804909601982217e-05,
+            "max_constraint_solve_relative_residual": 2.699059677979676e-07,
+            "kept_kkt_relative_residual": 4.396706856368837e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 0,
+            "policy": "greedy",
+            "isolated_pair_proxy": 0.13453743187710643,
+            "strict_shared_proxy": 0.1345374317606911,
+            "independent_proxy": 0.073691725730896,
+            "selector_bits": 110592,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 0.125,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.094715416431427,
+            "energy": 0.7603532075881958,
+            "nmse": 0.12456765551349458
+          },
+          "development": {
+            "error": 0.10103252530097961,
+            "energy": 0.7675331830978394,
+            "nmse": 0.1316327782639995
+          }
+        },
+        {
+          "method": "exceptions_e2",
+          "ls_fits": 1,
+          "seconds": 1.1633372000069357,
+          "mask_sha256": "64d83f6cf87f8e5a77e7bdd06980a3e5cd0f5bea1b31e3bc2da42a698e4d2e88",
+          "weight_sha256": "ec3d7338de5a907f9a63b85606b410f3e4a818ab2a55b7cb1ac8d253d5c7f43e",
+          "exception_rows_sha256": "46eec906a4d5b947ebe11bdf9cc40ffa5a8eb8491bde88e8faacdc2cf909b13d",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 1.2804909601982217e-05,
+            "max_constraint_solve_relative_residual": 2.6701962951847236e-07,
+            "kept_kkt_relative_residual": 4.144719696341781e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "greedy",
+            "isolated_pair_proxy": 0.11391703487606719,
+            "strict_shared_proxy": 0.1345374317606911,
+            "independent_proxy": 0.073691725730896,
+            "selector_bits": 331776,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 480,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.07909207791090012,
+            "energy": 0.7603532075881958,
+            "nmse": 0.10402018051817842
+          },
+          "development": {
+            "error": 0.08431438356637955,
+            "energy": 0.7675331830978394,
+            "nmse": 0.10985112490651988
+          }
+        },
+        {
+          "method": "independent_e8",
+          "ls_fits": 1,
+          "seconds": 1.1620817999937572,
+          "mask_sha256": "39165ffb0f8dbc1ba4330795ff9b039ad20ae53f76571fe04bc363fd8e9e3a71",
+          "weight_sha256": "0ea1a654bb140a34e1e89b3a0619dbc2327f84cf342a6797aa41aacbeb9bfbde",
+          "exception_rows_sha256": "1b1c08af714b3f3f6f5cafb74783b571dc82d6ac612ecffbe816df938117b099",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 1.2804909601982217e-05,
+            "max_constraint_solve_relative_residual": 2.5881860210574814e-07,
+            "kept_kkt_relative_residual": 3.582139527225081e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 8,
+            "policy": "greedy",
+            "isolated_pair_proxy": 0.07369173195911571,
+            "strict_shared_proxy": 0.1345374317606911,
+            "independent_proxy": 0.073691725730896,
+            "selector_bits": 884736,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 1.0,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.04929510876536369,
+            "energy": 0.7603532075881958,
+            "nmse": 0.0648318548187959
+          },
+          "development": {
+            "error": 0.052669402211904526,
+            "energy": 0.7675331830978394,
+            "nmse": 0.0686216614105538
+          }
+        },
+        {
+          "method": "uniform_e2",
+          "ls_fits": 1,
+          "seconds": 1.155006000015419,
+          "mask_sha256": "fb535aa66da047384d199b31ac76e0e717fe81587be191909875b2fbf192d2e4",
+          "weight_sha256": "ac6a3372a658d0a2cd8d7c3286ec8a3f7fbb44f699ca975ae35fa8ad62018b0e",
+          "exception_rows_sha256": "0cd6012c7ba2c28e3c61b6db6169230616bc4ed8d118230da42f9728dba7ea3b",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 1.2804909601982217e-05,
+            "max_constraint_solve_relative_residual": 2.6522789653427026e-07,
+            "kept_kkt_relative_residual": 4.339698591593333e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "uniform",
+            "isolated_pair_proxy": 0.11577532859519124,
+            "strict_shared_proxy": 0.1345374317606911,
+            "independent_proxy": 0.073691725730896,
+            "selector_bits": 331776,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 480,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.08042572438716888,
+            "energy": 0.7603532075881958,
+            "nmse": 0.10577416335531148
+          },
+          "development": {
+            "error": 0.08584675192832947,
+            "energy": 0.7675331830978394,
+            "nmse": 0.11184760974352084
+          }
+        },
+        {
+          "method": "obs_two_fit",
+          "ls_fits": 2,
+          "seconds": 2.267898200021591,
+          "mask_sha256": "ac843b7da2be20be7e98cbb8aa93fa9db24a57b6c2b2caafc79288d14fdd230d",
+          "weight_sha256": "77e18cc804479fc18f50d0be4a259c8cb9b5c663f702553a8bd6bcd17918b8ab",
+          "exception_rows_sha256": "1b1c08af714b3f3f6f5cafb74783b571dc82d6ac612ecffbe816df938117b099",
+          "diagnostics": {
+            "cap": 3072,
+            "proposed_flips": 21506,
+            "accepted_rows": 768,
+            "changed_choices": 21506,
+            "anchored_before": 0.05481646955013275,
+            "anchored_after": 0.05401125177741051,
+            "fits": 2,
+            "global_optimum_claimed": false,
+            "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+          },
+          "selector_accounting": null,
+          "calibration": {
+            "error": 0.04778861999511719,
+            "energy": 0.7603532075881958,
+            "nmse": 0.06285055355615637
+          },
+          "development": {
+            "error": 0.05127117037773132,
+            "energy": 0.7675331830978394,
+            "nmse": 0.0667999397378441
+          }
+        }
+      ],
+      "endpoint_path": ".cache\\proposalc\\row_exception_screen\\opt-125m_block5.pt",
+      "endpoint_sha256": "d3e285d18553c6a0135660c2c4cbe78790727cbfcee4ca70ba9da776ff34314a"
+    },
+    {
+      "model": "opt-125m",
+      "block": 11,
+      "shape": [
+        768,
+        3072
+      ],
+      "retained_per_row": 1920,
+      "groups_sha256": "a2aee97d98cc15a6d2f27819cde2d62a00025e1cde41c078912e324fcb942253",
+      "calibration_h_sha256": "c6f46a1e2cc4e4a3c2f6664144aa395140ad3968d768a91143f96362db4d324b",
+      "development_h_sha256": "4a1aa888783e34f15cbfb5b8a13e67f5f0bff183190dded7d70e56aa9febb40c",
+      "development_input_rows": 16384,
+      "proxies": [
+        {
+          "k": 8,
+          "exceptions_per_block": 0,
+          "policy": "greedy",
+          "isolated_pair_proxy": 1.6136381048709154,
+          "strict_shared_proxy": 1.61363809928298,
+          "independent_proxy": 0.8863556385040283,
+          "selector_bits": 110592,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 0.125,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 1,
+          "policy": "greedy",
+          "isolated_pair_proxy": 1.486750677227974,
+          "strict_shared_proxy": 1.61363809928298,
+          "independent_proxy": 0.8863556385040283,
+          "selector_bits": 221184,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 288,
+          "logical_selector_count_ratio": 0.25,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "greedy",
+          "isolated_pair_proxy": 1.368460837751627,
+          "strict_shared_proxy": 1.61363809928298,
+          "independent_proxy": 0.8863556385040283,
+          "selector_bits": 331776,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 480,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 4,
+          "policy": "greedy",
+          "isolated_pair_proxy": 1.1479447102174163,
+          "strict_shared_proxy": 1.61363809928298,
+          "independent_proxy": 0.8863556385040283,
+          "selector_bits": 552960,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 672,
+          "logical_selector_count_ratio": 0.625,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 8,
+          "policy": "greedy",
+          "isolated_pair_proxy": 0.8863556240685284,
+          "strict_shared_proxy": 1.61363809928298,
+          "independent_proxy": 0.8863556385040283,
+          "selector_bits": 884736,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 1.0,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "uniform",
+          "isolated_pair_proxy": 1.3935901140794158,
+          "strict_shared_proxy": 1.61363809928298,
+          "independent_proxy": 0.8863556385040283,
+          "selector_bits": 331776,
+          "independent_selector_bits": 884736,
+          "exception_identity_bits_lower_bound": 480,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        }
+      ],
+      "fits": [
+        {
+          "method": "shared_e0",
+          "ls_fits": 1,
+          "seconds": 1.1660487999906763,
+          "mask_sha256": "bae87efb8ba6fa9c585ce34d52112be8664052e27fcc5525e34526e5cef3a6dd",
+          "weight_sha256": "2994ab41660f8e282a102334852e5962894969b2f561f30dafd27a4915bab675",
+          "exception_rows_sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 8.886571595212445e-05,
+            "max_constraint_solve_relative_residual": 3.739588976259256e-07,
+            "kept_kkt_relative_residual": 1.4002696957504668e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 0,
+            "policy": "greedy",
+            "isolated_pair_proxy": 1.6136381048709154,
+            "strict_shared_proxy": 1.61363809928298,
+            "independent_proxy": 0.8863556385040283,
+            "selector_bits": 110592,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 0.125,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.8933084011077881,
+            "energy": 76.69816589355469,
+            "nmse": 0.01164706340367465
+          },
+          "development": {
+            "error": 0.9811416864395142,
+            "energy": 76.06278228759766,
+            "nmse": 0.012899103305605654
+          }
+        },
+        {
+          "method": "exceptions_e2",
+          "ls_fits": 1,
+          "seconds": 1.163046600006055,
+          "mask_sha256": "1c3a21e7de6a54517b7d247ccf05a1a70263c92971e5e62b6fb662bb3675ed00",
+          "weight_sha256": "c471c2650a46eb03179c58f6e3db78076edd83bb705965923e5fec23489bd832",
+          "exception_rows_sha256": "f8204b40d84e1efc09d27495b3547c5aff11c4860dd760002c2aa4280041fb05",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 8.886571595212445e-05,
+            "max_constraint_solve_relative_residual": 3.713907972269226e-07,
+            "kept_kkt_relative_residual": 1.2791875292350596e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "greedy",
+            "isolated_pair_proxy": 1.368460837751627,
+            "strict_shared_proxy": 1.61363809928298,
+            "independent_proxy": 0.8863556385040283,
+            "selector_bits": 331776,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 480,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.7466508150100708,
+            "energy": 76.69816589355469,
+            "nmse": 0.009734923988225582
+          },
+          "development": {
+            "error": 0.8225966691970825,
+            "energy": 76.06278228759766,
+            "nmse": 0.010814706541851155
+          }
+        },
+        {
+          "method": "independent_e8",
+          "ls_fits": 1,
+          "seconds": 1.1603858000016771,
+          "mask_sha256": "5ef87014b51823bda9d5243d076c93a53ccfe59e65aa71af6e4e1f066a50c7e7",
+          "weight_sha256": "80c744c9e7a10e3a2ef932ce980c095e3fe07d6f62d4027302a4ac0757e29eae",
+          "exception_rows_sha256": "1b1c08af714b3f3f6f5cafb74783b571dc82d6ac612ecffbe816df938117b099",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 8.886571595212445e-05,
+            "max_constraint_solve_relative_residual": 3.70943041616556e-07,
+            "kept_kkt_relative_residual": 1.0391200078174734e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 8,
+            "policy": "greedy",
+            "isolated_pair_proxy": 0.8863556240685284,
+            "strict_shared_proxy": 1.61363809928298,
+            "independent_proxy": 0.8863556385040283,
+            "selector_bits": 884736,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 1.0,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.4620761275291443,
+            "energy": 76.69816589355469,
+            "nmse": 0.006024604658349135
+          },
+          "development": {
+            "error": 0.5147721171379089,
+            "energy": 76.06278228759766,
+            "nmse": 0.006767726628662184
+          }
+        },
+        {
+          "method": "uniform_e2",
+          "ls_fits": 1,
+          "seconds": 1.1589511999627575,
+          "mask_sha256": "1d266a0727c15605fd0f2731214aa934ab3b387d67bd60ff77d3dffde32cc667",
+          "weight_sha256": "92ec025f6cc789f2c9631abbbc57406ba8642dd600b284777f0ae7ae2af50f90",
+          "exception_rows_sha256": "0cd6012c7ba2c28e3c61b6db6169230616bc4ed8d118230da42f9728dba7ea3b",
+          "diagnostics": {
+            "removed": 1152,
+            "damping": 8.886571595212445e-05,
+            "max_constraint_solve_relative_residual": 3.925819953565224e-07,
+            "kept_kkt_relative_residual": 1.3257543685085693e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "uniform",
+            "isolated_pair_proxy": 1.3935901140794158,
+            "strict_shared_proxy": 1.61363809928298,
+            "independent_proxy": 0.8863556385040283,
+            "selector_bits": 331776,
+            "independent_selector_bits": 884736,
+            "exception_identity_bits_lower_bound": 480,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 0.7602788209915161,
+            "energy": 76.69816589355469,
+            "nmse": 0.00991260758499319
+          },
+          "development": {
+            "error": 0.8374963402748108,
+            "energy": 76.06278228759766,
+            "nmse": 0.011010593027062697
+          }
+        },
+        {
+          "method": "obs_two_fit",
+          "ls_fits": 2,
+          "seconds": 2.2819404000183567,
+          "mask_sha256": "cba1fcc8006c16a2f39dd116db0692cbd8a69dd35482882cdfad667267bcc890",
+          "weight_sha256": "7d5f6d0f7d7f9b40fd08d2534db5d2ee788a2ee512a687aa8b7c6f27f4ffb8eb",
+          "exception_rows_sha256": "1b1c08af714b3f3f6f5cafb74783b571dc82d6ac612ecffbe816df938117b099",
+          "diagnostics": {
+            "cap": 3072,
+            "proposed_flips": 17984,
+            "accepted_rows": 768,
+            "changed_choices": 17984,
+            "anchored_before": 0.47058624029159546,
+            "anchored_after": 0.4640677273273468,
+            "fits": 2,
+            "global_optimum_claimed": false,
+            "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+          },
+          "selector_accounting": null,
+          "calibration": {
+            "error": 0.4256916642189026,
+            "energy": 76.69816589355469,
+            "nmse": 0.005550219607724355
+          },
+          "development": {
+            "error": 0.46574532985687256,
+            "energy": 76.06278228759766,
+            "nmse": 0.006123169779615256
+          }
+        }
+      ],
+      "endpoint_path": ".cache\\proposalc\\row_exception_screen\\opt-125m_block11.pt",
+      "endpoint_sha256": "afe4289f9bdd9d6c49efc71e701a9a32f3dd0dafa6ae1214aa9c7ea63fce4fb8"
+    },
+    {
+      "model": "opt-350m",
+      "block": 0,
+      "shape": [
+        1024,
+        4096
+      ],
+      "retained_per_row": 2560,
+      "groups_sha256": "21be32615c83de44edf43f05cafdc2170612ab1fa5715060823de0828c2a8299",
+      "calibration_h_sha256": "35c95401b6b8706f60f70b18cfabde9e0971e463d3d9112a52939f7b519ab273",
+      "development_h_sha256": "4491f0d7efabde4423abc9c1308bdd90794adb4780f7089f60195fd8f5aed8d6",
+      "development_input_rows": 16384,
+      "proxies": [
+        {
+          "k": 8,
+          "exceptions_per_block": 0,
+          "policy": "greedy",
+          "isolated_pair_proxy": 4.363779131323099,
+          "strict_shared_proxy": 4.363779144361615,
+          "independent_proxy": 2.095670700073242,
+          "selector_bits": 196608,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 0.125,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 1,
+          "policy": "greedy",
+          "isolated_pair_proxy": 3.944641476497054,
+          "strict_shared_proxy": 4.363779144361615,
+          "independent_proxy": 2.095670700073242,
+          "selector_bits": 393216,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 384,
+          "logical_selector_count_ratio": 0.25,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "greedy",
+          "isolated_pair_proxy": 3.55788092315197,
+          "strict_shared_proxy": 4.363779144361615,
+          "independent_proxy": 2.095670700073242,
+          "selector_bits": 589824,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 640,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 4,
+          "policy": "greedy",
+          "isolated_pair_proxy": 2.848098147660494,
+          "strict_shared_proxy": 4.363779144361615,
+          "independent_proxy": 2.095670700073242,
+          "selector_bits": 983040,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 896,
+          "logical_selector_count_ratio": 0.625,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 8,
+          "policy": "greedy",
+          "isolated_pair_proxy": 2.0956705873832107,
+          "strict_shared_proxy": 4.363779144361615,
+          "independent_proxy": 2.095670700073242,
+          "selector_bits": 1572864,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 1.0,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "uniform",
+          "isolated_pair_proxy": 3.629252016544342,
+          "strict_shared_proxy": 4.363779144361615,
+          "independent_proxy": 2.095670700073242,
+          "selector_bits": 589824,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 640,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        }
+      ],
+      "fits": [
+        {
+          "method": "shared_e0",
+          "ls_fits": 1,
+          "seconds": 2.666770000010729,
+          "mask_sha256": "ac0d15f4e09ceb83198d8c72c28b02ffa1c0ec079c9a3f0ba6f2bb86d88efd2f",
+          "weight_sha256": "0c713967e98e65fad6b0b7b089817ab6661cb51136bc314aa8cdcbbf439206b1",
+          "exception_rows_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 6.807970930822194e-05,
+            "max_constraint_solve_relative_residual": 5.434122840597411e-07,
+            "kept_kkt_relative_residual": 1.1944138122998993e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 0,
+            "policy": "greedy",
+            "isolated_pair_proxy": 4.363779131323099,
+            "strict_shared_proxy": 4.363779144361615,
+            "independent_proxy": 2.095670700073242,
+            "selector_bits": 196608,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 0.125,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 2.840320110321045,
+            "energy": 19.21614646911621,
+            "nmse": 0.1478090373054737
+          },
+          "development": {
+            "error": 3.829664468765259,
+            "energy": 21.448022842407227,
+            "nmse": 0.1785555944668807
+          }
+        },
+        {
+          "method": "exceptions_e2",
+          "ls_fits": 1,
+          "seconds": 2.688026899995748,
+          "mask_sha256": "4bc43a8df7c12d9e4b21038ab8956a977b2a3836c675c1cd4dd479ff8b66ced0",
+          "weight_sha256": "1e7fdafb55b23058d1dbb26d256a62536024999daf52eeecb9ec5e165350c6ae",
+          "exception_rows_sha256": "845f740d6b69749add2651d8cdcb911f4d91bac6836b774010e9beb41b5cc5a3",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 6.807970930822194e-05,
+            "max_constraint_solve_relative_residual": 5.487831913342234e-07,
+            "kept_kkt_relative_residual": 1.05958883978019e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "greedy",
+            "isolated_pair_proxy": 3.55788092315197,
+            "strict_shared_proxy": 4.363779144361615,
+            "independent_proxy": 2.095670700073242,
+            "selector_bits": 589824,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 640,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 2.3084909915924072,
+            "energy": 19.21614646911621,
+            "nmse": 0.12013287863425509
+          },
+          "development": {
+            "error": 3.0431137084960938,
+            "energy": 21.448022842407227,
+            "nmse": 0.1418831810678242
+          }
+        },
+        {
+          "method": "independent_e8",
+          "ls_fits": 1,
+          "seconds": 2.68406480003614,
+          "mask_sha256": "d5fef9ba15c90313bfd66e167e6630ccbcc46905bde3d7f779f2349056a898f9",
+          "weight_sha256": "4299c1398fecceb8c760cb8ed8a989c9921f4452395eeebcbe74b397c93ca516",
+          "exception_rows_sha256": "5a648d8015900d89664e00e125df179636301a2d8fa191c1aa2bd9358ea53a69",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 6.807970930822194e-05,
+            "max_constraint_solve_relative_residual": 5.617712872663105e-07,
+            "kept_kkt_relative_residual": 8.069617365435988e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 8,
+            "policy": "greedy",
+            "isolated_pair_proxy": 2.0956705873832107,
+            "strict_shared_proxy": 4.363779144361615,
+            "independent_proxy": 2.095670700073242,
+            "selector_bits": 1572864,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 1.0,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 1.3533174991607666,
+            "energy": 19.21614646911621,
+            "nmse": 0.07042606077840789
+          },
+          "development": {
+            "error": 1.783188819885254,
+            "energy": 21.448022842407227,
+            "nmse": 0.08314000936065383
+          }
+        },
+        {
+          "method": "uniform_e2",
+          "ls_fits": 1,
+          "seconds": 2.682418800017331,
+          "mask_sha256": "7ef7a76bea15cc69d4dddc8b8bd4a89a49f5c1a29316f8a450254b7fe7a3e48f",
+          "weight_sha256": "9bffe9027b3088b95b629cd57aad7fd673073852a8ed07d81c67a6e60bf7629c",
+          "exception_rows_sha256": "40fea1b7374dc1875b04b71b336da75dc013f81846b6f2b8115a0e8ce1276c10",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 6.807970930822194e-05,
+            "max_constraint_solve_relative_residual": 5.465162189466355e-07,
+            "kept_kkt_relative_residual": 1.1084289326390717e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "uniform",
+            "isolated_pair_proxy": 3.629252016544342,
+            "strict_shared_proxy": 4.363779144361615,
+            "independent_proxy": 2.095670700073242,
+            "selector_bits": 589824,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 640,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 2.3570618629455566,
+            "energy": 19.21614646911621,
+            "nmse": 0.12266048589574279
+          },
+          "development": {
+            "error": 3.1411681175231934,
+            "energy": 21.448022842407227,
+            "nmse": 0.14645490358731095
+          }
+        },
+        {
+          "method": "obs_two_fit",
+          "ls_fits": 2,
+          "seconds": 5.250395599985495,
+          "mask_sha256": "a710618364973ba2e081978b5215ce7354cd9b4331e75ec0462553c6830b39d0",
+          "weight_sha256": "0b9b83792958fcb742bd7e3a5027417dbc92b01b1194f758459d8dc978c71e86",
+          "exception_rows_sha256": "5a648d8015900d89664e00e125df179636301a2d8fa191c1aa2bd9358ea53a69",
+          "diagnostics": {
+            "cap": 4096,
+            "proposed_flips": 83606,
+            "accepted_rows": 1024,
+            "changed_choices": 83606,
+            "anchored_before": 1.3863062858581543,
+            "anchored_after": 1.3187988996505737,
+            "fits": 2,
+            "global_optimum_claimed": false,
+            "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+          },
+          "selector_accounting": null,
+          "calibration": {
+            "error": 1.2822239398956299,
+            "energy": 19.21614646911621,
+            "nmse": 0.06672638252192724
+          },
+          "development": {
+            "error": 1.741119623184204,
+            "energy": 21.448022842407227,
+            "nmse": 0.08117856065229688
+          }
+        }
+      ],
+      "endpoint_path": ".cache\\proposalc\\row_exception_screen\\opt-350m_block0.pt",
+      "endpoint_sha256": "e949f4622c639ad4495c6df26c8945e8c3c425d2533d83b80d7db6aa021919e8"
+    },
+    {
+      "model": "opt-350m",
+      "block": 11,
+      "shape": [
+        1024,
+        4096
+      ],
+      "retained_per_row": 2560,
+      "groups_sha256": "86ee553ca967fbb603733374c7c90f6bf524000d284a883c6e2228d4a666451f",
+      "calibration_h_sha256": "18cf0440452ef6e48589f70df6beab5d328366758d9e528e6e350f3a44ca21d6",
+      "development_h_sha256": "d93787c70047ee655a33d8613637088153db3d9d54935b7798f08691035092b4",
+      "development_input_rows": 16384,
+      "proxies": [
+        {
+          "k": 8,
+          "exceptions_per_block": 0,
+          "policy": "greedy",
+          "isolated_pair_proxy": 16.64974006265402,
+          "strict_shared_proxy": 16.649739995598793,
+          "independent_proxy": 8.50976276397705,
+          "selector_bits": 196608,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 0.125,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 1,
+          "policy": "greedy",
+          "isolated_pair_proxy": 15.186402179300785,
+          "strict_shared_proxy": 16.649739995598793,
+          "independent_proxy": 8.50976276397705,
+          "selector_bits": 393216,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 384,
+          "logical_selector_count_ratio": 0.25,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "greedy",
+          "isolated_pair_proxy": 13.857032753527164,
+          "strict_shared_proxy": 16.649739995598793,
+          "independent_proxy": 8.50976276397705,
+          "selector_bits": 589824,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 640,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 4,
+          "policy": "greedy",
+          "isolated_pair_proxy": 11.381709828972816,
+          "strict_shared_proxy": 16.649739995598793,
+          "independent_proxy": 8.50976276397705,
+          "selector_bits": 983040,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 896,
+          "logical_selector_count_ratio": 0.625,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 8,
+          "policy": "greedy",
+          "isolated_pair_proxy": 8.50976249575615,
+          "strict_shared_proxy": 16.649739995598793,
+          "independent_proxy": 8.50976276397705,
+          "selector_bits": 1572864,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 1.0,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "uniform",
+          "isolated_pair_proxy": 14.084842339158058,
+          "strict_shared_proxy": 16.649739995598793,
+          "independent_proxy": 8.50976276397705,
+          "selector_bits": 589824,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 640,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        }
+      ],
+      "fits": [
+        {
+          "method": "shared_e0",
+          "ls_fits": 1,
+          "seconds": 2.7051776999724098,
+          "mask_sha256": "b7f0c7a794364412efcc96ed93b386a6cbddef39a3bc9947a5a25cba62c3699b",
+          "weight_sha256": "284d7e3c03f9b48962730393cde334fab11d9a72ad03221fb1c99ae853323191",
+          "exception_rows_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 0.0005209786468185484,
+            "max_constraint_solve_relative_residual": 4.5361477418737195e-07,
+            "kept_kkt_relative_residual": 1.557299242449517e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 0,
+            "policy": "greedy",
+            "isolated_pair_proxy": 16.64974006265402,
+            "strict_shared_proxy": 16.649739995598793,
+            "independent_proxy": 8.50976276397705,
+            "selector_bits": 196608,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 0.125,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 9.540426254272461,
+            "energy": 55.8520393371582,
+            "nmse": 0.17081607704027457
+          },
+          "development": {
+            "error": 9.855354309082031,
+            "energy": 58.326412200927734,
+            "nmse": 0.16896897884154913
+          }
+        },
+        {
+          "method": "exceptions_e2",
+          "ls_fits": 1,
+          "seconds": 2.702059800038114,
+          "mask_sha256": "4876d84a47770ffedc83831669846c254a1bb7efbfa36d3b0b9a16f652c4bd76",
+          "weight_sha256": "837abf146ea873403b4b28a97b435a0cbd77f00cb045b900916d208d6fd62551",
+          "exception_rows_sha256": "902420d2b74dfd0727c26472d07661b734ae77ce2aff40dee669b1c3d9ac8cfb",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 0.0005209786468185484,
+            "max_constraint_solve_relative_residual": 4.384039016258612e-07,
+            "kept_kkt_relative_residual": 1.4917416137905093e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "greedy",
+            "isolated_pair_proxy": 13.857032753527164,
+            "strict_shared_proxy": 16.649739995598793,
+            "independent_proxy": 8.50976276397705,
+            "selector_bits": 589824,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 640,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 7.887716293334961,
+            "energy": 55.8520393371582,
+            "nmse": 0.14122521553277081
+          },
+          "development": {
+            "error": 8.159432411193848,
+            "energy": 58.326412200927734,
+            "nmse": 0.13989258216475836
+          }
+        },
+        {
+          "method": "independent_e8",
+          "ls_fits": 1,
+          "seconds": 2.718737199960742,
+          "mask_sha256": "7b9430d3e740c4787a3ef48f68967aa8b354a3564c39de6f491774ccb147fc9f",
+          "weight_sha256": "5d620a91e6bdad45684e1b2faabc0a9bee6f9ef4aaa5e6f531252cbb8668c7ae",
+          "exception_rows_sha256": "5a648d8015900d89664e00e125df179636301a2d8fa191c1aa2bd9358ea53a69",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 0.0005209786468185484,
+            "max_constraint_solve_relative_residual": 4.820063850274892e-07,
+            "kept_kkt_relative_residual": 1.2029228173560114e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 8,
+            "policy": "greedy",
+            "isolated_pair_proxy": 8.50976249575615,
+            "strict_shared_proxy": 16.649739995598793,
+            "independent_proxy": 8.50976276397705,
+            "selector_bits": 1572864,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 1.0,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 4.765172004699707,
+            "energy": 55.8520393371582,
+            "nmse": 0.0853177799996544
+          },
+          "development": {
+            "error": 4.940047264099121,
+            "energy": 58.326412200927734,
+            "nmse": 0.0846965736051316
+          }
+        },
+        {
+          "method": "uniform_e2",
+          "ls_fits": 1,
+          "seconds": 2.7080331999459304,
+          "mask_sha256": "c778b4e1a19e0e501dd7b8f3e29fd2432875ddd9ea551e0ebbc4f0374c16d8b1",
+          "weight_sha256": "396591739d003fc55ad3961f2d2e619078a0f9de2e1aafb0392e6f50488aa589",
+          "exception_rows_sha256": "40fea1b7374dc1875b04b71b336da75dc013f81846b6f2b8115a0e8ce1276c10",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 0.0005209786468185484,
+            "max_constraint_solve_relative_residual": 4.578890298034821e-07,
+            "kept_kkt_relative_residual": 1.4496699805022217e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "uniform",
+            "isolated_pair_proxy": 14.084842339158058,
+            "strict_shared_proxy": 16.649739995598793,
+            "independent_proxy": 8.50976276397705,
+            "selector_bits": 589824,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 640,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 8.018057823181152,
+            "energy": 55.8520393371582,
+            "nmse": 0.1435589088301519
+          },
+          "development": {
+            "error": 8.292783737182617,
+            "energy": 58.326412200927734,
+            "nmse": 0.14217887616016803
+          }
+        },
+        {
+          "method": "obs_two_fit",
+          "ls_fits": 2,
+          "seconds": 5.455826100020204,
+          "mask_sha256": "7041a47c6b7680ba8e00933ca617cbc8b37a985fbaef0ce1ea356e55d8d70bc5",
+          "weight_sha256": "8df17a5880e34f0801fb1477d53ed39bca5394954dd081bb6530b9d83c824aae",
+          "exception_rows_sha256": "5a648d8015900d89664e00e125df179636301a2d8fa191c1aa2bd9358ea53a69",
+          "diagnostics": {
+            "cap": 4096,
+            "proposed_flips": 39010,
+            "accepted_rows": 1024,
+            "changed_choices": 39010,
+            "anchored_before": 4.845657825469971,
+            "anchored_after": 4.775500297546387,
+            "fits": 2,
+            "global_optimum_claimed": false,
+            "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+          },
+          "selector_accounting": null,
+          "calibration": {
+            "error": 4.588188171386719,
+            "energy": 55.8520393371582,
+            "nmse": 0.08214898195014
+          },
+          "development": {
+            "error": 4.80510139465332,
+            "energy": 58.326412200927734,
+            "nmse": 0.08238294133539883
+          }
+        }
+      ],
+      "endpoint_path": ".cache\\proposalc\\row_exception_screen\\opt-350m_block11.pt",
+      "endpoint_sha256": "60117e91586ca04c9c8f4e781c66440c306921832397de5c34122bdf696da0f4"
+    },
+    {
+      "model": "opt-350m",
+      "block": 23,
+      "shape": [
+        1024,
+        4096
+      ],
+      "retained_per_row": 2560,
+      "groups_sha256": "f7f61a0a5335be59985202a26d22f9c56e11fa07902b5122d0ec9a465c90c967",
+      "calibration_h_sha256": "c2ca3630e0b8141d8c3be43c0d9ae102116fcb7a5dd9e23e25f30f832d9e0732",
+      "development_h_sha256": "01d7dd020f463b838002735d7141aa496842265281523932e393c8e292b055bc",
+      "development_input_rows": 16384,
+      "proxies": [
+        {
+          "k": 8,
+          "exceptions_per_block": 0,
+          "policy": "greedy",
+          "isolated_pair_proxy": 15.513844549655914,
+          "strict_shared_proxy": 15.513844564557076,
+          "independent_proxy": 8.562578201293945,
+          "selector_bits": 196608,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 0.125,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 1,
+          "policy": "greedy",
+          "isolated_pair_proxy": 14.053712226450443,
+          "strict_shared_proxy": 15.513844564557076,
+          "independent_proxy": 8.562578201293945,
+          "selector_bits": 393216,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 384,
+          "logical_selector_count_ratio": 0.25,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "greedy",
+          "isolated_pair_proxy": 12.900890901684761,
+          "strict_shared_proxy": 15.513844564557076,
+          "independent_proxy": 8.562578201293945,
+          "selector_bits": 589824,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 640,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 4,
+          "policy": "greedy",
+          "isolated_pair_proxy": 10.846340879797935,
+          "strict_shared_proxy": 15.513844564557076,
+          "independent_proxy": 8.562578201293945,
+          "selector_bits": 983040,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 896,
+          "logical_selector_count_ratio": 0.625,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 8,
+          "policy": "greedy",
+          "isolated_pair_proxy": 8.56257838010788,
+          "strict_shared_proxy": 15.513844564557076,
+          "independent_proxy": 8.562578201293945,
+          "selector_bits": 1572864,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 0,
+          "logical_selector_count_ratio": 1.0,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        },
+        {
+          "k": 8,
+          "exceptions_per_block": 2,
+          "policy": "uniform",
+          "isolated_pair_proxy": 13.376958325505257,
+          "strict_shared_proxy": 15.513844564557076,
+          "independent_proxy": 8.562578201293945,
+          "selector_bits": 589824,
+          "independent_selector_bits": 1572864,
+          "exception_identity_bits_lower_bound": 640,
+          "logical_selector_count_ratio": 0.375,
+          "area_ratio_measured": false,
+          "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+        }
+      ],
+      "fits": [
+        {
+          "method": "shared_e0",
+          "ls_fits": 1,
+          "seconds": 2.781040199974086,
+          "mask_sha256": "fff2e31d58c618fa1e5fe975a647fa28b803e36699ac53246181ca4fc3a151cb",
+          "weight_sha256": "c444c516a8c1e0f61a78d72445785415442e64033c36275fda7725da1c9a128f",
+          "exception_rows_sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 0.0010062884539365768,
+            "max_constraint_solve_relative_residual": 5.892336503166007e-07,
+            "kept_kkt_relative_residual": 1.687701114860829e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 0,
+            "policy": "greedy",
+            "isolated_pair_proxy": 15.513844549655914,
+            "strict_shared_proxy": 15.513844564557076,
+            "independent_proxy": 8.562578201293945,
+            "selector_bits": 196608,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 0.125,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 6.527661323547363,
+            "energy": 60.218502044677734,
+            "nmse": 0.10839959650116031
+          },
+          "development": {
+            "error": 7.618645668029785,
+            "energy": 56.054359436035156,
+            "nmse": 0.13591531050717987
+          }
+        },
+        {
+          "method": "exceptions_e2",
+          "ls_fits": 1,
+          "seconds": 2.746821499953512,
+          "mask_sha256": "dfa3f0516bd4106ffcacff0c59a5bd73427ffc325eddb92a7cfa4a87a84bd22d",
+          "weight_sha256": "b6013132f2127c1d1dd33cf03f009e7bcbb049f97e1e5624083524cb9bacfa73",
+          "exception_rows_sha256": "f2223e22d559abf810701a0b2daabdabe1a624f56aabace6632427c35cf91974",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 0.0010062884539365768,
+            "max_constraint_solve_relative_residual": 5.749188858317211e-07,
+            "kept_kkt_relative_residual": 1.568967491039075e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "greedy",
+            "isolated_pair_proxy": 12.900890901684761,
+            "strict_shared_proxy": 15.513844564557076,
+            "independent_proxy": 8.562578201293945,
+            "selector_bits": 589824,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 640,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 5.333237648010254,
+            "energy": 60.218502044677734,
+            "nmse": 0.08856476775283086
+          },
+          "development": {
+            "error": 6.232923984527588,
+            "energy": 56.054359436035156,
+            "nmse": 0.11119427725581474
+          }
+        },
+        {
+          "method": "independent_e8",
+          "ls_fits": 1,
+          "seconds": 2.7423232999863103,
+          "mask_sha256": "1f0c716cbc99309b73d8a976789adcbc05181d1eb84c001bb43f5bba78bbdfde",
+          "weight_sha256": "10944f35052b8213c5ec68e3b3f854966bf9c9b1298d137e7c1a0c68ee627a2f",
+          "exception_rows_sha256": "5a648d8015900d89664e00e125df179636301a2d8fa191c1aa2bd9358ea53a69",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 0.0010062884539365768,
+            "max_constraint_solve_relative_residual": 5.813268444399e-07,
+            "kept_kkt_relative_residual": 1.2763293852913193e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 8,
+            "policy": "greedy",
+            "isolated_pair_proxy": 8.56257838010788,
+            "strict_shared_proxy": 15.513844564557076,
+            "independent_proxy": 8.562578201293945,
+            "selector_bits": 1572864,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 0,
+            "logical_selector_count_ratio": 1.0,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 3.392367124557495,
+            "energy": 60.218502044677734,
+            "nmse": 0.05633429941582749
+          },
+          "development": {
+            "error": 3.999785900115967,
+            "energy": 56.054359436035156,
+            "nmse": 0.0713554831481075
+          }
+        },
+        {
+          "method": "uniform_e2",
+          "ls_fits": 1,
+          "seconds": 2.7713504999992438,
+          "mask_sha256": "1def405379e5e1018a62088ca33aa2e00b4ffb98ee58d593f53a081b82201b7b",
+          "weight_sha256": "1fce8ac23e252a732afbb48ab842419649901703cb10a7edee759c95e37d5e5a",
+          "exception_rows_sha256": "40fea1b7374dc1875b04b71b336da75dc013f81846b6f2b8115a0e8ce1276c10",
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 0.0010062884539365768,
+            "max_constraint_solve_relative_residual": 5.752789320467855e-07,
+            "kept_kkt_relative_residual": 1.6024544038373278e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "selector_accounting": {
+            "k": 8,
+            "exceptions_per_block": 2,
+            "policy": "uniform",
+            "isolated_pair_proxy": 13.376958325505257,
+            "strict_shared_proxy": 15.513844564557076,
+            "independent_proxy": 8.562578201293945,
+            "selector_bits": 589824,
+            "independent_selector_bits": 1572864,
+            "exception_identity_bits_lower_bound": 640,
+            "logical_selector_count_ratio": 0.375,
+            "area_ratio_measured": false,
+            "mapping_requirement": "Static within-block output placement/scatter; costs not yet measured"
+          },
+          "calibration": {
+            "error": 5.546566963195801,
+            "energy": 60.218502044677734,
+            "nmse": 0.09210735529556435
+          },
+          "development": {
+            "error": 6.4881744384765625,
+            "energy": 56.054359436035156,
+            "nmse": 0.11574790085471155
+          }
+        },
+        {
+          "method": "obs_two_fit",
+          "ls_fits": 2,
+          "seconds": 5.461980299965944,
+          "mask_sha256": "2012f73c89768489fe9c660593103f74b5f6e8c5fb4a911a3ea8e2e9142ccf88",
+          "weight_sha256": "445aafee9a5a812cd8267345b679182f8996a7415fc8e182df3b7cb787f543c9",
+          "exception_rows_sha256": "5a648d8015900d89664e00e125df179636301a2d8fa191c1aa2bd9358ea53a69",
+          "diagnostics": {
+            "cap": 4096,
+            "proposed_flips": 26189,
+            "accepted_rows": 1024,
+            "changed_choices": 26189,
+            "anchored_before": 3.3893184661865234,
+            "anchored_after": 3.350513458251953,
+            "fits": 2,
+            "global_optimum_claimed": false,
+            "initialization": "inverse-diagonal OBS mask, not Wanda mask"
+          },
+          "selector_accounting": null,
+          "calibration": {
+            "error": 3.081625461578369,
+            "energy": 60.218502044677734,
+            "nmse": 0.05117406373363502
+          },
+          "development": {
+            "error": 3.6115834712982178,
+            "energy": 56.054359436035156,
+            "nmse": 0.06443001949597647
+          }
+        }
+      ],
+      "endpoint_path": ".cache\\proposalc\\row_exception_screen\\opt-350m_block23.pt",
+      "endpoint_sha256": "ea8be810aa24822cb932c9999c266d5daedd2691c17b363752c52ed9ac3c5bc8"
+    }
+  ],
+  "model_resources": [
+    {
+      "model": "opt-125m",
+      "seconds": 26.056129200034775,
+      "peak_allocated_MiB": 961.42919921875
+    },
+    {
+      "model": "opt-350m",
+      "seconds": 56.905771199963056,
+      "peak_allocated_MiB": 1900.66259765625
+    }
+  ],
+  "torch_version": "2.3.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "allow_fp16_reduced_precision_reduction": true,
+  "development_token_sha256": "30795aff84afce37ad0e8b5dc1b8a88585f084a299a58a4ff7d5558076cae286",
+  "decision": {
+    "promote_to_whole_model_pilot": false,
+    "rows": [
+      {
+        "model": "opt-125m",
+        "block": 0,
+        "gap_closed": 0.3697964121829555,
+        "candidate_over_independent": 1.6649589792588801,
+        "candidate_over_obs_two_fit": 1.7310448132805565,
+        "gap_pass": false,
+        "ratio_pass": false
+      },
+      {
+        "model": "opt-125m",
+        "block": 5,
+        "gap_closed": 0.3456795315680634,
+        "candidate_over_independent": 1.6008228691709454,
+        "candidate_over_obs_two_fit": 1.6444794012933226,
+        "gap_pass": false,
+        "ratio_pass": false
+      },
+      {
+        "model": "opt-125m",
+        "block": 11,
+        "gap_closed": 0.33995575114357257,
+        "candidate_over_independent": 1.597982178542717,
+        "candidate_over_obs_two_fit": 1.766194133282825,
+        "gap_pass": false,
+        "ratio_pass": false
+      },
+      {
+        "model": "opt-350m",
+        "block": 0,
+        "gap_closed": 0.3843440603359383,
+        "candidate_over_independent": 1.706557193809635,
+        "candidate_over_obs_two_fit": 1.7477912878442952,
+        "gap_pass": false,
+        "ratio_pass": false
+      },
+      {
+        "model": "opt-350m",
+        "block": 11,
+        "gap_closed": 0.3450286792600726,
+        "candidate_over_independent": 1.6516911630564775,
+        "candidate_over_obs_two_fit": 1.6980770520832134,
+        "gap_pass": false,
+        "ratio_pass": false
+      },
+      {
+        "model": "opt-350m",
+        "block": 23,
+        "gap_closed": 0.3829166567294292,
+        "candidate_over_independent": 1.5583144048652393,
+        "candidate_over_obs_two_fit": 1.725814738621313,
+        "gap_pass": false,
+        "ratio_pass": false
+      }
+    ],
+    "interpretation": "Local development screen only; no PPL, physical cost, novelty or publication claim"
+  },
+  "finished_utc": "2026-11-12T02:52:10.612884+00:00",
+  "seconds": 82.99057859997265
+}

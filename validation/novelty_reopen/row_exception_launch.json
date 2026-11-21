@@ -1,0 +1,86 @@
+{
+  "created_utc": "2026-11-12T02:50:31.326461+00:00",
+  "status": "frozen",
+  "development_only": true,
+  "calibration_seed": 0,
+  "probes": {
+    "opt-125m": [
+      0,
+      5,
+      11
+    ],
+    "opt-350m": [
+      0,
+      11,
+      23
+    ]
+  },
+  "retained_fraction": 0.625,
+  "k": 8,
+  "proxy_exception_counts": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "ls_methods": [
+    "shared_e0",
+    "exceptions_e2",
+    "independent_e8",
+    "uniform_e2",
+    "obs_two_fit"
+  ],
+  "development_documents": 8,
+  "development_manifest": {
+    "declared_before_model_evaluation": true,
+    "sample_seed": 38,
+    "samples": 64,
+    "seqlen": 2048,
+    "token_path": ".cache\\proposalc\\tokens\\c4_seed38_n64_t2048.pt",
+    "token_sha256": "bdc88d5325cf8ebc9aa6fa9d53afbd05175d98ebdc9c69fee1ae5bf77f26b73d",
+    "document_and_content_disjoint": true,
+    "excluded": "C4 calibration seeds 0/1/2 (128 each) and old mechanism seed17 (16)",
+    "sample_manifest": ".cache\\proposalc\\tokens\\c4_seed38_n64_t2048.json",
+    "note": "A new document-disjoint sample within the pinned C4 training shard, not the official C4 validation benchmark."
+  },
+  "source_sha256": {
+    "validation\\novelty_reopen\\run_row_exception_screen.py": "b425d8ebb1a6f9f0aba6a22642d5daac27e370cb56427ba36fe9558847b9a146",
+    "ccpack\\row_exception.py": "ad5c7b355b756c6fe3cd2a2d5b926b89993a6cc1c58bce6f56667e86180498ad",
+    "tests\\test_row_exception.py": "c2661052a69d0582b0e38948051175d9d16bb314fe17e63b64806827e0f532c9",
+    "validation\\novelty_reopen\\PROTOCOL.md": "6f1a0b147d46dda2d9f6cd92f90af968e31fc64d96ba8366238819e1cccc7598",
+    "ccpack\\conditional_packing.py": "5e8632ca1a049eab6a05e4de86e61c51cfceac222d125594e35a93565cd833a8",
+    "ccpack\\cheap_selection.py": "2e8f75e8bdf1f97147e981a24425bf900f115c394b6bf576a5178e06c00cb74b",
+    "ccpack\\dual_ls.py": "cf75ba4259f0781174a51debaa1c87ee8cdfa212d9d00167a306d4debeaa4f95",
+    "ccpack\\moderate.py": "317246b3cf4606f0f2c89548d5051698e707dc1e8e865ee0e4ef64887b7e10a7",
+    "validation\\run_opt.py": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3",
+    "validation\\prepare_phase3.py": "3e2d9df8bdb75bacb7182bb9c7e7950a45a94e0ffd675d3f85247071854eaaa8",
+    "validation\\provenance.py": "58672d0231feec2146a7cccc7825571c3e8db7f9f9f624cd60e391fa32db4a28"
+  },
+  "asset_sha256": {
+    "validation\\phase3_holdout.json": "8218f7a2e7d1982b685a512250e8f8f291dbcf85c7301f6c5499d305e14a7ec9",
+    ".cache\\proposalc\\tokens\\c4_seed38_n64_t2048.pt": "a5318fc9f1a691edb100b1096bca194002677c63ee33a596ef394be8c3f42a4f",
+    ".cache\\proposalc\\phase3\\cache_seed0.json": "dae2fb6365a065a5bf3ce2674e93efcb1dd61b7fbde3f2165f10bd0b97531a34",
+    ".cache\\proposalc\\opt-125m\\pytorch_model.bin": "2d74da6615135c58cf3cf9ad4cb11e7c613ff9e55fe658a47ab83b6c8d1174a9",
+    ".cache\\proposalc\\opt-125m\\config.json": "54162c9cd0377110df1859dfabebb106fc0988c8aadb88207ce1ee0d34985df6",
+    ".cache\\proposalc\\phase3\\moments_seed0.pt": "c1d774942146629efabc2952117c2058e38ac6ed835431fa584fda9a2b32f99b",
+    ".cache\\proposalc\\phase4_opt350\\seed0\\manifest.json": "0f411398ec185f1f15015f00e4dc0d50ee1569393f5d862ae0eb6e283b1c4568",
+    ".cache\\proposalc\\opt-350m\\pytorch_model.bin": "a5223ae6f3c26c6d90003f96a6bcd9a4aaaef0d36fca6469112efeeb985f2842",
+    ".cache\\proposalc\\opt-350m\\config.json": "3ec75df0e166476e342cf95226ba775d8155449a7b1e430728b3ca26b425e4ab",
+    ".cache\\proposalc\\phase4_opt350\\seed0\\layer0.pt": "0774dedde2e8da9e5aee9e17c494aa91f6e4e9a4d0b93f8ff9daac600733cc18",
+    ".cache\\proposalc\\phase4_opt350\\seed0\\layer11.pt": "ae083d72f2b11939f34845ad13b8b572a94b650dc3ffa2efbc38f8e8ed7dde12",
+    ".cache\\proposalc\\phase4_opt350\\seed0\\layer23.pt": "d63ecde41beef4a3ee1ea7801ff4a5493bdff80e8690b563be4c584264872a5d"
+  },
+  "moment_manifests": {
+    "opt-125m": ".cache\\proposalc\\phase3\\cache_seed0.json",
+    "opt-350m": ".cache\\proposalc\\phase4_opt350\\seed0\\manifest.json"
+  },
+  "gate": {
+    "gap_closed_min": 0.8,
+    "passing_probes_min": 4,
+    "passing_per_model_min": 2,
+    "nmse_ratio_max_every_probe": 1.25
+  },
+  "main_confirmation_data_used": false,
+  "gradient_updates": 0
+}
