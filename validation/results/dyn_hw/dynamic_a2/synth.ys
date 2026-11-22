@@ -1,0 +1,11 @@
+read_verilog -sv -I/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source -I/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/RISCV /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_primitives.v /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_rawFN.v /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/isSigNaNRecFN.v /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/fNToRecFN.v /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToFN.v /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToRecFN.v /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulAddRecFN.v /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulRecFN.v /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/RISCV/HardFloat_specialize.v /w/hardware/fp16_dyn_pe.sv
+chparam -set ALPHA 2 fp16_dyn_pe
+hierarchy -check -top fp16_dyn_pe
+synth -top fp16_dyn_pe -flatten
+dfflibmap -liberty /w/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+abc -liberty /w/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib -D 5000
+read_liberty -lib /w/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+clean
+check -assert
+tee -o /w/validation/results/dyn_hw/dynamic_a2/synth_stat.json stat -json -liberty /w/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+write_verilog -noattr -noexpr /w/validation/results/dyn_hw/dynamic_a2/mapped.v

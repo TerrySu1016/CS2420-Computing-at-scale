@@ -375,7 +375,7 @@ def table_hw(data):  # noqa: F811  compact version: one model (numbers are near-
     for r in data[m]:
         if r.get('kind') == 'ppl':
             pr.setdefault(r['config'], r)
-    h = ['<table><tr><th>Method</th><th class=r>Cells</th><th class=r>Cell area (est.)</th><th class=r>Stored weights</th>'
+    h = ['<table><tr><th>Method</th><th class=r>Cells</th><th class=r>Cell area</th><th class=r>Stored weights</th>'
          '<th class=r>Prefill speedup 128×128</th><th class=r>conflicts serialized</th><th class=r>32×32</th></tr>']
     for c in ['dyn-coact-a2', 'dyn-coact-a4', 'dyn-coact-a8', 'static-a2', 'static-a4', 'nm24', 'full62-dyn']:
         if c not in pr:
@@ -439,10 +439,141 @@ def build(template):  # noqa: F811
     return c
 
 
+
+
+
+
+
+# ---------------------------------------------------------------- team comparison + measured hardware
+TEAM = [  # (model, label, cells %, val PPL, source) -- copied from the team repo reports
+    ('opt-125m', 'Team: tile-sensitive static CC + LS (slides 3)', 87.5, 30.2255, 'validation/PHASE3_REPORT.md'),
+    ('opt-125m', 'Team: tile-sensitive static CC + LS (slides 3)', 75.0, 35.7001, 'validation/PHASE3_REPORT.md'),
+    ('opt-125m', 'Team: graph-sliced FFN + LS (slides 3)', 88.9, 31.9161, 'validation/PHASE3_REPORT.md'),
+    ('opt-125m', 'Team: graph-sliced FFN + LS (slides 3)', 75.0, 41.2029, 'validation/PHASE3_REPORT.md'),
+    ('opt-350m', 'Team: sensitivity-allocated static CC + LS', 87.5, 24.7232, 'validation/OPT350_PHASE4_REPORT.md'),
+    ('opt-350m', 'Team: sensitivity-allocated static CC + LS', 75.0, 29.7286, 'validation/OPT350_PHASE4_REPORT.md'),
+    ('opt-1.3b', 'Team: fc2 static CC + compaction (seed 0)', 90.0, 14.9302, 'validation/DIRECTIONS_SCREEN_REPORT.md'),
+    ('opt-1.3b', 'Team: fc2 static CC + compaction (seed 0)', 87.5, 15.2994, 'validation/DIRECTIONS_SCREEN_REPORT.md'),
+]
+TEAM_DENSE = {'opt-125m': 28.8028, 'opt-350m': 22.7882, 'opt-1.3b': 15.1258}
+
+
+def table_team(data):
+    rows = []
+    for m, lab, cells, ppl_, src in TEAM:
+        rows.append((m, lab, cells, ppl_, None, False))
+    for m in ('opt-125m', 'opt-1.3b'):
+        if m not in data:
+            continue
+        p = agg([r for r in data[m] if r.get('kind') == 'ppl'], 'wikitext2_val_ppl')
+        for c in ('dyn-coact-a2', 'dyn-coact-a4', 'dyn-coact-a8'):
+            if c in p:
+                rows.append((m, 'New: ' + SHORT[c].replace('Dynamic', 'dynamic CC'), 100 * p[c]['rows'][0]['cells_frac'], p[c]['mean'], p[c]['sd'], True))
+    order = {'opt-125m': 0, 'opt-350m': 1, 'opt-1.3b': 2}
+    rows.sort(key=lambda r: (order[r[0]], -r[2], r[5]))
+    h = ['<table><tr><th>Model</th><th>Method</th><th class=r>Array cells</th><th class=r>WT-2 val PPL</th><th class=r>vs dense</th></tr>']
+    for m, lab, cells, v, sd, new in rows:
+        rel = 100 * (v / TEAM_DENSE[m] - 1)
+        cls = ' class=hl' if new else ''
+        sds = f' ± {sd:.2f}' if sd else ''
+        name = {'opt-350m': 'OPT-350M'}.get(m, NICE.get(m, m))
+        h.append(f'<tr{cls}><td>{name}</td><td>{lab}</td><td class=r>{cells:.1f}%</td><td class=r>{v:.2f}{sds}</td>'
+                 f'<td class=r>{rel:+.1f}%{" ✓" if rel <= 10 else ""}</td></tr>')
+    h.append('</table>')
+    return '\n'.join(h)
+
+
+def table_hw_measured():
+    p = ROOT_HW / 'summary.json'
+    if not p.exists():
+        return '<p><i>hardware results missing</i></p>'
+    S = {r['name']: r for r in json.loads(p.read_text())}
+    a1 = S['static_a1']
+    post = 'post_repair_area_um2' in a1
+    h = ['<table><tr><th>Cell (FP16×FP16+FP32 PE)</th><th class=r>α</th><th class=r>Flip-flops</th><th class=r>Mapped area µm²</th>'
+         '<th class=r>vs plain PE</th>' + ('<th class=r>Post-route area vs plain</th><th class=r>Reg-to-reg period needed</th>' if post else '') +
+         '<th class=r>Checks</th></tr>']
+    for name, lab in [('static_a1', 'Plain PE (no combining)'), ('static_a2', 'Static CC cell (team RTL)'), ('dynamic_a2', 'Dynamic CC cell (new)'),
+                      ('static_a4', 'Static CC cell (team RTL)'), ('dynamic_a4', 'Dynamic CC cell (new)'),
+                      ('static_a8', 'Static CC cell (team RTL)'), ('dynamic_a8', 'Dynamic CC cell (new)')]:
+        r = S[name]; a = r['params']['ALPHA']
+        cls = ' class=hl' if name.startswith('dynamic') else ''
+        extra = ''
+        if post:
+            pr = r.get('post_repair_area_vs_static_a1'); rp = r.get('register_period_requirement_ns')
+            extra = f'<td class=r>{"—" if pr is None else f"{100 * (pr - 1):+.1f}%"}</td><td class=r>{"—" if rp is None else f"{rp:.2f} ns"}</td>'
+        h.append(f'<tr{cls}><td>{lab}</td><td class=r>{a}</td><td class=r>{r["flops"]}</td><td class=r>{r["mapped_area_um2"]:.1f}</td>'
+                 f'<td class=r>{100 * (r["mapped_area_vs_static_a1"] - 1):+.1f}%</td>{extra}<td class=r>RTL ✓ gate ✓ ({r["vectors"]:,})</td></tr>')
+    h.append('</table>')
+    h.append('<table><tr><th>Edge selector (one per array line)</th><th class=r>α</th><th class=r>Mapped area µm²</th>'
+             '<th class=r>Per cell, 128 columns</th><th class=r>Per cell, 32 columns</th>' + ('<th class=r>Reg-to-reg period needed</th>' if post else '') +
+             '<th class=r>Checks</th></tr>')
+    for a in (2, 4, 8):
+        for rule, lab in [(0, 'Exact rule: largest |x|·‖w‖'), (1, 'Cheap rule: largest |x|')]:
+            r = S[f'edge_r{rule}_a{a}']
+            cls = ' class=hl' if rule == 1 else ''
+            pc128 = 100 * r['mapped_area_um2'] / 128 / a1['mapped_area_um2']
+            pc32 = 100 * r['mapped_area_um2'] / 32 / a1['mapped_area_um2']
+            extra = ''
+            if post:
+                rp = r.get('register_period_requirement_ns')
+                extra = f'<td class=r>{"—" if rp is None else f"{rp:.2f} ns"}</td>'
+            h.append(f'<tr{cls}><td>{lab}</td><td class=r>{a}</td><td class=r>{r["mapped_area_um2"]:.1f}</td>'
+                     f'<td class=r>+{pc128:.2f}%</td><td class=r>+{pc32:.2f}%</td>{extra}<td class=r>RTL ✓ gate ✓ ({r["vectors"]:,})</td></tr>')
+    h.append('</table>')
+    return '\n'.join(h)
+
+
+def table_rules(rows_by_rule):
+    """rows_by_rule: {rule: [result rows]} from results/opt-125m-rule-*.jsonl"""
+    h = ['<table><tr><th>Conflict rule (OPT-125M, co-firing groups)</th><th class=r>α=2</th><th class=r>α=4</th><th class=r>α=8</th><th class=r>Edge area α=4</th></tr>']
+    names = {'score': 'Exact: keep largest |x|·‖w‖ (used in all results above)', 'mag': 'Cheap: keep largest |x|',
+             'first': 'Cheapest: fixed priority (first active)'}
+    S = {}
+    p = ROOT_HW / 'summary.json'
+    if p.exists():
+        S = {r['name']: r for r in json.loads(p.read_text())}
+    dense = None
+    for rule in ('score', 'mag', 'first'):
+        rs = rows_by_rule.get(rule)
+        if not rs:
+            continue
+        a = agg([r for r in rs if r.get('kind') == 'ppl'], 'wikitext2_val_ppl')
+        dense = dense or a.get('dense', {}).get('mean')
+        cells = []
+        for al in (2, 4, 8):
+            c = f'dyn-coact-a{al}'
+            if c in a:
+                rel = 100 * (a[c]['mean'] / dense - 1) if dense else 0
+                cells.append(f'<td class=r>{a[c]["mean"]:.2f} ± {a[c]["sd"]:.2f} <span class=small>({rel:+.1f}%)</span></td>')
+            else:
+                cells.append('<td class=r>—</td>')
+        ea = {'score': S.get('edge_r0_a4', {}).get('mapped_area_um2'), 'mag': S.get('edge_r1_a4', {}).get('mapped_area_um2')}.get(rule)
+        cls = ' class=hl' if rule == 'mag' else ''
+        h.append(f'<tr{cls}><td>{names[rule]}</td>' + ''.join(cells) + f'<td class=r>{"tiny (priority encoder; not synthesized)" if rule == "first" else (f"{ea:.0f} µm²" if ea else "—")}</td></tr>')
+    h.append('</table>')
+    return '\n'.join(h)
+
+
+ROOT_HW = Path(__file__).resolve().parents[1] / 'validation/results/dyn_hw'
+_build_orig2 = build
+
+
+def build(template):  # noqa: F811
+    c = _build_orig2(template)
+    html = (OUT / 'report.html').read_text()
+    rules = {}
+    for rule in ('score', 'mag', 'first'):
+        f = RES / f'opt-125m-rule-{rule}.jsonl'
+        if f.exists():
+            rules[rule] = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
+    html = html.replace('{{TTEAM}}', table_team(load())).replace('{{THWM}}', table_hw_measured()).replace('{{TRULES}}', table_rules(rules))
+    (OUT / 'report.html').write_text(html)
+    return c
+
+
 if __name__ == '__main__':
     c = build(sys.argv[1] if len(sys.argv) > 1 else HERE / 'report_template.html')
     print(json.dumps(c, indent=1, default=str)[:4000])
     if '--pdf' in sys.argv:
         pdf()
-
-

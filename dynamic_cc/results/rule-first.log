@@ -1,0 +1,56 @@
+16:16:24 model=facebook/opt-125m dev=mps dtype=torch.float32 out=dynamic_cc/results/opt-125m-rule-first.jsonl  (0 rows already done)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2536.70it/s]
+16:16:26 seed 0: calibration (128, 2048) sha=7013d868a2a189b7
+16:16:32   seed 0 layer 0 done in 5.5s  fire=0.0938
+16:16:38   seed 0 layer 1 done in 5.8s  fire=0.0233
+16:16:44   seed 0 layer 2 done in 6.0s  fire=0.0193
+16:16:50   seed 0 layer 3 done in 5.8s  fire=0.0110
+16:16:57   seed 0 layer 4 done in 7.0s  fire=0.0321
+16:17:03   seed 0 layer 5 done in 6.9s  fire=0.0646
+16:17:10   seed 0 layer 6 done in 6.2s  fire=0.0840
+16:17:16   seed 0 layer 7 done in 6.9s  fire=0.0805
+16:17:23   seed 0 layer 8 done in 6.9s  fire=0.0751
+16:17:30   seed 0 layer 9 done in 6.6s  fire=0.0734
+16:17:36   seed 0 layer 10 done in 6.4s  fire=0.0874
+16:17:46   seed 0 layer 11 done in 9.3s  fire=0.0814
+RESULT {"config": "calibration", "seed": 0, "kind": "meta", "calib_sha": "7013d868a2a189b7", "minutes": 1.32, "fire_rate_per_layer": [0.09376, 0.02329, 0.01935, 0.01101, 0.03209, 0.06463, 0.08401, 0.08045, 0.07511, 0.07339, 0.08738, 0.08144], "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+RESULT {"config": "dense", "seed": 0, "kind": "ppl", "wikitext2_val_ppl": 28.802764883241693, "wikitext2_test_ppl": 27.65563919601775, "cells_frac": 1.0, "stored_weights_frac": 1.0, "minutes": 2.09, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a2", "seed": 0, "kind": "ppl", "wikitext2_val_ppl": 28.98958809943132, "cells_frac": 0.8333333333333334, "stored_weights_frac": 1.0, "group_activity": 0.12151611046712907, "conflict_rate_of_active_groups": 0.00615449265419613, "dropped_fraction_of_active_inputs": 0.0061168465669330955, "dropped_energy_fraction": 0.00042238149165874095, "serialize_extra_cycles_per_group": 0.0007478700092364313, "tile128_serialize_extra_cycle_fraction": 0.0610016369428791, "tile128_all_idle_fraction": 0.132659939903162, "tile32_serialize_extra_cycle_fraction": 0.02054934336622339, "tile32_all_idle_fraction": 0.2611527364762103, "minutes": 1.74, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a4", "seed": 0, "kind": "ppl", "wikitext2_val_ppl": 29.760842474797588, "cells_frac": 0.75, "stored_weights_frac": 1.0, "group_activity": 0.23462234385895164, "conflict_rate_of_active_groups": 0.03735495795390633, "dropped_fraction_of_active_inputs": 0.03749280326758357, "dropped_energy_fraction": 0.022373645658411045, "serialize_extra_cycles_per_group": 0.00913930764398071, "tile128_serialize_extra_cycle_fraction": 0.35218608140511154, "tile128_all_idle_fraction": 0.03859578672871129, "tile32_serialize_extra_cycle_fraction": 0.1515506125973005, "tile32_all_idle_fraction": 0.118407980774704, "minutes": 1.42, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a8", "seed": 0, "kind": "ppl", "wikitext2_val_ppl": 39.17788917282294, "cells_frac": 0.7083333333333334, "stored_weights_frac": 1.0, "group_activity": 0.41908616359550876, "conflict_rate_of_active_groups": 0.12703079273052165, "dropped_fraction_of_active_inputs": 0.12937058459553266, "dropped_energy_fraction": 0.09110460349335991, "serialize_extra_cycles_per_group": 0.06227382284695985, "tile128_serialize_extra_cycle_fraction": 0.9252837412127163, "tile128_all_idle_fraction": 0.001402252141678051, "tile32_serialize_extra_cycle_fraction": 0.6220496617162596, "tile32_all_idle_fraction": 0.03044770454448429, "minutes": 1.35, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+16:24:22 seed 1: calibration (128, 2048) sha=d5910be4c927c817
+16:24:28   seed 1 layer 0 done in 6.1s  fire=0.0926
+16:24:34   seed 1 layer 1 done in 6.3s  fire=0.0232
+16:24:40   seed 1 layer 2 done in 6.0s  fire=0.0193
+16:24:46   seed 1 layer 3 done in 5.6s  fire=0.0110
+16:24:51   seed 1 layer 4 done in 5.5s  fire=0.0323
+16:24:57   seed 1 layer 5 done in 5.7s  fire=0.0651
+16:25:03   seed 1 layer 6 done in 5.9s  fire=0.0851
+16:25:09   seed 1 layer 7 done in 6.2s  fire=0.0820
+16:25:15   seed 1 layer 8 done in 5.7s  fire=0.0763
+16:25:21   seed 1 layer 9 done in 6.1s  fire=0.0746
+16:25:26   seed 1 layer 10 done in 5.6s  fire=0.0886
+16:25:32   seed 1 layer 11 done in 5.9s  fire=0.0814
+RESULT {"config": "calibration", "seed": 1, "kind": "meta", "calib_sha": "d5910be4c927c817", "minutes": 1.18, "fire_rate_per_layer": [0.0926, 0.02324, 0.01934, 0.01101, 0.0323, 0.06509, 0.08508, 0.08199, 0.07625, 0.07463, 0.08859, 0.08138], "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a2", "seed": 1, "kind": "ppl", "wikitext2_val_ppl": 28.42871159343473, "cells_frac": 0.8333333333333334, "stored_weights_frac": 1.0, "group_activity": 0.12149476614154753, "conflict_rate_of_active_groups": 0.006278470891965389, "dropped_fraction_of_active_inputs": 0.006239297643325462, "dropped_energy_fraction": 0.001481439169062515, "serialize_extra_cycles_per_group": 0.0007628013527458483, "tile128_serialize_extra_cycle_fraction": 0.06104046486331682, "tile128_all_idle_fraction": 0.13283465164823827, "tile32_serialize_extra_cycle_fraction": 0.020770825106372383, "tile32_all_idle_fraction": 0.26084523991374586, "minutes": 1.71, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a4", "seed": 1, "kind": "ppl", "wikitext2_val_ppl": 29.9374151552519, "cells_frac": 0.75, "stored_weights_frac": 1.0, "group_activity": 0.23419469041251095, "conflict_rate_of_active_groups": 0.037773161396469634, "dropped_fraction_of_active_inputs": 0.03791243123939372, "dropped_energy_fraction": 0.02880040974368958, "serialize_extra_cycles_per_group": 0.009228775410052858, "tile128_serialize_extra_cycle_fraction": 0.35154860310650043, "tile128_all_idle_fraction": 0.03768904222165301, "tile32_serialize_extra_cycle_fraction": 0.15221475903453724, "tile32_all_idle_fraction": 0.1188418000990793, "minutes": 1.62, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a8", "seed": 1, "kind": "ppl", "wikitext2_val_ppl": 39.512471182055805, "cells_frac": 0.7083333333333334, "stored_weights_frac": 1.0, "group_activity": 0.4188714635393876, "conflict_rate_of_active_groups": 0.12748774767095833, "dropped_fraction_of_active_inputs": 0.12976737653069642, "dropped_energy_fraction": 0.09109486784197374, "serialize_extra_cycles_per_group": 0.06246128846604533, "tile128_serialize_extra_cycle_fraction": 0.9251903540883993, "tile128_all_idle_fraction": 0.0014009180399020948, "tile32_serialize_extra_cycle_fraction": 0.6215460938834102, "tile32_all_idle_fraction": 0.030787511384335154, "minutes": 1.32, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+16:30:12 seed 2: calibration (128, 2048) sha=0a75815df10eab93
+16:30:18   seed 2 layer 0 done in 5.9s  fire=0.0920
+16:30:25   seed 2 layer 1 done in 6.9s  fire=0.0231
+16:30:32   seed 2 layer 2 done in 6.9s  fire=0.0193
+16:30:39   seed 2 layer 3 done in 6.6s  fire=0.0111
+16:30:45   seed 2 layer 4 done in 6.4s  fire=0.0325
+16:30:51   seed 2 layer 5 done in 6.2s  fire=0.0653
+16:30:58   seed 2 layer 6 done in 6.5s  fire=0.0850
+16:31:03   seed 2 layer 7 done in 5.6s  fire=0.0819
+16:31:10   seed 2 layer 8 done in 7.3s  fire=0.0762
+16:31:16   seed 2 layer 9 done in 6.0s  fire=0.0747
+16:31:23   seed 2 layer 10 done in 6.6s  fire=0.0885
+16:31:30   seed 2 layer 11 done in 7.5s  fire=0.0810
+RESULT {"config": "calibration", "seed": 2, "kind": "meta", "calib_sha": "0a75815df10eab93", "minutes": 1.31, "fire_rate_per_layer": [0.09198, 0.02313, 0.01926, 0.01107, 0.03247, 0.06526, 0.08495, 0.08191, 0.07618, 0.07466, 0.08853, 0.08101], "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a2", "seed": 2, "kind": "ppl", "wikitext2_val_ppl": 29.126687910565092, "cells_frac": 0.8333333333333334, "stored_weights_frac": 1.0, "group_activity": 0.1214961273856936, "conflict_rate_of_active_groups": 0.006250134051838019, "dropped_fraction_of_active_inputs": 0.006211312515975315, "dropped_energy_fraction": 0.0013575528890420463, "serialize_extra_cycles_per_group": 0.0007593670829397733, "tile128_serialize_extra_cycle_fraction": 0.061912689486922245, "tile128_all_idle_fraction": 0.13071181778482183, "tile32_serialize_extra_cycle_fraction": 0.02077451473159651, "tile32_all_idle_fraction": 0.26068468910314563, "minutes": 1.56, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a4", "seed": 2, "kind": "ppl", "wikitext2_val_ppl": 30.447564344485933, "cells_frac": 0.75, "stored_weights_frac": 1.0, "group_activity": 0.2343426966710603, "conflict_rate_of_active_groups": 0.037645339661840416, "dropped_fraction_of_active_inputs": 0.03780287815662676, "dropped_energy_fraction": 0.022837372637883435, "serialize_extra_cycles_per_group": 0.009206874774453418, "tile128_serialize_extra_cycle_fraction": 0.352995936770691, "tile128_all_idle_fraction": 0.03621975146573315, "tile32_serialize_extra_cycle_fraction": 0.15229930773458847, "tile32_all_idle_fraction": 0.1178375549872282, "minutes": 1.41, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a8", "seed": 2, "kind": "ppl", "wikitext2_val_ppl": 39.70509475079977, "cells_frac": 0.7083333333333334, "stored_weights_frac": 1.0, "group_activity": 0.4194524448860321, "conflict_rate_of_active_groups": 0.12688713338211657, "dropped_fraction_of_active_inputs": 0.1293338563486437, "dropped_energy_fraction": 0.0932185873376995, "serialize_extra_cycles_per_group": 0.062307926692163576, "tile128_serialize_extra_cycle_fraction": 0.9273484860613046, "tile128_all_idle_fraction": 0.0013999174635701275, "tile32_serialize_extra_cycle_fraction": 0.6235799320408555, "tile32_all_idle_fraction": 0.03010837019901241, "minutes": 1.38, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "first", "ria": "LSA"}
+16:35:51 done -> dynamic_cc/results/opt-125m-rule-first.jsonl

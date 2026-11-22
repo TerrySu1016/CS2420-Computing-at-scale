@@ -1,0 +1,480 @@
+OpenROAD 26Q3 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: /w/.cache/proposalc/hardware/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /w/.cache/proposalc/hardware/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+[WARNING IFP-0028] Core area lower left (2.000, 2.000) snapped to (2.090, 2.800).
+[INFO IFP-0001] Added 168 rows of 1241 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 240.000 240.000 ) um
+[INFO IFP-0101] Core BBox: (  2.090  2.800 ) ( 237.880 238.000 ) um
+[INFO IFP-0102] Core area:                        55457.808 um^2
+[INFO IFP-0103] Total instances area:               414.428 um^2
+[INFO IFP-0104] Effective utilization:                0.007
+[INFO IFP-0105] Number of instances:                    262
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 1700
+[INFO PPL-0002] Number of I/O             83
+[INFO PPL-0003] Number of I/O w/sink      51
+[INFO PPL-0004] Number of I/O w/o sink    32
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 6576.39 um.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  2.090  2.800 ) ( 237.880 238.000 ) um
+[INFO GPL-0036] Movable instances area:        414.428 um^2
+[INFO GPL-0037] Total instances area:          414.428 um^2
+[INFO GPL-0035] Pin density area adjust:        42.430 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               262
+[INFO GPL-0007] Movable instances:                 262
+[INFO GPL-0008] Fixed instances:                     0
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    377
+[INFO GPL-0011] Number of pins:                    974
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 240.000 240.000 ) um
+[INFO GPL-0013] Core BBox: (  2.090  2.800 ) ( 237.880 238.000 ) um
+[INFO GPL-0016] Core area:                   55457.808 um^2
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                 55457.808 um^2
+[INFO GPL-0017] Fixed instances area:            0.000 um^2
+[INFO GPL-0018] Movable instances area:        456.858 um^2
+[INFO GPL-0019] Utilization:                     0.824 %
+[INFO GPL-0020] Standard cells area:           456.858 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 262	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000011 HPWL: 39410100
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000011 HPWL: 3150787
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000011 HPWL: 3127033
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000012 HPWL: 3116018
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000011 HPWL: 3114700
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.3000
+[INFO GPL-0024] Movable insts average area:      1.744 um^2
+[INFO GPL-0025] Ideal bin area:                  5.812 um^2
+[INFO GPL-0026] Ideal bin count:                  9541
+[INFO GPL-0027] Total bin area:              55457.808 um^2
+[INFO GPL-0028] Bin count (X, Y):          64 ,     64
+[INFO GPL-0029] Bin size (W * H):       3.684 *  3.675 um
+[INFO GPL-0030] Number of bins:                   4096
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9268 |  7.479850e+02 |   +0.00% |  3.41e-15 |      
+       10 |   0.8974 |  7.886930e+02 |   +5.44% |  5.55e-15 |      
+       20 |   0.8984 |  7.850795e+02 |   -0.46% |  9.04e-15 |      
+       30 |   0.8985 |  7.842165e+02 |   -0.11% |  1.47e-14 |      
+       40 |   0.8984 |  7.839810e+02 |   -0.03% |  2.40e-14 |      
+       50 |   0.8984 |  7.840840e+02 |   +0.01% |  3.91e-14 |      
+       60 |   0.8984 |  7.840315e+02 |   -0.01% |  6.36e-14 |      
+       70 |   0.8984 |  7.841010e+02 |   +0.01% |  1.04e-13 |      
+       80 |   0.8984 |  7.842445e+02 |   +0.02% |  1.69e-13 |      
+       90 |   0.8984 |  7.844690e+02 |   +0.03% |  2.75e-13 |      
+      100 |   0.8984 |  7.850995e+02 |   +0.08% |  4.48e-13 |      
+      110 |   0.8983 |  7.862820e+02 |   +0.15% |  7.30e-13 |      
+      120 |   0.8983 |  7.889210e+02 |   +0.34% |  1.19e-12 |      
+      130 |   0.8982 |  7.932620e+02 |   +0.55% |  1.94e-12 |      
+      140 |   0.8981 |  8.003980e+02 |   +0.90% |  3.15e-12 |      
+      150 |   0.8978 |  8.116210e+02 |   +1.40% |  5.14e-12 |      
+      160 |   0.8974 |  8.271620e+02 |   +1.91% |  8.37e-12 |      
+      170 |   0.8966 |  8.462460e+02 |   +2.31% |  1.36e-11 |      
+      180 |   0.8954 |  8.641395e+02 |   +2.11% |  2.22e-11 |      
+      190 |   0.8928 |  8.693920e+02 |   +0.61% |  3.62e-11 |      
+      200 |   0.8907 |  8.676660e+02 |   -0.20% |  5.89e-11 |      
+      210 |   0.8696 |  9.267200e+02 |   +6.81% |  9.60e-11 |      
+      220 |   0.8533 |  1.034044e+03 |  +11.58% |  1.56e-10 |      
+      230 |   0.8379 |  1.061313e+03 |   +2.64% |  2.55e-10 |      
+      240 |   0.8075 |  1.228777e+03 |  +15.78% |  4.15e-10 |      
+      250 |   0.7707 |  1.351582e+03 |   +9.99% |  6.75e-10 |      
+      260 |   0.7331 |  1.441525e+03 |   +6.65% |  1.10e-09 |      
+      270 |   0.6915 |  1.588640e+03 |  +10.21% |  1.79e-09 |      
+      280 |   0.6455 |  1.731812e+03 |   +9.01% |  2.92e-09 |      
+      290 |   0.5975 |  1.898045e+03 |   +9.60% |  4.75e-09 |      
+      300 |   0.5543 |  2.060318e+03 |   +8.55% |  7.74e-09 |      
+      310 |   0.4974 |  2.182794e+03 |   +5.94% |  1.26e-08 |      
+      320 |   0.4439 |  2.288929e+03 |   +4.86% |  2.05e-08 |      
+      330 |   0.3942 |  2.432872e+03 |   +6.29% |  3.35e-08 |      
+      340 |   0.3371 |  2.529173e+03 |   +3.96% |  5.45e-08 |      
+      350 |   0.2871 |  2.574488e+03 |   +1.79% |  8.03e-08 |      
+      360 |   0.2420 |  2.626974e+03 |   +2.04% |  1.18e-07 |      
+      370 |   0.2003 |  2.689430e+03 |   +2.38% |  1.74e-07 |      
+      380 |   0.1674 |  2.738161e+03 |   +1.81% |  2.57e-07 |      
+      390 |   0.1386 |  2.777490e+03 |   +1.44% |  3.78e-07 |      
+      400 |   0.1187 |  2.784910e+03 |   +0.27% |  5.57e-07 |      
+      408 |   0.0983 |  2.800743e+03 |          |  7.90e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 408
+[INFO GPL-1002] Placed Cell Area              456.8576
+[INFO GPL-1003] Available Free Area         55457.8080
+[INFO GPL-1004] Minimum Feasible Density        0.0100 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.0092
+[INFO GPL-1008]     - For 80% usage of free space: 0.0103
+[INFO GPL-1009]     - For 50% usage of free space: 0.0165
+[INFO GPL-1014] Final placement area: 456.86 (+0.00%)
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       377
+    final |     +1.9% |       4 |       3 |             2 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 5 slew violations.
+[INFO RSZ-0036] Found 2 capacitance violations.
+[INFO RSZ-0039] Resized 4 instances.
+[INFO RSZ-0038] Inserted 3 buffers in 2 nets.
+[INFO RSZ-0504] Runtime: 0.07s
+[INFO DPL-0006] Core area: 55457.81 um^2, Instances area: 422.14 um^2, Utilization: 0.8%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                     265
+Diamond Move Success:            265 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+[INFO DPL-0500] Runtime: 0.01s
+Placement Analysis
+---------------------------------
+total displacement        177.5 u
+average displacement        0.7 u
+max displacement            2.4 u
+original HPWL            2891.9 u
+legalized HPWL           2964.9 u
+delta HPWL                    3 %
+
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       380
+[WARNING RSZ-0104] Net _213_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _214_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _215_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _216_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _217_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _218_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _219_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _220_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _221_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _222_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _223_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _224_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _225_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _226_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _227_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _228_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _229_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _230_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _231_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _232_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _233_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _234_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _235_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _236_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _237_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _238_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _239_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _240_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _241_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _242_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _243_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _244_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _245_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _246_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _247_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _248_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _249_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _250_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _251_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _252_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _253_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _254_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _255_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _256_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _257_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _258_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _259_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _260_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _261_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[9] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[8] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[7] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[6] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[5] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[4] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[3] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[31] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[30] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[2] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[29] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[28] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[27] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[26] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[25] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[24] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[23] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[22] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[21] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[20] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[1] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[19] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[18] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[17] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[16] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[15] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[14] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[13] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[12] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[11] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[10] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net scale_words[0] only has one pin. Check if it is intended to be dangling.
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.08s
+[INFO DPL-0006] Core area: 55457.81 um^2, Instances area: 422.14 um^2, Utilization: 0.8%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                     265
+Diamond Move Success:            265 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+[INFO DPL-0500] Runtime: 0.01s
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL            2964.9 u
+legalized HPWL           2964.9 u
+delta HPWL                    0 %
+
+Design area 422 um^2 1% utilization.
+worst slack max 4.24
+tns max 0.00
+Startpoint: _509_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _491_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _509_/CK (DFF_X1)
+   0.09    0.09 v _509_/Q (DFF_X1)
+   0.02    0.11 ^ _284_/ZN (INV_X1)
+   0.02    0.13 v _333_/ZN (OAI22_X1)
+   0.05    0.18 ^ _334_/ZN (AOI22_X1)
+   0.03    0.21 v _337_/ZN (OAI22_X1)
+   0.05    0.26 ^ _338_/ZN (AOI22_X1)
+   0.03    0.29 v _341_/ZN (OAI22_X1)
+   0.05    0.34 ^ _342_/ZN (AOI22_X1)
+   0.03    0.37 v _345_/ZN (OAI22_X1)
+   0.03    0.40 ^ _354_/ZN (AOI21_X1)
+   0.03    0.42 v _367_/ZN (OAI211_X1)
+   0.08    0.51 ^ _387_/ZN (AOI211_X2)
+   0.06    0.57 ^ max_cap2/Z (CLKBUF_X3)
+   0.04    0.61 ^ max_cap1/Z (BUF_X2)
+   0.02    0.63 v _440_/ZN (OAI21_X1)
+   0.04    0.67 ^ _442_/ZN (AOI21_X1)
+   0.00    0.67 ^ _491_/D (DFF_X1)
+           0.67   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _491_/CK (DFF_X1)
+  -0.04    4.91   library setup time
+           4.91   data required time
+---------------------------------------------------------
+           4.91   data required time
+          -0.67   data arrival time
+---------------------------------------------------------
+           4.24   slack (MET)
+
+
+Startpoint: _509_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _477_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _509_/CK (DFF_X1)
+   0.09    0.09 v _509_/Q (DFF_X1)
+   0.02    0.11 ^ _284_/ZN (INV_X1)
+   0.02    0.13 v _333_/ZN (OAI22_X1)
+   0.05    0.18 ^ _334_/ZN (AOI22_X1)
+   0.03    0.21 v _337_/ZN (OAI22_X1)
+   0.05    0.26 ^ _338_/ZN (AOI22_X1)
+   0.03    0.29 v _341_/ZN (OAI22_X1)
+   0.05    0.34 ^ _342_/ZN (AOI22_X1)
+   0.03    0.37 v _345_/ZN (OAI22_X1)
+   0.03    0.40 ^ _354_/ZN (AOI21_X1)
+   0.03    0.42 v _367_/ZN (OAI211_X1)
+   0.08    0.51 ^ _387_/ZN (AOI211_X2)
+   0.06    0.57 ^ max_cap2/Z (CLKBUF_X3)
+   0.04    0.61 ^ max_cap1/Z (BUF_X2)
+   0.02    0.63 v _398_/ZN (OAI21_X1)
+   0.04    0.67 ^ _400_/ZN (AOI21_X1)
+   0.00    0.67 ^ _477_/D (DFF_X1)
+           0.67   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _477_/CK (DFF_X1)
+  -0.04    4.91   library setup time
+           4.91   data required time
+---------------------------------------------------------
+           4.91   data required time
+          -0.67   data arrival time
+---------------------------------------------------------
+           4.25   slack (MET)
+
+
+Startpoint: _509_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _476_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _509_/CK (DFF_X1)
+   0.09    0.09 v _509_/Q (DFF_X1)
+   0.02    0.11 ^ _284_/ZN (INV_X1)
+   0.02    0.13 v _333_/ZN (OAI22_X1)
+   0.05    0.18 ^ _334_/ZN (AOI22_X1)
+   0.03    0.21 v _337_/ZN (OAI22_X1)
+   0.05    0.26 ^ _338_/ZN (AOI22_X1)
+   0.03    0.29 v _341_/ZN (OAI22_X1)
+   0.05    0.34 ^ _342_/ZN (AOI22_X1)
+   0.03    0.37 v _345_/ZN (OAI22_X1)
+   0.03    0.40 ^ _354_/ZN (AOI21_X1)
+   0.03    0.42 v _367_/ZN (OAI211_X1)
+   0.08    0.51 ^ _387_/ZN (AOI211_X2)
+   0.06    0.57 ^ max_cap2/Z (CLKBUF_X3)
+   0.04    0.61 ^ max_cap1/Z (BUF_X2)
+   0.02    0.63 v _395_/ZN (OAI21_X1)
+   0.04    0.66 ^ _397_/ZN (AOI21_X1)
+   0.00    0.66 ^ _476_/D (DFF_X1)
+           0.66   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _476_/CK (DFF_X1)
+  -0.04    4.91   library setup time
+           4.91   data required time
+---------------------------------------------------------
+           4.91   data required time
+          -0.66   data arrival time
+---------------------------------------------------------
+           4.25   slack (MET)
+
+
+Startpoint: _509_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _483_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _509_/CK (DFF_X1)
+   0.09    0.09 v _509_/Q (DFF_X1)
+   0.02    0.11 ^ _284_/ZN (INV_X1)
+   0.02    0.13 v _333_/ZN (OAI22_X1)
+   0.05    0.18 ^ _334_/ZN (AOI22_X1)
+   0.03    0.21 v _337_/ZN (OAI22_X1)
+   0.05    0.26 ^ _338_/ZN (AOI22_X1)
+   0.03    0.29 v _341_/ZN (OAI22_X1)
+   0.05    0.34 ^ _342_/ZN (AOI22_X1)
+   0.03    0.37 v _345_/ZN (OAI22_X1)
+   0.03    0.40 ^ _354_/ZN (AOI21_X1)
+   0.03    0.42 v _367_/ZN (OAI211_X1)
+   0.08    0.51 ^ _387_/ZN (AOI211_X2)
+   0.06    0.57 ^ max_cap2/Z (CLKBUF_X3)
+   0.04    0.61 ^ max_cap1/Z (BUF_X2)
+   0.02    0.63 v _416_/ZN (OAI21_X1)
+   0.03    0.66 ^ _418_/ZN (AOI21_X1)
+   0.00    0.66 ^ _483_/D (DFF_X1)
+           0.66   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _483_/CK (DFF_X1)
+  -0.04    4.91   library setup time
+           4.91   data required time
+---------------------------------------------------------
+           4.91   data required time
+          -0.66   data arrival time
+---------------------------------------------------------
+           4.25   slack (MET)
+
+
+Startpoint: _509_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _479_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _509_/CK (DFF_X1)
+   0.09    0.09 v _509_/Q (DFF_X1)
+   0.02    0.11 ^ _284_/ZN (INV_X1)
+   0.02    0.13 v _333_/ZN (OAI22_X1)
+   0.05    0.18 ^ _334_/ZN (AOI22_X1)
+   0.03    0.21 v _337_/ZN (OAI22_X1)
+   0.05    0.26 ^ _338_/ZN (AOI22_X1)
+   0.03    0.29 v _341_/ZN (OAI22_X1)
+   0.05    0.34 ^ _342_/ZN (AOI22_X1)
+   0.03    0.37 v _345_/ZN (OAI22_X1)
+   0.03    0.40 ^ _354_/ZN (AOI21_X1)
+   0.03    0.42 v _367_/ZN (OAI211_X1)
+   0.08    0.51 ^ _387_/ZN (AOI211_X2)
+   0.06    0.57 ^ max_cap2/Z (CLKBUF_X3)
+   0.04    0.61 ^ max_cap1/Z (BUF_X2)
+   0.02    0.63 v _404_/ZN (OAI21_X1)
+   0.03    0.66 ^ _406_/ZN (AOI21_X1)
+   0.00    0.66 ^ _479_/D (DFF_X1)
+           0.66   data arrival time
+
+   5.00    5.00   clock core_clk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+  -0.05    4.95   clock uncertainty
+   0.00    4.95   clock reconvergence pessimism
+           4.95 ^ _479_/CK (DFF_X1)
+  -0.04    4.91   library setup time
+           4.91   data required time
+---------------------------------------------------------
+           4.91   data required time
+          -0.66   data arrival time
+---------------------------------------------------------
+           4.25   slack (MET)
+
+

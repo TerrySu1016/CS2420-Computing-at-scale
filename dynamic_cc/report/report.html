@@ -13,20 +13,24 @@
 <ul>
 <li><b>What we tested.</b> A new form of column combining that uses ReLU activation sparsity instead of weight pruning:
 groups of α fc2 inputs share one array line, and each token sends only the input that fired. Run on OPT-125M, 1.3B and 6.7B
-on a free Colab T4, against the team's static CC + repair, 2:4 sparsity + repair, and two weaker groupings, with 3 calibration seeds
-on 125M and 1.3B.</li>
-<li><b>Main result.</b> At <b>75% of array cells</b> (fc2 at α=4), dynamic CC stays within <b>+0.7% / +0.1% / +0.2%</b> of dense perplexity
+on a free Colab T4, against the team's static CC + repair, 2:4 sparsity + repair and two weaker groupings, with 3 calibration seeds
+on 125M and 1.3B. <b>New today:</b> the cell and its edge logic were built in RTL and pushed through the team's own Nangate45 flow.</li>
+<li><b>Quality.</b> At <b>75% of array cells</b> (fc2 at α=4), dynamic CC stays within <b>+0.7% / +0.1% / +0.2%</b> of dense perplexity
 on OPT-125M / 1.3B / 6.7B (29.01, 15.15, 11.13 vs 28.80, 15.13, 11.11), with zero-shot accuracy unchanged within noise (125M, 1.3B).
-At the same cell count, static CC + repair is +63% / +120%. 2:4 + repair is +5.2% / +2.6% while using <i>more</i> cells (83%).
-Every dynamic CC setting with co-firing groups passes the team's +10% gate, up to α=8 (70.8% cells: +3.1% / +1.5% / +1.0%).</li>
-<li><b>Grouping matters.</b> Packing neurons that rarely fire together drops about 3× fewer nonzero inputs than random or fixed blocks
-(OPT-1.3B, α=4: 3.2% vs 9.1%). Fixed blocks are the closest prior work, S2TA-style. At α=8 on OPT-125M this is the difference between passing (+3.1%) and failing (+11%) the gate.</li>
-<li><b>Honest limits.</b> (1) Dynamic CC keeps every weight: it saves array cells, multipliers and compute energy, <b>not weight memory</b>,
-so it does not speed up memory-bound batch-1 decoding. (2) It only applies where inputs are exact zeros (ReLU fc2). The attention projections
-still need static methods, and adding static pairs there breaks the gate (+42% at 62.5% cells). (3) Cell area and speed are first-order estimates
-(about 1.31× prefill at α=4), not RTL.</li>
-<li><b>Recommendation.</b> Use dynamic CC on fc2 as the project's main positive result, framed as "compute cells, not memory".
-Pair it with dense or carefully allocated attention, and synthesize one dynamic cell with the team's Nangate45 flow before the final report.</li>
+At the same cell count, static CC + repair is +63% / +120%. 2:4 + repair is +5.2% / +2.6% while using more cells (83%).
+The team's best tuned static recipe needs about 87.5% of cells to pass the +10% gate (35.70 PPL, +24%, at 75% on OPT-125M).
+Dynamic CC passes up to α=8 (70.8% of cells) on every model.</li>
+<li><b>Hardware, measured.</b> With the same tools, library and FMA as the team's study (our run reproduces their static-cell areas exactly),
+the <b>dynamic cell is slightly smaller than the static cell</b>: +3.3% / +7.4% / +17.3% post-route area over a plain PE at α=2/4/8, vs
++4.2% / +8.2% / +19.4% for static CC. Its clock is the same at α=2 and 4, and 3% slower at α=8. It needs 16+log₂α activation wires per cell instead of 16α.
+The edge selector is cheap if it keeps the largest |x|: 0.4–1.7k µm² per line (+0.1–0.3% per cell on a 128-wide array), meeting 5 ns.
+That cheap rule is <b>as accurate as the exact |x|·‖w‖ rule</b> (OPT-125M, 3 seeds).</li>
+<li><b>Honest limits.</b> (1) Dynamic CC keeps every weight: it saves array cells and compute, <b>not weight memory</b>,
+so memory-bound batch-1 decoding gets no faster. (2) It only applies where inputs are exact zeros (ReLU fc2). The attention projections
+still need static methods, and adding static pairs there breaks the gate (+42% at 62.5% cells). (3) Hardware is measured per cell; array-level
+wiring, power and a full-workload cost comparison are not done.</li>
+<li><b>Recommendation.</b> Make dynamic CC on fc2, with the cheap |x| selector, the project's main positive result, framed as "fewer and no-larger
+cells for the FFN, not less memory". Next: attention allocation and an array-level cost comparison against the team's structured-pruning control.</li>
 </ul></div>
 
 <h2>2. Idea</h2>
@@ -159,50 +163,109 @@ compared with static fc2 (+42% vs +139% on 125M; +42% vs +257% on 1.3B). Attenti
 apply there. <b>The whole-model target below about 70% cells therefore depends on a better attention method</b>, for example the team's sensitivity-based tile allocation,
 which we did not reimplement here.</p>
 
-<h2>5. Hardware estimate</h2>
-<table><tr><th>Method</th><th class=r>Cells</th><th class=r>Cell area (est.)</th><th class=r>Stored weights</th><th class=r>Prefill speedup 128×128</th><th class=r>conflicts serialized</th><th class=r>32×32</th></tr>
-<tr class=hl><td>Dynamic, co-firing groups α=2</td><td class=r>83.3%</td><td class=r>84.3%</td><td class=r>100.0%</td><td class=r>1.19×</td><td class=r>1.18×</td><td class=r>1.20×</td></tr>
-<tr class=hl><td>Dynamic, co-firing groups α=4</td><td class=r>75.0%</td><td class=r>76.1%</td><td class=r>100.0%</td><td class=r>1.31×</td><td class=r>1.28×</td><td class=r>1.33×</td></tr>
-<tr class=hl><td>Dynamic, co-firing groups α=8</td><td class=r>70.8%</td><td class=r>72.1%</td><td class=r>100.0%</td><td class=r>1.38×</td><td class=r>1.33×</td><td class=r>1.40×</td></tr>
+<h3>4.5 Against the team's earlier results</h3>
+<table><tr><th>Model</th><th>Method</th><th class=r>Array cells</th><th class=r>WT-2 val PPL</th><th class=r>vs dense</th></tr>
+<tr><td>OPT-125M</td><td>Team: graph-sliced FFN + LS (slides 3)</td><td class=r>88.9%</td><td class=r>31.92</td><td class=r>+10.8%</td></tr>
+<tr><td>OPT-125M</td><td>Team: tile-sensitive static CC + LS (slides 3)</td><td class=r>87.5%</td><td class=r>30.23</td><td class=r>+4.9% ✓</td></tr>
+<tr class=hl><td>OPT-125M</td><td>New: dynamic CC, co-firing groups α=2</td><td class=r>83.3%</td><td class=r>28.84 ± 0.02</td><td class=r>+0.1% ✓</td></tr>
+<tr><td>OPT-125M</td><td>Team: tile-sensitive static CC + LS (slides 3)</td><td class=r>75.0%</td><td class=r>35.70</td><td class=r>+23.9%</td></tr>
+<tr><td>OPT-125M</td><td>Team: graph-sliced FFN + LS (slides 3)</td><td class=r>75.0%</td><td class=r>41.20</td><td class=r>+43.1%</td></tr>
+<tr class=hl><td>OPT-125M</td><td>New: dynamic CC, co-firing groups α=4</td><td class=r>75.0%</td><td class=r>29.01 ± 0.02</td><td class=r>+0.7% ✓</td></tr>
+<tr class=hl><td>OPT-125M</td><td>New: dynamic CC, co-firing groups α=8</td><td class=r>70.8%</td><td class=r>29.69 ± 0.16</td><td class=r>+3.1% ✓</td></tr>
+<tr><td>OPT-350M</td><td>Team: sensitivity-allocated static CC + LS</td><td class=r>87.5%</td><td class=r>24.72</td><td class=r>+8.5% ✓</td></tr>
+<tr><td>OPT-350M</td><td>Team: sensitivity-allocated static CC + LS</td><td class=r>75.0%</td><td class=r>29.73</td><td class=r>+30.5%</td></tr>
+<tr><td>OPT-1.3B</td><td>Team: fc2 static CC + compaction (seed 0)</td><td class=r>90.0%</td><td class=r>14.93</td><td class=r>-1.3% ✓</td></tr>
+<tr><td>OPT-1.3B</td><td>Team: fc2 static CC + compaction (seed 0)</td><td class=r>87.5%</td><td class=r>15.30</td><td class=r>+1.1% ✓</td></tr>
+<tr class=hl><td>OPT-1.3B</td><td>New: dynamic CC, co-firing groups α=2</td><td class=r>83.3%</td><td class=r>15.14 ± 0.01</td><td class=r>+0.1% ✓</td></tr>
+<tr class=hl><td>OPT-1.3B</td><td>New: dynamic CC, co-firing groups α=4</td><td class=r>75.0%</td><td class=r>15.15 ± 0.02</td><td class=r>+0.2% ✓</td></tr>
+<tr class=hl><td>OPT-1.3B</td><td>New: dynamic CC, co-firing groups α=8</td><td class=r>70.8%</td><td class=r>15.35 ± 0.03</td><td class=r>+1.5% ✓</td></tr>
+</table>
+<p class="cap"><b>Table 5.</b> Same metric (WikiText-2 validation, 122 × 2048 windows) and calibration convention (C4 shard 00000). Team numbers are copied from Terry's repo (PHASE3, OPT350_PHASE4 and DIRECTIONS_SCREEN reports); "cells" for static methods = packed array tiles (equal to stored weight slots). OPT-350M was not run with dynamic CC.</p>
+<p>The team's best static recipes pass the gate only with about <b>87.5% or more of the cells</b>
+(OPT-125M 30.23, OPT-350M 24.72, OPT-1.3B 15.30) and fail at 75% (35.70, +24%; 29.73, +30%). Dynamic CC passes at 75% and 70.8% of cells on
+every model we ran. On OPT-1.3B, the team's fc2-only static CC at 87.5–90% is about as good as dynamic CC (+1.1% / −1.3%). <b>The gain from dynamic CC
+is in the more compressed regime, not at mild compression.</b> The team's frozen main study (Nov 11) also found that static CC passes the gates at 82–87.5%
+but costs 0.6–3.6% more than a structured-pruning control once selector and routing costs are counted. That whole-workload cost comparison has not been redone
+for dynamic CC.</p>
+
+<h2>5. Hardware: measured cell and edge logic</h2>
+<table><tr><th>Cell (FP16×FP16+FP32 PE)</th><th class=r>α</th><th class=r>Flip-flops</th><th class=r>Mapped area µm²</th><th class=r>vs plain PE</th><th class=r>Post-route area vs plain</th><th class=r>Reg-to-reg period needed</th><th class=r>Checks</th></tr>
+<tr><td>Plain PE (no combining)</td><td class=r>1</td><td class=r>96</td><td class=r>4793.3</td><td class=r>+0.0%</td><td class=r>+0.0%</td><td class=r>6.87 ns</td><td class=r>RTL ✓ gate ✓ (13,072)</td></tr>
+<tr><td>Static CC cell (team RTL)</td><td class=r>2</td><td class=r>113</td><td class=r>4997.6</td><td class=r>+4.3%</td><td class=r>+4.2%</td><td class=r>6.92 ns</td><td class=r>RTL ✓ gate ✓ (13,072)</td></tr>
+<tr class=hl><td>Dynamic CC cell (new)</td><td class=r>2</td><td class=r>113</td><td class=r>4960.1</td><td class=r>+3.5%</td><td class=r>+3.3%</td><td class=r>6.94 ns</td><td class=r>RTL ✓ gate ✓ (13,072)</td></tr>
+<tr><td>Static CC cell (team RTL)</td><td class=r>4</td><td class=r>146</td><td class=r>5194.7</td><td class=r>+8.4%</td><td class=r>+8.2%</td><td class=r>7.05 ns</td><td class=r>RTL ✓ gate ✓ (13,072)</td></tr>
+<tr class=hl><td>Dynamic CC cell (new)</td><td class=r>4</td><td class=r>146</td><td class=r>5166.3</td><td class=r>+7.8%</td><td class=r>+7.4%</td><td class=r>7.05 ns</td><td class=r>RTL ✓ gate ✓ (13,072)</td></tr>
+<tr><td>Static CC cell (team RTL)</td><td class=r>8</td><td class=r>211</td><td class=r>5749.6</td><td class=r>+20.0%</td><td class=r>+19.4%</td><td class=r>7.10 ns</td><td class=r>RTL ✓ gate ✓ (13,072)</td></tr>
+<tr class=hl><td>Dynamic CC cell (new)</td><td class=r>8</td><td class=r>211</td><td class=r>5640.8</td><td class=r>+17.7%</td><td class=r>+17.3%</td><td class=r>7.31 ns</td><td class=r>RTL ✓ gate ✓ (13,072)</td></tr>
+</table>
+<table><tr><th>Edge selector (one per array line)</th><th class=r>α</th><th class=r>Mapped area µm²</th><th class=r>Per cell, 128 columns</th><th class=r>Per cell, 32 columns</th><th class=r>Reg-to-reg period needed</th><th class=r>Checks</th></tr>
+<tr><td>Exact rule: largest |x|·‖w‖</td><td class=r>2</td><td class=r>3257.4</td><td class=r>+0.53%</td><td class=r>+2.12%</td><td class=r>3.77 ns</td><td class=r>RTL ✓ gate ✓ (20,003)</td></tr>
+<tr class=hl><td>Cheap rule: largest |x|</td><td class=r>2</td><td class=r>414.4</td><td class=r>+0.07%</td><td class=r>+0.27%</td><td class=r>0.76 ns</td><td class=r>RTL ✓ gate ✓ (20,003)</td></tr>
+<tr><td>Exact rule: largest |x|·‖w‖</td><td class=r>4</td><td class=r>6618.3</td><td class=r>+1.08%</td><td class=r>+4.31%</td><td class=r>4.82 ns</td><td class=r>RTL ✓ gate ✓ (20,003)</td></tr>
+<tr class=hl><td>Cheap rule: largest |x|</td><td class=r>4</td><td class=r>835.0</td><td class=r>+0.14%</td><td class=r>+0.54%</td><td class=r>1.87 ns</td><td class=r>RTL ✓ gate ✓ (20,003)</td></tr>
+<tr><td>Exact rule: largest |x|·‖w‖</td><td class=r>8</td><td class=r>12969.9</td><td class=r>+2.11%</td><td class=r>+8.46%</td><td class=r>6.89 ns</td><td class=r>RTL ✓ gate ✓ (20,003)</td></tr>
+<tr class=hl><td>Cheap rule: largest |x|</td><td class=r>8</td><td class=r>1718.9</td><td class=r>+0.28%</td><td class=r>+1.12%</td><td class=r>3.76 ns</td><td class=r>RTL ✓ gate ✓ (20,003)</td></tr>
+</table>
+<p class="cap"><b>Table 6.</b> Same flow as the team's FP_MAC study: Yosys 0.33 (identical build), pinned Nangate45, unmodified Berkeley HardFloat-1, 5 ns target. Our run reproduces the team's static-cell mapped areas exactly (4793.32 / 4997.61 / 5194.71 / 5749.59 µm²). Every design passes RTL and gate-level simulation against an exact oracle (13,072 vectors per PE, 20,003 per selector). Post-route numbers use native OpenROAD 26Q3 (nixpkgs; the team used 26Q2) with the team's unchanged physical flow (5 ns, global-route RC, ideal clock).
+It reproduces their static cells within 0.1% (e.g. α=2: 5160 vs 5157 µm²). "Period needed" = 5 ns − register-to-register slack.</p>
+<ul>
+<li><b>The new cell is not bigger.</b> Both cells hold the same number of flip-flops (16α + 80 + log₂α). The static cell registers α incoming activations and one weight;
+the dynamic cell registers one activation and α weights, and its mux picks a stored weight instead of an incoming activation. Measured, the dynamic cell comes out 0.5–1.9%
+smaller than the static cell at every α (mapped and post-route), with the same timing at α=2/4 and 0.2 ns slower at α=8. Neither meets 5 ns; the shared FP16 FMA is the
+bottleneck, exactly as in the team's study.</li>
+<li><b>Input delivery, measured from the RTL (Kung's question).</b> Per cycle a static cell needs 16α activation bits from its neighbour (64 at α=4); a dynamic cell needs 16 + log₂α (18 at α=4),
+3.6× fewer. The weight-load path is wider (α weights per cell), but it is used only when a new weight fold is loaded, and the cycle model below already charges α× longer loads.</li>
+<li><b>Edge logic.</b> One selector per array line, shared by every column of that line. The exact rule needs α FP16 multipliers (3.3k–13.3k µm² per line, and it misses 5 ns at α=8).
+The cheap rule is only magnitude comparators: 0.42k / 0.84k / 1.74k µm² per line, meeting 5 ns with ≥1.2 ns slack. That is +0.07% / +0.13% / +0.27% of a plain PE per cell on a
+128-column array, or 4× that on a 32-column array.</li>
+</ul>
+<h3>5.1 Which conflict rule to build</h3>
+<table><tr><th>Conflict rule (OPT-125M, co-firing groups)</th><th class=r>α=2</th><th class=r>α=4</th><th class=r>α=8</th><th class=r>Edge area α=4</th></tr>
+<tr><td>Exact: keep largest |x|·‖w‖ (used in all results above)</td><td class=r>28.84 ± 0.02 <span class=small>(+0.1%)</span></td><td class=r>29.06 ± 0.04 <span class=small>(+0.9%)</span></td><td class=r>29.72 ± 0.19 <span class=small>(+3.2%)</span></td><td class=r>6618 µm²</td></tr>
+<tr class=hl><td>Cheap: keep largest |x|</td><td class=r>28.85 ± 0.03 <span class=small>(+0.1%)</span></td><td class=r>28.97 ± 0.11 <span class=small>(+0.6%)</span></td><td class=r>29.62 ± 0.22 <span class=small>(+2.8%)</span></td><td class=r>835 µm²</td></tr>
+<tr><td>Cheapest: fixed priority (first active)</td><td class=r>28.85 ± 0.37 <span class=small>(+0.2%)</span></td><td class=r>30.05 ± 0.36 <span class=small>(+4.3%)</span></td><td class=r>39.47 ± 0.27 <span class=small>(+37.0%)</span></td><td class=r>tiny (priority encoder; not synthesized)</td></tr>
+</table>
+<p class="cap"><b>Table 7.</b> WikiText-2 val PPL on OPT-125M (C4 calibration, 3 seeds, Mac GPU, FP32) for three ways to resolve a conflict. Dense 28.80.</p>
+<p>Keeping the largest |x| is as good as keeping the largest |x|·‖w‖. The differences are within seed noise and, if anything, favour |x| at α=4 and 8.
+Because its selector is about 8× smaller and much faster (Table 6), <b>the cheap rule is the one to build</b>. A fixed priority that always keeps the first active input is not good enough: +4.3% at α=4 and +37% at α=8, with much larger seed spread. The magnitude comparison is needed.</p>
+<h3>5.2 Whole-array estimate</h3>
+<table><tr><th>Method</th><th class=r>Cells</th><th class=r>Cell area</th><th class=r>Stored weights</th><th class=r>Prefill speedup 128×128</th><th class=r>conflicts serialized</th><th class=r>32×32</th></tr>
+<tr class=hl><td>Dynamic, co-firing groups α=2</td><td class=r>83.3%</td><td class=r>83.9%</td><td class=r>100.0%</td><td class=r>1.19×</td><td class=r>1.18×</td><td class=r>1.20×</td></tr>
+<tr class=hl><td>Dynamic, co-firing groups α=4</td><td class=r>75.0%</td><td class=r>75.6%</td><td class=r>100.0%</td><td class=r>1.31×</td><td class=r>1.28×</td><td class=r>1.33×</td></tr>
+<tr class=hl><td>Dynamic, co-firing groups α=8</td><td class=r>70.8%</td><td class=r>71.6%</td><td class=r>100.0%</td><td class=r>1.38×</td><td class=r>1.33×</td><td class=r>1.40×</td></tr>
 <tr><td>Static CC + repair α=2 (team)</td><td class=r>83.3%</td><td class=r>84.0%</td><td class=r>83.3%</td><td class=r>1.20×</td><td class=r>—</td><td class=r>1.20×</td></tr>
 <tr><td>Static CC + repair α=4</td><td class=r>75.0%</td><td class=r>75.7%</td><td class=r>75.0%</td><td class=r>1.33×</td><td class=r>—</td><td class=r>1.33×</td></tr>
 <tr><td>2:4 + repair</td><td class=r>83.3%</td><td class=r>84.7%</td><td class=r>83.3%</td><td class=r>1.20×</td><td class=r>—</td><td class=r>1.20×</td></tr>
-<tr class=hl><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>64.1%</td><td class=r>87.5%</td><td class=r>1.57×</td><td class=r>1.52×</td><td class=r>1.59×</td></tr>
+<tr class=hl><td>fc2 dynamic α=4 + Q/K/O static pairs</td><td class=r>62.5%</td><td class=r>63.6%</td><td class=r>87.5%</td><td class=r>1.57×</td><td class=r>1.52×</td><td class=r>1.59×</td></tr>
 </table>
-<p class="cap"><b>Table 5.</b> First-order estimate for all decoder linear layers, OPT-1.3B shapes (other sizes differ by ≤0.01×). Cell area uses the team's Nangate45 FP16 PE (4954 µm²) and its measured
-α-input selector overhead (+4.1/8.3/19.4% for α=2/4/8). A dynamic cell also pays (α−1) extra 16-bit weight registers (+1.5% each).
-Prefill speedups use the SCALE-Sim weight-stationary fold model with T=2048 tokens; a dynamic cell needs α× longer to load its weights.
-"Serialized" charges the measured per-tile conflict cycles instead of dropping.</p>
-
+<p class="cap"><b>Table 8.</b> All decoder linear layers, OPT-1.3B shapes. Cell area now uses the measured cells of Table 6 (dynamic: cell + cheap-rule edge selector shared by the 128 columns of a line). Prefill speedups: SCALE-Sim weight-stationary fold model, T=2048 tokens, with α× longer weight fill for dynamic cells; "serialized" charges the measured per-tile conflict cycles instead of dropping.</p>
 <ul>
-<li><b>Area.</b> A dynamic cell stores α weights and picks one with a tag. Our estimate is +5.6% / +12.6% / +29.6% cell area for α=2/4/8, versus +4.1% / +8.3% / +19.4%
-for a static CC cell (the team's measured selector). Even so, fc2 at α=4 needs only 0.25 × 1.126 ≈ 28% of the dense fc2 array area, and the whole linear-layer array about 76%.</li>
-<li><b>Input delivery (Kung's question).</b> Static CC must route α inputs to every cell. Dynamic CC sends <b>one value plus a log₂α-bit tag</b> per line per token.
-The per-group "pick the active input" logic sits once at the array edge and is shared by all columns of that line.</li>
-<li><b>Speed.</b> Prefill and batched execution, which are compute-bound, improve in proportion to cells: an estimated 1.31× at α=4 and 1.38× at α=8 on a 128×128 array.
-That includes the α× longer weight fill per fold, and drops to 1.27× / 1.32× if conflicts are serialized. Unlike GPU activation-sparsity methods, it should not degrade
-with batching, because each token picks its own input inside the array (not yet tested in simulation).</li>
+<li><b>Area.</b> With measured cells, fc2 at α=4 needs 25% of the dense fc2 cells at 1.075× the area each (cell plus shared cheap selector), about 27% of the dense fc2 array area.
+The whole linear-layer array comes to about 76%. That is essentially the same area as static CC at the same α (Table 8), which loses 60–120% perplexity there.</li>
+<li><b>Speed.</b> Prefill and batched execution are compute-bound and improve in proportion to cells: an estimated 1.31× at α=4 and 1.38× at α=8 on a 128×128 array, including
+the α× longer weight fill per fold. That drops to 1.28× / 1.34× if conflicts are serialized. Because each token selects its own input inside the array, this should not degrade
+with batching (not yet tested in simulation). The measured cells run at the same clock as static CC cells at α=2–4.</li>
 <li><b>Memory.</b> Stored weights stay at 100%, so weight traffic per token is unchanged and batch-1 decode, which is limited by memory bandwidth, gets <b>no</b> speedup.
-Static CC and 2:4 do shrink weight memory. This is the main trade-off to state clearly in the report.</li>
+Static CC and 2:4 do shrink weight memory. This is the main trade-off to state clearly.</li>
 </ul>
 
 <h2>6. Limitations</h2>
 <ul>
 <li><b>Not a memory saving.</b> The comparison is at equal array cells. At equal stored weights, dynamic CC saves nothing.</li>
-<li><b>ReLU only.</b> OPT has exact zeros at fc2. Modern SwiGLU models (Llama, Qwen) do not. They would need ReLU-fied checkpoints (e.g., ProSparse-Llama-2-7B, about 89% zeros) or activation thresholding (TEAL/CATS-style). Untested.</li>
-<li><b>Hardware is estimated.</b> The cell area adds register cost to the team's measured selector, and cycles use the SCALE-Sim fold model. There is no RTL, no power numbers, and no edge-logic design yet.</li>
-<li><b>Baseline settings.</b> RIA groups were computed without RIA's LSA refinement (too slow on a T4). OPT-1.3B static baselines used the team's fixed-mask OBS repair instead of exact row LS. Static CC was applied uniformly, not with the team's tuned per-layer allocation. All of these could make the static numbers somewhat pessimistic. The team's own tuned 75% result (35.70) is quoted for reference.</li>
-<li><b>Coverage.</b> OPT-6.7B: 1 seed, 64 calibration windows, dynamic CC only. Zero-shot on 1.3B used 1,000 examples per task. The 6.7B zero-shot run did not finish before the free Colab session ended. lm-eval 0.4.13 (the team pinned 0.4.4, which no longer loads these datasets on current Colab). Calibration is dense (non-sequential), as in the team pipeline.</li>
+<li><b>ReLU only.</b> OPT has exact zeros at fc2. Modern SwiGLU models (Llama, Qwen) do not, and would need ReLU-fied checkpoints (e.g., ProSparse-Llama-2-7B, about 89% zeros) or activation thresholding. Untested.</li>
+<li><b>Hardware scope.</b> The cell and edge selector are synthesized, gate-level verified and placed/routed (single blocks, as in the team's study). There is no full array, clock tree, power, SRAM or weight-reload controller yet, and the whole-array speedups still come from the SCALE-Sim fold model.</li>
+<li><b>Baseline settings.</b> RIA groups were computed without RIA's LSA refinement (too slow on a T4). OPT-1.3B static baselines used the team's fixed-mask OBS repair instead of exact row LS. Static CC was applied uniformly, not with the team's tuned per-layer allocation, which is why the team's own tuned results (Table 5) are listed separately.</li>
+<li><b>Coverage.</b> OPT-6.7B: 1 seed, 64 calibration windows, dynamic CC only, no zero-shot (the free Colab session ended). Zero-shot on 1.3B used 1,000 examples per task. lm-eval 0.4.13 (the team pinned 0.4.4, which no longer loads these datasets). The conflict-rule study is OPT-125M only.</li>
 <li><b>Novelty.</b> The closest prior work is S2TA (HPCA 2022): per-block activation top-k, fixed contiguous blocks, fine-tuned CNNs. LLM activation-sparsity methods (Deja Vu, TEAL, CATS) target GPUs and CPUs, and the team's literature note lists activation-routing work (arXiv 2602.06183). We found no prior work that packs co-firing-disjoint neurons onto shared systolic lines without retraining, but a deeper search is needed before claiming it.</li>
 </ul>
 
 <h2>7. Suggested next steps</h2>
 <ol>
-<li><b>Monday slides:</b> Figure 1 + Table 1 headline (three models at 75% cells) + the memory caveat. These alone answer "what is new" and "how do inputs reach the cell".</li>
+<li><b>Monday slides:</b> Figure 1, Table 1 (three models at 75% cells), Table 6 (measured cell), and the memory caveat.</li>
 <li><b>Whole model:</b> combine dynamic fc2 (α=4–8) with the team's sensitivity-allocated attention CC and compare at matched cells against the team's 30.23 / 35.70 points.</li>
-<li><b>Hardware:</b> synthesize one dynamic cell (α weights + tag mux) and the edge selector with the existing Nangate45 flow. Replace the estimates in Table 5.</li>
-<li><b>Generality:</b> one SwiGLU model with ReLU-fication or thresholding (e.g., ProSparse-Llama-2-7B) on Colab.</li>
-<li><b>Rigor:</b> official C4-validation PPL and full zero-shot sets for 1.3B/6.7B, plus 2 more 6.7B seeds if GPU time allows.</li>
+<li><b>Array-level cost:</b> rerun the team's connected-tile and workload-cost study (MAIN_COST_COMPONENTS) with the dynamic cell and cheap selector, against their structured-pruning control.</li>
+<li><b>Generality:</b> one SwiGLU model with ReLU-fication or thresholding, plus the cheap rule on OPT-1.3B/6.7B.</li>
+<li><b>Rigor:</b> official C4-validation PPL, full zero-shot sets for 1.3B/6.7B, and more 6.7B seeds when GPU time allows.</li>
 </ol>
 
 <p class="small" style="margin-top:14pt">Reproduce: <code>python dynamic_cc/dyncc_full.py --model facebook/opt-1.3b --seeds 0 1 2 --static --baselines --full --fast-ria --repair obs</code>

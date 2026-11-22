@@ -1,0 +1,59 @@
+15:24:20 model=facebook/opt-125m dev=mps dtype=torch.float32 out=dynamic_cc/results/opt-125m-rule-score.jsonl  (0 rows already done)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 103/197 [00:00<00:00, 1019.34it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 574.85it/s] 
+15:24:41 reading C4 shard 00000 ...
+15:25:00 seed 0: calibration (128, 2048) sha=7013d868a2a189b7
+15:25:12   seed 0 layer 0 done in 11.2s  fire=0.0938
+15:25:31   seed 0 layer 1 done in 18.8s  fire=0.0233
+15:25:48   seed 0 layer 2 done in 16.7s  fire=0.0193
+15:25:58   seed 0 layer 3 done in 10.5s  fire=0.0110
+15:26:11   seed 0 layer 4 done in 12.9s  fire=0.0321
+15:26:25   seed 0 layer 5 done in 14.0s  fire=0.0646
+15:26:36   seed 0 layer 6 done in 10.7s  fire=0.0840
+15:26:48   seed 0 layer 7 done in 12.3s  fire=0.0805
+15:26:55   seed 0 layer 8 done in 7.5s  fire=0.0751
+15:27:05   seed 0 layer 9 done in 9.5s  fire=0.0734
+15:27:15   seed 0 layer 10 done in 10.5s  fire=0.0874
+15:27:27   seed 0 layer 11 done in 11.9s  fire=0.0814
+RESULT {"config": "calibration", "seed": 0, "kind": "meta", "calib_sha": "7013d868a2a189b7", "minutes": 2.98, "fire_rate_per_layer": [0.09376, 0.02329, 0.01935, 0.01101, 0.03209, 0.06463, 0.08401, 0.08045, 0.07511, 0.07339, 0.08738, 0.08144], "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+RESULT {"config": "dense", "seed": 0, "kind": "ppl", "wikitext2_val_ppl": 28.802764883241693, "wikitext2_test_ppl": 27.65563919601775, "cells_frac": 1.0, "stored_weights_frac": 1.0, "minutes": 2.75, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a2", "seed": 0, "kind": "ppl", "wikitext2_val_ppl": 28.861065774649266, "cells_frac": 0.8333333333333334, "stored_weights_frac": 1.0, "group_activity": 0.12159562805745554, "conflict_rate_of_active_groups": 0.006231346159566724, "dropped_fraction_of_active_inputs": 0.006192756947345751, "dropped_energy_fraction": 0.0012983987337487068, "serialize_extra_cycles_per_group": 0.0007577044499159294, "tile128_serialize_extra_cycle_fraction": 0.061917970306452075, "tile128_all_idle_fraction": 0.13265871697653403, "tile32_serialize_extra_cycle_fraction": 0.020831193211734402, "tile32_all_idle_fraction": 0.26109090224858406, "minutes": 3.22, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a4", "seed": 0, "kind": "ppl", "wikitext2_val_ppl": 29.043914591305178, "cells_frac": 0.75, "stored_weights_frac": 1.0, "group_activity": 0.23543292577149438, "conflict_rate_of_active_groups": 0.03798052544031555, "dropped_fraction_of_active_inputs": 0.03809305739691494, "dropped_energy_fraction": 0.003251234055653973, "serialize_extra_cycles_per_group": 0.009323521389987299, "tile128_serialize_extra_cycle_fraction": 0.35854896865038705, "tile128_all_idle_fraction": 0.03912820451246585, "tile32_serialize_extra_cycle_fraction": 0.15501210641774107, "tile32_all_idle_fraction": 0.11966009087901298, "minutes": 2.95, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a8", "seed": 0, "kind": "ppl", "wikitext2_val_ppl": 29.510943755327638, "cells_frac": 0.7083333333333334, "stored_weights_frac": 1.0, "group_activity": 0.42557876183904153, "conflict_rate_of_active_groups": 0.13179737540183428, "dropped_fraction_of_active_inputs": 0.1334679799712796, "dropped_energy_fraction": 0.01997055861375019, "serialize_extra_cycles_per_group": 0.06554995816479181, "tile128_serialize_extra_cycle_fraction": 0.9405252981272769, "tile128_all_idle_fraction": 0.0015393310991575592, "tile32_serialize_extra_cycle_fraction": 0.6403030089776156, "tile32_all_idle_fraction": 0.03157018442622951, "minutes": 2.2, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+15:38:36 reading C4 shard 00000 ...
+15:38:57 seed 1: calibration (128, 2048) sha=d5910be4c927c817
+15:39:15   seed 1 layer 0 done in 15.8s  fire=0.0926
+15:39:30   seed 1 layer 1 done in 15.3s  fire=0.0232
+15:39:40   seed 1 layer 2 done in 9.8s  fire=0.0193
+15:39:47   seed 1 layer 3 done in 7.7s  fire=0.0110
+15:39:55   seed 1 layer 4 done in 7.6s  fire=0.0323
+15:40:04   seed 1 layer 5 done in 8.9s  fire=0.0651
+15:40:12   seed 1 layer 6 done in 7.9s  fire=0.0851
+15:40:20   seed 1 layer 7 done in 7.7s  fire=0.0820
+15:40:27   seed 1 layer 8 done in 7.7s  fire=0.0763
+15:40:35   seed 1 layer 9 done in 7.6s  fire=0.0746
+15:40:42   seed 1 layer 10 done in 7.2s  fire=0.0886
+15:40:49   seed 1 layer 11 done in 7.4s  fire=0.0814
+RESULT {"config": "calibration", "seed": 1, "kind": "meta", "calib_sha": "d5910be4c927c817", "minutes": 2.23, "fire_rate_per_layer": [0.0926, 0.02324, 0.01934, 0.01101, 0.0323, 0.06509, 0.08508, 0.08199, 0.07625, 0.07463, 0.08859, 0.08138], "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a2", "seed": 1, "kind": "ppl", "wikitext2_val_ppl": 28.81556082093888, "cells_frac": 0.8333333333333334, "stored_weights_frac": 1.0, "group_activity": 0.12156781060230971, "conflict_rate_of_active_groups": 0.006371954593330402, "dropped_fraction_of_active_inputs": 0.006331609862782072, "dropped_energy_fraction": 0.00027046691170518056, "serialize_extra_cycles_per_group": 0.0007746245691685077, "tile128_serialize_extra_cycle_fraction": 0.062125034019595286, "tile128_all_idle_fraction": 0.13287409103199, "tile32_serialize_extra_cycle_fraction": 0.021115245714865095, "tile32_all_idle_fraction": 0.2608190095272655, "minutes": 2.19, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a4", "seed": 1, "kind": "ppl", "wikitext2_val_ppl": 29.030715540813333, "cells_frac": 0.75, "stored_weights_frac": 1.0, "group_activity": 0.23516133661044317, "conflict_rate_of_active_groups": 0.038373399756080354, "dropped_fraction_of_active_inputs": 0.03848552436764311, "dropped_energy_fraction": 0.004171454489468984, "serialize_extra_cycles_per_group": 0.009412554443859663, "tile128_serialize_extra_cycle_fraction": 0.3573367148366348, "tile128_all_idle_fraction": 0.038206395772854056, "tile32_serialize_extra_cycle_fraction": 0.15558432490447832, "tile32_all_idle_fraction": 0.11960840833208818, "minutes": 2.25, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a8", "seed": 1, "kind": "ppl", "wikitext2_val_ppl": 29.77798132868095, "cells_frac": 0.7083333333333334, "stored_weights_frac": 1.0, "group_activity": 0.4256372582065603, "conflict_rate_of_active_groups": 0.13201271101016449, "dropped_fraction_of_active_inputs": 0.1336514585563419, "dropped_energy_fraction": 0.023010292089347018, "serialize_extra_cycles_per_group": 0.06566299549651711, "tile128_serialize_extra_cycle_fraction": 0.9409866749914617, "tile128_all_idle_fraction": 0.0014758500896516393, "tile32_serialize_extra_cycle_fraction": 0.639650522034025, "tile32_all_idle_fraction": 0.031665739465932374, "minutes": 2.01, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+15:47:17 reading C4 shard 00000 ...
+15:47:42 seed 2: calibration (128, 2048) sha=0a75815df10eab93
+15:48:04   seed 2 layer 0 done in 18.3s  fire=0.0920
+15:48:20   seed 2 layer 1 done in 16.3s  fire=0.0231
+15:48:34   seed 2 layer 2 done in 14.4s  fire=0.0193
+15:48:47   seed 2 layer 3 done in 12.6s  fire=0.0111
+15:48:59   seed 2 layer 4 done in 12.5s  fire=0.0325
+15:49:13   seed 2 layer 5 done in 13.1s  fire=0.0653
+15:49:23   seed 2 layer 6 done in 10.7s  fire=0.0850
+15:49:35   seed 2 layer 7 done in 11.6s  fire=0.0819
+15:49:47   seed 2 layer 8 done in 12.1s  fire=0.0762
+15:49:57   seed 2 layer 9 done in 10.3s  fire=0.0747
+15:50:07   seed 2 layer 10 done in 9.9s  fire=0.0885
+15:50:18   seed 2 layer 11 done in 11.2s  fire=0.0810
+RESULT {"config": "calibration", "seed": 2, "kind": "meta", "calib_sha": "0a75815df10eab93", "minutes": 3.03, "fire_rate_per_layer": [0.09198, 0.02313, 0.01926, 0.01107, 0.03247, 0.06526, 0.08495, 0.08191, 0.07618, 0.07466, 0.08853, 0.08101], "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a2", "seed": 2, "kind": "ppl", "wikitext2_val_ppl": 28.853009062451743, "cells_frac": 0.8333333333333334, "stored_weights_frac": 1.0, "group_activity": 0.12158442281851568, "conflict_rate_of_active_groups": 0.006340528834328196, "dropped_fraction_of_active_inputs": 0.006300579826266765, "dropped_energy_fraction": 0.00029474718666688826, "serialize_extra_cycles_per_group": 0.0007709095386859498, "tile128_serialize_extra_cycle_fraction": 0.06296954823756261, "tile128_all_idle_fraction": 0.13069325153510644, "tile32_serialize_extra_cycle_fraction": 0.021104364447254952, "tile32_all_idle_fraction": 0.2606106047638996, "minutes": 2.21, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a4", "seed": 2, "kind": "ppl", "wikitext2_val_ppl": 29.100674809332574, "cells_frac": 0.75, "stored_weights_frac": 1.0, "group_activity": 0.2353119007659523, "conflict_rate_of_active_groups": 0.038298378380102215, "dropped_fraction_of_active_inputs": 0.03843319170270325, "dropped_energy_fraction": 0.0060376981776623095, "serialize_extra_cycles_per_group": 0.009405261614717855, "tile128_serialize_extra_cycle_fraction": 0.35993187631631374, "tile128_all_idle_fraction": 0.03702638275202072, "tile32_serialize_extra_cycle_fraction": 0.15600068973061818, "tile32_all_idle_fraction": 0.1190613432225851, "minutes": 1.95, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+RESULT {"config": "dyn-coact-a8", "seed": 2, "kind": "ppl", "wikitext2_val_ppl": 29.882056290250667, "cells_frac": 0.7083333333333334, "stored_weights_frac": 1.0, "group_activity": 0.4256055324672567, "conflict_rate_of_active_groups": 0.1317385726117593, "dropped_fraction_of_active_inputs": 0.13351429085761604, "dropped_energy_fraction": 0.01904874020200098, "serialize_extra_cycles_per_group": 0.06558033243120259, "tile128_serialize_extra_cycle_fraction": 0.9434168525515141, "tile128_all_idle_fraction": 0.0015540062186930783, "tile32_serialize_extra_cycle_fraction": 0.6417795817057291, "tile32_all_idle_fraction": 0.031646645134264004, "minutes": 1.78, "model": "facebook/opt-125m", "calib": "c4 128x2048", "repair": "ls", "rule": "score", "ria": "LSA"}
+15:56:15 done -> dynamic_cc/results/opt-125m-rule-score.jsonl

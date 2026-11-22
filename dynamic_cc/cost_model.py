@@ -25,18 +25,39 @@ from pathlib import Path
 PE = 4953.984
 SEL = {1: 0.0, 2: .0411, 4: .0825, 8: .1938}
 REG = 16 * 4.522 / PE
+USE_POST = True
 MODELS = {'opt-125m': (768, 3072, 12), 'opt-1.3b': (2048, 8192, 24), 'opt-6.7b': (4096, 16384, 32)}
 
 
-def cell_area(kind, a):
+# Measured (validation/results/dyn_hw/summary.json): Yosys 0.33 + Nangate45 mapped area of the team's static
+# PE and the new dynamic PE (same HardFloat FMA, same register boundary), relative to the alpha=1 PE (4793.32 um^2),
+# plus the edge selector (one per array line, shared by the R columns of that line).
+import json as _json
+from pathlib import Path as _Path
+_S = _Path(__file__).resolve().parents[1] / 'validation/results/dyn_hw/summary.json'
+MEAS = {}
+if _S.exists():
+    for _r in _json.loads(_S.read_text()):
+        MEAS[_r['name']] = _r.get('post_repair_area_vs_static_a1', _r['mapped_area_vs_static_a1']) if USE_POST else _r['mapped_area_vs_static_a1']
+EDGE_RULE = 'r1'   # cheap |x| rule by default; set 'r0' for the exact |x|*||w|| rule
+
+
+def cell_area(kind, a, R=128):
     if kind == 'dense':
         return 1.0
+    if MEAS:
+        if kind == 'dyn':
+            return MEAS[f'dynamic_a{a}'] + MEAS[f'edge_{EDGE_RULE}_a{a}'] / R
+        if kind == 'static':
+            return MEAS[f'static_a{a}']
+        if kind == 'nm24':
+            return MEAS['static_a4']   # packed 2:4 cell picks 1 of 4 inputs, same selector width as alpha=4
     if kind == 'dyn':
         return 1 + SEL[a] + (a - 1) * REG
     if kind == 'static':
         return 1 + SEL[a]
     if kind == 'nm24':
-        return 1 + SEL[4]          # each packed cell picks 1 of 4 inputs (2 index bits)
+        return 1 + SEL[4]
     raise ValueError(kind)
 
 
@@ -66,12 +87,12 @@ def model_cost(model, cfg, R, T, e=0.0):
     for name, K, N in [('q', d, d), ('k', d, d), ('v', d, d), ('o', d, d), ('fc1', d, Fd), ('fc2', Fd, d)]:
         if name == 'fc2' and kind != 'dense':
             Kp = Fd // a
-            ca = cell_area(kind, a)
+            ca = cell_area(kind, a, R)
             w = K * N if kind == 'dyn' else K * N / a
             Tt = T * (1 + e) if kind == 'dyn' else T
             wpc = a if kind == 'dyn' else 1
         elif name in pairs:
-            Kp, ca, w, Tt, wpc = K // 2, cell_area('static', 2), K * N / 2, T, 1
+            Kp, ca, w, Tt, wpc = K // 2, cell_area('static', 2, R), K * N / 2, T, 1
         else:
             Kp, ca, w, Tt, wpc = K, 1.0, K * N, T, 1
         tot['cycles'] += cycles(Kp, N, R, R, Tt, wpc)

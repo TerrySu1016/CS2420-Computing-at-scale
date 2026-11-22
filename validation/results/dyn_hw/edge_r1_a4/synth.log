@@ -1,0 +1,974 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `/w/validation/results/dyn_hw/edge_r1_a4/synth.ys' --
+
+1. Executing Verilog-2005 frontend: /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_primitives.v
+Parsing SystemVerilog input from `/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_primitives.v' to AST representation.
+Generating RTLIL representation for module `\reverse'.
+Generating RTLIL representation for module `\lowMaskHiLo'.
+Generating RTLIL representation for module `\lowMaskLoHi'.
+Generating RTLIL representation for module `\countLeadingZeros'.
+Generating RTLIL representation for module `\compressBy2'.
+Generating RTLIL representation for module `\compressBy4'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_rawFN.v
+Parsing SystemVerilog input from `/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_rawFN.v' to AST representation.
+Generating RTLIL representation for module `\recFNToRawFN'.
+Generating RTLIL representation for module `\roundAnyRawFNToRecFN'.
+Generating RTLIL representation for module `\roundRawFNToRecFN'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/isSigNaNRecFN.v
+Parsing SystemVerilog input from `/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/isSigNaNRecFN.v' to AST representation.
+Generating RTLIL representation for module `\isSigNaNRecFN'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/fNToRecFN.v
+Parsing SystemVerilog input from `/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/fNToRecFN.v' to AST representation.
+Generating RTLIL representation for module `\fNToRecFN'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToFN.v
+Parsing SystemVerilog input from `/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToFN.v' to AST representation.
+Generating RTLIL representation for module `\recFNToFN'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToRecFN.v
+Parsing SystemVerilog input from `/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToRecFN.v' to AST representation.
+Generating RTLIL representation for module `\recFNToRecFN'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulAddRecFN.v
+Parsing SystemVerilog input from `/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulAddRecFN.v' to AST representation.
+Generating RTLIL representation for module `\mulAddRecFNToRaw_preMul'.
+Generating RTLIL representation for module `\mulAddRecFNToRaw_postMul'.
+/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulAddRecFN.v:296: Warning: Range [2:1] select out of bounds on signal `\intermed_CDom_CAlignDist': Setting 1 MSB bits to undef.
+Generating RTLIL representation for module `\mulAddRecFNToRaw'.
+Generating RTLIL representation for module `\mulAddRecFN'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulRecFN.v
+Parsing SystemVerilog input from `/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulRecFN.v' to AST representation.
+Generating RTLIL representation for module `\mulRecFNToFullRaw'.
+Generating RTLIL representation for module `\mulRecFNToRaw'.
+Generating RTLIL representation for module `\mulRecFN'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: /w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/RISCV/HardFloat_specialize.v
+Parsing SystemVerilog input from `/w/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/RISCV/HardFloat_specialize.v' to AST representation.
+Generating RTLIL representation for module `\iNFromException'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: /w/hardware/edge_select.sv
+Parsing SystemVerilog input from `/w/hardware/edge_select.sv' to AST representation.
+Generating RTLIL representation for module `\edge_select'.
+Successfully finished Verilog frontend.
+Parameter \ALPHA = 4
+
+11. Executing AST frontend in derive mode using pre-parsed AST for module `\edge_select'.
+Parameter \ALPHA = 4
+Generating RTLIL representation for module `$paramod\edge_select\ALPHA=32'00000000000000000000000000000100'.
+Parameter \RULE = 1
+
+12. Executing AST frontend in derive mode using pre-parsed AST for module `\edge_select'.
+Parameter \RULE = 1
+Generating RTLIL representation for module `$paramod\edge_select\RULE=32'00000000000000000000000000000001'.
+
+13. Executing HIERARCHY pass (managing design hierarchy).
+
+13.1. Analyzing design hierarchy..
+Top module:  \edge_select
+
+13.2. Analyzing design hierarchy..
+Top module:  \edge_select
+Removing unused module `\iNFromException'.
+Removing unused module `\mulRecFN'.
+Removing unused module `\mulRecFNToRaw'.
+Removing unused module `\mulRecFNToFullRaw'.
+Removing unused module `\mulAddRecFN'.
+Removing unused module `\mulAddRecFNToRaw'.
+Removing unused module `\mulAddRecFNToRaw_postMul'.
+Removing unused module `\mulAddRecFNToRaw_preMul'.
+Removing unused module `\recFNToRecFN'.
+Removing unused module `\recFNToFN'.
+Removing unused module `\fNToRecFN'.
+Removing unused module `\isSigNaNRecFN'.
+Removing unused module `\roundRawFNToRecFN'.
+Removing unused module `\roundAnyRawFNToRecFN'.
+Removing unused module `\recFNToRawFN'.
+Removing unused module `\compressBy4'.
+Removing unused module `\compressBy2'.
+Removing unused module `\countLeadingZeros'.
+Removing unused module `\lowMaskLoHi'.
+Removing unused module `\lowMaskHiLo'.
+Removing unused module `\reverse'.
+Removed 21 unused modules.
+
+14. Executing SYNTH pass.
+
+14.1. Executing HIERARCHY pass (managing design hierarchy).
+
+14.1.1. Analyzing design hierarchy..
+Top module:  \edge_select
+
+14.1.2. Analyzing design hierarchy..
+Top module:  \edge_select
+Removed 0 unused modules.
+
+14.2. Executing PROC pass (convert processes to netlists).
+
+14.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+14.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/w/hardware/edge_select.sv:22$427 in module edge_select.
+Marked 3 switch rules as full_case in process $proc$/w/hardware/edge_select.sv:47$428 in module edge_select.
+Marked 1 switch rules as full_case in process $proc$/w/hardware/edge_select.sv:51$432 in module edge_select.
+Removed a total of 0 dead cases.
+
+14.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 7 assignments to connections.
+
+14.2.4. Executing PROC_INIT pass (extract init attributes).
+
+14.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+14.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+14.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\edge_select.$proc$/w/hardware/edge_select.sv:22$427'.
+     1/2: $0\s_q[63:0]
+     2/2: $0\x_q[63:0]
+Creating decoders for process `\edge_select.$proc$/w/hardware/edge_select.sv:47$428'.
+     1/6: $3\best_key[15:0]
+     2/6: $3\best[1:0]
+     3/6: $2\best_key[15:0]
+     4/6: $2\best[1:0]
+     5/6: $1\best_key[15:0]
+     6/6: $1\best[1:0]
+Creating decoders for process `\edge_select.$proc$/w/hardware/edge_select.sv:51$432'.
+     1/2: $0\out_tag[1:0]
+     2/2: $0\out_word[15:0]
+Creating decoders for process `\edge_select.$proc$/w/hardware/edge_select.sv:0$441'.
+
+14.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\edge_select.\best' from process `\edge_select.$proc$/w/hardware/edge_select.sv:47$428'.
+No latch inferred for signal `\edge_select.\best_key' from process `\edge_select.$proc$/w/hardware/edge_select.sv:47$428'.
+No latch inferred for signal `\edge_select.\k' from process `\edge_select.$proc$/w/hardware/edge_select.sv:47$428'.
+No latch inferred for signal `\edge_select.\key[0]' from process `\edge_select.$proc$/w/hardware/edge_select.sv:0$441'.
+No latch inferred for signal `\edge_select.\key[1]' from process `\edge_select.$proc$/w/hardware/edge_select.sv:0$441'.
+No latch inferred for signal `\edge_select.\key[2]' from process `\edge_select.$proc$/w/hardware/edge_select.sv:0$441'.
+No latch inferred for signal `\edge_select.\key[3]' from process `\edge_select.$proc$/w/hardware/edge_select.sv:0$441'.
+
+14.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\edge_select.\x_q' using process `\edge_select.$proc$/w/hardware/edge_select.sv:22$427'.
+  created $dff cell `$procdff$471' with positive edge clock.
+Creating register for signal `\edge_select.\s_q' using process `\edge_select.$proc$/w/hardware/edge_select.sv:22$427'.
+  created $dff cell `$procdff$472' with positive edge clock.
+Creating register for signal `\edge_select.\out_word' using process `\edge_select.$proc$/w/hardware/edge_select.sv:51$432'.
+  created $dff cell `$procdff$473' with positive edge clock.
+Creating register for signal `\edge_select.\out_tag' using process `\edge_select.$proc$/w/hardware/edge_select.sv:51$432'.
+  created $dff cell `$procdff$474' with positive edge clock.
+
+14.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+14.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\edge_select.$proc$/w/hardware/edge_select.sv:22$427'.
+Removing empty process `edge_select.$proc$/w/hardware/edge_select.sv:22$427'.
+Found and cleaned up 3 empty switches in `\edge_select.$proc$/w/hardware/edge_select.sv:47$428'.
+Removing empty process `edge_select.$proc$/w/hardware/edge_select.sv:47$428'.
+Found and cleaned up 1 empty switch in `\edge_select.$proc$/w/hardware/edge_select.sv:51$432'.
+Removing empty process `edge_select.$proc$/w/hardware/edge_select.sv:51$432'.
+Removing empty process `edge_select.$proc$/w/hardware/edge_select.sv:0$441'.
+Cleaned up 5 empty switches.
+
+14.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.3. Executing FLATTEN pass (flatten design).
+
+14.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+<suppressed ~3 debug messages>
+
+14.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+Removed 1 unused cells and 35 unused wires.
+<suppressed ~4 debug messages>
+
+14.6. Executing CHECK pass (checking for obvious problems).
+Checking module edge_select...
+Found and reported 0 problems.
+
+14.7. Executing OPT pass (performing simple optimizations).
+
+14.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \edge_select..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+14.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \edge_select.
+Performed a total of 0 changes.
+
+14.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+
+14.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.7.9. Finished OPT passes. (There is nothing left to do.)
+
+14.8. Executing FSM pass (extract and optimize FSM).
+
+14.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking edge_select.out_tag as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+14.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+14.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+14.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+
+14.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+14.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+14.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+14.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+14.9. Executing OPT pass (performing simple optimizations).
+
+14.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \edge_select..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+14.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \edge_select.
+Performed a total of 0 changes.
+
+14.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$474 ($dff) from module edge_select (D = \best, Q = \out_tag, rval = 2'00).
+Adding SRST signal on $procdff$473 ($dff) from module edge_select (D = $shiftx$/w/hardware/edge_select.sv:0$435_Y, Q = \out_word, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$471 ($dff) from module edge_select (D = \x_words, Q = \x_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+
+14.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+Removed 4 unused cells and 4 unused wires.
+<suppressed ~5 debug messages>
+
+14.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \edge_select..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+14.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \edge_select.
+Performed a total of 0 changes.
+
+14.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+
+14.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.9.16. Finished OPT passes. (There is nothing left to do.)
+
+14.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from mux cell edge_select.$procmux$463 ($mux).
+Removed top 25 bits (of 32) from port B of cell edge_select.$shiftx$/w/hardware/edge_select.sv:0$435 ($shiftx).
+Removed top 1 bits (of 2) from wire edge_select.$1\best[1:0].
+
+14.11. Executing PEEPOPT pass (run peephole optimizers).
+
+14.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+14.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module edge_select:
+  creating $alu model for $gt$/w/hardware/edge_select.sv:49$429 ($gt): new $alu
+  creating $alu model for $gt$/w/hardware/edge_select.sv:49$430 ($gt): new $alu
+  creating $alu model for $gt$/w/hardware/edge_select.sv:49$431 ($gt): new $alu
+  creating $alu cell for $gt$/w/hardware/edge_select.sv:49$431: $auto$alumacc.cc:485:replace_alu$486
+  creating $alu cell for $gt$/w/hardware/edge_select.sv:49$430: $auto$alumacc.cc:485:replace_alu$491
+  creating $alu cell for $gt$/w/hardware/edge_select.sv:49$429: $auto$alumacc.cc:485:replace_alu$496
+  created 3 $alu and 0 $macc cells.
+
+14.14. Executing SHARE pass (SAT-based resource sharing).
+
+14.15. Executing OPT pass (performing simple optimizations).
+
+14.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+<suppressed ~6 debug messages>
+
+14.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \edge_select..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+14.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \edge_select.
+Performed a total of 0 changes.
+
+14.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+Removed 3 unused cells and 6 unused wires.
+<suppressed ~4 debug messages>
+
+14.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \edge_select..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+14.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \edge_select.
+Performed a total of 0 changes.
+
+14.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+
+14.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.15.16. Finished OPT passes. (There is nothing left to do.)
+
+14.16. Executing MEMORY pass.
+
+14.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+14.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+14.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+14.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+14.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+14.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+
+14.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+14.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+14.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+
+14.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+14.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+
+14.18. Executing OPT pass (performing simple optimizations).
+
+14.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+<suppressed ~1 debug messages>
+
+14.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+
+14.18.5. Finished fast OPT passes.
+
+14.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+14.20. Executing OPT pass (performing simple optimizations).
+
+14.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \edge_select..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+14.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \edge_select.
+Performed a total of 0 changes.
+
+14.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.20.6. Executing OPT_SHARE pass.
+
+14.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+
+14.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.20.10. Finished OPT passes. (There is nothing left to do.)
+
+14.21. Executing TECHMAP pass (map to technology primitives).
+
+14.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+14.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdff.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod$constmap:1db19fc90c5c187562552ddcd06077898235dca9$paramod$59548de4fa0d06d34fef05b96271e1cc2cf17c30\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~618 debug messages>
+
+14.22. Executing OPT pass (performing simple optimizations).
+
+14.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+<suppressed ~185 debug messages>
+
+14.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+Removed 209 unused cells and 122 unused wires.
+<suppressed ~210 debug messages>
+
+14.22.5. Finished fast OPT passes.
+
+14.23. Executing ABC pass (technology mapping using ABC).
+
+14.23.1. Extracting gate netlist of module `\edge_select' to `<abc-temp-dir>/input.blif'..
+Extracted 414 gates and 481 wires to a netlist network with 65 inputs and 19 outputs.
+
+14.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.23.1.2. Re-integrating ABC results.
+ABC RESULTS:             ORNOT cells:       17
+ABC RESULTS:              XNOR cells:       11
+ABC RESULTS:               XOR cells:       34
+ABC RESULTS:               NOT cells:       49
+ABC RESULTS:            ANDNOT cells:      127
+ABC RESULTS:                OR cells:       83
+ABC RESULTS:               NOR cells:        5
+ABC RESULTS:               MUX cells:       81
+ABC RESULTS:        internal signals:      397
+ABC RESULTS:           input signals:       65
+ABC RESULTS:          output signals:       19
+Removing temp directory.
+
+14.24. Executing OPT pass (performing simple optimizations).
+
+14.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module edge_select.
+
+14.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\edge_select'.
+Removed a total of 0 cells.
+
+14.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \edge_select..
+Removed 0 unused cells and 230 unused wires.
+<suppressed ~6 debug messages>
+
+14.24.5. Finished fast OPT passes.
+
+14.25. Executing HIERARCHY pass (managing design hierarchy).
+
+14.25.1. Analyzing design hierarchy..
+Top module:  \edge_select
+
+14.25.2. Analyzing design hierarchy..
+Top module:  \edge_select
+Removed 0 unused modules.
+
+14.26. Printing statistics.
+
+=== edge_select ===
+
+   Number of wires:                407
+   Number of wire bits:            779
+   Number of public wires:          17
+   Number of public wire bits:     374
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                489
+     $_ANDNOT_                     127
+     $_MUX_                         81
+     $_NOR_                          5
+     $_NOT_                         49
+     $_ORNOT_                       17
+     $_OR_                          83
+     $_SDFF_PP0_                    82
+     $_XNOR_                        11
+     $_XOR_                         34
+
+14.27. Executing CHECK pass (checking for obvious problems).
+Checking module edge_select...
+Found and reported 0 problems.
+
+15. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFF_X1 (noninv, pins=4, area=4.52) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFR_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN0_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFS_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN1_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  cell DFFRS_X1 (noninv, pins=6, area=6.38) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFR_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFS_X2' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X1' - skipping.
+Warning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFF_X2' - skipping.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \DFF_X1 _DFF_P_ (.CK( C), .D( D), .Q( Q), .QN(~Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \DFFR_X1 _DFF_PN0_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R));
+    \DFFS_X1 _DFF_PN1_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .SN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFRS_X1 _DFFSR_PNN_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+15.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\edge_select':
+  mapped 82 $_DFF_P_ cells to \DFF_X1 cells.
+
+16. Executing ABC pass (technology mapping using ABC).
+
+16.1. Extracting gate netlist of module `\edge_select' to `<abc-temp-dir>/input.blif'..
+Extracted 489 gates and 664 wires to a netlist network with 174 inputs and 82 outputs.
+
+16.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /w/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.58 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "ANTENNA_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATETST_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "CLKGATE_X8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLH_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "DLL_X2".
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "TAPCELL_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X2" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X4" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X8" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X16" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "FILLCELL_X32" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC0_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped cell "LOGIC1_X1" due to dont_use attribute.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFRS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFR_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFFS_X2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "SDFF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TBUF_X16".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "TINV_X1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "TLAT_X1".
+ABC: Library "NangateOpenCellLibrary" from "/w/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib" has 90 cells (35 skipped: 21 seq; 6 tri-state; 8 no func; 10 dont_use).  Time =     0.63 sec
+ABC: Memory =   11.38 MB. Time =     0.63 sec
+ABC: Warning: Detected 2 multi-output gates (for example, "FA_X1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime -o -D 5000 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 5000 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+16.1.2. Re-integrating ABC results.
+ABC RESULTS:            OR4_X1 cells:        4
+ABC RESULTS:           NOR4_X1 cells:       12
+ABC RESULTS:          NAND3_X1 cells:        4
+ABC RESULTS:            OR3_X1 cells:        1
+ABC RESULTS:            INV_X1 cells:       44
+ABC RESULTS:         OAI211_X1 cells:        7
+ABC RESULTS:          OAI22_X1 cells:        8
+ABC RESULTS:           NOR3_X1 cells:        4
+ABC RESULTS:          OAI33_X1 cells:        2
+ABC RESULTS:            OR2_X1 cells:        9
+ABC RESULTS:         AOI211_X1 cells:        1
+ABC RESULTS:         OAI221_X1 cells:        1
+ABC RESULTS:           XOR2_X1 cells:       11
+ABC RESULTS:          XNOR2_X1 cells:       13
+ABC RESULTS:           AND3_X1 cells:       10
+ABC RESULTS:          OAI21_X1 cells:       17
+ABC RESULTS:         AOI221_X1 cells:        3
+ABC RESULTS:          NAND2_X1 cells:       26
+ABC RESULTS:          AOI22_X1 cells:       13
+ABC RESULTS:           MUX2_X1 cells:       73
+ABC RESULTS:           AND2_X1 cells:       83
+ABC RESULTS:           NOR2_X1 cells:       26
+ABC RESULTS:          AOI21_X1 cells:       14
+ABC RESULTS:        internal signals:      408
+ABC RESULTS:           input signals:      174
+ABC RESULTS:          output signals:       82
+Removing temp directory.
+
+17. Executing Liberty frontend: /w/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+Imported 135 cell types from liberty file.
+Removed 0 unused cells and 692 unused wires.
+
+18. Executing CHECK pass (checking for obvious problems).
+Checking module edge_select...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.33 (git sha1 2584903a060)",
+   "invocation": "stat -json -liberty /w/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib ",
+   "modules": {
+      "\\edge_select": {
+         "num_wires":         484,
+         "num_wire_bits":     840,
+         "num_pub_wires":     16,
+         "num_pub_wire_bits": 372,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         468,
+         "area":              834.974000,
+         "num_cells_by_type": {
+            "AND2_X1": 83,
+            "AND3_X1": 10,
+            "AOI211_X1": 1,
+            "AOI21_X1": 14,
+            "AOI221_X1": 3,
+            "AOI22_X1": 13,
+            "DFF_X1": 82,
+            "INV_X1": 44,
+            "MUX2_X1": 73,
+            "NAND2_X1": 26,
+            "NAND3_X1": 4,
+            "NOR2_X1": 26,
+            "NOR3_X1": 4,
+            "NOR4_X1": 12,
+            "OAI211_X1": 7,
+            "OAI21_X1": 17,
+            "OAI221_X1": 1,
+            "OAI22_X1": 8,
+            "OAI33_X1": 2,
+            "OR2_X1": 9,
+            "OR3_X1": 1,
+            "OR4_X1": 4,
+            "XNOR2_X1": 13,
+            "XOR2_X1": 11
+         }
+      }
+   },
+      "design": {
+         "num_wires":         484,
+         "num_wire_bits":     840,
+         "num_pub_wires":     16,
+         "num_pub_wire_bits": 372,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         468,
+         "area":              834.974000,
+         "num_cells_by_type": {
+            "AND2_X1": 83,
+            "AND3_X1": 10,
+            "AOI211_X1": 1,
+            "AOI21_X1": 14,
+            "AOI221_X1": 3,
+            "AOI22_X1": 13,
+            "DFF_X1": 82,
+            "INV_X1": 44,
+            "MUX2_X1": 73,
+            "NAND2_X1": 26,
+            "NAND3_X1": 4,
+            "NOR2_X1": 26,
+            "NOR3_X1": 4,
+            "NOR4_X1": 12,
+            "OAI211_X1": 7,
+            "OAI21_X1": 17,
+            "OAI221_X1": 1,
+            "OAI22_X1": 8,
+            "OAI33_X1": 2,
+            "OR2_X1": 9,
+            "OR3_X1": 1,
+            "OR4_X1": 4,
+            "XNOR2_X1": 13,
+            "XOR2_X1": 11
+         }
+      }
+}
+
+19. Executing Verilog backend.
+Dumping module `\edge_select'.
+
+Warnings: 9 unique messages, 73 total
+End of script. Logfile hash: a24016a793, CPU: user 1.54s system 1.87s, MEM: 29.03 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 48% 2x abc (2 sec), 24% 1x dfflibmap (1 sec), ...

@@ -136,7 +136,7 @@ def dyn_select(x2, perm, inv, alpha, sw):
     xg = x2[:, perm].view(-1, ng, alpha)
     act = xg != 0
     k = act.sum(-1)
-    score = xg.abs() * sw
+    score = (act.to(xg.dtype) if RULE['name'] == 'first' else xg.abs()) * sw
     keep = torch.zeros_like(act).scatter_(-1, score.argmax(-1, keepdim=True), True) & act
     out = (xg * keep).view(-1, K)[:, inv]
     return out, k, score, keep
@@ -170,6 +170,10 @@ def make_dyn_hook(perm, alpha, colnorm, stats_d, dev):
     perm_d = perm.to(dev); inv = torch.argsort(perm).to(dev)
     K = perm.numel(); ng = K // alpha
     sw = colnorm[perm].to(dev).view(ng, alpha)
+    if RULE['name'] == 'mag':      # cheap edge rule: keep the largest |x| (no per-input scale)
+        sw = torch.ones_like(sw)
+    elif RULE['name'] == 'first':  # cheapest: fixed priority, keep the lowest-index active input
+        sw = torch.linspace(2.0, 1.0, alpha, device=dev).expand(ng, alpha).contiguous()
 
     def hook(mod, inp):
         x = inp[0]; shp = x.shape
@@ -252,6 +256,7 @@ def nm_24(W, H, sdev):
 
 
 REPAIR = {'mode': 'ls'}
+RULE = {'name': 'score'}
 
 
 def ls(Wf, Hf, keep):
@@ -442,10 +447,13 @@ def main():
     p.add_argument('--lmeval-bs', type=int, default=16)
     p.add_argument('--max-windows', type=int, default=0)
     p.add_argument('--only', default='', help='comma list: restrict to these config names')
+    p.add_argument('--rule', choices=['score', 'mag', 'first'], default='score',
+                   help='conflict rule: score=|x|*||w|| (default), mag=|x|, first=fixed priority')
     p.add_argument('--out', default='')
     p.add_argument('--cache', default=str(ROOT / '.cache' / 'dyncc'))
     args = p.parse_args()
     REPAIR['mode'] = args.repair
+    RULE['name'] = args.rule
     if args.full:
         args.static = True
         assert 4 in args.alphas and 8 in args.alphas, 'full-model settings use alpha 4 and 8'
@@ -474,7 +482,7 @@ def main():
     only = set(s for s in args.only.split(',') if s)
 
     def write(row):
-        row.update(model=args.model, calib=f'{args.calib} {args.ncalib}x{args.seqlen}', repair=args.repair,
+        row.update(model=args.model, calib=f'{args.calib} {args.ncalib}x{args.seqlen}', repair=args.repair, rule=args.rule,
                    ria='heuristic (no LSA)' if args.fast_ria else 'LSA')
         with open(out, 'a') as f:
             f.write(json.dumps(row) + '\n')

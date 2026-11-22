@@ -73,12 +73,22 @@ gives 83.3% / 75% / 70.8%. <b>Stored weights</b> is listed separately because dy
 <p class="cap"><b>Table 4.</b> WikiText-2 val PPL when the attention projections are also compressed with static CC pairs + repair. Mean ± sd over 3 seeds.</p>
 {{FULL_TEXT}}
 
-<h2>5. Hardware estimate</h2>
+<h3>4.5 Against the team's earlier results</h3>
+{{TTEAM}}
+<p class="cap"><b>Table 5.</b> Same metric (WikiText-2 validation, 122 × 2048 windows) and calibration convention (C4 shard 00000). Team numbers are copied from Terry's repo (PHASE3, OPT350_PHASE4 and DIRECTIONS_SCREEN reports); "cells" for static methods = packed array tiles (equal to stored weight slots). OPT-350M was not run with dynamic CC.</p>
+{{TEAM_TEXT}}
+
+<h2>5. Hardware: measured cell and edge logic</h2>
+{{THWM}}
+<p class="cap"><b>Table 6.</b> Same flow as the team's FP_MAC study: Yosys 0.33 (identical build), pinned Nangate45, unmodified Berkeley HardFloat-1, 5 ns target. Our run reproduces the team's static-cell mapped areas exactly (4793.32 / 4997.61 / 5194.71 / 5749.59 µm²). Every design passes RTL and gate-level simulation against an exact oracle (13,072 vectors per PE, 20,003 per selector). {{PHYS_NOTE}}</p>
+{{HWM_TEXT}}
+<h3>5.1 Which conflict rule to build</h3>
+{{TRULES}}
+<p class="cap"><b>Table 7.</b> WikiText-2 val PPL on OPT-125M (C4 calibration, 3 seeds, Mac GPU, FP32) for three ways to resolve a conflict. Dense 28.80.</p>
+{{RULE_TEXT}}
+<h3>5.2 Whole-array estimate</h3>
 {{THW}}
-<p class="cap"><b>Table 5.</b> First-order estimate for all decoder linear layers, OPT-1.3B shapes (other sizes differ by ≤0.01×). Cell area uses the team's Nangate45 FP16 PE (4954 µm²) and its measured
-α-input selector overhead (+4.1/8.3/19.4% for α=2/4/8). A dynamic cell also pays (α−1) extra 16-bit weight registers (+1.5% each).
-Prefill speedups use the SCALE-Sim weight-stationary fold model with T=2048 tokens; a dynamic cell needs α× longer to load its weights.
-"Serialized" charges the measured per-tile conflict cycles instead of dropping.</p>
+<p class="cap"><b>Table 8.</b> All decoder linear layers, OPT-1.3B shapes. Cell area now uses the measured cells of Table 6 (dynamic: cell + cheap-rule edge selector shared by the 128 columns of a line). Prefill speedups: SCALE-Sim weight-stationary fold model, T=2048 tokens, with α× longer weight fill for dynamic cells; "serialized" charges the measured per-tile conflict cycles instead of dropping.</p>
 {{HW_TEXT}}
 
 <h2>6. Limitations</h2>
