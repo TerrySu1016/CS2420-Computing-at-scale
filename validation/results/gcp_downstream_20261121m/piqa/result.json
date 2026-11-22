@@ -1,0 +1,95 @@
+{
+  "status": "completed",
+  "model": {
+    "model_id": "facebook/opt-1.3b",
+    "revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+    "family": "opt",
+    "hidden_size": 2048,
+    "intermediate_size": 8192,
+    "layers": 24,
+    "attention_heads": 32,
+    "kv_heads": 32,
+    "parameters": null,
+    "gated": false,
+    "do_layer_norm_before": true,
+    "tie_word_embeddings": null
+  },
+  "seed": 23,
+  "scope": "one-seed PIQA screen; not new fitting or independent task confirmation",
+  "parent_sha256": "55e701e82660d76f54abdc58fded53d5ba7e4ad6e9d4629af688705d4f06b0c4",
+  "runner_sha256": "035b97d687896f35daa7139238f3ad10a214a289a896feb22fa6bfab2a1a82ec",
+  "data_manifest_sha256": "251522da6d3d92dc15382f1ba3fcc56d5e3057f5f3aa7d5312a58fb14277d255",
+  "document_sha256": "c85e341b3fa35066f64f5e7838116fe1421484424e9ce20abb54496b69970ee2",
+  "num_fewshot": 0,
+  "documents": 1838,
+  "primary_metric": "acc,none",
+  "versions": {
+    "lm_eval": "0.4.4",
+    "torch": "2.3.1+cu121",
+    "transformers": "4.42.3",
+    "datasets": "2.20.0",
+    "numpy": "1.26.4",
+    "peft": "0.11.1"
+  },
+  "shared_gpu": true,
+  "hardware_speedup_measured": false,
+  "gradient_updates": 0,
+  "methods": {
+    "dense": {
+      "status": "completed",
+      "result_sha256": "2b1b4ffb49e3d513b745b877315664aac7c88c3423a841443aac9506eeaa8c5b",
+      "metrics": {
+        "piqa": {
+          "alias": "piqa",
+          "acc,none": 0.7165397170837867,
+          "acc_stderr,none": 0.010515057791152065,
+          "acc_norm,none": 0.7252448313384113,
+          "acc_norm_stderr,none": 0.010415033676676039
+        }
+      },
+      "seconds": 41.85472759700042
+    },
+    "nm_ria_lsa_ls": {
+      "status": "completed",
+      "result_sha256": "640e4e93ec28d73bb9f399d18300036a96a7b3920000f2f77e43348f42c1815e",
+      "metrics": {
+        "piqa": {
+          "alias": "piqa",
+          "acc,none": 0.7165397170837867,
+          "acc_stderr,none": 0.010515057791152062,
+          "acc_norm,none": 0.719804134929271,
+          "acc_norm_stderr,none": 0.010478122015577086
+        }
+      },
+      "seconds": 24.913176432
+    },
+    "channel_obs_w8_ls": {
+      "status": "completed",
+      "result_sha256": "b1cf1069fc74688ed48bf77747df391024e909731291eae098d7c78718849860",
+      "metrics": {
+        "piqa": {
+          "alias": "piqa",
+          "acc,none": 0.7170837867247007,
+          "acc_stderr,none": 0.010508949177489681,
+          "acc_norm,none": 0.7127312295973884,
+          "acc_norm_stderr,none": 0.010557291761528633
+        }
+      },
+      "seconds": 26.141679391000253
+    },
+    "channel_obs_w16_ls": {
+      "status": "completed",
+      "result_sha256": "202ff08abb894d3d6d27641622e818d80a456d05e48120811657fea1b8d824d2",
+      "metrics": {
+        "piqa": {
+          "alias": "piqa",
+          "acc,none": 0.721436343852013,
+          "acc_stderr,none": 0.010459397235965184,
+          "acc_norm,none": 0.7187159956474428,
+          "acc_norm_stderr,none": 0.010490509832327424
+        }
+      },
+      "seconds": 27.62970410900016
+    }
+  }
+}

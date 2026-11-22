@@ -1,0 +1,3030 @@
+{
+  "started_utc": "2026-11-22T05:28:44.155861+00:00",
+  "status": "completed",
+  "development_only": true,
+  "launch_sha256": "a81763d63e106f89cd5449eeaf521440d2aaed190ee74829f9491c45da8416ca",
+  "gradient_updates": 0,
+  "methods": {
+    "dense": {
+      "layers": [],
+      "evaluation": {
+        "wikitext_validation": {
+          "ppl": 25.378255176271992,
+          "official_fp16_ce_ppl": 25.378103079942328,
+          "nll_nats": 3.233892711943164,
+          "windows": 16,
+          "scored_tokens": 32752,
+          "dropped_tail_tokens": 0,
+          "window_nll": [
+            3.1743206998809232,
+            3.271060975283952,
+            3.160610659272716,
+            3.115457643808012,
+            3.355042964933439,
+            3.110017136358085,
+            2.614116838284685,
+            3.399098242092086,
+            3.233710202812042,
+            3.1545361256564486,
+            3.573478814270884,
+            3.9310643243160723,
+            3.613958689545677,
+            3.3877387258793354,
+            2.5119076697606255,
+            3.1361636789356373
+          ],
+          "evaluation_seconds": 2.22704219998559
+        },
+        "c4_historical_development": {
+          "ppl": 24.988864443981377,
+          "official_fp16_ce_ppl": 24.990752573389834,
+          "nll_nats": 3.2184303033975024,
+          "windows": 16,
+          "scored_tokens": 32752,
+          "dropped_tail_tokens": 0,
+          "window_nll": [
+            3.2426857997221545,
+            3.07577018197362,
+            3.2296818228657793,
+            3.1471544199590866,
+            1.5021899903059355,
+            3.237906272899365,
+            3.1537289230428676,
+            5.08361226031998,
+            3.3037445709422326,
+            3.2526217387487786,
+            3.2104086677912798,
+            3.4062480917195894,
+            3.0773876881564486,
+            3.2178881728596727,
+            3.604040163577797,
+            2.749816089475452
+          ],
+          "evaluation_seconds": 1.6883436999924015
+        }
+      },
+      "preparation_seconds": 9.90999978967011e-05,
+      "reused_without_evaluation": true
+    },
+    "partition": {
+      "layers": [
+        {
+          "block": 0,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.890724600001704,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_0_self_attn.k_proj.pt",
+          "endpoint_sha256": "988874249860918cb1045dc29ee84876223301422b7dfc81fc22b525246601f4"
+        },
+        {
+          "block": 0,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.54104810001445,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_0_self_attn.v_proj.pt",
+          "endpoint_sha256": "a8e22c88ddad6723844e9aaa82cc6d63835e19505e10de8419b063176243f59c"
+        },
+        {
+          "block": 0,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5636872000177391,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_0_self_attn.q_proj.pt",
+          "endpoint_sha256": "3e8ee4aa5a7bd193198c3533870240fb3b4ec591d10af9a028e16e21b8f3b50d"
+        },
+        {
+          "block": 0,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5722996999975294,
+          "calibration_h_sha256": "31cff80000d5a25fb20ef3e3d8030407bd6efeb7205d26ae7473cfc585b8796d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_0_self_attn.out_proj.pt",
+          "endpoint_sha256": "966371f2b30403b2fed210b3fe75c97acfbd1fd7e04ae856887e0acd6597de21"
+        },
+        {
+          "block": 0,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 1.940817499998957,
+          "calibration_h_sha256": "4d37053748dfb4d848dc0583865493bf71dee2387d86bef630b7b749fdb93058",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_0_fc1.pt",
+          "endpoint_sha256": "6933a0e60bf67bc57c3bacdf4b708811bb271ec5145630622d16504f4886a2d5"
+        },
+        {
+          "block": 0,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.06455209999694489,
+          "calibration_h_sha256": "436687898b9ffe6f10e9c77dca3ad0e13aa454aca86ea074a8200aa675c091b6",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_0_fc2.pt",
+          "endpoint_sha256": "b7e48243a8bc4bce2b2abb0f1b204bbacaad0df9243efe1051e1744462e607d0"
+        },
+        {
+          "block": 1,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5389310999889858,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_1_self_attn.k_proj.pt",
+          "endpoint_sha256": "ea94506493d6d4c25f91659c613afd4a245b2a1c3cf0c7582c6eb169ff9b9f25"
+        },
+        {
+          "block": 1,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.4754213999840431,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_1_self_attn.v_proj.pt",
+          "endpoint_sha256": "26a6490c2d928344b8a06c15993cfe57ca557a2b4daba19012315c6843bf8d9a"
+        },
+        {
+          "block": 1,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.4762780000164639,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_1_self_attn.q_proj.pt",
+          "endpoint_sha256": "abb4cdebcf9733ca9b019b79545262b5e7fccf0725d52b6292744f599df5ea30"
+        },
+        {
+          "block": 1,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5062968000129331,
+          "calibration_h_sha256": "9b83b4146a0c8297402928808918c990999156938a1835f782b58fa91c07461d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_1_self_attn.out_proj.pt",
+          "endpoint_sha256": "d12454e2505ecfaf75ef3363cc6f5084bf811c17d39363a4f49e1870dccb7df5"
+        },
+        {
+          "block": 1,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 1.7926072999835014,
+          "calibration_h_sha256": "1dabb2aa3c22c2033921efa3911128326668e63617daeccfe7c0447671c3e176",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_1_fc1.pt",
+          "endpoint_sha256": "ccecbf71ae89b6b8fc5ac6d0bbe3d1760adb689492719fdf13f7e3687dc79df2"
+        },
+        {
+          "block": 1,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.07550440001068637,
+          "calibration_h_sha256": "a6d25bbbf6eb6e5ef9f5340622cc76c782b432937ad30dff5f78f02bbb1a0141",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_1_fc2.pt",
+          "endpoint_sha256": "87a3af42f0b573c43bc5d4328f4d6e93a7a76d85851514a5d60d0603d44a9443"
+        },
+        {
+          "block": 2,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5089855999976862,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_2_self_attn.k_proj.pt",
+          "endpoint_sha256": "35fb0509764a42c7449b0e8f86020892d105e125ea619f79a7212a2a8365162e"
+        },
+        {
+          "block": 2,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.4768305000034161,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_2_self_attn.v_proj.pt",
+          "endpoint_sha256": "6ae0c51bc0aa7b2e3f27d1f9714cd1e928aff20a8c50bc9a7add5708107e9740"
+        },
+        {
+          "block": 2,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.4759978999791201,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_2_self_attn.q_proj.pt",
+          "endpoint_sha256": "7074525cb0cf804ab7a15ba9a308920399264af9b98c36208a0cdf7efce91fac"
+        },
+        {
+          "block": 2,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5140148999926168,
+          "calibration_h_sha256": "3146564af836638ba8f4cb6354a30ed7b137ae8b473bb85852e6274ac2129205",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_2_self_attn.out_proj.pt",
+          "endpoint_sha256": "b4512f574ab6f438701da88e1240021b6a5d843554cc492fafc7d3662a4377db"
+        },
+        {
+          "block": 2,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 2.0760489999956917,
+          "calibration_h_sha256": "bc8ba9af105600010c074682fb91f5518f4461f0422a5f0267fc3fbac33fa43b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_2_fc1.pt",
+          "endpoint_sha256": "3f8d1361ebd9c629e591cd41fc5d2832e56ca9dc388c0c9c0432ce79d6841838"
+        },
+        {
+          "block": 2,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.07680119998985901,
+          "calibration_h_sha256": "9a086d3b4c214f70534593b39bc3f7282ec253608ea9eb9656e829706f698431",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_2_fc2.pt",
+          "endpoint_sha256": "bb288f57f015b9e0590be077551c4fb0c1ed89d252374fc9560f2cca468c59b0"
+        },
+        {
+          "block": 3,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.555426399980206,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_3_self_attn.k_proj.pt",
+          "endpoint_sha256": "418d49d40ef5e46b04c7c1d8c6a07df475306652b2ce2747e8633afb54a662b7"
+        },
+        {
+          "block": 3,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5483432000037283,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_3_self_attn.v_proj.pt",
+          "endpoint_sha256": "3b819a325e6224796dc228b259c231dfbaf25e9ec9cf9b9a56aa38d40679bd91"
+        },
+        {
+          "block": 3,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.522739999985788,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_3_self_attn.q_proj.pt",
+          "endpoint_sha256": "d554872f937ae1ae009f740623f67a1fb7f62128d1ab912f000b9acfe364d54b"
+        },
+        {
+          "block": 3,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.4628740999905858,
+          "calibration_h_sha256": "c1a5624d745d0ad6ee888136b1b1ce61d811f6fe9a78df37a94c168206a3fffe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_3_self_attn.out_proj.pt",
+          "endpoint_sha256": "24f938c57204a49961601adcaa83f6603204bbfbaec73328c7172f6fd9ba7f41"
+        },
+        {
+          "block": 3,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 2.1183918999740854,
+          "calibration_h_sha256": "21ede896b4f594599b528b7c99bc1a049e4c6f1a671a58fb76923cd5e306e616",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_3_fc1.pt",
+          "endpoint_sha256": "7dbadac1c4e6fbd23043239ce804fb05e3d42f5c7215053bb212f0a37ffc0ad2"
+        },
+        {
+          "block": 3,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.08849200000986457,
+          "calibration_h_sha256": "6617d38aeb8d675df0be869d7c169f6de7cb99035aa2e91861cdbeaeb65373ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_3_fc2.pt",
+          "endpoint_sha256": "268a89663714fafa89fac991ca9140fe3e52fd4cccab84653172469c78dbb36a"
+        },
+        {
+          "block": 4,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.6055956000054721,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_4_self_attn.k_proj.pt",
+          "endpoint_sha256": "137687f435b348566813e8f28050cb9676dc23d486489580f2b0e3f1471882f0"
+        },
+        {
+          "block": 4,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5639931999903638,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_4_self_attn.v_proj.pt",
+          "endpoint_sha256": "d230b542bd689bdbbb8a120604cf107c57cd87cb6ec9e124f35e75e4579c0f86"
+        },
+        {
+          "block": 4,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5988865999970585,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_4_self_attn.q_proj.pt",
+          "endpoint_sha256": "0af0f6ba64559856de0da7494ba6775b37209141c9786aacaff7236ea990935c"
+        },
+        {
+          "block": 4,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5632990000012796,
+          "calibration_h_sha256": "60016efe920b0f13cf8d7d55d5a469e8f089fb3a9e5d75652098eb2072d0a37d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_4_self_attn.out_proj.pt",
+          "endpoint_sha256": "258ec23bab580835873ad75c3892ec1cb8de6bce8d8e17c08ad25cf63ae52893"
+        },
+        {
+          "block": 4,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 1.9503255000163335,
+          "calibration_h_sha256": "20cb7aad799452a568c7f5f6e5ff4497ad7143e21424006bec8e24636640d993",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_4_fc1.pt",
+          "endpoint_sha256": "40ab686b666bbfdd1ac85067d9bedeaee81d85cc583bca18e74b1c739024405d"
+        },
+        {
+          "block": 4,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.08489840000402182,
+          "calibration_h_sha256": "b0724e5fdd6741fa595104a49d366300e179a1213492e13da480bfc3ca2bd1d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_4_fc2.pt",
+          "endpoint_sha256": "412acac1dde4656464db0dc4553d955d386bb337cec082b65adab6d0ef947aa1"
+        },
+        {
+          "block": 5,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5429449999937788,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_5_self_attn.k_proj.pt",
+          "endpoint_sha256": "1845c762fc0017a84df653ded1fd0eff26a300117072ed6ce9b40ad738c6e911"
+        },
+        {
+          "block": 5,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5062718999979552,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_5_self_attn.v_proj.pt",
+          "endpoint_sha256": "ae2f46875d99c904c7a2042b4a9b1c3803456615c8ac91daf9546fd7a3caddc4"
+        },
+        {
+          "block": 5,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.4689109000028111,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_5_self_attn.q_proj.pt",
+          "endpoint_sha256": "f032265c0fcb394fc07cb995cf0a4f40398582538187add6b08c7970adf462bf"
+        },
+        {
+          "block": 5,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.4531064000038896,
+          "calibration_h_sha256": "57740c69e8ece5406a8f0b672b5c746fcb42e8d49f2e97351dfcd1a759e57f7a",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_5_self_attn.out_proj.pt",
+          "endpoint_sha256": "a0277bafaddf3ec8010e51ca00cbca9dbdad66965fc22a06e51a6414bb89c244"
+        },
+        {
+          "block": 5,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 1.8173849000013433,
+          "calibration_h_sha256": "54689463311ad64caa53ceadef2a7b22d95ec7fc7ba9750d911d232f8200e14d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_5_fc1.pt",
+          "endpoint_sha256": "57037edfbbf977ac4feb2b40e559a96c826458dcb81cd843deed78f52fbc7ddc"
+        },
+        {
+          "block": 5,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.07799699998577125,
+          "calibration_h_sha256": "c6d2c987f756c1901d4d94f75b60087c5d02bf36710f737c0409b3c82627880a",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_5_fc2.pt",
+          "endpoint_sha256": "1ab8d49b3bcaa21194736efce2f58c30e6499f0da4e6dc347eb9752e5fa607dd"
+        },
+        {
+          "block": 6,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.6999764000065625,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_6_self_attn.k_proj.pt",
+          "endpoint_sha256": "ec8173f4c92141882003dc5ff9c984010cb9060aefe65be191b81aa658d96365"
+        },
+        {
+          "block": 6,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.6749281999946106,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_6_self_attn.v_proj.pt",
+          "endpoint_sha256": "dfec5f1c9cb60c71554d513f3b8683f796071a12906ed2313140b79f42dc8e4a"
+        },
+        {
+          "block": 6,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.7112388000241481,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_6_self_attn.q_proj.pt",
+          "endpoint_sha256": "101e3091401e5583b32ef598dd453ab87b02c92b02ad4d36934d216542781395"
+        },
+        {
+          "block": 6,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.6481861000065692,
+          "calibration_h_sha256": "14c9cc769d944beb044f377509378daeddbb3517ba85de3502e6530bdc3b5800",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_6_self_attn.out_proj.pt",
+          "endpoint_sha256": "c8c28b86ff3194a9735aee52ab3c055f22cf83ee770da6feeea7f753240615d7"
+        },
+        {
+          "block": 6,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 2.489808100013761,
+          "calibration_h_sha256": "6e0e68baaa68fd325587576db81c15d15f4edd0c41c8b7eaff231920e0f0a1a7",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_6_fc1.pt",
+          "endpoint_sha256": "adb19af4d5da3e281779b74b7aea85eb8b7e24559a9a0901235e9673bf7f2ad4"
+        },
+        {
+          "block": 6,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.0828373999975156,
+          "calibration_h_sha256": "29ae56bfeb3c540b151ce57c0d089ae81f6077983922bae9bf6bcb23542b1f04",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_6_fc2.pt",
+          "endpoint_sha256": "06becf8282706d06be2d72cc02573787d2d43ece1e988a9a77ba808b9b304ddd"
+        },
+        {
+          "block": 7,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.6332529000064824,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_7_self_attn.k_proj.pt",
+          "endpoint_sha256": "63dad3483039c6f50085a9d111c01d0577d275933c0538f2dff46fc939179959"
+        },
+        {
+          "block": 7,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5559064000262879,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_7_self_attn.v_proj.pt",
+          "endpoint_sha256": "850c14b9c9a8b8c874aa37921649c12367e89ce34a4e994c3f889a7d938fac3d"
+        },
+        {
+          "block": 7,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5340701999957673,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_7_self_attn.q_proj.pt",
+          "endpoint_sha256": "935064651c99749e3411ba0fb1411a3830ebbf30b481c21aed1ef9b870c358e7"
+        },
+        {
+          "block": 7,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5709191999922041,
+          "calibration_h_sha256": "0d2ab552f3f852dcce86bfb2b73047918456e378daef2080ea5d542a1a74215b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_7_self_attn.out_proj.pt",
+          "endpoint_sha256": "534c98cedd0b274718d743ae7ae25e628464b49051983830be7db7de16142261"
+        },
+        {
+          "block": 7,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 2.2315058000094723,
+          "calibration_h_sha256": "995970adbff839f90216dfbc4fa9f650b177e99ff4f7936d08d6234f6c3d0c5b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_7_fc1.pt",
+          "endpoint_sha256": "49223031b1569147d238e146b51abc3cdea290d83c87a26f33f77195ac13aa6f"
+        },
+        {
+          "block": 7,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.09250519998022355,
+          "calibration_h_sha256": "b6ea83b401c0a697212e9ddd1a3eb2b6757f23e04e143da037d27042618f5d12",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_7_fc2.pt",
+          "endpoint_sha256": "0196a2303cf08981be0adbc42a10addb80a084a4722f8992d8196ac7941e9c97"
+        },
+        {
+          "block": 8,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.6747188000008464,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_8_self_attn.k_proj.pt",
+          "endpoint_sha256": "be389e0b1a48b17a912c9d3881a7d8776154394034b0e11abda2ea442b2c63ed"
+        },
+        {
+          "block": 8,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.8114807000092696,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_8_self_attn.v_proj.pt",
+          "endpoint_sha256": "2dccb56dc949a7278347abb882bccab6313a88eb52e2b50a9c077b4b24a84015"
+        },
+        {
+          "block": 8,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.9033330999955069,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_8_self_attn.q_proj.pt",
+          "endpoint_sha256": "f408a4c03383c75f33d1a435ad37487504ec3e663de208f9ae5e3babc0dc05cf"
+        },
+        {
+          "block": 8,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.8688575999985915,
+          "calibration_h_sha256": "d965edeb2d32bbc2cbd941ebb6e0f1485d027d728172ea77aff8e036e5f89b93",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_8_self_attn.out_proj.pt",
+          "endpoint_sha256": "b6085dad12a235ebfa56f05f087e395007d4ccebb454650b5a1304419f420969"
+        },
+        {
+          "block": 8,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 3.117055500013521,
+          "calibration_h_sha256": "e684abd2c4002564b4749f15a168c4cc79a2c9da16a2a05edd220d30289f7cff",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_8_fc1.pt",
+          "endpoint_sha256": "c0a93110fe532165e70c1d9e5d812807f93fce199b7c34b8cc365ca8d3ee50a1"
+        },
+        {
+          "block": 8,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.11892570002237335,
+          "calibration_h_sha256": "a58d3b14368b530f2f9f152b36617658b33ba1627e928e0e54d0e2051b3ee6dd",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_8_fc2.pt",
+          "endpoint_sha256": "d29772f5aea52158026ca43bcd178d9923cc05c147a2014802d4e4ad409ddfa2"
+        },
+        {
+          "block": 9,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.9195000999898184,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_9_self_attn.k_proj.pt",
+          "endpoint_sha256": "02dfa05799392897ae1509b01b4e52606a41f81a1b559cf7db48bbaba701986d"
+        },
+        {
+          "block": 9,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.9123712999862619,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_9_self_attn.v_proj.pt",
+          "endpoint_sha256": "7818ec87c3a65a4466b73b65fb039f6aaa2f457249ba0d410b8ab9c9de764df1"
+        },
+        {
+          "block": 9,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.8363111999933608,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_9_self_attn.q_proj.pt",
+          "endpoint_sha256": "f77cb04f1914f7aaf0151c84e2c8810d5a5e45922327fcf2df682392597a3bae"
+        },
+        {
+          "block": 9,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.7940081999986432,
+          "calibration_h_sha256": "48cf5d33aa2287b191d5018bd121074304f5e951a125eca24d85a53d92e598d2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_9_self_attn.out_proj.pt",
+          "endpoint_sha256": "ac4658c6e8a5e58e611854be52f3d4013eb37c82acf6b8978381705d1c657380"
+        },
+        {
+          "block": 9,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 2.331725700001698,
+          "calibration_h_sha256": "3e9fd7c53380d4a1a601ff8c1c2e986215148b2fc5b4fbe6c3eb1f09028cdbdd",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_9_fc1.pt",
+          "endpoint_sha256": "04ea525e73748b3e0007df21551f6ae71625453a492ee9191283ea4a3f26b64f"
+        },
+        {
+          "block": 9,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.0734463999979198,
+          "calibration_h_sha256": "8721e766b8dd7dafccb141bce79afdf36b0d0d05c3e314c476ab30ba543388cb",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_9_fc2.pt",
+          "endpoint_sha256": "1f11ad06ff050850845354cc7fa16ad69ae90f3c01cc32958bdc45de2ac6a9fe"
+        },
+        {
+          "block": 10,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.5912174000113737,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_10_self_attn.k_proj.pt",
+          "endpoint_sha256": "663758cd7d612034ef4e66ca3ce736e9ae3df9de8dc2b88bdbe9a82cfc549d42"
+        },
+        {
+          "block": 10,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.697954999981448,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_10_self_attn.v_proj.pt",
+          "endpoint_sha256": "ee3299d71c574d557e64c0e52a02732beb44f749226d555a735f13e9b0f0ed7c"
+        },
+        {
+          "block": 10,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.7970984000130557,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_10_self_attn.q_proj.pt",
+          "endpoint_sha256": "092c610fa8d5a6d5883c9e3605f3cd75e08f6d963ff3d33ad0f6be2a45a04aa9"
+        },
+        {
+          "block": 10,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.8219434000202455,
+          "calibration_h_sha256": "31d9648f491e24ddb9f52962a834eea5731f2cdebc2cf979800a6ca8eb746288",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_10_self_attn.out_proj.pt",
+          "endpoint_sha256": "a1ef13d8f13192045fac9b29a67bc8b3597a19e802cf178f1794a90bffb80433"
+        },
+        {
+          "block": 10,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 3.2706876999873202,
+          "calibration_h_sha256": "49a0ac12a95eb1c50ea51f601538dd6e06e8a2b2b54010aef9d279fc1ee130d3",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_10_fc1.pt",
+          "endpoint_sha256": "4ec3ba8452ed953005ae1f84f70b1541dd1b0110b3d4a886af59bbf8599025b9"
+        },
+        {
+          "block": 10,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.12265179998939857,
+          "calibration_h_sha256": "bef947304e117966d7d5857afa37f9d903c040897ba8d02fa82b6ce2d74bd0f7",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_10_fc2.pt",
+          "endpoint_sha256": "7a2ca4932eda26a8a6021cc1f40adbdab88c4ab892c5efadaef7ce8debc11513"
+        },
+        {
+          "block": 11,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.9290132000169251,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_11_self_attn.k_proj.pt",
+          "endpoint_sha256": "17d43e5281f20744b6ada9bf13a4d1f55d24959b100156da212624398436a957"
+        },
+        {
+          "block": 11,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.8139953000063542,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_11_self_attn.v_proj.pt",
+          "endpoint_sha256": "795dc4c01c451326c70eaf0f81912c45775cf22393ab5a7244b085f97bec93a3"
+        },
+        {
+          "block": 11,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.963467399997171,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_11_self_attn.q_proj.pt",
+          "endpoint_sha256": "702c9fd2de1babd1890aa6078e4e72f9707c0fce84570e6a68011c9db5323dd1"
+        },
+        {
+          "block": 11,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.9967773999960627,
+          "calibration_h_sha256": "49bd82955a14b44a9be0a253edd1639ec444b79f703c3d21fc379634414b41af",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_11_self_attn.out_proj.pt",
+          "endpoint_sha256": "4813b71703e711358fb0be956c01fe25b21eafccb347446f8a6e6cf8982c35f8"
+        },
+        {
+          "block": 11,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 2.492202299996279,
+          "calibration_h_sha256": "755fa1705e86648db6bd245a7408a91360949a1bd4fa044db249dccabcdaa34c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_11_fc1.pt",
+          "endpoint_sha256": "52447022b833bcb26db7a41f2700e7a8c41b6055f58136015aab9971fc7cdc76"
+        },
+        {
+          "block": 11,
+          "name": "fc2",
+          "reused_without_refit": true,
+          "seconds": 0.10651390001294203,
+          "calibration_h_sha256": "c6f46a1e2cc4e4a3c2f6664144aa395140ad3968d768a91143f96362db4d324b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\partition_11_fc2.pt",
+          "endpoint_sha256": "7615469a2f94e826f2f9ce6c5e77b8a2de5e74e6c8724e041fc95025ccf166b2"
+        }
+      ],
+      "evaluation": {
+        "wikitext_validation": {
+          "ppl": 50.067390776922835,
+          "official_fp16_ce_ppl": 50.05317485921781,
+          "nll_nats": 3.913369913478566,
+          "windows": 16,
+          "scored_tokens": 32752,
+          "dropped_tail_tokens": 0,
+          "window_nll": [
+            3.7184005461498533,
+            3.9564778486809966,
+            3.8270315553248655,
+            3.7973141430294333,
+            4.0513370366695165,
+            3.7084605520273572,
+            3.356500891166952,
+            4.098397616939423,
+            3.8693898941286027,
+            3.7408621992550075,
+            4.157594383549096,
+            4.567408097215437,
+            4.3505682859062045,
+            4.2944557775097705,
+            3.1275413524364923,
+            3.992178435668051
+          ],
+          "evaluation_seconds": 2.194271700020181
+        },
+        "c4_historical_development": {
+          "ppl": 41.2708478591559,
+          "official_fp16_ce_ppl": 41.27326045818836,
+          "nll_nats": 3.720156387753992,
+          "windows": 16,
+          "scored_tokens": 32752,
+          "dropped_tail_tokens": 0,
+          "window_nll": [
+            3.772017023769541,
+            3.51722437751893,
+            3.7026622420004887,
+            3.550533412081705,
+            2.1562633579628727,
+            3.686938727024304,
+            3.633074888556424,
+            5.608603100574011,
+            3.7743210338299953,
+            3.7694441847062774,
+            3.7533309034562774,
+            3.855358546806302,
+            3.6471570438446506,
+            3.9137266426477773,
+            3.9612788436584023,
+            3.220567875625916
+          ],
+          "evaluation_seconds": 1.6254142000107095
+        }
+      }
+    },
+    "sparsegpt_static": {
+      "layers": [
+        {
+          "block": 0,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.925029000005452,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_0_self_attn.k_proj.pt",
+          "endpoint_sha256": "f47aced45aab4dd329f5492f4deae4b2313259187b0d73457072c6913b3dcb30"
+        },
+        {
+          "block": 0,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.7171803000092041,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_0_self_attn.v_proj.pt",
+          "endpoint_sha256": "97f4cb7cfc74a6136264e7818b77d66b2ce6b2d39998105592046fe625499084"
+        },
+        {
+          "block": 0,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.7128655999840703,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_0_self_attn.q_proj.pt",
+          "endpoint_sha256": "7af34547a00076d33e194ddaa5b561d2e225afac0a496b255924d803082383f9"
+        },
+        {
+          "block": 0,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.7080599000037182,
+          "calibration_h_sha256": "31cff80000d5a25fb20ef3e3d8030407bd6efeb7205d26ae7473cfc585b8796d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_0_self_attn.out_proj.pt",
+          "endpoint_sha256": "2f00764cf4da3c8b214d248621d8db24938fe82885f416aab3b2ab20c9948d00"
+        },
+        {
+          "block": 0,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 0.9056060999864712,
+          "calibration_h_sha256": "4d37053748dfb4d848dc0583865493bf71dee2387d86bef630b7b749fdb93058",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_0_fc1.pt",
+          "endpoint_sha256": "3e7fe735b9b3aa158754b10d7e1b3d432849eb144b0135e96d9a364a4f94bad7"
+        },
+        {
+          "block": 0,
+          "name": "fc2",
+          "reused_without_refit": false,
+          "seconds": 3.425963599991519,
+          "calibration_h_sha256": "436687898b9ffe6f10e9c77dca3ad0e13aa454aca86ea074a8200aa675c091b6",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_0_fc2.pt",
+          "endpoint_sha256": "5336e0f97b3b86b29da9bcbef09707a86f9e186df2e8ffe907d0be41fd11a4b1"
+        },
+        {
+          "block": 1,
+          "name": "self_attn.k_proj",
+          "reused_without_refit": false,
+          "seconds": 0.7581808999821078,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_1_self_attn.k_proj.pt",
+          "endpoint_sha256": "227860cac8428fc1d9123e3b19acfdf5d64d0de700dcf2d9caadb0a25f9bf683"
+        },
+        {
+          "block": 1,
+          "name": "self_attn.v_proj",
+          "reused_without_refit": false,
+          "seconds": 0.668552000017371,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_1_self_attn.v_proj.pt",
+          "endpoint_sha256": "1a879367218a6ff92d453afd90fcf830eb2105e15a077a75ec77515652a0f2cc"
+        },
+        {
+          "block": 1,
+          "name": "self_attn.q_proj",
+          "reused_without_refit": false,
+          "seconds": 0.7044007999938913,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_1_self_attn.q_proj.pt",
+          "endpoint_sha256": "c4321d77ea257f5949a0f550bbf83e0f6b3f95fc618ad9f8a9de2b9f313eb1af"
+        },
+        {
+          "block": 1,
+          "name": "self_attn.out_proj",
+          "reused_without_refit": false,
+          "seconds": 0.7380408000026364,
+          "calibration_h_sha256": "9b83b4146a0c8297402928808918c990999156938a1835f782b58fa91c07461d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_1_self_attn.out_proj.pt",
+          "endpoint_sha256": "bd1f8ce5109578273879c76f2d6f1a440d2aa92a27fdfdaed16a3203d5b7ad74"
+        },
+        {
+          "block": 1,
+          "name": "fc1",
+          "reused_without_refit": false,
+          "seconds": 0.7285621000046376,
+          "calibration_h_sha256": "1dabb2aa3c22c2033921efa3911128326668e63617daeccfe7c0447671c3e176",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_collision_screen\\sparsegpt_static_1_fc1.pt",
+          "endpoint_sha256": "e431f826e3b14dc633779339c2a5d3870ef06c41845c7e426754d5f40df1c660"
+        },
+        {
+          "block": 1,
+          "name": "fc2",
+          "seconds": 1.3536921000049915,
+          "calibration_h_sha256": "a6d25bbbf6eb6e5ef9f5340622cc76c782b432937ad30dff5f78f02bbb1a0141",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_1_fc2.pt",
+          "endpoint_sha256": "768e2b1e084a3329c6739ae1a6db6ae78686b207f1b55bbc0764243d27f141dc",
+          "continuation": true,
+          "numerically_zero_selected_slots": 4608
+        },
+        {
+          "block": 2,
+          "name": "self_attn.k_proj",
+          "seconds": 0.28941779999877326,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_2_self_attn.k_proj.pt",
+          "endpoint_sha256": "678ec0f8015c40210c128ae00b66b19fd7142b53748a77517bd7ee117b345b33",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 2,
+          "name": "self_attn.v_proj",
+          "seconds": 0.2820378999749664,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_2_self_attn.v_proj.pt",
+          "endpoint_sha256": "531ef232339c81bbc853cefc3d91f83b4caa4a2e60f93f25ae139f982d19024a",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 2,
+          "name": "self_attn.q_proj",
+          "seconds": 0.2946190999937244,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_2_self_attn.q_proj.pt",
+          "endpoint_sha256": "29dece0341af5073f04c27e665a6ee2d6ac60dc72a109c9980269e2352966df6",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 2,
+          "name": "self_attn.out_proj",
+          "seconds": 0.2809361999970861,
+          "calibration_h_sha256": "3146564af836638ba8f4cb6354a30ed7b137ae8b473bb85852e6274ac2129205",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_2_self_attn.out_proj.pt",
+          "endpoint_sha256": "6b20ec9ea97a98814932f58cf43164577dd683666610b8e89061fed63df7316a",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 2,
+          "name": "fc1",
+          "seconds": 0.3029781999939587,
+          "calibration_h_sha256": "bc8ba9af105600010c074682fb91f5518f4461f0422a5f0267fc3fbac33fa43b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_2_fc1.pt",
+          "endpoint_sha256": "f853747dfb6681bcbea4f8b2a92410a29924b1d1298fe1579fbf4989100da01e",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 2,
+          "name": "fc2",
+          "seconds": 1.187758499989286,
+          "calibration_h_sha256": "9a086d3b4c214f70534593b39bc3f7282ec253608ea9eb9656e829706f698431",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_2_fc2.pt",
+          "endpoint_sha256": "800a20d449d3a3a1cbed3ecdf742237ef71a9eafa42bb147617cb3da03ee782e",
+          "continuation": true,
+          "numerically_zero_selected_slots": 6144
+        },
+        {
+          "block": 3,
+          "name": "self_attn.k_proj",
+          "seconds": 0.29791260001366027,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_3_self_attn.k_proj.pt",
+          "endpoint_sha256": "96c6f835a10598d0d57bc313f0c7b0cdac3b9457ded73630058ecb9b33023606",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 3,
+          "name": "self_attn.v_proj",
+          "seconds": 0.29648650001036003,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_3_self_attn.v_proj.pt",
+          "endpoint_sha256": "2222a1405c8856ad2f052d2764907aa8f34e189e8813521b84488a1c144d4d8f",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 3,
+          "name": "self_attn.q_proj",
+          "seconds": 0.2895384000148624,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_3_self_attn.q_proj.pt",
+          "endpoint_sha256": "506d1aeadcdfa5f1d7885bde1c95611d01e69a4053f2e455045ea55128793260",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 3,
+          "name": "self_attn.out_proj",
+          "seconds": 0.29788480000570416,
+          "calibration_h_sha256": "c1a5624d745d0ad6ee888136b1b1ce61d811f6fe9a78df37a94c168206a3fffe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_3_self_attn.out_proj.pt",
+          "endpoint_sha256": "9ecb7e6b8d0a34a1707596021cdbf7314a3679c1838195cb0cdaa5ae6ee8bfab",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 3,
+          "name": "fc1",
+          "seconds": 0.29529020001064055,
+          "calibration_h_sha256": "21ede896b4f594599b528b7c99bc1a049e4c6f1a671a58fb76923cd5e306e616",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_3_fc1.pt",
+          "endpoint_sha256": "15a131da30f1230611315d486ecc5e9b1914df220526aad139a2b555e525d7d2",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 3,
+          "name": "fc2",
+          "seconds": 1.1934370000089984,
+          "calibration_h_sha256": "6617d38aeb8d675df0be869d7c169f6de7cb99035aa2e91861cdbeaeb65373ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_3_fc2.pt",
+          "endpoint_sha256": "26fc6567851a001a1f04c9623049f6fbda853ec32d776b8423d8754fb96eb191",
+          "continuation": true,
+          "numerically_zero_selected_slots": 113664
+        },
+        {
+          "block": 4,
+          "name": "self_attn.k_proj",
+          "seconds": 0.2861514999822248,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_4_self_attn.k_proj.pt",
+          "endpoint_sha256": "ee316f0f2dc8da71b3e47ade3ba1300c6d4d3e847fadd8a58168eb5d78ea0bfc",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 4,
+          "name": "self_attn.v_proj",
+          "seconds": 0.27976309999939986,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_4_self_attn.v_proj.pt",
+          "endpoint_sha256": "6ff2c3e280d514a1b02358e36f40588c01aa16c8840a1fea082fd5f49f4ac09f",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 4,
+          "name": "self_attn.q_proj",
+          "seconds": 0.28394049999769777,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_4_self_attn.q_proj.pt",
+          "endpoint_sha256": "748e8c7061dcc0fb70f2bb5abff44243d0c3dcbf247657140bf63a9cc484dbc1",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 4,
+          "name": "self_attn.out_proj",
+          "seconds": 0.2804623999982141,
+          "calibration_h_sha256": "60016efe920b0f13cf8d7d55d5a469e8f089fb3a9e5d75652098eb2072d0a37d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_4_self_attn.out_proj.pt",
+          "endpoint_sha256": "ed9f64aae3149893d5aeb7ba19df31d930b945bcb518ee20dd48a618784a55d8",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 4,
+          "name": "fc1",
+          "seconds": 0.28733610000927,
+          "calibration_h_sha256": "20cb7aad799452a568c7f5f6e5ff4497ad7143e21424006bec8e24636640d993",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_4_fc1.pt",
+          "endpoint_sha256": "6fcd2aecf2ef8c53a23d77bf52248115fb0041ed6129a04d78d11cbfa7b03171",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 4,
+          "name": "fc2",
+          "seconds": 1.3322390999819618,
+          "calibration_h_sha256": "b0724e5fdd6741fa595104a49d366300e179a1213492e13da480bfc3ca2bd1d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_4_fc2.pt",
+          "endpoint_sha256": "1e6f7f2a5db0caf446fe89eaaaa003beb4b6a52de19a6dc55d54f59e7bbfbb2f",
+          "continuation": true,
+          "numerically_zero_selected_slots": 1536
+        },
+        {
+          "block": 5,
+          "name": "self_attn.k_proj",
+          "seconds": 0.33376760000828654,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_5_self_attn.k_proj.pt",
+          "endpoint_sha256": "0ec7d3e4e1b14c9ff02a6acd0f75b47fecde802d68bc1da077e304ccf0e3cc3a",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 5,
+          "name": "self_attn.v_proj",
+          "seconds": 0.3061941000050865,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_5_self_attn.v_proj.pt",
+          "endpoint_sha256": "b800466c6408761d7e256943587fdd5efebb1c38d7189e825235d13229e12eb9",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 5,
+          "name": "self_attn.q_proj",
+          "seconds": 0.35402200001408346,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_5_self_attn.q_proj.pt",
+          "endpoint_sha256": "a649e4ec9eb3310323e8593e371efae833bea1d7a300b4704ff89831e45cdbbd",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 5,
+          "name": "self_attn.out_proj",
+          "seconds": 0.2778264000080526,
+          "calibration_h_sha256": "57740c69e8ece5406a8f0b672b5c746fcb42e8d49f2e97351dfcd1a759e57f7a",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_5_self_attn.out_proj.pt",
+          "endpoint_sha256": "0e3f090af31b973ac9fc758dd16a6c275c58ec08ca82eb42797969201451cbd8",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 5,
+          "name": "fc1",
+          "seconds": 0.286468700011028,
+          "calibration_h_sha256": "54689463311ad64caa53ceadef2a7b22d95ec7fc7ba9750d911d232f8200e14d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_5_fc1.pt",
+          "endpoint_sha256": "e7cab62ae7fe6249b5de501a48c49d747545f27ec4efdfcd676d0c1a9ac1679d",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 5,
+          "name": "fc2",
+          "seconds": 1.199777300003916,
+          "calibration_h_sha256": "c6d2c987f756c1901d4d94f75b60087c5d02bf36710f737c0409b3c82627880a",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_5_fc2.pt",
+          "endpoint_sha256": "93730dbcb1b3f8e52cd6d131524963499d7a1973b30f7f7f442fe33db5df9e7e",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 6,
+          "name": "self_attn.k_proj",
+          "seconds": 0.29602670000167564,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_6_self_attn.k_proj.pt",
+          "endpoint_sha256": "7a0dc24d9f50d1c6ebc0c1858e39c2a4e9d48cb2d94a2259dc4868016597e84b",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 6,
+          "name": "self_attn.v_proj",
+          "seconds": 0.30128119999426417,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_6_self_attn.v_proj.pt",
+          "endpoint_sha256": "a175760af30c1c0f9ba3b0ff1478d6c9902e5f9138964f0ab053d6141a544408",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 6,
+          "name": "self_attn.q_proj",
+          "seconds": 0.293698299996322,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_6_self_attn.q_proj.pt",
+          "endpoint_sha256": "22cac879aa9f6a0bf3369e93664ead2b87c1e144223d77e539afd44cdb10d68f",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 6,
+          "name": "self_attn.out_proj",
+          "seconds": 0.27576019999105483,
+          "calibration_h_sha256": "14c9cc769d944beb044f377509378daeddbb3517ba85de3502e6530bdc3b5800",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_6_self_attn.out_proj.pt",
+          "endpoint_sha256": "c7b97ec18c37e8f11fe7293c3b35b2341a9dbdd0bb335e337de58ff961e30c63",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 6,
+          "name": "fc1",
+          "seconds": 0.30270390000077896,
+          "calibration_h_sha256": "6e0e68baaa68fd325587576db81c15d15f4edd0c41c8b7eaff231920e0f0a1a7",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_6_fc1.pt",
+          "endpoint_sha256": "d2d9fad463707c61811a57ca6183d3a1ca8e465185ccc9fbfbe830faef7b68a9",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 6,
+          "name": "fc2",
+          "seconds": 1.3012533000146504,
+          "calibration_h_sha256": "29ae56bfeb3c540b151ce57c0d089ae81f6077983922bae9bf6bcb23542b1f04",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_6_fc2.pt",
+          "endpoint_sha256": "25155344026ae26573014a77507dea18316a5829ce129a375261c4644c25cc9c",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 7,
+          "name": "self_attn.k_proj",
+          "seconds": 0.2951632999756839,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_7_self_attn.k_proj.pt",
+          "endpoint_sha256": "a1218904d1e597343dc47a9623a1a66704613e605117591be7c9aff65697fe5d",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 7,
+          "name": "self_attn.v_proj",
+          "seconds": 0.2915193999942858,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_7_self_attn.v_proj.pt",
+          "endpoint_sha256": "9b5c9d173f5c49d6e5d41590d8de8ec236e9b07c45bb4f7852fdf640d9d5145f",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 7,
+          "name": "self_attn.q_proj",
+          "seconds": 0.27908349997596815,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_7_self_attn.q_proj.pt",
+          "endpoint_sha256": "dfd6ecf741c6593921e913500ec4f6df28f1e533329a5266dd2f0cb12b87b2f9",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 7,
+          "name": "self_attn.out_proj",
+          "seconds": 0.27434989999164827,
+          "calibration_h_sha256": "0d2ab552f3f852dcce86bfb2b73047918456e378daef2080ea5d542a1a74215b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_7_self_attn.out_proj.pt",
+          "endpoint_sha256": "6a224b8325f183e11d4d071f6ef3c0999676925139209498cf6ff2672b04c37e",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 7,
+          "name": "fc1",
+          "seconds": 0.2966667999862693,
+          "calibration_h_sha256": "995970adbff839f90216dfbc4fa9f650b177e99ff4f7936d08d6234f6c3d0c5b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_7_fc1.pt",
+          "endpoint_sha256": "c60ae7eb08df9409e16375c181a99fab51e974b6f2f1854e098a1ab48983c477",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 7,
+          "name": "fc2",
+          "seconds": 1.208298499986995,
+          "calibration_h_sha256": "b6ea83b401c0a697212e9ddd1a3eb2b6757f23e04e143da037d27042618f5d12",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_7_fc2.pt",
+          "endpoint_sha256": "09f0c8afa337b30145322371bc22b0826dce3111cacb0370ccca133d5f51e15c",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 8,
+          "name": "self_attn.k_proj",
+          "seconds": 0.31450009997934103,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_8_self_attn.k_proj.pt",
+          "endpoint_sha256": "95ebbb744f22ccf115cef45b6dc07fb72b5c3ed96d7b824bdd71126fd7f552be",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 8,
+          "name": "self_attn.v_proj",
+          "seconds": 0.3269127999956254,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_8_self_attn.v_proj.pt",
+          "endpoint_sha256": "7f2a9c8f184feeb09cd8c0fae7aa6756dc06123a1b47ec6d7f160bf63b3ddb27",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 8,
+          "name": "self_attn.q_proj",
+          "seconds": 0.28500760000315495,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_8_self_attn.q_proj.pt",
+          "endpoint_sha256": "353819f5377af631b22cb9a25cf639362ff4d8980e0fa26911440207aa4b8c84",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 8,
+          "name": "self_attn.out_proj",
+          "seconds": 0.2926308999885805,
+          "calibration_h_sha256": "d965edeb2d32bbc2cbd941ebb6e0f1485d027d728172ea77aff8e036e5f89b93",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_8_self_attn.out_proj.pt",
+          "endpoint_sha256": "f57b782079f7bef4f6db72161dd8eb9c257494d6f25bc790113a336a1e52e0b1",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 8,
+          "name": "fc1",
+          "seconds": 0.29851370002143085,
+          "calibration_h_sha256": "e684abd2c4002564b4749f15a168c4cc79a2c9da16a2a05edd220d30289f7cff",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_8_fc1.pt",
+          "endpoint_sha256": "0a805d6dd6e63f4b1757b31532eac26bc2a02489210665fa68de86d436003b52",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 8,
+          "name": "fc2",
+          "seconds": 1.1438331000099424,
+          "calibration_h_sha256": "a58d3b14368b530f2f9f152b36617658b33ba1627e928e0e54d0e2051b3ee6dd",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_8_fc2.pt",
+          "endpoint_sha256": "e65bae6ad8b69d289752361f3f563ac5be3ddeb8654781738bbbfe9ee3ca10d8",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 9,
+          "name": "self_attn.k_proj",
+          "seconds": 0.2849121999752242,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_9_self_attn.k_proj.pt",
+          "endpoint_sha256": "6af64a6fea67bd3da0beee61a9a11e3576f61b292ef5b65d35d533599da4a4d5",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 9,
+          "name": "self_attn.v_proj",
+          "seconds": 0.2831974000146147,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_9_self_attn.v_proj.pt",
+          "endpoint_sha256": "bc91147709dea79af66da8c5cfdde690db139480c35ad9e46eb16cede954ec40",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 9,
+          "name": "self_attn.q_proj",
+          "seconds": 0.28328539998619817,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_9_self_attn.q_proj.pt",
+          "endpoint_sha256": "70150c079c9216640105969eb54b50fd6b896fc2a8c49b1e8cab9625053920a1",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 9,
+          "name": "self_attn.out_proj",
+          "seconds": 0.2798417000158224,
+          "calibration_h_sha256": "48cf5d33aa2287b191d5018bd121074304f5e951a125eca24d85a53d92e598d2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_9_self_attn.out_proj.pt",
+          "endpoint_sha256": "3228792544e65f52c2f3c748455e6f9625bd9f76127633fe4ad033ccaedf0803",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 9,
+          "name": "fc1",
+          "seconds": 0.27202390000456944,
+          "calibration_h_sha256": "3e9fd7c53380d4a1a601ff8c1c2e986215148b2fc5b4fbe6c3eb1f09028cdbdd",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_9_fc1.pt",
+          "endpoint_sha256": "5e29e2e900499ccb3d54610b71e2ba2dac76d56beab87c5e1c129ff44dc93012",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 9,
+          "name": "fc2",
+          "seconds": 1.2661881999811158,
+          "calibration_h_sha256": "8721e766b8dd7dafccb141bce79afdf36b0d0d05c3e314c476ab30ba543388cb",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_9_fc2.pt",
+          "endpoint_sha256": "7a9e9772c7e8dc3986ddaee247c9360b80ad85265d2fc563377d87d29d9534d5",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 10,
+          "name": "self_attn.k_proj",
+          "seconds": 0.2973831999988761,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_10_self_attn.k_proj.pt",
+          "endpoint_sha256": "525c3dfc28300b0bc447026a691f38076d40e4447c8449f1629451ee8c302947",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 10,
+          "name": "self_attn.v_proj",
+          "seconds": 0.2827842000115197,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_10_self_attn.v_proj.pt",
+          "endpoint_sha256": "2809b2d3ef1bf597335005817f33cbaaae9b8461e577c4db9e5d9a5c2de62f3a",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 10,
+          "name": "self_attn.q_proj",
+          "seconds": 0.2826018999912776,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_10_self_attn.q_proj.pt",
+          "endpoint_sha256": "38553d6e74a134067418ac09f1b33b60aa598f612b1d867cc7474e9beb20da23",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 10,
+          "name": "self_attn.out_proj",
+          "seconds": 0.28215159999672323,
+          "calibration_h_sha256": "31d9648f491e24ddb9f52962a834eea5731f2cdebc2cf979800a6ca8eb746288",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_10_self_attn.out_proj.pt",
+          "endpoint_sha256": "ce1712c7848189660b6476d535d133b64433e2e863a98a29c40e9b2aa2567f5d",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 10,
+          "name": "fc1",
+          "seconds": 0.2801172999897972,
+          "calibration_h_sha256": "49a0ac12a95eb1c50ea51f601538dd6e06e8a2b2b54010aef9d279fc1ee130d3",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_10_fc1.pt",
+          "endpoint_sha256": "aadca6d972aa2567e05cf758f44bc2dec7c766682932c26f37b4662ab675915e",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 10,
+          "name": "fc2",
+          "seconds": 1.208526999980677,
+          "calibration_h_sha256": "bef947304e117966d7d5857afa37f9d903c040897ba8d02fa82b6ce2d74bd0f7",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_10_fc2.pt",
+          "endpoint_sha256": "b9c166368140c5d58fadb7996805a97f7f707b17ee59cc45f94b35a882b0dd11",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 11,
+          "name": "self_attn.k_proj",
+          "seconds": 0.2834098000021186,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_11_self_attn.k_proj.pt",
+          "endpoint_sha256": "0beb91d37c7d41d0174466a136137dfda69319813322f92c876f82af50956734",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 11,
+          "name": "self_attn.v_proj",
+          "seconds": 0.294589500001166,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_11_self_attn.v_proj.pt",
+          "endpoint_sha256": "f07205754c83fa65f96708cb4ec7c4cbe5f6eea3c64a0c419941ba85098e4ebb",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 11,
+          "name": "self_attn.q_proj",
+          "seconds": 0.28505890001542866,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_11_self_attn.q_proj.pt",
+          "endpoint_sha256": "796161787b6bdb73a982baf597e22e5ce21279caa99a37b8b79c0ff5a3c5f24d",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 11,
+          "name": "self_attn.out_proj",
+          "seconds": 0.2758105000248179,
+          "calibration_h_sha256": "49bd82955a14b44a9be0a253edd1639ec444b79f703c3d21fc379634414b41af",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_11_self_attn.out_proj.pt",
+          "endpoint_sha256": "bfb7feb279e892dbd4ec97d5659a2ce4d826665506c68e62640f8b642725f9e0",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 11,
+          "name": "fc1",
+          "seconds": 0.27919140001176856,
+          "calibration_h_sha256": "755fa1705e86648db6bd245a7408a91360949a1bd4fa044db249dccabcdaa34c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_11_fc1.pt",
+          "endpoint_sha256": "98da961675ad0033ee2346caf25e2fab957832f7d322c9e55e383663280027fa",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        },
+        {
+          "block": 11,
+          "name": "fc2",
+          "seconds": 1.1508222999982536,
+          "calibration_h_sha256": "c6f46a1e2cc4e4a3c2f6664144aa395140ad3968d768a91143f96362db4d324b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_static_11_fc2.pt",
+          "endpoint_sha256": "6e749b66f581be45448b1fdaa643289e94c6ce4fdc7cfca7e10c1403552a621c",
+          "continuation": true,
+          "numerically_zero_selected_slots": 0
+        }
+      ],
+      "evaluation": {
+        "wikitext_validation": {
+          "ppl": 59.077044084161706,
+          "official_fp16_ce_ppl": 59.07071890064964,
+          "nll_nats": 4.07884242398365,
+          "windows": 16,
+          "scored_tokens": 32752,
+          "dropped_tail_tokens": 0,
+          "window_nll": [
+            3.8730657192690523,
+            4.114417630984367,
+            4.022608829231802,
+            3.902207785020762,
+            4.287093154616512,
+            3.8716440503633365,
+            3.5315987382449925,
+            4.272180420279677,
+            4.063460819186615,
+            3.884699789325843,
+            4.288116469986566,
+            4.691771208628481,
+            4.503626686919882,
+            4.447100558744504,
+            3.302982928523449,
+            4.204903994412555
+          ],
+          "evaluation_seconds": 1.7039967000018805
+        },
+        "c4_historical_development": {
+          "ppl": 46.80781930068146,
+          "official_fp16_ce_ppl": 46.80299823046182,
+          "nll_nats": 3.846050268041837,
+          "windows": 16,
+          "scored_tokens": 32752,
+          "dropped_tail_tokens": 0,
+          "window_nll": [
+            3.885215979176844,
+            3.6705463597642893,
+            3.7845711235191746,
+            3.7292491202827307,
+            2.160139791081461,
+            3.806799966414265,
+            3.7841009709330726,
+            5.702179447056668,
+            3.8886046081155348,
+            3.915353451697606,
+            3.8626097738306058,
+            4.067738229726429,
+            3.761994973589399,
+            4.094139289203713,
+            4.0983651761724476,
+            3.325196028105154
+          ],
+          "evaluation_seconds": 1.5611074999906123
+        }
+      }
+    },
+    "sparsegpt_mask_ls": {
+      "layers": [
+        {
+          "block": 0,
+          "name": "self_attn.k_proj",
+          "seconds": 0.3454861000063829,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_0_self_attn.k_proj.pt",
+          "endpoint_sha256": "56d1f6decfa31b8d20c4c067ecfe62e6649539fdb0f120c82a1a5f55afda78d3",
+          "continuation": true
+        },
+        {
+          "block": 0,
+          "name": "self_attn.v_proj",
+          "seconds": 0.29534419998526573,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_0_self_attn.v_proj.pt",
+          "endpoint_sha256": "225e9ed0eb1341116a1232b417e55294d678da7aed12cdf10933c4ab17e4754d",
+          "continuation": true
+        },
+        {
+          "block": 0,
+          "name": "self_attn.q_proj",
+          "seconds": 0.3227896000025794,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_0_self_attn.q_proj.pt",
+          "endpoint_sha256": "4e0fa456997f38778ce258d787af96da8025f70fbb8994c81eeaac859b8447be",
+          "continuation": true
+        },
+        {
+          "block": 0,
+          "name": "self_attn.out_proj",
+          "seconds": 0.29509100000723265,
+          "calibration_h_sha256": "31cff80000d5a25fb20ef3e3d8030407bd6efeb7205d26ae7473cfc585b8796d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_0_self_attn.out_proj.pt",
+          "endpoint_sha256": "024dc9a86755a60fe1a290f9078a6b8106d0c8a918236f25573254976735d857",
+          "continuation": true
+        },
+        {
+          "block": 0,
+          "name": "fc1",
+          "seconds": 1.1904448000132106,
+          "calibration_h_sha256": "4d37053748dfb4d848dc0583865493bf71dee2387d86bef630b7b749fdb93058",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_0_fc1.pt",
+          "endpoint_sha256": "85044ce59429da3cd3638be56252e209be9e72d4d6809879bd362c8a80fda499",
+          "continuation": true
+        },
+        {
+          "block": 0,
+          "name": "fc2",
+          "seconds": 2.2173088999988977,
+          "calibration_h_sha256": "436687898b9ffe6f10e9c77dca3ad0e13aa454aca86ea074a8200aa675c091b6",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_0_fc2.pt",
+          "endpoint_sha256": "9648e54c49da244d1f622e1ef7c3650f31e042848f9ab8f299737a8e2084a4a9",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "self_attn.k_proj",
+          "seconds": 0.2951083999942057,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_1_self_attn.k_proj.pt",
+          "endpoint_sha256": "7d6df5e8a7ff673aeeaf3562f7fa0b2b07d01a4e8ac2856a9f9de0143b2b8911",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "self_attn.v_proj",
+          "seconds": 0.29084689999581315,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_1_self_attn.v_proj.pt",
+          "endpoint_sha256": "0a1f489cccc5c0d7a48e407ae385e73a3af68e11ca938c14eb4cc22f8cf67f83",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "self_attn.q_proj",
+          "seconds": 0.3039490999944974,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_1_self_attn.q_proj.pt",
+          "endpoint_sha256": "a74ae6eec1781692e91569671a51a8a2073bd62618be633e541a589bd36c4330",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "self_attn.out_proj",
+          "seconds": 0.27782329998444766,
+          "calibration_h_sha256": "9b83b4146a0c8297402928808918c990999156938a1835f782b58fa91c07461d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_1_self_attn.out_proj.pt",
+          "endpoint_sha256": "3145e3c8e10842bd7dc3027128f9bf5241e8b895cdeb54f712056f3ee839c1d9",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "fc1",
+          "seconds": 1.0724123999825679,
+          "calibration_h_sha256": "1dabb2aa3c22c2033921efa3911128326668e63617daeccfe7c0447671c3e176",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_1_fc1.pt",
+          "endpoint_sha256": "5fa788ccc85325d53f3f6b6a582661f45f2612b1b20a4d0f438bc56816f733a8",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "fc2",
+          "seconds": 2.2284089000022504,
+          "calibration_h_sha256": "a6d25bbbf6eb6e5ef9f5340622cc76c782b432937ad30dff5f78f02bbb1a0141",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_1_fc2.pt",
+          "endpoint_sha256": "8fb0c3e2e7f7c55e8725dec9607efd874968b7c93e7e9553997b7f431bce9240",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "self_attn.k_proj",
+          "seconds": 0.36971979998634197,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_2_self_attn.k_proj.pt",
+          "endpoint_sha256": "d2a393ad764448b52637421d555fbfba30fecbacdb84247cc99a4a76bdcf5907",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "self_attn.v_proj",
+          "seconds": 0.3376805999723729,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_2_self_attn.v_proj.pt",
+          "endpoint_sha256": "740102b5ebe8551ebac0d6789da634a7aa33bcf322b052bbb9d31e55de09a4c2",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "self_attn.q_proj",
+          "seconds": 0.33495590000529774,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_2_self_attn.q_proj.pt",
+          "endpoint_sha256": "9af3e9700486dc7c87466c5284b7e842859b7721392552be031893ff1041d4a9",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "self_attn.out_proj",
+          "seconds": 0.3287428000185173,
+          "calibration_h_sha256": "3146564af836638ba8f4cb6354a30ed7b137ae8b473bb85852e6274ac2129205",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_2_self_attn.out_proj.pt",
+          "endpoint_sha256": "e03abcaf91c71230fba7af64f4663407135af1b329511145e4bea2ec537e5ca6",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "fc1",
+          "seconds": 1.319483700004639,
+          "calibration_h_sha256": "bc8ba9af105600010c074682fb91f5518f4461f0422a5f0267fc3fbac33fa43b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_2_fc1.pt",
+          "endpoint_sha256": "047c74421cafb90fe1dba4e3108708ed8d596524142fbe43b3afaba1b8c84844",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "fc2",
+          "seconds": 2.295787200011546,
+          "calibration_h_sha256": "9a086d3b4c214f70534593b39bc3f7282ec253608ea9eb9656e829706f698431",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_2_fc2.pt",
+          "endpoint_sha256": "38ecbb2c45a854fa9f738a05206c7a6320843da84fbdd4e1043a31a6dc5fec13",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "self_attn.k_proj",
+          "seconds": 0.30799000000115484,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_3_self_attn.k_proj.pt",
+          "endpoint_sha256": "1d658d88d8746add72a65978914836b5742967c46c56124051f375a4e3dcbb91",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "self_attn.v_proj",
+          "seconds": 0.30098369999905117,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_3_self_attn.v_proj.pt",
+          "endpoint_sha256": "522a1fb5c379ddc78d9d8428da2b1ca83c2e9d36253e1036b90511fb181c6913",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "self_attn.q_proj",
+          "seconds": 0.31547459997818805,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_3_self_attn.q_proj.pt",
+          "endpoint_sha256": "de66da6680f61a2bf3198092bd1e890810bf5db902548ad72666f651bf17b20a",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "self_attn.out_proj",
+          "seconds": 0.31782659998862073,
+          "calibration_h_sha256": "c1a5624d745d0ad6ee888136b1b1ce61d811f6fe9a78df37a94c168206a3fffe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_3_self_attn.out_proj.pt",
+          "endpoint_sha256": "254ce848df315e1eec677aed0c8c8992d9d3aece4f898f9bbe959a9c61c52920",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "fc1",
+          "seconds": 1.1857445999921765,
+          "calibration_h_sha256": "21ede896b4f594599b528b7c99bc1a049e4c6f1a671a58fb76923cd5e306e616",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_3_fc1.pt",
+          "endpoint_sha256": "6376ab55b98716d243569068ddda62f82c044c54c08a412edec1b7a0a7d0bd8b",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "fc2",
+          "seconds": 2.227756699983729,
+          "calibration_h_sha256": "6617d38aeb8d675df0be869d7c169f6de7cb99035aa2e91861cdbeaeb65373ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_3_fc2.pt",
+          "endpoint_sha256": "1c2490fb271163554a9a4607f15bfd27e96434b2051a07c6ab73e47d11fb80f2",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "self_attn.k_proj",
+          "seconds": 0.30233909998787567,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_4_self_attn.k_proj.pt",
+          "endpoint_sha256": "daa6c36f6211f2f20b9dcabbd6ff62e32b15c5ae7d572a08bbc63789787f7304",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "self_attn.v_proj",
+          "seconds": 0.3140072000096552,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_4_self_attn.v_proj.pt",
+          "endpoint_sha256": "98611ce0d02de715e917a5de9c93ab00f56f0b607d16fcd60cfd36cf97e12003",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "self_attn.q_proj",
+          "seconds": 0.30366249999497086,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_4_self_attn.q_proj.pt",
+          "endpoint_sha256": "d58ae3e57cd446758e0c943c80f1ca98173226d8e6c5869b060812fdd9508e0e",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "self_attn.out_proj",
+          "seconds": 0.3054874999797903,
+          "calibration_h_sha256": "60016efe920b0f13cf8d7d55d5a469e8f089fb3a9e5d75652098eb2072d0a37d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_4_self_attn.out_proj.pt",
+          "endpoint_sha256": "b450327c06f5d994d2c5ae613d95eb8ff66f4ca1757d22a7d44b9bd921878c59",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "fc1",
+          "seconds": 1.181262699974468,
+          "calibration_h_sha256": "20cb7aad799452a568c7f5f6e5ff4497ad7143e21424006bec8e24636640d993",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_4_fc1.pt",
+          "endpoint_sha256": "407906b75e60f273eb0e278315a6b1e294c2408fd8ca5126a98a8057a166d8a2",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "fc2",
+          "seconds": 2.2702494999975897,
+          "calibration_h_sha256": "b0724e5fdd6741fa595104a49d366300e179a1213492e13da480bfc3ca2bd1d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_4_fc2.pt",
+          "endpoint_sha256": "49661f9953ad2aa4962071bbb6d7b2ded75caa73d3c1290c2faefa9a3f8be381",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "self_attn.k_proj",
+          "seconds": 0.31857480001053773,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_5_self_attn.k_proj.pt",
+          "endpoint_sha256": "b95f3cfaa37c69052b760b2c70cbb7f7d8dccb01cf2339c45c86b7212b2643eb",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "self_attn.v_proj",
+          "seconds": 0.3023049000184983,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_5_self_attn.v_proj.pt",
+          "endpoint_sha256": "542d3886b61090b6113d5861c7027eb5dbee8d9bd2633302cbee130f022fb6ad",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "self_attn.q_proj",
+          "seconds": 0.3048681999789551,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_5_self_attn.q_proj.pt",
+          "endpoint_sha256": "71fe8cf992bbc684c39d0254086e3ea2f775627daa0e7d7a18e84b87bc74d57a",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "self_attn.out_proj",
+          "seconds": 0.2859959000197705,
+          "calibration_h_sha256": "57740c69e8ece5406a8f0b672b5c746fcb42e8d49f2e97351dfcd1a759e57f7a",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_5_self_attn.out_proj.pt",
+          "endpoint_sha256": "23dc19e5f52567d98ab842b098d086f1c6d1f04251d4ef92d6a3768c50fde63a",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "fc1",
+          "seconds": 1.1427467000030447,
+          "calibration_h_sha256": "54689463311ad64caa53ceadef2a7b22d95ec7fc7ba9750d911d232f8200e14d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_5_fc1.pt",
+          "endpoint_sha256": "b8a0bc5fcfe31a93ac7e530a54923de668e212fe2e5f58c47769341a2cae57b1",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "fc2",
+          "seconds": 2.232396300008986,
+          "calibration_h_sha256": "c6d2c987f756c1901d4d94f75b60087c5d02bf36710f737c0409b3c82627880a",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_5_fc2.pt",
+          "endpoint_sha256": "3526f56141ca0b43d88f443659b35302efafcb83281089f3cf93aee5c0fdeab2",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "self_attn.k_proj",
+          "seconds": 0.3162261000252329,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_6_self_attn.k_proj.pt",
+          "endpoint_sha256": "092289f08e59426131c67b35a276518ba434877cd015a4b4555cd587b89f8766",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "self_attn.v_proj",
+          "seconds": 0.32636989999446087,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_6_self_attn.v_proj.pt",
+          "endpoint_sha256": "ec5f67e37357c01e366c9e757077836356d89681af9e8a4377f6ba8b0b64241d",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "self_attn.q_proj",
+          "seconds": 0.3157742000184953,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_6_self_attn.q_proj.pt",
+          "endpoint_sha256": "260b363bd43a611cd91fbd80f1e01f6456bca3042df98af0620f797c48a20966",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "self_attn.out_proj",
+          "seconds": 0.3174989000253845,
+          "calibration_h_sha256": "14c9cc769d944beb044f377509378daeddbb3517ba85de3502e6530bdc3b5800",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_6_self_attn.out_proj.pt",
+          "endpoint_sha256": "8c71265d11ce682ed54a7f51dc531f3a3c12b9d2fd480b47d2878bc780a3e644",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "fc1",
+          "seconds": 1.2415863999922294,
+          "calibration_h_sha256": "6e0e68baaa68fd325587576db81c15d15f4edd0c41c8b7eaff231920e0f0a1a7",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_6_fc1.pt",
+          "endpoint_sha256": "001395ad872ebea8dbd6b60bea64dfda905225b0c8ebd9a073969be3e8a261f1",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "fc2",
+          "seconds": 2.2310922000033315,
+          "calibration_h_sha256": "29ae56bfeb3c540b151ce57c0d089ae81f6077983922bae9bf6bcb23542b1f04",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_6_fc2.pt",
+          "endpoint_sha256": "09de485f1bc7c04550925629d6f82facb849b142ffe27a82361aaff6f177d312",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "self_attn.k_proj",
+          "seconds": 0.38295389999984764,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_7_self_attn.k_proj.pt",
+          "endpoint_sha256": "7befbb0128cfe2058636406f30dcda77e4c30210fe8b95ecab2646005051a23a",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "self_attn.v_proj",
+          "seconds": 0.3254465999780223,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_7_self_attn.v_proj.pt",
+          "endpoint_sha256": "4d3342dca45898764e6c54493ccdf39eb97d894b956969ff54d32f3253058f45",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "self_attn.q_proj",
+          "seconds": 0.34210839998559095,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_7_self_attn.q_proj.pt",
+          "endpoint_sha256": "3c8c2caff9a806542d29ed034a9bea6d1ecc8b7f23f609fd064a6ffa1a2b19b9",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "self_attn.out_proj",
+          "seconds": 0.3205364999885205,
+          "calibration_h_sha256": "0d2ab552f3f852dcce86bfb2b73047918456e378daef2080ea5d542a1a74215b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_7_self_attn.out_proj.pt",
+          "endpoint_sha256": "07eaf964bac78b8e41693d2d87867704fb9acdecca4a61644770f854e474a807",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "fc1",
+          "seconds": 1.2920114999869838,
+          "calibration_h_sha256": "995970adbff839f90216dfbc4fa9f650b177e99ff4f7936d08d6234f6c3d0c5b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_7_fc1.pt",
+          "endpoint_sha256": "ca7f1fcbd036612d425bfe5b55b5ccbbea8cd04a4a35ed7ed88cc346a744e48e",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "fc2",
+          "seconds": 2.280154800013406,
+          "calibration_h_sha256": "b6ea83b401c0a697212e9ddd1a3eb2b6757f23e04e143da037d27042618f5d12",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_7_fc2.pt",
+          "endpoint_sha256": "63a1a44a0f496bd40bfdaa76a7ab41c3aefbc1ff4142f2063ec64d44b1faad63",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "self_attn.k_proj",
+          "seconds": 0.4079460999928415,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_8_self_attn.k_proj.pt",
+          "endpoint_sha256": "ac46467acc35f96f5add0f43392a0910c800c0c6f6f831943b81ad9050769ea6",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "self_attn.v_proj",
+          "seconds": 0.47394330002134666,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_8_self_attn.v_proj.pt",
+          "endpoint_sha256": "f484089b9830d47b733610b3114a7684eabafb58ba74c6ef4ae3a2892abd42d1",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "self_attn.q_proj",
+          "seconds": 0.37673840002389625,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_8_self_attn.q_proj.pt",
+          "endpoint_sha256": "bf9d60c343134df18f0acbd966f103de1b0239db2097cb8c60c30c7cf04474cd",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "self_attn.out_proj",
+          "seconds": 0.38321289999294095,
+          "calibration_h_sha256": "d965edeb2d32bbc2cbd941ebb6e0f1485d027d728172ea77aff8e036e5f89b93",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_8_self_attn.out_proj.pt",
+          "endpoint_sha256": "1a6e92465e74a20ed9deceff97cae325a1ea99bff3be6537fdbcc05b08c65768",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "fc1",
+          "seconds": 1.5036098999844398,
+          "calibration_h_sha256": "e684abd2c4002564b4749f15a168c4cc79a2c9da16a2a05edd220d30289f7cff",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_8_fc1.pt",
+          "endpoint_sha256": "ba9f7bd359d7aebfebaca4a3b367b993004f3c15c1a72bbd9db433cda48acba3",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "fc2",
+          "seconds": 2.3246105999860447,
+          "calibration_h_sha256": "a58d3b14368b530f2f9f152b36617658b33ba1627e928e0e54d0e2051b3ee6dd",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_8_fc2.pt",
+          "endpoint_sha256": "b495b2e0564df4e85462cda6cfcdd816135844bad9d24bed679c98bd3984678c",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "self_attn.k_proj",
+          "seconds": 0.4249462000152562,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_9_self_attn.k_proj.pt",
+          "endpoint_sha256": "47f7d7b11617da5b14723510a060669a3a76874eb8a658f608020c3c6e6151c0",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "self_attn.v_proj",
+          "seconds": 0.38719310000305995,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_9_self_attn.v_proj.pt",
+          "endpoint_sha256": "512ebf4a386fbde88f1a9cb017ae219461febab2decb7c1553f8a170704e1914",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "self_attn.q_proj",
+          "seconds": 0.35501299999305047,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_9_self_attn.q_proj.pt",
+          "endpoint_sha256": "fc50b09ed3eec8786386d58162fc243f1cfc7ba416760beb7f98f9db3afc1731",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "self_attn.out_proj",
+          "seconds": 0.3354154000116978,
+          "calibration_h_sha256": "48cf5d33aa2287b191d5018bd121074304f5e951a125eca24d85a53d92e598d2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_9_self_attn.out_proj.pt",
+          "endpoint_sha256": "96ce5997996613e804f68e6fedbebb69d9fdb0a276c5db85538252499f89c4c0",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "fc1",
+          "seconds": 1.3287034999812022,
+          "calibration_h_sha256": "3e9fd7c53380d4a1a601ff8c1c2e986215148b2fc5b4fbe6c3eb1f09028cdbdd",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_9_fc1.pt",
+          "endpoint_sha256": "bda0354cf14834620211cb0e08676581669725abe14d102fc2fce8718e736686",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "fc2",
+          "seconds": 2.2341155000030994,
+          "calibration_h_sha256": "8721e766b8dd7dafccb141bce79afdf36b0d0d05c3e314c476ab30ba543388cb",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_9_fc2.pt",
+          "endpoint_sha256": "5ae3bc0e44b2fa452cfea17594d46ed74f919fe40c9bc5d196cb1ca1c46c7a29",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "self_attn.k_proj",
+          "seconds": 0.3164245999942068,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_10_self_attn.k_proj.pt",
+          "endpoint_sha256": "260254f8541498a816b09de6c6d2a9698332cdc4b0fb97eb54993002e91b8ca0",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "self_attn.v_proj",
+          "seconds": 0.31467950000660494,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_10_self_attn.v_proj.pt",
+          "endpoint_sha256": "e0620d40a34059be74635129f9b57e618d6727101d8ccba0502b5b34aaf8141a",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "self_attn.q_proj",
+          "seconds": 0.3582239999959711,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_10_self_attn.q_proj.pt",
+          "endpoint_sha256": "c8bdfe4e0e3eb7d3c58f5087d9ac5499901b2d851f964dcfe5e14dae1e867abb",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "self_attn.out_proj",
+          "seconds": 0.30233330000191927,
+          "calibration_h_sha256": "31d9648f491e24ddb9f52962a834eea5731f2cdebc2cf979800a6ca8eb746288",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_10_self_attn.out_proj.pt",
+          "endpoint_sha256": "fa10a310c9df21a14c6ed9faff75a8a1801804f0bde13f98e8fcccb13e9e18d8",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "fc1",
+          "seconds": 1.2651307999913115,
+          "calibration_h_sha256": "49a0ac12a95eb1c50ea51f601538dd6e06e8a2b2b54010aef9d279fc1ee130d3",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_10_fc1.pt",
+          "endpoint_sha256": "6b3fbe093a6dfc4638e17e51178aec9e75a8aa799ba2ad2ace70c9e0b3ae61be",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "fc2",
+          "seconds": 2.2247911999875214,
+          "calibration_h_sha256": "bef947304e117966d7d5857afa37f9d903c040897ba8d02fa82b6ce2d74bd0f7",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_10_fc2.pt",
+          "endpoint_sha256": "bbc03b8a0d70f52908a6dfa3b5f8f8eb9982d16d1c14e1f1cc2782ac76907b7f",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "self_attn.k_proj",
+          "seconds": 0.3075498999969568,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_11_self_attn.k_proj.pt",
+          "endpoint_sha256": "f7b6cc25fe588a67823b5449f827efc9f07c39003e59e318e7ca431fa25a8c96",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "self_attn.v_proj",
+          "seconds": 0.3143123000045307,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_11_self_attn.v_proj.pt",
+          "endpoint_sha256": "584210bd706674b02e1f191bcf1fcd09a4552f5bfe3fc10e6c7c1a57ed9d736c",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "self_attn.q_proj",
+          "seconds": 0.3005488000053447,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_11_self_attn.q_proj.pt",
+          "endpoint_sha256": "a4ec97969919b4fe229bda4e207985cef2da893858085d060ccd3504c0153104",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "self_attn.out_proj",
+          "seconds": 0.32763370001339354,
+          "calibration_h_sha256": "49bd82955a14b44a9be0a253edd1639ec444b79f703c3d21fc379634414b41af",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_11_self_attn.out_proj.pt",
+          "endpoint_sha256": "f4346f4f0e59ccf3e1e39dcc16a7e499134e406bbd2dbb4127f3ae221a4670a1",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "fc1",
+          "seconds": 1.1903876999858767,
+          "calibration_h_sha256": "755fa1705e86648db6bd245a7408a91360949a1bd4fa044db249dccabcdaa34c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_11_fc1.pt",
+          "endpoint_sha256": "bdb132d0d78ae22d09b52a34d48ac2f0af8684e51bb65ced1437789924fa0ae7",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "fc2",
+          "seconds": 2.2277613000187557,
+          "calibration_h_sha256": "c6f46a1e2cc4e4a3c2f6664144aa395140ad3968d768a91143f96362db4d324b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sparsegpt_mask_ls_11_fc2.pt",
+          "endpoint_sha256": "5eeceb3c4c29b2b2341f91af9b35afd0a7f0dc87dee29aa2e49f483aa75a1a10",
+          "continuation": true
+        }
+      ],
+      "evaluation": {
+        "wikitext_validation": {
+          "ppl": 53.180137806531285,
+          "official_fp16_ce_ppl": 53.19034809622049,
+          "nll_nats": 3.97368497713403,
+          "windows": 16,
+          "scored_tokens": 32752,
+          "dropped_tail_tokens": 0,
+          "window_nll": [
+            3.8011607592666095,
+            4.0029492473742065,
+            3.887754946262824,
+            3.7995160600879334,
+            4.165183614741085,
+            3.790367763800684,
+            3.4360244221726917,
+            4.156263357962873,
+            3.939393252702125,
+            3.8071243740840255,
+            4.190222162005374,
+            4.602330582865169,
+            4.374075915211285,
+            4.324046527692965,
+            3.229931807599536,
+            4.0726148403150955
+          ],
+          "evaluation_seconds": 1.6020280999946408
+        },
+        "c4_historical_development": {
+          "ppl": 41.293437422592675,
+          "official_fp16_ce_ppl": 41.29341833835342,
+          "nll_nats": 3.720703587161662,
+          "windows": 16,
+          "scored_tokens": 32752,
+          "dropped_tail_tokens": 0,
+          "window_nll": [
+            3.7800389575445776,
+            3.538590439133488,
+            3.6949933401013677,
+            3.598616353581461,
+            2.0235667859978017,
+            3.7308668650006105,
+            3.6548927355581338,
+            5.623252015144113,
+            3.8045479569949925,
+            3.797219206079018,
+            3.724622494427821,
+            3.9349021147563508,
+            3.6627042814179287,
+            3.717302807843796,
+            4.004650956430142,
+            3.2404900845749878
+          ],
+          "evaluation_seconds": 1.5705221999960486
+        }
+      }
+    },
+    "sum_difference_four": {
+      "layers": [
+        {
+          "block": 0,
+          "name": "self_attn.k_proj",
+          "seconds": 0.5722180999873672,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_0_self_attn.k_proj.pt",
+          "endpoint_sha256": "c9097575c8090acc79e49703b496692a0b0ec999a90f70ce18fd33dd4f0f4103",
+          "continuation": true
+        },
+        {
+          "block": 0,
+          "name": "self_attn.v_proj",
+          "seconds": 0.4676719000271987,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_0_self_attn.v_proj.pt",
+          "endpoint_sha256": "31502983f7606d490cf062b92f552634f2e31b245a2cff0f472d0849846b778a",
+          "continuation": true
+        },
+        {
+          "block": 0,
+          "name": "self_attn.q_proj",
+          "seconds": 0.4604508000193164,
+          "calibration_h_sha256": "19c14778e1c40b0a3033153bb475953688693d363b0385922b5c87be41557cfe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_0_self_attn.q_proj.pt",
+          "endpoint_sha256": "997b939946166f7632748aba4c81c9d87a5e0701e2f404d4a6d22f39ad3dde5c",
+          "continuation": true
+        },
+        {
+          "block": 0,
+          "name": "self_attn.out_proj",
+          "seconds": 0.462104799982626,
+          "calibration_h_sha256": "31cff80000d5a25fb20ef3e3d8030407bd6efeb7205d26ae7473cfc585b8796d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_0_self_attn.out_proj.pt",
+          "endpoint_sha256": "44c9b9ef3f1f5887dc40708fa0a83efc7401977bbca070d51bf045d20e4d946f",
+          "continuation": true
+        },
+        {
+          "block": 0,
+          "name": "fc1",
+          "seconds": 1.7595357999962289,
+          "calibration_h_sha256": "4d37053748dfb4d848dc0583865493bf71dee2387d86bef630b7b749fdb93058",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_0_fc1.pt",
+          "endpoint_sha256": "ed4a5a69bf00eac30066dc99e79daacd14c7987f10d18716ee94e769f8ac10f9",
+          "continuation": true
+        },
+        {
+          "block": 0,
+          "name": "fc2",
+          "seconds": 0.06965590000618249,
+          "calibration_h_sha256": "436687898b9ffe6f10e9c77dca3ad0e13aa454aca86ea074a8200aa675c091b6",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_0_fc2.pt",
+          "endpoint_sha256": "a1a4251f2d30065a12a717294ef63cece5a19beead666cbfb319d36fb0e252e8",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 1,
+          "name": "self_attn.k_proj",
+          "seconds": 0.4682246000156738,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_1_self_attn.k_proj.pt",
+          "endpoint_sha256": "0ecbe5797a91dea26a5428d7df203aaf0d2649adbde87894c6882a871549b0d8",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "self_attn.v_proj",
+          "seconds": 0.4655332999827806,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_1_self_attn.v_proj.pt",
+          "endpoint_sha256": "d687554fea663bd9e07236dd5db6fa61a57a5b672312ee6c4ceb7f1b57a083d4",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "self_attn.q_proj",
+          "seconds": 0.453302200010512,
+          "calibration_h_sha256": "05426f786231bf2c40b4309d0199258fbc00777c626de94e4b64c12f923169da",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_1_self_attn.q_proj.pt",
+          "endpoint_sha256": "0b200a4b0aa2eab2024793e155c6d91dee6d996d29379af03e82d16d1430cc30",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "self_attn.out_proj",
+          "seconds": 0.4433978000015486,
+          "calibration_h_sha256": "9b83b4146a0c8297402928808918c990999156938a1835f782b58fa91c07461d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_1_self_attn.out_proj.pt",
+          "endpoint_sha256": "0db38bb8a52db75dc2cfe63fc7b655699765cc86415113a009c390e75c86a84a",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "fc1",
+          "seconds": 1.752844799979357,
+          "calibration_h_sha256": "1dabb2aa3c22c2033921efa3911128326668e63617daeccfe7c0447671c3e176",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_1_fc1.pt",
+          "endpoint_sha256": "358ad1479e22002103433b7155fc8ecd4ad4a9fe965c89c58eac70af0ce42086",
+          "continuation": true
+        },
+        {
+          "block": 1,
+          "name": "fc2",
+          "seconds": 0.0682057999947574,
+          "calibration_h_sha256": "a6d25bbbf6eb6e5ef9f5340622cc76c782b432937ad30dff5f78f02bbb1a0141",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_1_fc2.pt",
+          "endpoint_sha256": "77af9819e22c71b571fc8cf33b3b13cd7aebd82d3a541e2e67e7fcc55b358ae6",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 2,
+          "name": "self_attn.k_proj",
+          "seconds": 0.45557339998777024,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_2_self_attn.k_proj.pt",
+          "endpoint_sha256": "cfd20d4a08289f92ce9d18f0133190fc8c4f017f3cb03c11b47b540b266197a6",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "self_attn.v_proj",
+          "seconds": 0.4508860999776516,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_2_self_attn.v_proj.pt",
+          "endpoint_sha256": "ed44d4601acd56ad0008a4baa9ba2a56726093e14bc808e04a04310c48795230",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "self_attn.q_proj",
+          "seconds": 0.4498985999962315,
+          "calibration_h_sha256": "093426198de0b0faae4b2e0b0a69d0fe11507d29f715ebd9a080b055825cc5f2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_2_self_attn.q_proj.pt",
+          "endpoint_sha256": "5eaa4b1926e66950bef51b34b8142ec8c72241321ad634ad75158abffd92f0bc",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "self_attn.out_proj",
+          "seconds": 0.4237841999856755,
+          "calibration_h_sha256": "3146564af836638ba8f4cb6354a30ed7b137ae8b473bb85852e6274ac2129205",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_2_self_attn.out_proj.pt",
+          "endpoint_sha256": "5d4e5ae481c722f86ac1ecf997f35b46b4b6b300cc35f8ce5915823de5b0484f",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "fc1",
+          "seconds": 1.7114029999938793,
+          "calibration_h_sha256": "bc8ba9af105600010c074682fb91f5518f4461f0422a5f0267fc3fbac33fa43b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_2_fc1.pt",
+          "endpoint_sha256": "d1ca138bd3ed504762203ae5414a70dc4d54ada29bf225d8c3e6821b01642360",
+          "continuation": true
+        },
+        {
+          "block": 2,
+          "name": "fc2",
+          "seconds": 0.06700859998818487,
+          "calibration_h_sha256": "9a086d3b4c214f70534593b39bc3f7282ec253608ea9eb9656e829706f698431",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_2_fc2.pt",
+          "endpoint_sha256": "a78288c283aa214b7d8dd39e144bc382ba9b57f2c17e0f26e67c316cc0067701",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 3,
+          "name": "self_attn.k_proj",
+          "seconds": 0.4694710000185296,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_3_self_attn.k_proj.pt",
+          "endpoint_sha256": "321bd8fa3fcd11adefebfe173640c384e4620a5275a904d53d9c3761ff878924",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "self_attn.v_proj",
+          "seconds": 0.4590461000043433,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_3_self_attn.v_proj.pt",
+          "endpoint_sha256": "9f33e024110bd7c354aec2d030c1fc357d07e9afa441e00d82bcf447aaf09b28",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "self_attn.q_proj",
+          "seconds": 0.43920529997558333,
+          "calibration_h_sha256": "34a0019792db09449ffeaa71becae926597517739f6b13f50416bbbb531f40ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_3_self_attn.q_proj.pt",
+          "endpoint_sha256": "3f8197537d46803064ace2b84d020368c32fc0733a354f5e29d9909e7f63c49f",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "self_attn.out_proj",
+          "seconds": 0.4362219000176992,
+          "calibration_h_sha256": "c1a5624d745d0ad6ee888136b1b1ce61d811f6fe9a78df37a94c168206a3fffe",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_3_self_attn.out_proj.pt",
+          "endpoint_sha256": "be85e16613561340c09422b9b0f7513826eca92ef9deb1bafb389cd26946820a",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "fc1",
+          "seconds": 1.7295353999943472,
+          "calibration_h_sha256": "21ede896b4f594599b528b7c99bc1a049e4c6f1a671a58fb76923cd5e306e616",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_3_fc1.pt",
+          "endpoint_sha256": "c7b93932e961237ceaa45158173c541ab9567e0f2f624654aeb393a379248ff1",
+          "continuation": true
+        },
+        {
+          "block": 3,
+          "name": "fc2",
+          "seconds": 0.0654313999984879,
+          "calibration_h_sha256": "6617d38aeb8d675df0be869d7c169f6de7cb99035aa2e91861cdbeaeb65373ee",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_3_fc2.pt",
+          "endpoint_sha256": "87792c28e0e12cc4b969db6932d354adbab55ea3c97f3c936b7e4d0d9d6a6ed3",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 4,
+          "name": "self_attn.k_proj",
+          "seconds": 0.47116290000849403,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_4_self_attn.k_proj.pt",
+          "endpoint_sha256": "a2306f26b4378fa323b57b69e18b9a042b26a9a0bfadc92f5aaa2ece5b371f50",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "self_attn.v_proj",
+          "seconds": 0.4496736000000965,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_4_self_attn.v_proj.pt",
+          "endpoint_sha256": "29f2fbba53841de26119ab9ed6cc450db145b4eadb825e260c851314861c74c5",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "self_attn.q_proj",
+          "seconds": 0.44412309999461286,
+          "calibration_h_sha256": "e638cb237ba846ffe5c2aca1996ace74a82b5fe429e830045b55d700d41b226e",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_4_self_attn.q_proj.pt",
+          "endpoint_sha256": "491323fa0b891e694eaa65c630b2e97fd91f1dbd1280913e1eacf4e674562532",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "self_attn.out_proj",
+          "seconds": 0.44832909997785464,
+          "calibration_h_sha256": "60016efe920b0f13cf8d7d55d5a469e8f089fb3a9e5d75652098eb2072d0a37d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_4_self_attn.out_proj.pt",
+          "endpoint_sha256": "ca7abe92fd000debfb1e49a9755ba8b5775e4021ba77a736f0902de1b086e1d4",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "fc1",
+          "seconds": 1.778593600000022,
+          "calibration_h_sha256": "20cb7aad799452a568c7f5f6e5ff4497ad7143e21424006bec8e24636640d993",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_4_fc1.pt",
+          "endpoint_sha256": "a85aaa3f1ed00c022ad0429ba6c3b3894e6d2842b769471d633b9cc2193c1e48",
+          "continuation": true
+        },
+        {
+          "block": 4,
+          "name": "fc2",
+          "seconds": 0.07655920000979677,
+          "calibration_h_sha256": "b0724e5fdd6741fa595104a49d366300e179a1213492e13da480bfc3ca2bd1d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_4_fc2.pt",
+          "endpoint_sha256": "6e7e08eb6188740cb0952b2aec7828a0b77526549f778a3d790f0c8d91d5fcdb",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 5,
+          "name": "self_attn.k_proj",
+          "seconds": 0.44875569999567233,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_5_self_attn.k_proj.pt",
+          "endpoint_sha256": "4873aa654372ba5f7725f614b41aa278721f46eed469031e79b9baf6d8008696",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "self_attn.v_proj",
+          "seconds": 0.5137109000061173,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_5_self_attn.v_proj.pt",
+          "endpoint_sha256": "370765e572e9653a0b4d9ce65580de49a991261af0e7219f3e1e274aee796214",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "self_attn.q_proj",
+          "seconds": 0.4520461000211071,
+          "calibration_h_sha256": "ec1107add6723fccd5bd4be70fcd28c53c3b4943b35239be5a363e05a1aecaa5",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_5_self_attn.q_proj.pt",
+          "endpoint_sha256": "81bdc9f0e10ec6581f698ad458e3d761521b931c54e4d72ee7efef323803d0ec",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "self_attn.out_proj",
+          "seconds": 0.4477486000105273,
+          "calibration_h_sha256": "57740c69e8ece5406a8f0b672b5c746fcb42e8d49f2e97351dfcd1a759e57f7a",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_5_self_attn.out_proj.pt",
+          "endpoint_sha256": "d0e7c7782529e0137b7b4bd12af8a044ecfe99c199245e1b5775c753a18e90a8",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "fc1",
+          "seconds": 1.7757632000138983,
+          "calibration_h_sha256": "54689463311ad64caa53ceadef2a7b22d95ec7fc7ba9750d911d232f8200e14d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_5_fc1.pt",
+          "endpoint_sha256": "6215f263197fa716d4f78220f4ca85e66c99e9f998f411d08210c5f3c009ce1b",
+          "continuation": true
+        },
+        {
+          "block": 5,
+          "name": "fc2",
+          "seconds": 0.06719000000157394,
+          "calibration_h_sha256": "c6d2c987f756c1901d4d94f75b60087c5d02bf36710f737c0409b3c82627880a",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_5_fc2.pt",
+          "endpoint_sha256": "d23c3902a88e4e6046a68f4c47118a56126bb5f189979f51f0b0804901b647f0",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 6,
+          "name": "self_attn.k_proj",
+          "seconds": 0.46532739998656325,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_6_self_attn.k_proj.pt",
+          "endpoint_sha256": "8a98ef564e5182d4582467c710fe4bbe49dc3385e58b6adb8013bc9cd66f571e",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "self_attn.v_proj",
+          "seconds": 0.4354683000128716,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_6_self_attn.v_proj.pt",
+          "endpoint_sha256": "59ce7b633d957fd245a63d5f22228c286e419289e950ba5b0c82c621ae3e229d",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "self_attn.q_proj",
+          "seconds": 0.45283259998541325,
+          "calibration_h_sha256": "8d972b42145648d1c0dd45e5bafcd6c8d1981cbe514c4dfd7c48f7d8aa9ae4c4",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_6_self_attn.q_proj.pt",
+          "endpoint_sha256": "d08789e54203f515d957e0fd8a45ab46e8c74cfdb58575528aa0358fa0e14fdb",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "self_attn.out_proj",
+          "seconds": 0.44521430000895634,
+          "calibration_h_sha256": "14c9cc769d944beb044f377509378daeddbb3517ba85de3502e6530bdc3b5800",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_6_self_attn.out_proj.pt",
+          "endpoint_sha256": "c062be1b84629bc20abc3a568d4a3ff9ccf1d59d1df027d16c5ad6d8f256a82d",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "fc1",
+          "seconds": 1.718971700000111,
+          "calibration_h_sha256": "6e0e68baaa68fd325587576db81c15d15f4edd0c41c8b7eaff231920e0f0a1a7",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_6_fc1.pt",
+          "endpoint_sha256": "6b8ac18fe22ca8e24ba0253bbd59733e903328096a3fe3243fb5679a1d5b00ab",
+          "continuation": true
+        },
+        {
+          "block": 6,
+          "name": "fc2",
+          "seconds": 0.06705330000841059,
+          "calibration_h_sha256": "29ae56bfeb3c540b151ce57c0d089ae81f6077983922bae9bf6bcb23542b1f04",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_6_fc2.pt",
+          "endpoint_sha256": "ab24278308cfe419c602127602f6b9bc8bc154dbdf5eaf43e65a0b8f5c38ef3e",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 7,
+          "name": "self_attn.k_proj",
+          "seconds": 0.45462740000220947,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_7_self_attn.k_proj.pt",
+          "endpoint_sha256": "2ac076745984fa992f0aafaa82f95c3b7d0e769a80b69506df522d5992f819f1",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "self_attn.v_proj",
+          "seconds": 0.43024570000125095,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_7_self_attn.v_proj.pt",
+          "endpoint_sha256": "fd66c445fd60cc4944aa669f1bad4a72f6986148fc6516b4cfde12579690f82c",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "self_attn.q_proj",
+          "seconds": 0.44861729998956434,
+          "calibration_h_sha256": "2434a39bf9f1559af55aefa682e3b7990d68af1e0f48a8d03cd9933a8c2e0000",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_7_self_attn.q_proj.pt",
+          "endpoint_sha256": "6e3576e80a70f967216d1e3e4e8c0e58fe0450134342730b39f97377d8dbdece",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "self_attn.out_proj",
+          "seconds": 0.4481761000060942,
+          "calibration_h_sha256": "0d2ab552f3f852dcce86bfb2b73047918456e378daef2080ea5d542a1a74215b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_7_self_attn.out_proj.pt",
+          "endpoint_sha256": "64674b7a4e29bdba4aaa8100260e3eb18e71e442fd59d43aca7c2ee9fb9fcfce",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "fc1",
+          "seconds": 1.685837700002594,
+          "calibration_h_sha256": "995970adbff839f90216dfbc4fa9f650b177e99ff4f7936d08d6234f6c3d0c5b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_7_fc1.pt",
+          "endpoint_sha256": "101c79422744f858e2cf00bfaf892ff55e127b860ee53f5e9a083571d4cdbf9b",
+          "continuation": true
+        },
+        {
+          "block": 7,
+          "name": "fc2",
+          "seconds": 0.06782789999851957,
+          "calibration_h_sha256": "b6ea83b401c0a697212e9ddd1a3eb2b6757f23e04e143da037d27042618f5d12",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_7_fc2.pt",
+          "endpoint_sha256": "dcd5f3c128db23c70a0caca62bbe02e82b25d16f5a90a89715ec1f45b9bb509b",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 8,
+          "name": "self_attn.k_proj",
+          "seconds": 0.44494280000799336,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_8_self_attn.k_proj.pt",
+          "endpoint_sha256": "ffdb752720f5bd76340e916b698fb277eb46727c1850ec7c2ed737d2002807c4",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "self_attn.v_proj",
+          "seconds": 0.4273121999867726,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_8_self_attn.v_proj.pt",
+          "endpoint_sha256": "0927a64cb8160e318486a3032b29ecbe65511b1b0d9d21f16956a467aa78e488",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "self_attn.q_proj",
+          "seconds": 0.45068670000182465,
+          "calibration_h_sha256": "1f21822b92b52f8ea3ba557ed0939cccfcd22048aa600ac7538b0fe30d4e389d",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_8_self_attn.q_proj.pt",
+          "endpoint_sha256": "67ed2c0dd0036fcd652eab2606e4a05523b05e7c627dcb0246075e00b8556942",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "self_attn.out_proj",
+          "seconds": 0.46700140001485124,
+          "calibration_h_sha256": "d965edeb2d32bbc2cbd941ebb6e0f1485d027d728172ea77aff8e036e5f89b93",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_8_self_attn.out_proj.pt",
+          "endpoint_sha256": "7bf686e5c6022be833cad394e8ba08aa56d8f09aefb077cc52e82f2066a1c88b",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "fc1",
+          "seconds": 1.8269713000045158,
+          "calibration_h_sha256": "e684abd2c4002564b4749f15a168c4cc79a2c9da16a2a05edd220d30289f7cff",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_8_fc1.pt",
+          "endpoint_sha256": "2cd6108cfee42b6e10836903ce2c858cbfdbc26667576e6b5f02910f7f4a0634",
+          "continuation": true
+        },
+        {
+          "block": 8,
+          "name": "fc2",
+          "seconds": 0.0732512999966275,
+          "calibration_h_sha256": "a58d3b14368b530f2f9f152b36617658b33ba1627e928e0e54d0e2051b3ee6dd",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_8_fc2.pt",
+          "endpoint_sha256": "e1406b7ce19700b4de67a4bcb5f2ebe1331abec36fe5b4b3f147e37a3b660b3c",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 9,
+          "name": "self_attn.k_proj",
+          "seconds": 0.49739609999232925,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_9_self_attn.k_proj.pt",
+          "endpoint_sha256": "fc853981339eb4f633ca14a92cfcac2605500d6195fdd45ec1b930bee9b0c3c3",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "self_attn.v_proj",
+          "seconds": 0.510145799984457,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_9_self_attn.v_proj.pt",
+          "endpoint_sha256": "05d7ff8eea5fbcf05c1267a507d96b4229f28cf1ae1949ce1b6c21915d07afb3",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "self_attn.q_proj",
+          "seconds": 0.4869153999898117,
+          "calibration_h_sha256": "efac85ccc37ef2cf9070dcd3d528e7b4b008a8677e0e002b681eaa09437ed0d8",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_9_self_attn.q_proj.pt",
+          "endpoint_sha256": "71a9b0b53184f09c96c087e79fd855f894951fe425393682a0fd5e2aeae91748",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "self_attn.out_proj",
+          "seconds": 0.5130381999770179,
+          "calibration_h_sha256": "48cf5d33aa2287b191d5018bd121074304f5e951a125eca24d85a53d92e598d2",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_9_self_attn.out_proj.pt",
+          "endpoint_sha256": "e48116dfe5d69a09532f9e7a29e3c39ae07d2076122cab1acd4c55341e7d05e0",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "fc1",
+          "seconds": 2.666434199985815,
+          "calibration_h_sha256": "3e9fd7c53380d4a1a601ff8c1c2e986215148b2fc5b4fbe6c3eb1f09028cdbdd",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_9_fc1.pt",
+          "endpoint_sha256": "a6bec61677dd91f27a9f22ee88804b1f0a9d01dbe4b30b65383e09900803db5f",
+          "continuation": true
+        },
+        {
+          "block": 9,
+          "name": "fc2",
+          "seconds": 0.0838536000228487,
+          "calibration_h_sha256": "8721e766b8dd7dafccb141bce79afdf36b0d0d05c3e314c476ab30ba543388cb",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_9_fc2.pt",
+          "endpoint_sha256": "25a122f344c9425713968f5229617fe09b9b9f96c91a639a788750970bc401db",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 10,
+          "name": "self_attn.k_proj",
+          "seconds": 0.5476104999834206,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_10_self_attn.k_proj.pt",
+          "endpoint_sha256": "9509141959f0c4f07a1a5f7aa8c7d35012a7f6eafd3e0ce4562c6a94b2ccbe02",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "self_attn.v_proj",
+          "seconds": 0.538804900017567,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_10_self_attn.v_proj.pt",
+          "endpoint_sha256": "806f68510de1a03645ef880c1e2f642d96abcb5eb38804d518af164d26d09214",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "self_attn.q_proj",
+          "seconds": 0.47833619997254573,
+          "calibration_h_sha256": "8c99120c411fba072a3b09fcc5bf6a837307c2fc1b19c37f42594973c2d49c3c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_10_self_attn.q_proj.pt",
+          "endpoint_sha256": "922456978193dd0cf4f1f7b106be079cd1065a3c0354de2133b609c985180f83",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "self_attn.out_proj",
+          "seconds": 0.48688290000427514,
+          "calibration_h_sha256": "31d9648f491e24ddb9f52962a834eea5731f2cdebc2cf979800a6ca8eb746288",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_10_self_attn.out_proj.pt",
+          "endpoint_sha256": "bbe3690ffba2e0d2e5169582019fca4821599c1042f5369985cef708bed5569c",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "fc1",
+          "seconds": 1.9916408999997657,
+          "calibration_h_sha256": "49a0ac12a95eb1c50ea51f601538dd6e06e8a2b2b54010aef9d279fc1ee130d3",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_10_fc1.pt",
+          "endpoint_sha256": "bc80d400453f26905c1c0971cb39d2744bccb881beb171b5662fd91271088fd2",
+          "continuation": true
+        },
+        {
+          "block": 10,
+          "name": "fc2",
+          "seconds": 0.08726820000447333,
+          "calibration_h_sha256": "bef947304e117966d7d5857afa37f9d903c040897ba8d02fa82b6ce2d74bd0f7",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_10_fc2.pt",
+          "endpoint_sha256": "0b81d1e99376f37e324664bb7f89947f8352d7913dbfab49ef7fed02f526f4aa",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        },
+        {
+          "block": 11,
+          "name": "self_attn.k_proj",
+          "seconds": 0.49877490001381375,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_11_self_attn.k_proj.pt",
+          "endpoint_sha256": "b48632bbb10f2a6a8a05c6bd585aadbf3b62207476f29f40bab98b842f422ef0",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "self_attn.v_proj",
+          "seconds": 0.465740999992704,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_11_self_attn.v_proj.pt",
+          "endpoint_sha256": "efc98b4c752ca0e355b57c332d5e9ea870e369e1f40e860a2518e0337d7340bb",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "self_attn.q_proj",
+          "seconds": 0.4872060999914538,
+          "calibration_h_sha256": "726382cc39a0fd93357acfba8bdc74cdac75cb20b49a6fd065bebd3367e3f475",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_11_self_attn.q_proj.pt",
+          "endpoint_sha256": "573ef41ac23033c15efdb8d77341c466ec1794ab682541188338a1025b66c73b",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "self_attn.out_proj",
+          "seconds": 0.505580499971984,
+          "calibration_h_sha256": "49bd82955a14b44a9be0a253edd1639ec444b79f703c3d21fc379634414b41af",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_11_self_attn.out_proj.pt",
+          "endpoint_sha256": "117dde876469c93ad0d3221352686c63c1ec5ab258e3c2532d5e24f90439cf5a",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "fc1",
+          "seconds": 1.9761754000210203,
+          "calibration_h_sha256": "755fa1705e86648db6bd245a7408a91360949a1bd4fa044db249dccabcdaa34c",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_11_fc1.pt",
+          "endpoint_sha256": "ad28fa68b429d7d31f06621e039a56f2b22c0013118a8ebfc9a33688b72fb2a1",
+          "continuation": true
+        },
+        {
+          "block": 11,
+          "name": "fc2",
+          "seconds": 0.09318440000060946,
+          "calibration_h_sha256": "c6f46a1e2cc4e4a3c2f6664144aa395140ad3968d768a91143f96362db4d324b",
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-routing\\all_linear_continuation\\sum_difference_four_11_fc2.pt",
+          "endpoint_sha256": "7afd38bd5c136a4fb5471db13c7dd64d950a4fde95d25ddfa117df89fdf4fbef",
+          "continuation": true,
+          "reused_fc2_without_refit": true
+        }
+      ],
+      "evaluation": {
+        "wikitext_validation": {
+          "ppl": 30.0812015867911,
+          "official_fp16_ce_ppl": 30.08578299345421,
+          "nll_nats": 3.403900444653189,
+          "windows": 16,
+          "scored_tokens": 32752,
+          "dropped_tail_tokens": 0,
+          "window_nll": [
+            3.3184788810606984,
+            3.4534720684996336,
+            3.351235468444675,
+            3.2771808305599657,
+            3.5333002087658767,
+            3.2220193614130435,
+            2.8647587361077185,
+            3.5871039364008306,
+            3.4082918600390815,
+            3.289882822041402,
+            3.708535929103566,
+            4.065318053095994,
+            3.7861783726947973,
+            3.5979086200842696,
+            2.6447139678492917,
+            3.3540279982901806
+          ],
+          "evaluation_seconds": 3.780105200014077
+        },
+        "c4_historical_development": {
+          "ppl": 28.039128946068722,
+          "official_fp16_ce_ppl": 28.037898950105934,
+          "nll_nats": 3.3336009969930274,
+          "windows": 16,
+          "scored_tokens": 32752,
+          "dropped_tail_tokens": 0,
+          "window_nll": [
+            3.3548836235191746,
+            3.190956134358207,
+            3.336892355810332,
+            3.2628327086895457,
+            1.5903953623061187,
+            3.3297556256106495,
+            3.2544985325323643,
+            5.2191879503541765,
+            3.4169118011877138,
+            3.363781696537616,
+            3.3411979134861993,
+            3.5493066263128967,
+            3.212711008106375,
+            3.3662662776319006,
+            3.6979404406601124,
+            2.8500978947850513
+          ],
+          "evaluation_seconds": 3.7386835000070278
+        }
+      }
+    }
+  },
+  "finished_utc": "2026-11-22T05:38:35.972292+00:00",
+  "elapsed_seconds": 237.89258309997967,
+  "failed_attempt_sha256": "13a633bd9befb7905e911a3aa16da7e8636210c093ffc3bf0dfe713832c935bb",
+  "initial_attempt_error": "Traceback (most recent call last):\n  File \"D:\\CS2420\\Project\\validation\\routing_graph\\run_all_linear.py\", line 150, in run\n    assert torch.all(mask.reshape(len(w), -1, 4).sum(-1) == 2)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "continuation_launch_sha256": "b05b251e6b0c4340b86991b1d1e09eb617c3a675ead46ded2ee402550d72f99f",
+  "resumed_utc": "2026-11-22T05:36:00.841937+00:00",
+  "decision": {
+    "rows": [
+      {
+        "dataset": "wikitext_validation",
+        "ppl": {
+          "dense": 25.378255176271992,
+          "partition": 50.067390776922835,
+          "sparsegpt_static": 59.077044084161706,
+          "sparsegpt_mask_ls": 53.180137806531285,
+          "sum_difference_four": 30.0812015867911
+        },
+        "strongest_control": "partition",
+        "absolute_nll_gain": 0.5094694688253771,
+        "excess_nll_reduction": 0.7497962664150292,
+        "coded_relative_ppl_increase": 0.18531401697450994,
+        "meets_plus_10_percent_ppl": false,
+        "coded_minus_best_nll_ci95": [
+          -0.5462211989051958,
+          -0.4781961479242918
+        ],
+        "scale_gate_passed": true
+      },
+      {
+        "dataset": "c4_historical_development",
+        "ppl": {
+          "dense": 24.988864443981377,
+          "partition": 41.2708478591559,
+          "sparsegpt_static": 46.80781930068146,
+          "sparsegpt_mask_ls": 41.293437422592675,
+          "sum_difference_four": 28.039128946068722
+        },
+        "strongest_control": "partition",
+        "absolute_nll_gain": 0.386555390760965,
+        "excess_nll_reduction": 0.7704510544967145,
+        "coded_relative_ppl_increase": 0.12206495052727355,
+        "meets_plus_10_percent_ppl": false,
+        "coded_minus_best_nll_ci95": [
+          -0.4274206140068139,
+          -0.34929507916650365
+        ],
+        "scale_gate_passed": true
+      }
+    ],
+    "other_model_all_linear_pilot_eligible": true,
+    "novel_algorithm_established": false,
+    "physical_cost_measured": false,
+    "scope": "Adaptive one-model development stress test, common dense calibration moments"
+  },
+  "continuation_seconds": 154.52807319999556
+}

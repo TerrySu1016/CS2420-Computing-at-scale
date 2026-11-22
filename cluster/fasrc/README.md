@@ -1,7 +1,8 @@
 # FASRC execution for one-shot Transformer column combining
 
-Documentation checked on 2026-11-21. This is an operational runbook, not a
-claim that this account has cluster access or that a GPU job has run.
+Documentation checked on 2026-11-21. SSH authentication and acceptance of a
+GPU setup job were verified on that date. Job submission alone does not mean
+the job has started or that any research result exists.
 
 ## Account and login
 
@@ -15,13 +16,20 @@ ssh tsu@login.rc.fas.harvard.edu
 ```
 
 Do not put passwords, one-time codes or OpenAuth enrollment secrets in files,
-commands, environment exports or this repository. SSH is reachable from the
-current workstation at the time of preparation; authentication was not tried.
+commands, environment exports or this repository. SSH authentication from the
+current workstation succeeded after account provisioning and fresh OpenAuth
+verification.
 Open OnDemand requires the FASRC VPN. SSH to the login host is a separate path.
 
 After login, use `bash cluster/fasrc/preflight.sh` to discover associations,
 partitions and modules. Visible hardware is not proof of scheduling permission.
 Verify the account/group association before selecting an `--account` value.
+On this account, `sacctmgr` returned no association rows, but the accepted
+setup job's `scontrol show job JOBID` record confirmed `Account=kung_lab`.
+An empty accounting query alone therefore does not prove access is absent.
+The current login node uses Lmod and lacks `module-query`; the preflight
+script falls back to `module -t avail`. Python `3.10.13-fasrc01` and CUDA
+`12.4.1-fasrc01` were present in its live module inventory.
 
 ## Verified scheduling details
 
@@ -77,7 +85,9 @@ The Python module must expose Python 3.10 or 3.11 as `python3`; alternatively,
 activate a suitable environment first and leave `FASRC_PYTHON_MODULE` unset.
 The bootstrap uses the repository's pinned environment, checks dependencies,
 and runs a small CUDA/Cholesky probe. It refuses to overwrite an environment.
-Do not submit subsequent jobs until setup has completed successfully.
+For individual manual runs, wait for setup to finish. The finite campaign below
+can be submitted earlier: Slurm's `afterok` dependency prevents its workloads
+from starting before setup succeeds.
 
 ## Prepare one model, then run a smoke test
 
@@ -131,3 +141,59 @@ jobstats JOBID
 See the [research protocol](../../validation/cluster_scale/PROTOCOL.md) before
 interpreting results. GPU availability enables a stronger experiment; it does
 not resolve novelty, pruning-baseline strength or hardware profitability.
+
+## Finite campaign: keep queued allocations productive
+
+A batch allocation has the time limit requested by that job, not the partition's
+maximum. Setup requests one hour. Jobs finish early when their commands finish;
+the remaining reservation is released. A downstream job has its own allocation
+and may wait again, even when its dependency is satisfied. Closing SSH does not
+cancel submitted jobs.
+
+The campaign submits this bounded dependency graph in advance:
+
+1. Existing GPU setup job succeeds.
+2. One CPU `shared` job prepares data and all four pinned model snapshots.
+3. Two GPU array tasks run OPT-125M and Qwen2.5-0.5B. Each task first checks all
+   four recipes with smoke contexts, then runs all four full-context endpoints
+   consecutively on its allocated GPU. Each task has a four-hour limit.
+4. A CPU gate checks completion, frozen sources/models, paired tokens and dense
+   reference agreement. It does **not** select experiments by positive outcome.
+5. Two GPU array tasks do the same for OPT-1.3B and Qwen2.5-1.5B, with an
+   eight-hour limit per task. An incomplete small-model stage blocks this stage.
+6. A CPU report records available outcomes, including negative/missing results.
+
+This first wave contains 16 full endpoints and 16 smoke checks. It uses seed 11
+and 75% retained FFN output-projection columns. Methods are channel OBS+LS,
+RIA-style pair CC+LS, chain CC+LS and contiguous N:M+LS. No training is used.
+GPU stages do not overlap; arrays allow at most two concurrent GPU tasks.
+Workers request A100 80 GB GPUs from `gpu`; limits total at most 24 GPU-hours,
+plus the existing one-hour setup job. Those are ceilings, not usage forecasts.
+Downloads/reporting use no GPUs. Completed and failed endpoint JSON files and
+logs are copied to the supplied durable backup directory. A timeout retains
+completed endpoints and the last saved partial record; it does not resume a
+partially compressed model automatically.
+
+Create an immutable source directory before planning; do not edit it while jobs
+are queued. Use a new campaign name, manifest path and backup directory:
+
+```bash
+python3 cluster/fasrc/campaign.py plan \
+  --manifest /absolute/durable/campaign.json \
+  --work "$CC_WORK" --backup /absolute/durable/campaign-output \
+  --name scale-pilot-20261121a \
+  --cuda-module "$FASRC_CUDA_MODULE" --python-module "$FASRC_PYTHON_MODULE"
+python3 cluster/fasrc/campaign.py submit \
+  --manifest /absolute/durable/campaign.json --bootstrap-job EXISTING_SETUP_JOB_ID
+```
+
+The submitter checks setup state, validates resource requests with `--test-only`,
+and saves every accepted job ID in `submission.json`. It refuses to resubmit if
+that receipt exists, including after an ambiguous interruption. Inspect saved
+receipts and Slurm before recovery; never blindly repeat submission. A failed
+dependency cancels blocked work. The final report uses `afterany` so missing or
+failed medium-model results remain visible.
+
+Only after this wave is profiled should 2.7B/3B/6.7B/7B models, 87.5% retention,
+additional seeds and stronger controls be scheduled. Two sizes per family are
+an initial comparison, not evidence of a general scaling law or a new method.

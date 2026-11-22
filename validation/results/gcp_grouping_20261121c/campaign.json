@@ -1,0 +1,328 @@
+{
+  "status": "incomplete",
+  "started_utc": "2026-11-21T18:19:44.930745+00:00",
+  "budget_seconds": 6566,
+  "mode": "controls-scale",
+  "runs": [
+    {
+      "name": "assets-1",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/prepare.py",
+        "--model-index",
+        "1",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121c/data"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "full-1",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/grouping_pilot.py",
+        "--model-index",
+        "1",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121c/data",
+        "--output",
+        "/opt/cc-research/cc-grouping-20261121c/output/full-1",
+        "--methods",
+        "nm_wanda_lsa_ls",
+        "nm_ria_lsa_ls"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "assets-5",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/prepare.py",
+        "--model-index",
+        "5",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121c/data"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "full-5",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/grouping_pilot.py",
+        "--model-index",
+        "5",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121c/data",
+        "--output",
+        "/opt/cc-research/cc-grouping-20261121c/output/full-5",
+        "--methods",
+        "nm_wanda_lsa_ls",
+        "nm_ria_lsa_ls"
+      ],
+      "status": "failed",
+      "exit_code": 1
+    }
+  ],
+  "excluded_fasrc_methods": [
+    "channel_obs_ls",
+    "pair_ria_ls",
+    "chain_ria_ls",
+    "contiguous_nm_ls"
+  ],
+  "parent_evidence_sha256": {
+    "full-0": "1b2de7743d72a8cbdbfd56c5728084953befee2dec793e672069965bf5cf46de",
+    "full-4": "18089dbc6b33394f9018906ad316f67797aefaaf2f30c0845df3d3a67737ed50"
+  },
+  "candidate_promotion_unchanged": {
+    "stage": "development screening only; not independent confirmation",
+    "eligible": [],
+    "comparisons": {
+      "nm_obs_lsa_ls": [
+        {
+          "model_index": 0,
+          "dataset": "wikitext_validation",
+          "control": "nm_wanda_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.003954791631854949,
+          "descriptive_paired_95_interval": [
+            0.002727699914916617,
+            0.005100650132679548
+          ],
+          "resamples": 2000,
+          "block_windows": 8
+        },
+        {
+          "model_index": 0,
+          "dataset": "wikitext_validation",
+          "control": "nm_ria_lsa_ls",
+          "quality_ok": true,
+          "passed": true,
+          "mean_candidate_minus_control_nll": -0.003388428297199187,
+          "descriptive_paired_95_interval": [
+            -0.004438486988427209,
+            -0.002386419108656587
+          ],
+          "resamples": 2000,
+          "block_windows": 8
+        },
+        {
+          "model_index": 0,
+          "dataset": "c4_development",
+          "control": "nm_wanda_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 1.2233853340148926e-05,
+          "descriptive_paired_95_interval": [
+            -0.0008292438462376595,
+            0.0007996073924005032
+          ],
+          "resamples": 2000,
+          "block_windows": 1
+        },
+        {
+          "model_index": 0,
+          "dataset": "c4_development",
+          "control": "nm_ria_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": -7.1302056312561035e-06,
+          "descriptive_paired_95_interval": [
+            -0.0008656286634504795,
+            0.000917116925120352
+          ],
+          "resamples": 2000,
+          "block_windows": 1
+        },
+        {
+          "model_index": 4,
+          "dataset": "wikitext_validation",
+          "control": "nm_wanda_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.003595411777496338,
+          "descriptive_paired_95_interval": [
+            0.00208640918135643,
+            0.004955104575492441
+          ],
+          "resamples": 2000,
+          "block_windows": 8
+        },
+        {
+          "model_index": 4,
+          "dataset": "wikitext_validation",
+          "control": "nm_ria_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.006916939280927181,
+          "descriptive_paired_95_interval": [
+            0.00557784519623965,
+            0.008273828215897082
+          ],
+          "resamples": 2000,
+          "block_windows": 8
+        },
+        {
+          "model_index": 4,
+          "dataset": "c4_development",
+          "control": "nm_wanda_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.001675950363278389,
+          "descriptive_paired_95_interval": [
+            -1.1705793440341927e-05,
+            0.0034145146608352646
+          ],
+          "resamples": 2000,
+          "block_windows": 1
+        },
+        {
+          "model_index": 4,
+          "dataset": "c4_development",
+          "control": "nm_ria_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.002913445234298706,
+          "descriptive_paired_95_interval": [
+            0.0011107639409601688,
+            0.004838007735088467
+          ],
+          "resamples": 2000,
+          "block_windows": 1
+        }
+      ],
+      "nm_obs_tile128_lsa_ls": [
+        {
+          "model_index": 0,
+          "dataset": "wikitext_validation",
+          "control": "nm_wanda_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.0016215590179943647,
+          "descriptive_paired_95_interval": [
+            0.0005485006531731027,
+            0.0026270654846410274
+          ],
+          "resamples": 2000,
+          "block_windows": 8
+        },
+        {
+          "model_index": 0,
+          "dataset": "wikitext_validation",
+          "control": "nm_ria_lsa_ls",
+          "quality_ok": true,
+          "passed": true,
+          "mean_candidate_minus_control_nll": -0.00572166091105977,
+          "descriptive_paired_95_interval": [
+            -0.006677482167228323,
+            -0.004664784132457172
+          ],
+          "resamples": 2000,
+          "block_windows": 8
+        },
+        {
+          "model_index": 0,
+          "dataset": "c4_development",
+          "control": "nm_wanda_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.0009417571127414703,
+          "descriptive_paired_95_interval": [
+            9.431755170226098e-05,
+            0.0017773712053894986
+          ],
+          "resamples": 2000,
+          "block_windows": 1
+        },
+        {
+          "model_index": 0,
+          "dataset": "c4_development",
+          "control": "nm_ria_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.0009223930537700653,
+          "descriptive_paired_95_interval": [
+            3.6860164254903796e-05,
+            0.0018120196647942062
+          ],
+          "resamples": 2000,
+          "block_windows": 1
+        },
+        {
+          "model_index": 4,
+          "dataset": "wikitext_validation",
+          "control": "nm_wanda_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.009699075482785702,
+          "descriptive_paired_95_interval": [
+            0.007787443115375936,
+            0.01138373075518757
+          ],
+          "resamples": 2000,
+          "block_windows": 8
+        },
+        {
+          "model_index": 4,
+          "dataset": "wikitext_validation",
+          "control": "nm_ria_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.013020602986216545,
+          "descriptive_paired_95_interval": [
+            0.011114445049315691,
+            0.014795057149603963
+          ],
+          "resamples": 2000,
+          "block_windows": 8
+        },
+        {
+          "model_index": 4,
+          "dataset": "c4_development",
+          "control": "nm_wanda_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.0025163348764181137,
+          "descriptive_paired_95_interval": [
+            0.0006720879580825567,
+            0.00426684380508959
+          ],
+          "resamples": 2000,
+          "block_windows": 1
+        },
+        {
+          "model_index": 4,
+          "dataset": "c4_development",
+          "control": "nm_ria_lsa_ls",
+          "quality_ok": true,
+          "passed": false,
+          "mean_candidate_minus_control_nll": 0.003753829747438431,
+          "descriptive_paired_95_interval": [
+            0.001990743074566126,
+            0.005579572822898625
+          ],
+          "resamples": 2000,
+          "block_windows": 1
+        }
+      ]
+    },
+    "required_models": [
+      0,
+      4
+    ],
+    "scale_up_allowed": false
+  },
+  "interpretation": "Established-control size characterization; not promotion of failed candidates",
+  "error": "RuntimeError('full-5 failed; stopping finite campaign')",
+  "traceback": "Traceback (most recent call last):\n  File \"/opt/cc-research/cc-grouping-20261121c/source/cluster/gcp/run_campaign.py\", line 122, in main\n    pilot(index, methods=list(CONTROLS))\n  File \"/opt/cc-research/cc-grouping-20261121c/source/cluster/gcp/run_campaign.py\", line 101, in pilot\n    execute(name, command)\n  File \"/opt/cc-research/cc-grouping-20261121c/source/cluster/gcp/run_campaign.py\", line 88, in execute\n    raise RuntimeError(f'{name} failed; stopping finite campaign')\nRuntimeError: full-5 failed; stopping finite campaign\n",
+  "finished_utc": "2026-11-21T18:37:05.394072+00:00",
+  "seconds": 1040.463352683
+}

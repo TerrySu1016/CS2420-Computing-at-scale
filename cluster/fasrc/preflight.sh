@@ -13,6 +13,10 @@ squeue -u "$USER"
 printf '\nStorage locations; verify the group allocation before creating a work directory\n'
 printf 'SCRATCH=%s\n' "${SCRATCH:-unset}"
 printf '\nAvailable software modules\n'
-module-query cuda || true
-module-query python || true
-module-query conda || true
+if command -v module-query >/dev/null 2>&1; then
+    module-query cuda || true
+    module-query python || true
+    module-query conda || true
+else
+    module -t avail cuda python Miniforge3 Mambaforge 2>&1 || true
+fi

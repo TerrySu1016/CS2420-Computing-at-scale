@@ -26,7 +26,12 @@ from validation.cluster_scale.prepare import digest
 
 
 def tensor_digest(value):
-    return hashlib.sha256(value.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+    value = value.detach().cpu().contiguous()
+    # NumPy in the pinned environment has no BF16 dtype. Hash its raw storage;
+    # the record separately identifies dtype/shape. Other dtype hashes stay exact.
+    if value.dtype == torch.bfloat16:
+        value = value.view(torch.uint16)
+    return hashlib.sha256(value.numpy().tobytes()).hexdigest()
 
 
 def tokens_for_run(tokenizer, data_dir, seed, samples, length):

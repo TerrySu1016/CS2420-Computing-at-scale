@@ -1,0 +1,692 @@
+{
+  "started_utc": "2026-11-22T05:02:40.960409+00:00",
+  "status": "completed",
+  "launch_sha256": "3a68bc463c1a2d950b42c4f4da3fb1ec3de29c5b26ca1d3fe957d9c25d182435",
+  "development_only": true,
+  "gradient_updates": 0,
+  "new_ppl_evaluations": 0,
+  "hardware_cost_measured": false,
+  "records": [
+    {
+      "model": "opt-125m",
+      "block": 0,
+      "shape": [
+        768,
+        3072
+      ],
+      "weight_sha256": "b3cebbee98eeffac2f9939ee5b8ac429d244fa8c5f7e146140da2d048792b922",
+      "calibration_h_sha256": "436687898b9ffe6f10e9c77dca3ad0e13aa454aca86ea074a8200aa675c091b6",
+      "development_h_sha256": "b2fa482f3282fcdd0720b2dab501a2ff83b7e0f194def3824683954d53bf2b9a",
+      "development_input_rows": 16384,
+      "fits": [
+        {
+          "method": "partition",
+          "selection_seconds": 0.13676399999530986,
+          "ls_seconds": 2.5129593000165187,
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 8.388698006456252e-06,
+            "max_constraint_solve_relative_residual": 1.8979482774739154e-05,
+            "kept_kkt_relative_residual": 1.0803476868659345e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 0.02610280178487301,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 1.1920928955078125e-06,
+            "selectors_sha256": "eb5478cb375b9bbfff3f0127e3f8b0ebd273babce641aeea8803990f485cdcdb"
+          },
+          "mask_sha256": "46f68a3ecbcef0df477435e0e3195ee18753a7d3d07658df6c5fb13be7a75407",
+          "weight_sha256": "b30b8d77e9b12c8c7e40827f8b3741830de053783aa74008ea073e719f362ae7",
+          "calibration": {
+            "error": 0.030566923320293427,
+            "energy": 10.363636016845703,
+            "nmse": 0.002949440068196918
+          },
+          "development": {
+            "error": 0.03216000646352768,
+            "energy": 10.202467918395996,
+            "nmse": 0.0031521791316334556
+          }
+        },
+        {
+          "method": "ring",
+          "selection_seconds": 0.2202318000199739,
+          "ls_seconds": 2.5924499000248034,
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 8.388698006456252e-06,
+            "max_constraint_solve_relative_residual": 1.1472618098196108e-05,
+            "kept_kkt_relative_residual": 1.2224366230384476e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 0.023673299700021744,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 9.5367431640625e-07,
+            "selectors_sha256": "edd3b8f5da4c83468fd6a30e786716d6d12d0f7cbc031d2ced189a5c0c2fe577"
+          },
+          "mask_sha256": "3bc386b1a9ba4fe4b2f6ea22fab272fe6544cfe026ff15c2088f192485ecb124",
+          "weight_sha256": "5b09a75760545dc8b634040252644b89f7576f8f7076a8b2fe213ca2eaf751b1",
+          "calibration": {
+            "error": 0.027653686702251434,
+            "energy": 10.363636016845703,
+            "nmse": 0.002668338279856741
+          },
+          "development": {
+            "error": 0.029387930408120155,
+            "energy": 10.202467918395996,
+            "nmse": 0.0028804727094638534
+          }
+        },
+        {
+          "method": "unrestricted",
+          "selection_seconds": 0.028591700014658272,
+          "ls_seconds": 2.675854699977208,
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 8.388698006456252e-06,
+            "max_constraint_solve_relative_residual": 1.077544493455207e-05,
+            "kept_kkt_relative_residual": 1.0916951964645705e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 0.02086092159152031,
+          "routing_audit": null,
+          "mask_sha256": "912433ede4921a6c79574be67b600d9656a7f4e9b4525c20218bc6ae9085d7c5",
+          "weight_sha256": "9a65a3c50294232549ce107b937a851be81c674364ae5baaef35c7c4dfcd446a",
+          "calibration": {
+            "error": 0.024439401924610138,
+            "energy": 10.363636016845703,
+            "nmse": 0.002358187983916533
+          },
+          "development": {
+            "error": 0.02597108855843544,
+            "energy": 10.202467918395996,
+            "nmse": 0.0025455692452222424
+          }
+        }
+      ],
+      "conditional_cost_seconds": 0.5073479999846313,
+      "endpoint": ".cache\\proposalc\\routing_graph_screen\\opt-125m_block0.pt",
+      "endpoint_sha256": "ad9069f0afd83ae01c3ff1ec3fe4a07b2ee25514c6bab101ae08b056653749bf",
+      "peak_allocated_bytes": 866158592
+    },
+    {
+      "model": "opt-125m",
+      "block": 5,
+      "shape": [
+        768,
+        3072
+      ],
+      "weight_sha256": "4ce2c32fbdb0994485a1ca5c5771e61743e7bcbfeb7822c6fc14b13770b9b2a6",
+      "calibration_h_sha256": "c6d2c987f756c1901d4d94f75b60087c5d02bf36710f737c0409b3c82627880a",
+      "development_h_sha256": "0ebab3adf2d74c805c60c2dd1729088cedfececc0fdc425d1397a82d49e60672",
+      "development_input_rows": 16384,
+      "fits": [
+        {
+          "method": "partition",
+          "selection_seconds": 0.08312019999721088,
+          "ls_seconds": 2.499617199995555,
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 1.2804909601982217e-05,
+            "max_constraint_solve_relative_residual": 3.7938957575534005e-07,
+            "kept_kkt_relative_residual": 6.500406470877351e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 0.06044365465641022,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 9.5367431640625e-07,
+            "selectors_sha256": "9165a2e3376822061fd51efc3f49fa7874d89de5671a8729850777c29a42633f"
+          },
+          "mask_sha256": "27180a9fc185249b96fad4a2b5e20d0501e6ffb993dbaf57cb6e6dddf6a6310b",
+          "weight_sha256": "cfa911148537410285abc214e29840af01ebb260b5266b82083617d2bac81837",
+          "calibration": {
+            "error": 0.06157205253839493,
+            "energy": 0.7603532075881958,
+            "nmse": 0.08097822423041859
+          },
+          "development": {
+            "error": 0.06615002453327179,
+            "energy": 0.7675331830978394,
+            "nmse": 0.08618523080172741
+          }
+        },
+        {
+          "method": "ring",
+          "selection_seconds": 0.3150411000242457,
+          "ls_seconds": 2.879233599989675,
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 1.2804909601982217e-05,
+            "max_constraint_solve_relative_residual": 4.099692034742475e-07,
+            "kept_kkt_relative_residual": 5.950099080109794e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 0.0537877194583416,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 9.5367431640625e-07,
+            "selectors_sha256": "4a7581efc2e71f6dc5ebcce7451e1e54bdb038fc4990162ff3df8d9696c8963c"
+          },
+          "mask_sha256": "a429e8bf48a2cf0842d7c16da275bd72e6548f87c7f2196353287d6986cb4adb",
+          "weight_sha256": "6bb2fc7ab70eaa101a85887447ebfa0f9845d96356b59517dd98779fdbbc01a1",
+          "calibration": {
+            "error": 0.05451030284166336,
+            "energy": 0.7603532075881958,
+            "nmse": 0.07169076463104226
+          },
+          "development": {
+            "error": 0.05846422165632248,
+            "energy": 0.7675331830978394,
+            "nmse": 0.07617158833492402
+          }
+        },
+        {
+          "method": "unrestricted",
+          "selection_seconds": 0.01451229999656789,
+          "ls_seconds": 2.6325307000079192,
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 1.2804909601982217e-05,
+            "max_constraint_solve_relative_residual": 4.217716593757359e-07,
+            "kept_kkt_relative_residual": 5.804075158266642e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 0.04815349727869034,
+          "routing_audit": null,
+          "mask_sha256": "e076b99e72a3844a2a181453db76c5d05d7f54c448d97316ed42b4ea99636d6b",
+          "weight_sha256": "b3f2ebdc798db5a23e3ad1a855321d4294b9384a4832977d8b6d78def1760ab2",
+          "calibration": {
+            "error": 0.04923766851425171,
+            "energy": 0.7603532075881958,
+            "nmse": 0.06475631064992972
+          },
+          "development": {
+            "error": 0.052797816693782806,
+            "energy": 0.7675331830978394,
+            "nmse": 0.06878896946277376
+          }
+        }
+      ],
+      "conditional_cost_seconds": 0.24457739997887984,
+      "endpoint": ".cache\\proposalc\\routing_graph_screen\\opt-125m_block5.pt",
+      "endpoint_sha256": "fb592791d278a9ea55654b7da543812744f71c615cd9cef331c980681b9a89fa",
+      "peak_allocated_bytes": 865372160
+    },
+    {
+      "model": "opt-125m",
+      "block": 11,
+      "shape": [
+        768,
+        3072
+      ],
+      "weight_sha256": "bfaa4bfe50021b9337122f7b700c40aab58868f6c41f26f25d45ed1ecca60128",
+      "calibration_h_sha256": "c6f46a1e2cc4e4a3c2f6664144aa395140ad3968d768a91143f96362db4d324b",
+      "development_h_sha256": "4a1aa888783e34f15cbfb5b8a13e67f5f0bff183190dded7d70e56aa9febb40c",
+      "development_input_rows": 16384,
+      "fits": [
+        {
+          "method": "partition",
+          "selection_seconds": 0.06741580000380054,
+          "ls_seconds": 2.427476699987892,
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 8.886571595212445e-05,
+            "max_constraint_solve_relative_residual": 6.614498033741256e-07,
+            "kept_kkt_relative_residual": 1.279892671846028e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 0.46667736768722534,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 2.86102294921875e-06,
+            "selectors_sha256": "73a03e2ff7e02c42f4f19852f7fe9a1314b0e1931017e0605c96018686b29a18"
+          },
+          "mask_sha256": "cd1b4b3c343ce8d694827314fc0ab3ee50466def917b33ec7c139070c6001fbb",
+          "weight_sha256": "50a7d66e4ad4e5639c2dd8c89e230765dea245dc7d453fc40ea75adf9a934e16",
+          "calibration": {
+            "error": 0.5114188194274902,
+            "energy": 76.69816589355469,
+            "nmse": 0.006667940666759376
+          },
+          "development": {
+            "error": 0.5454802513122559,
+            "energy": 76.06278228759766,
+            "nmse": 0.007171447518837326
+          }
+        },
+        {
+          "method": "ring",
+          "selection_seconds": 0.25127889998839237,
+          "ls_seconds": 2.4734692000201903,
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 8.886571595212445e-05,
+            "max_constraint_solve_relative_residual": 6.591713486159279e-07,
+            "kept_kkt_relative_residual": 1.2253056524968997e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 0.420768141746521,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 1.9073486328125e-06,
+            "selectors_sha256": "aea4e4e5f35779032912131d7facf488b81b190a4fd4aecb068f3243c9cd26d8"
+          },
+          "mask_sha256": "dad1bccfd4b849b3c4255767ce94a72ff1f4d2dd7be47cad71632037e6785ba8",
+          "weight_sha256": "033176f715d2a01d12c0f500fcedff4e63a77612cf8c082e6e00a81c05f561bd",
+          "calibration": {
+            "error": 0.4603208899497986,
+            "energy": 76.69816589355469,
+            "nmse": 0.006001719657659787
+          },
+          "development": {
+            "error": 0.49197709560394287,
+            "energy": 76.06278228759766,
+            "nmse": 0.00646803970099003
+          }
+        },
+        {
+          "method": "unrestricted",
+          "selection_seconds": 0.01898989998153411,
+          "ls_seconds": 2.6892883999971673,
+          "diagnostics": {
+            "removed": 1536,
+            "damping": 8.886571595212445e-05,
+            "max_constraint_solve_relative_residual": 6.5505764723639e-07,
+            "kept_kkt_relative_residual": 1.1811637534719921e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 0.37403953075408936,
+          "routing_audit": null,
+          "mask_sha256": "799e6499bc76b1ce9721f8dc96d02099bff89d3614b0722bb11ea6935562a169",
+          "weight_sha256": "f09e05dd4fc3b60d9a144c1a0783a205099605b8ff12dbd1fca41a1a770f85bb",
+          "calibration": {
+            "error": 0.41122034192085266,
+            "energy": 76.69816589355469,
+            "nmse": 0.005361540750421119
+          },
+          "development": {
+            "error": 0.4388898015022278,
+            "energy": 76.06278228759766,
+            "nmse": 0.005770099229906694
+          }
+        }
+      ],
+      "conditional_cost_seconds": 0.2422571000060998,
+      "endpoint": ".cache\\proposalc\\routing_graph_screen\\opt-125m_block11.pt",
+      "endpoint_sha256": "0f2cbfc9eae8b7f7ef4eefa79e459ff84aa54e168a3edcc330197853ecf6ab11",
+      "peak_allocated_bytes": 865372160
+    },
+    {
+      "model": "opt-350m",
+      "block": 0,
+      "shape": [
+        1024,
+        4096
+      ],
+      "weight_sha256": "6cf2bb43b3647c6864c74c5b5e70d6487c195b8eb89efe2c0e45cdf84d1cfca8",
+      "calibration_h_sha256": "35c95401b6b8706f60f70b18cfabde9e0971e463d3d9112a52939f7b519ab273",
+      "development_h_sha256": "4491f0d7efabde4423abc9c1308bdd90794adb4780f7089f60195fd8f5aed8d6",
+      "development_input_rows": 16384,
+      "fits": [
+        {
+          "method": "partition",
+          "selection_seconds": 0.12807480001356453,
+          "ls_seconds": 5.604008700000122,
+          "diagnostics": {
+            "removed": 2048,
+            "damping": 6.807970930822194e-05,
+            "max_constraint_solve_relative_residual": 8.99769588613708e-07,
+            "kept_kkt_relative_residual": 9.670162626207457e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 1.2531007528305054,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 1.0728836059570312e-06,
+            "selectors_sha256": "4b404481d417dd453bf74331138ce54434df14425d5925397f88f94047c93875"
+          },
+          "mask_sha256": "3c67f8914fd64ea02bc885091cf9352afb06c99c97dc06249385457d3d083967",
+          "weight_sha256": "7150e0c8549e8fd1835ba489972a19e1bf27dfff669b2eab9953c74354862bd6",
+          "calibration": {
+            "error": 1.5788217782974243,
+            "energy": 19.21614646911621,
+            "nmse": 0.08216120650593883
+          },
+          "development": {
+            "error": 2.0203239917755127,
+            "energy": 21.448022842407227,
+            "nmse": 0.09419628124327198
+          }
+        },
+        {
+          "method": "ring",
+          "selection_seconds": 0.297642999998061,
+          "ls_seconds": 5.732480600010604,
+          "diagnostics": {
+            "removed": 2048,
+            "damping": 6.807970930822194e-05,
+            "max_constraint_solve_relative_residual": 8.953236942943477e-07,
+            "kept_kkt_relative_residual": 8.966572977442411e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 1.1422655582427979,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 1.430511474609375e-06,
+            "selectors_sha256": "6907520967c1e4752d74953d027e3b6e116f89419bd6e735c3a2ed567111388e"
+          },
+          "mask_sha256": "43af291980f8b52afa8d5d4d9e646867a33bff8ba2b7fb5e54d90dd554e05e06",
+          "weight_sha256": "b02191c9cd7ea7d8dc9366ba8ac3f760327b0701e182087267ce4793d6294853",
+          "calibration": {
+            "error": 1.4392223358154297,
+            "energy": 19.21614646911621,
+            "nmse": 0.07489651154192219
+          },
+          "development": {
+            "error": 1.829506516456604,
+            "energy": 21.448022842407227,
+            "nmse": 0.08529954158941341
+          }
+        },
+        {
+          "method": "unrestricted",
+          "selection_seconds": 0.038964000006671995,
+          "ls_seconds": 5.6690766000247095,
+          "diagnostics": {
+            "removed": 2048,
+            "damping": 6.807970930822194e-05,
+            "max_constraint_solve_relative_residual": 8.959501087701938e-07,
+            "kept_kkt_relative_residual": 8.187960247596493e-07,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 1.0013399124145508,
+          "routing_audit": null,
+          "mask_sha256": "a5d93db786ef48ac01ec16abd88a8afb4172368d464af4cf4ed51d14a3b14025",
+          "weight_sha256": "72910f7bda3132fe35ceae5cf43448da8d11ca94258ea3ed15726eb993ad21e1",
+          "calibration": {
+            "error": 1.2637137174606323,
+            "energy": 19.21614646911621,
+            "nmse": 0.0657631185051408
+          },
+          "development": {
+            "error": 1.6107059717178345,
+            "energy": 21.448022842407227,
+            "nmse": 0.07509810967438602
+          }
+        }
+      ],
+      "conditional_cost_seconds": 0.473754500009818,
+      "endpoint": ".cache\\proposalc\\routing_graph_screen\\opt-350m_block0.pt",
+      "endpoint_sha256": "00e7a928980fffd817e4b589ffeee94d5acdfad9e571ad233705c064f0a0e6c7",
+      "peak_allocated_bytes": 1741259776
+    },
+    {
+      "model": "opt-350m",
+      "block": 11,
+      "shape": [
+        1024,
+        4096
+      ],
+      "weight_sha256": "e5c733a096811c9c7d4f3f993150682b9c417079fb334c724b50fbf2740f50f9",
+      "calibration_h_sha256": "18cf0440452ef6e48589f70df6beab5d328366758d9e528e6e350f3a44ca21d6",
+      "development_h_sha256": "d93787c70047ee655a33d8613637088153db3d9d54935b7798f08691035092b4",
+      "development_input_rows": 16384,
+      "fits": [
+        {
+          "method": "partition",
+          "selection_seconds": 0.10979439999209717,
+          "ls_seconds": 5.6041020000120625,
+          "diagnostics": {
+            "removed": 2048,
+            "damping": 0.0005209786468185484,
+            "max_constraint_solve_relative_residual": 8.394769110964262e-07,
+            "kept_kkt_relative_residual": 1.4908370076227584e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 4.821824073791504,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 1.3113021850585938e-06,
+            "selectors_sha256": "adb670b5aab079ebe3f1037bffeb074155531fe47b49bd26b3247d475f77cafd"
+          },
+          "mask_sha256": "6f42de80e90b58d0510b8355023f8a38ab58c0bbdc48ada7098f302eee33c592",
+          "weight_sha256": "7e867f6611c4d980a63e0bd2fa90813d0e89e5bfc2d2532488f0464d30b87ed9",
+          "calibration": {
+            "error": 5.317767143249512,
+            "energy": 55.8520393371582,
+            "nmse": 0.09521169157580996
+          },
+          "development": {
+            "error": 5.558109760284424,
+            "energy": 58.326412200927734,
+            "nmse": 0.09529318794952413
+          }
+        },
+        {
+          "method": "ring",
+          "selection_seconds": 0.2552895999979228,
+          "ls_seconds": 5.604851600015536,
+          "diagnostics": {
+            "removed": 2048,
+            "damping": 0.0005209786468185484,
+            "max_constraint_solve_relative_residual": 7.808549185028824e-07,
+            "kept_kkt_relative_residual": 1.404989689035574e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 4.361128807067871,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 9.5367431640625e-07,
+            "selectors_sha256": "80403f4cecd9c851e3c5acfff195b43848ed14396a165445aede5b004d2a6060"
+          },
+          "mask_sha256": "97450e520352ccb0d089f2b68b6c995916cf2feb912416cbe9f38f04e57b4e4c",
+          "weight_sha256": "c6dbde585d758b10c5667ce2175005e1f27e0da611523b066cf648a03188a6ee",
+          "calibration": {
+            "error": 4.804383277893066,
+            "energy": 55.8520393371582,
+            "nmse": 0.08601983624789013
+          },
+          "development": {
+            "error": 5.003331184387207,
+            "energy": 58.326412200927734,
+            "nmse": 0.08578156954265094
+          }
+        },
+        {
+          "method": "unrestricted",
+          "selection_seconds": 0.02395729999989271,
+          "ls_seconds": 5.786591899988707,
+          "diagnostics": {
+            "removed": 2048,
+            "damping": 0.0005209786468185484,
+            "max_constraint_solve_relative_residual": 8.323633551299281e-07,
+            "kept_kkt_relative_residual": 1.3278895494295284e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 3.840273380279541,
+          "routing_audit": null,
+          "mask_sha256": "075d719c2d64f6bd632f79ee00f25c38efe202495cc67b6ca8c1668dd083e6a7",
+          "weight_sha256": "9e687f741bfa26d35b664741738929cc441d5bdb65e8f721f6d3609ae5f1be52",
+          "calibration": {
+            "error": 4.2503557205200195,
+            "energy": 55.8520393371582,
+            "nmse": 0.07610027800170709
+          },
+          "development": {
+            "error": 4.442390441894531,
+            "energy": 58.326412200927734,
+            "nmse": 0.07616430145902016
+          }
+        }
+      ],
+      "conditional_cost_seconds": 0.4241584000119474,
+      "endpoint": ".cache\\proposalc\\routing_graph_screen\\opt-350m_block11.pt",
+      "endpoint_sha256": "e91a72fdd814b941891cc11a3fbfcf625f338753e2a85b3791d5dad9fbf5bd6d",
+      "peak_allocated_bytes": 1741784064
+    },
+    {
+      "model": "opt-350m",
+      "block": 23,
+      "shape": [
+        1024,
+        4096
+      ],
+      "weight_sha256": "09a7eebb3cbf96c327bfc11b45ad79d2731e8a02fd24ff536e7f67936f26b91c",
+      "calibration_h_sha256": "c2ca3630e0b8141d8c3be43c0d9ae102116fcb7a5dd9e23e25f30f832d9e0732",
+      "development_h_sha256": "01d7dd020f463b838002735d7141aa496842265281523932e393c8e292b055bc",
+      "development_input_rows": 16384,
+      "fits": [
+        {
+          "method": "partition",
+          "selection_seconds": 0.12110679998295382,
+          "ls_seconds": 5.594651699997485,
+          "diagnostics": {
+            "removed": 2048,
+            "damping": 0.0010062884539365768,
+            "max_constraint_solve_relative_residual": 1.098612187888648e-06,
+            "kept_kkt_relative_residual": 1.522049387858715e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 3.207153797149658,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 7.152557373046875e-07,
+            "selectors_sha256": "fb0b7bce49adf4f0e41638e8a55d318ec1b741ddb299d09ffbd3ea576e980bda"
+          },
+          "mask_sha256": "f5539fce0ea82bb506a102d5ce9903ef47616aecea7602c50a76125fff63e611",
+          "weight_sha256": "c96183d179190b4ac6e0ffae5c2b480b8aecca681aca8fb04636b3cb2a63dc7d",
+          "calibration": {
+            "error": 3.6467883586883545,
+            "energy": 60.218502044677734,
+            "nmse": 0.06055926724950255
+          },
+          "development": {
+            "error": 4.14506721496582,
+            "energy": 56.054359436035156,
+            "nmse": 0.07394727647714619
+          }
+        },
+        {
+          "method": "ring",
+          "selection_seconds": 0.14686760000768118,
+          "ls_seconds": 5.695856600010302,
+          "diagnostics": {
+            "removed": 2048,
+            "damping": 0.0010062884539365768,
+            "max_constraint_solve_relative_residual": 1.0112404424944543e-06,
+            "kept_kkt_relative_residual": 1.375692022520525e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 2.900738000869751,
+          "routing_audit": {
+            "passed": true,
+            "max_abs_error": 1.430511474609375e-06,
+            "selectors_sha256": "b3581f881bfb416bbbe7b57d69dafe11bfd37d789ddca9f938269b9bad8cbce1"
+          },
+          "mask_sha256": "6e31fd03a961a0c9854a03653b063cd3f0afd4a46ad615e513b37b3647152504",
+          "weight_sha256": "e98630ff12966fab47a3a4aa62759ad6b9c7f12f8cc7393c379fe96b30bbbda5",
+          "calibration": {
+            "error": 3.2902214527130127,
+            "energy": 60.218502044677734,
+            "nmse": 0.05463804878892385
+          },
+          "development": {
+            "error": 3.7613391876220703,
+            "energy": 56.054359436035156,
+            "nmse": 0.06710163536725838
+          }
+        },
+        {
+          "method": "unrestricted",
+          "selection_seconds": 0.02373670000815764,
+          "ls_seconds": 5.6145083000010345,
+          "diagnostics": {
+            "removed": 2048,
+            "damping": 0.0010062884539365768,
+            "max_constraint_solve_relative_residual": 1.0854803349502617e-06,
+            "kept_kkt_relative_residual": 1.345459963886242e-06,
+            "precision": "FP32 solve; cast to input weight dtype"
+          },
+          "proxy_cost_sum": 2.5715718269348145,
+          "routing_audit": null,
+          "mask_sha256": "19da12ed0b6cc345392422f73439a1d127b81715fc5e6110e1b9b42b528931b9",
+          "weight_sha256": "4387b0b287d6c03ee5b8c3fb544c960a50b7e73efb73916febb6697df5c355a8",
+          "calibration": {
+            "error": 2.9309563636779785,
+            "energy": 60.218502044677734,
+            "nmse": 0.0486720237827142
+          },
+          "development": {
+            "error": 3.3318238258361816,
+            "energy": 56.054359436035156,
+            "nmse": 0.059439156193341176
+          }
+        }
+      ],
+      "conditional_cost_seconds": 0.4523099999933038,
+      "endpoint": ".cache\\proposalc\\routing_graph_screen\\opt-350m_block23.pt",
+      "endpoint_sha256": "a2b9a9c10ca466172d9b8cc529b07fa5789a6e6b62f57aa7be5f23f73c7f9f8e",
+      "peak_allocated_bytes": 1741259776
+    }
+  ],
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch_version": "2.3.1+cu121",
+  "development_token_sha256": "30795aff84afce37ad0e8b5dc1b8a88585f084a299a58a4ff7d5558076cae286",
+  "decision": {
+    "promote_to_whole_model_pilot": false,
+    "geomean_ratios": {
+      "opt-125m": 0.8997592016796548,
+      "opt-350m": 0.9043821826789021
+    },
+    "rows": [
+      {
+        "model": "opt-125m",
+        "block": 0,
+        "ring_over_partition": 0.9138036225660804,
+        "unrestricted_over_partition": 0.8075585615285548,
+        "routing_audit_passed": true
+      },
+      {
+        "model": "opt-125m",
+        "block": 5,
+        "ring_over_partition": 0.8838125468406509,
+        "unrestricted_over_partition": 0.7981526396445529,
+        "routing_audit_passed": true
+      },
+      {
+        "model": "opt-125m",
+        "block": 11,
+        "ring_over_partition": 0.9019155036692876,
+        "unrestricted_over_partition": 0.8045933843551538,
+        "routing_audit_passed": true
+      },
+      {
+        "model": "opt-350m",
+        "block": 0,
+        "ring_over_partition": 0.9055510521600977,
+        "unrestricted_over_partition": 0.79725132121126,
+        "routing_audit_passed": true
+      },
+      {
+        "model": "opt-350m",
+        "block": 11,
+        "ring_over_partition": 0.900185746625337,
+        "unrestricted_over_partition": 0.7992628129868385,
+        "routing_audit_passed": true
+      },
+      {
+        "model": "opt-350m",
+        "block": 23,
+        "ring_over_partition": 0.9074253787831728,
+        "unrestricted_over_partition": 0.8038045351367494,
+        "routing_audit_passed": true
+      }
+    ],
+    "scope": "Historical development layer probes; no PPL or physical cost claim"
+  },
+  "finished_utc": "2026-11-22T05:05:04.904575+00:00",
+  "elapsed_seconds": 143.94389490000322
+}

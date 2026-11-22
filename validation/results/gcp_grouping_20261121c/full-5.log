@@ -1,0 +1,18 @@
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+Token indices sequence length is longer than the specified maximum sequence length for this model (262337 > 131072). Running this sequence through the model will result in indexing errors
+Traceback (most recent call last):
+  File "/opt/cc-research/cc-grouping-20261121c/source/validation/cluster_scale/grouping_pilot.py", line 83, in main
+    record['dense'] = {key: evaluate(model, value, max_windows) for key, value in evaluation.items()}
+  File "/opt/cc-research/cc-grouping-20261121c/source/validation/cluster_scale/grouping_pilot.py", line 83, in <dictcomp>
+    record['dense'] = {key: evaluate(model, value, max_windows) for key, value in evaluation.items()}
+  File "/opt/cc-research/cc-grouping-20261121a/venv/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/opt/cc-research/cc-grouping-20261121c/source/validation/cluster_scale/pilot.py", line 85, in evaluate
+    raise FloatingPointError('Non-finite evaluation loss')
+FloatingPointError: Non-finite evaluation loss
+Traceback (most recent call last):
+  File "/opt/cc-research/cc-grouping-20261121c/source/validation/cluster_scale/grouping_pilot.py", line 133, in <module>
+    main()
+  File "/opt/cc-research/cc-grouping-20261121c/source/validation/cluster_scale/grouping_pilot.py", line 129, in main
+    raise RuntimeError('Failed attempt preserved; never overwrite an attempt directory')
+RuntimeError: Failed attempt preserved; never overwrite an attempt directory

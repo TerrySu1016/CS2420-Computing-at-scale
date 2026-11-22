@@ -80,12 +80,18 @@ moments. A smoke test uses shortened contexts and is always labeled non-scientif
 2. One GPU setup/probe, followed by tiny OPT and Qwen runtime checks. Use one
    20 GB MIG slice, 4 CPUs, 32 GB host RAM, at most one hour per initial job.
 3. At most one or two concurrent production jobs. Initially run the four
-   recipes at 75% on the two smallest models, seed 11. Each submitted job has
-   a four-hour cap; this cap is not a runtime forecast. Inspect jobstats and
-   construction/evaluation breakdown before making a larger allocation.
+   recipes at 75% on the two smallest models, seed 11. The finite campaign
+   batches one model's smoke checks and four endpoints in one allocation,
+   with a four-hour cap per model; this is not a runtime forecast. CPU jobs
+   prepare all assets first. No GPU stage starts until its prerequisites pass.
 4. Probe 1.3B/1.5B on an A100, preferably 80 GB. Benchmark global RIA pairing
    and exact LS: more memory does not remove their computational cost. Stop
    and profile if solver time dominates; do not silently weaken only a control.
+   The campaign prequeues an eight-hour batch for each medium model behind a
+   technical small-model validation gate. Each model must pass all four smoke
+   recipes before its full endpoints begin. Negative quality differences do
+   not fail this technical gate. The wave is capped at 24 worker GPU-hours
+   plus one setup GPU-hour, with at most two workers running concurrently.
 5. Only after stable runs, extend the predeclared same recipes to 2.7B/6.7B and
    3B/7B, both budgets and all three seeds. No 14B/70B sweep is queued initially.
    7B-class jobs initially request A100 80 GB or H200 and 64--128 GB host RAM.

@@ -1,0 +1,141 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-21T18:48:19.815536+00:00",
+  "budget_seconds": 10159,
+  "mode": "qwen-bf16",
+  "runs": [
+    {
+      "name": "assets-5",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/prepare.py",
+        "--model-index",
+        "5",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121e/data"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "precision-probe",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "cluster/gcp/precision_probe.py",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121e/data",
+        "--output",
+        "/opt/cc-research/cc-grouping-20261121e/output/precision-probe.json"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "assets-4",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/prepare.py",
+        "--model-index",
+        "4",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121e/data"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "full-4",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/grouping_pilot.py",
+        "--model-index",
+        "4",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121e/data",
+        "--output",
+        "/opt/cc-research/cc-grouping-20261121e/output/full-4",
+        "--methods",
+        "nm_wanda_lsa_ls",
+        "nm_ria_lsa_ls",
+        "--dtype",
+        "bfloat16"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "full-5",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/grouping_pilot.py",
+        "--model-index",
+        "5",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121e/data",
+        "--output",
+        "/opt/cc-research/cc-grouping-20261121e/output/full-5",
+        "--methods",
+        "nm_wanda_lsa_ls",
+        "nm_ria_lsa_ls",
+        "--dtype",
+        "bfloat16"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "assets-6",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/prepare.py",
+        "--model-index",
+        "6",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121e/data"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "full-6",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/grouping_pilot.py",
+        "--model-index",
+        "6",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121e/data",
+        "--output",
+        "/opt/cc-research/cc-grouping-20261121e/output/full-6",
+        "--methods",
+        "nm_wanda_lsa_ls",
+        "nm_ria_lsa_ls",
+        "--dtype",
+        "bfloat16"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    }
+  ],
+  "excluded_fasrc_methods": [
+    "channel_obs_ls",
+    "pair_ria_ls",
+    "chain_ria_ls",
+    "contiguous_nm_ls"
+  ],
+  "interpretation": "Matched BF16 Qwen series after dense FP16 failure; no candidate promotion",
+  "model_indices": [
+    4,
+    5,
+    6
+  ],
+  "finished_utc": "2026-11-21T20:16:37.717773+00:00",
+  "seconds": 5297.9022643769995
+}

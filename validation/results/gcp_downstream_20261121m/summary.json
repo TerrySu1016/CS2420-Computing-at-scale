@@ -1,0 +1,158 @@
+{
+  "model": {
+    "model_id": "facebook/opt-1.3b",
+    "revision": "3f5c25d0bc631cb57ac65913f76e22c2dfb61d62",
+    "family": "opt",
+    "hidden_size": 2048,
+    "intermediate_size": 8192,
+    "layers": 24,
+    "attention_heads": 32,
+    "kv_heads": 32,
+    "parameters": null,
+    "gated": false,
+    "do_layer_norm_before": true,
+    "tie_word_embeddings": null
+  },
+  "seed": 23,
+  "rows": [
+    {
+      "method": "dense",
+      "documents": 1838,
+      "correct": {
+        "acc": 1317,
+        "acc_norm": 1333
+      },
+      "accuracy_percent": {
+        "acc": 71.65397170837868,
+        "acc_norm": 72.52448313384113
+      }
+    },
+    {
+      "method": "nm_ria_lsa_ls",
+      "documents": 1838,
+      "correct": {
+        "acc": 1317,
+        "acc_norm": 1323
+      },
+      "accuracy_percent": {
+        "acc": 71.65397170837868,
+        "acc_norm": 71.9804134929271
+      }
+    },
+    {
+      "method": "channel_obs_w8_ls",
+      "documents": 1838,
+      "correct": {
+        "acc": 1318,
+        "acc_norm": 1310
+      },
+      "accuracy_percent": {
+        "acc": 71.70837867247008,
+        "acc_norm": 71.27312295973884
+      }
+    },
+    {
+      "method": "channel_obs_w16_ls",
+      "documents": 1838,
+      "correct": {
+        "acc": 1326,
+        "acc_norm": 1321
+      },
+      "accuracy_percent": {
+        "acc": 72.14363438520131,
+        "acc_norm": 71.87159956474429
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "candidate": "nm_ria_lsa_ls",
+      "reference": "dense",
+      "metric": "acc",
+      "difference_percentage_points": 0.0,
+      "descriptive_paired_95_interval": [
+        -0.5984766050054406,
+        0.5984766050054406
+      ],
+      "candidate_only_correct": 17,
+      "reference_only_correct": 17,
+      "both_same_correctness": 1804
+    },
+    {
+      "candidate": "nm_ria_lsa_ls",
+      "reference": "dense",
+      "metric": "acc_norm",
+      "difference_percentage_points": -0.544069640914037,
+      "descriptive_paired_95_interval": [
+        -1.1425462459194777,
+        0.0544069640914037
+      ],
+      "candidate_only_correct": 11,
+      "reference_only_correct": 21,
+      "both_same_correctness": 1806
+    },
+    {
+      "candidate": "nm_ria_lsa_ls",
+      "reference": "channel_obs_w8_ls",
+      "metric": "acc",
+      "difference_percentage_points": -0.0544069640914037,
+      "descriptive_paired_95_interval": [
+        -0.9793253536452666,
+        0.8161044613710555
+      ],
+      "candidate_only_correct": 35,
+      "reference_only_correct": 36,
+      "both_same_correctness": 1767
+    },
+    {
+      "candidate": "nm_ria_lsa_ls",
+      "reference": "channel_obs_w8_ls",
+      "metric": "acc_norm",
+      "difference_percentage_points": 0.7072905331882481,
+      "descriptive_paired_95_interval": [
+        -0.1632208922742111,
+        1.632208922742111
+      ],
+      "candidate_only_correct": 42,
+      "reference_only_correct": 29,
+      "both_same_correctness": 1767
+    },
+    {
+      "candidate": "nm_ria_lsa_ls",
+      "reference": "channel_obs_w16_ls",
+      "metric": "acc",
+      "difference_percentage_points": -0.48966267682263326,
+      "descriptive_paired_95_interval": [
+        -1.3057671381936888,
+        0.3264417845484222
+      ],
+      "candidate_only_correct": 24,
+      "reference_only_correct": 33,
+      "both_same_correctness": 1781
+    },
+    {
+      "candidate": "nm_ria_lsa_ls",
+      "reference": "channel_obs_w16_ls",
+      "metric": "acc_norm",
+      "difference_percentage_points": 0.1088139281828074,
+      "descriptive_paired_95_interval": [
+        -0.7072905331882481,
+        0.9249183895538629
+      ],
+      "candidate_only_correct": 31,
+      "reference_only_correct": 29,
+      "both_same_correctness": 1778
+    }
+  ],
+  "primary_metric": "acc",
+  "independent_confirmation": false,
+  "statistical_gate_defined": false,
+  "hardware_speedup_measured": false,
+  "evidence_sha256": {
+    "result.json": "ba718bbe18a464d94f8ba4611e5f75436aec40150b29049f076f9ac32fe67363",
+    "dense.json": "2b1b4ffb49e3d513b745b877315664aac7c88c3423a841443aac9506eeaa8c5b",
+    "nm_ria_lsa_ls.json": "640e4e93ec28d73bb9f399d18300036a96a7b3920000f2f77e43348f42c1815e",
+    "channel_obs_w8_ls.json": "b1cf1069fc74688ed48bf77747df391024e909731291eae098d7c78718849860",
+    "channel_obs_w16_ls.json": "202ff08abb894d3d6d27641622e818d80a456d05e48120811657fea1b8d824d2"
+  }
+}

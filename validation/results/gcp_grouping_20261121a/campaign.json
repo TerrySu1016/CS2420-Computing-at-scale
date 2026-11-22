@@ -1,0 +1,110 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-21T17:42:26.577661+00:00",
+  "budget_seconds": 11400,
+  "runs": [
+    {
+      "name": "assets-0",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/prepare.py",
+        "--model-index",
+        "0",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121a/data"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-0",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/grouping_pilot.py",
+        "--model-index",
+        "0",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121a/data",
+        "--output",
+        "/opt/cc-research/cc-grouping-20261121a/output/smoke-0",
+        "--smoke"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "full-0",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/grouping_pilot.py",
+        "--model-index",
+        "0",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121a/data",
+        "--output",
+        "/opt/cc-research/cc-grouping-20261121a/output/full-0"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "assets-4",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/prepare.py",
+        "--model-index",
+        "4",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121a/data"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "smoke-4",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/grouping_pilot.py",
+        "--model-index",
+        "4",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121a/data",
+        "--output",
+        "/opt/cc-research/cc-grouping-20261121a/output/smoke-4",
+        "--smoke"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "full-4",
+      "command": [
+        "/opt/cc-research/cc-grouping-20261121a/venv/bin/python",
+        "-u",
+        "validation/cluster_scale/grouping_pilot.py",
+        "--model-index",
+        "4",
+        "--data-dir",
+        "/opt/cc-research/cc-grouping-20261121a/data",
+        "--output",
+        "/opt/cc-research/cc-grouping-20261121a/output/full-4"
+      ],
+      "status": "completed",
+      "exit_code": 0
+    }
+  ],
+  "excluded_fasrc_methods": [
+    "channel_obs_ls",
+    "pair_ria_ls",
+    "chain_ria_ls",
+    "contiguous_nm_ls"
+  ],
+  "scale_up_skipped": "No candidate passed the frozen small-model gate",
+  "finished_utc": "2026-11-21T17:55:45.178525+00:00",
+  "seconds": 798.600893606
+}
