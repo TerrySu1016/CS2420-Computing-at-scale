@@ -1,0 +1,332 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.72in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,enumitem,xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{1.5em}
+\graphicspath{{figures/}}
+\newcommand{\LC}{\mathrm{LC}}
+\newcommand{\CC}{\mathrm{CC}}
+\newcommand{\PPL}{\operatorname{PPL}}
+\title{One-Shot Linear-Combination Column Combining\\for Transformer Systolic Arrays}
+\author{Terry Su \quad Simon Kang \quad Kyle Wang \quad Mark Hu\\
+\small Harvard University, CS2420, Team 5}
+\date{December 1, 2026 \quad Research manuscript}
+\hypersetup{pdftitle={One-Shot Linear-Combination Column Combining for Transformer Systolic Arrays}}
+\begin{document}
+\twocolumn[\maketitle
+\begin{abstract}
+\input{abstract_results.tex}
+\end{abstract}\vspace{0.7em}]
+
+\section{Introduction}
+Transformer compression is useful when both model quality and execution cost improve. Unstructured sparsity can retain model quality but requires an execution mechanism that can exploit the retained weights. Column combining (CC), originally demonstrated for convolutional networks, provides such a mechanism: different output rows select different members of a shared input group while occupying fewer physical columns \cite{kung2019}.
+
+We focus on a post-training setting. The pretrained model is modified once using calibration examples; no gradient-based recovery, LoRA or retraining follows. This setting makes the representation of a collision important. Ordinary pairwise CC keeps a coefficient for either $x_a$ or $x_b$. If both original contributions matter, choosing only one input can lose information even after all surviving coefficients are refitted.
+
+Our linear-combination (LC) construction extends the choices to $x_a$, $x_b$, $x_a+c x_b$ and $x_a-c x_b$. The scale $c$ is shared across output rows for a given pair, so the mixed streams can be formed once at the array edge and broadcast. Each output row still stores just one coefficient for the pair. This is an explicit quality--hardware tradeoff: a richer direction set uses the same number of coefficient slots but requires additional selection and precomputation.
+
+We ask whether this restricted, hardware-explicit representation materially improves \emph{one-shot column combining for Transformers}, and whether the improvement is large enough to justify its implementation costs. Least squares and input precomputation are established building blocks. Our contributions are:
+\begin{enumerate}
+\item A reproducible four-stream LC reference implementation, including shared-scale selection, joint constrained reconstruction, coefficient quantization and explicit rounded pre-add inference.
+\item Matched CC/LC experiments using identical input groups, layer budgets, calibration examples and compensation objectives, with multiple calibration seeds, budget curves and an explicit coefficient-search study.
+\item A synthesizable shared frontend and connected systolic array, validated with encoded model weights through physical-netlist replay, with physical area estimates and an explicitly matched activation-bandwidth sweep.
+\end{enumerate}
+
+\section{Related Work}
+Kung et al. introduced CC for sparse convolutional computation \cite{kung2019}. N:M sparsity and channel permutation also connect retained positions to realizable selector patterns \cite{pool2021,hubara2021}. RIA combines activation-aware importance with channel reallocation \cite{ria}; we reuse its pair-allocation objective as a component rather than claiming a new grouping algorithm.
+
+SparseGPT established one-shot large-language-model pruning with second-order reconstruction \cite{sparsegpt}. Wanda provides a simple activation-scaled weight score \cite{wanda}. Our fixed-constraint LS solution is a standard quadratic projection. SliceGPT instead changes representations to remove structured dimensions \cite{slicegpt}; equal nominal sparsity is not a fair hardware-cost comparison with that method.
+
+Vector and additive quantization, including GPTVQ and AQLM, use richer local reconstruction directions \cite{gptvq,aqlm}. LUT-GEMM uses lookup-based quantized matrix multiplication to reduce GPU inference cost \cite{lutgemm}. These works establish the broader use of vector coding and shared precomputation. Our contribution is their concrete restriction to a CC execution format: one coefficient and a row-specific direction code per packed cell, mixed streams shared at the array edge, and zero recovery updates. The matched reconstruction and implemented array experiments evaluate the benefit and cost of that construction.
+
+\section{Method}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.93\textwidth]{method.pdf}
+\caption{The implemented LC format. Four candidate streams share one scale and two pre-adds across output rows; each row stores one coefficient and a two-bit direction code. Ordinary CC exposes only the two original-input streams. Fixed $c=1$ removes the shared scale multiplier. Singleton inputs pass through without mixed-stream generation.}
+\label{fig:method}
+\end{figure*}
+\subsection{Physical format and compression scope}
+Let $W\in\mathbb{R}^{m\times n}$ map input $x\in\mathbb{R}^n$ to an output projection. A partition contains $p$ disjoint pairs and $s$ singleton inputs, where $2p+s=n$. Its packed width is
+\begin{equation}
+ g=p+s=n-p.
+\end{equation}
+For pair $(a,b)$, row $r$ stores one scalar $\beta_{r,p}$ and one code $z_{r,p}\in\{0,1,2,3\}$ selecting a direction
+\begin{equation}
+ d_z(c)\in\{(1,0),(0,1),(1,c),(1,-c)\}.
+ \label{eq:directions}
+\end{equation}
+The effective pair weights are $\beta d_z(c)$. The scale $c$ is a positive FP16 number shared by every output row of the pair. Ordinary CC is the two-axis subset $z\in\{0,1\}$. Singleton inputs retain independently fitted coefficients.
+
+\paragraph{Why mixed directions help.}
+In exact arithmetic with an isotropic input metric and one isolated pair, ordinary CC projects a two-dimensional weight vector onto its nearest coordinate axis. Fixed-$c=1$ LC adds the two diagonal lines. Its maximum angular error falls from $\pi/4$ to $\pi/8$, giving the tight worst-case relative squared reconstruction bounds
+\begin{equation}
+ \epsilon_{\CC}\le\tfrac12,
+ \qquad \epsilon_{\LC,c=1}\le\sin^2(\pi/8)\simeq0.1464.
+\end{equation}
+For example, equal pair weights are represented exactly by one coefficient on $x_a+x_b$, while an axis-only choice discards one contribution. This elementary geometric observation explains the extra expressivity per coefficient slot. It is not a bound on whole-model PPL under correlated inputs or rounded arithmetic, and it does not assume that Transformers are intrinsically easier to compress than CNNs.
+
+We keep the FFN producer and attention value projection dense. An integer allocator first spends the compression budget on FFN contraction projections, up to half their input width, and then on query, key and attention output projections. This is the same allocation for CC and LC. The nominal 75\% retention target refers to \emph{all six linear projections in the decoder blocks}, including the projections left dense. The vocabulary head and embedding projections are charged separately. It does not mean a 25\% reduction in whole-model latency.
+
+\subsection{Grouping and matched layer allocation}
+For dense calibration inputs $X$, estimate $H=X^\top X/N$ and score weights by
+\begin{equation}
+ S_{rj}=|W_{rj}|\sqrt{H_{jj}}.
+\end{equation}
+RIA-style pairing optimizes retained pair scores through channel reallocation and two linear-sum-assignment rounds. At a partial-pair budget, we rank pairs by the sum, over rows, of the smaller squared member score. This determines which pairs to combine; all remaining pairs split into singletons. This group choice is reused unchanged by LC.
+
+Ordinary CC retains the larger Wanda-scored member within each row of a combined pair. A stronger \emph{CC-axis} control instead uses LC's inverse-metric isolated-constraint score, restricted to the two coordinate axes, before the same joint reconstruction. This additional control separates the richer direction vocabulary from the change in selection score.
+
+Layer sensitivity is the mean KL divergence from the dense model to a model with one compressed projection, measured on the first four calibration sequences using ordinary CC plus LS at half width. A discrete quadratic allocation proxy assigns 128-column units subject to an exact global tile cap. LC receives the CC allocation, not a separately optimized advantage. On OPT-1.3B, a batched implementation evaluates the same pairwise maximum objective; floating-point reduction and tie handling can differ from the generic RIA code, so each resulting partition is shared across its paired methods and its provenance is retained.
+
+\subsection{Choosing a shared scale and row directions}
+Set $A=H+\lambda I$, with
+$\lambda=0.01\operatorname{mean}(\operatorname{diag}H)$, and $G=A^{-1}$.
+For direction $d$, choose a unit normal $q$ satisfying $q^\top d=0$ and embed it at the pair's input coordinates. Its isolated constraint cost is
+\begin{equation}
+ \ell(w,q)=\frac{(q^\top w)^2}{q^\top Gq}.
+ \label{eq:proxy}
+\end{equation}
+For each candidate $c$, minimize this cost over the four directions independently in each output row, then sum these minima over rows. The candidate with the smallest sum becomes the shared scale. The main search uses 41 log-spaced points on $[1/4,4]$, including 1, rounded to their physically stored FP16 values \emph{before} scoring.
+
+Equation~\ref{eq:proxy} is a separable proxy. It accounts for input correlations through $G$ but does not jointly optimize the discrete codes of every pair. A denser grid can improve this proxy without improving held-out perplexity. We explicitly compare 11, 21, 41 and 81 points with a 41-point search followed by four local bracket-refinement rounds. The latter is a bounded reference, not a certified global optimum. A fixed-$c=1$ ablation tests whether the scale multiplier is necessary.
+
+\subsection{Joint constrained least-squares reconstruction}
+After fixing all pair directions in one output row, stack their normals into a constraint matrix $Q\in\mathbb{R}^{p\times n}$. The row solves
+\begin{equation}
+ \min_{\widehat w}\ (\widehat w-w)^\top A(\widehat w-w)
+ \quad\text{subject to }Q\widehat w=0.
+\end{equation}
+Its solution is
+\begin{equation}
+ \widehat w=w-GQ^\top(QGQ^\top)^{-1}Qw.
+ \label{eq:projection}
+\end{equation}
+All pair constraints are solved jointly; singleton weights remain free. We use FP32 Cholesky solves, normalize constraint rows and check relative solve residuals. Projecting the fitted pair onto $d_z(c)$ yields its one physical coefficient. Coefficients and singleton weights are then stored in FP16.
+
+For a conservative calibration-only fallback, we also solve the ordinary CC support. If its anchored quadratic error after coefficient quantization is smaller for an output row, that row retains its ordinary CC codes and coefficients. The fallback never consults held-out losses and does not imply that LC must perform better outside calibration. Its frequency is recorded per projection.
+
+\subsection{Hardware-faithful quality reference}
+The LC evaluator explicitly computes
+\begin{align}
+ t&=\operatorname{round}_{16}(c x_b),\\
+ u_+&=\operatorname{round}_{16}(x_a+t),\quad
+ u_-=\operatorname{round}_{16}(x_a-t).
+\end{align}
+It then selects the appropriate feature for each stored coefficient and uses an FP16/FP32 GEMM reference. Consequently, the reported LC perplexity includes scale and pre-add rounding. Multiplying a dense matrix of decoded effective weights would not reproduce these intermediate roundings exactly. The RTL uses sequential FP32 fused multiply-add accumulation, while GEMM can use a different accumulation order. RTL correctness is therefore checked against an independent sequential floating-point oracle; full-model perplexity is measured with the GEMM reference. Its expanded feature implementation measures quality rather than GPU acceleration.
+
+\section{Experimental Protocol}
+We use pinned public OPT checkpoints \cite{opt}, 128 calibration sequences of 2048 tokens, calibration seeds 0, 1 and 2, and zero gradient updates. Quality is measured on all 122 complete WikiText-2 validation windows \cite{wikitext} and a previously defined 64-document, calibration-disjoint C4 development holdout \cite{t5}. C4 here is a sample from a pinned training shard, not the official C4 validation benchmark. The same token hashes identify every paired comparison; document indices and text hashes verify no calibration/holdout overlap.
+
+The predeclared success gate requires perplexity to increase by no more than 10\% versus the corresponding dense model on \emph{both} corpora. For each seed, paired confidence intervals use 5,000 bootstrap resamples: circular blocks of four consecutive windows for WikiText and individual documents for C4. These intervals describe evaluation-sample variation conditional on the calibration seed. We report all seeds rather than replacing their variation with a single best run. Historical calibration seeds and evaluation pools are development evidence; they are not relabeled as fresh confirmation.
+
+The core matrix evaluates 75\% and 87.5\% block tile retention on OPT-125M and OPT-350M, and 90\%, 87.5\% and 75\% on OPT-1.3B. Seed-0 curves add 95\%, 90\%, 85\% and 80\% on the two smaller models. Reused historical controls retain their source identities. Cloud controls are rerun on the same newly collected moments as LC, avoiding a cross-device moment comparison. Task queues have explicit completion/failure states and finite GPU runtime limits.
+
+\section{Results}
+\input{results_narrative.tex}
+
+\begin{table*}[t]
+\centering\small
+\caption{Completed main quality measurements. PPL columns report mean $\pm$ sample standard deviation across the listed calibration seeds; single runs have no across-seed deviation. ``Both gates'' counts seeds meeting +10\% versus dense on both corpora. Raw per-seed losses and paired intervals accompany the paper.}
+\input{table_main.tex}
+\label{tab:main}
+\end{table*}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{quality_frontier.pdf}
+\caption{Seed-0 quality against saved whole-linear tile work, including the unchanged vocabulary head and embedding projections. Error bars are paired block-bootstrap 95\% intervals relative to dense, conditional on seed 0. Diamonds and stars add the CC-axis and fixed-$c=1$ controls at 75\% retention. Methods at a shared x-coordinate use identical packed widths. The dashed line is the WikiText +10\% gate; the C4 gate is checked separately. This is a quality--work frontier, not full-model latency.}
+\label{fig:frontier}
+\end{figure*}
+
+\IfFileExists{table_axes.tex}{
+\subsection{Direction vocabulary versus selection score}
+\begin{table}[t]
+\centering\small
+\caption{Stronger selection control at 75\% block retention. CC-axis uses LC's same inverse-metric score with the mixed directions disabled. Within a model, all means use the same displayed seed set.}
+\input{table_axes.tex}
+\label{tab:axes}
+\end{table}
+Table~\ref{tab:axes} separates direction vocabulary from axis-selection score. All three methods use the same calibration, groups, combined-pair subset, allocation and joint reconstruction. CC-axis is a declared follow-up control; its complete results and paired intervals are retained regardless of whether it strengthens or weakens the LC comparison.
+\input{axis_narrative.tex}
+\input{mechanism_narrative.tex}
+}{ }
+\subsection{Scale-search resolution}
+\begin{table}[t]
+\centering\small
+\caption{OPT-125M, 75\% block retention, seed 0. Times are observed search and total compression wall seconds; shared preparation is excluded. They are not isolated hardware benchmarks.}
+\input{table_c.tex}
+\label{tab:c}
+\end{table}
+The 41-point grid and finer searches produce similar held-out quality. Its summed isolated-constraint proxy is only 0.046\% above the bounded refined search (129.390 versus 129.331), while WikiText PPL is 29.431 versus 29.467. The refined search is not a certificate of a global optimum. A finer minimization of the isolated proxy need not improve the final joint fit or perplexity. We retain the predeclared 41-point default rather than select a grid from evaluation outcomes. Search takes 1.59 seconds, or 2.38\% of the observed 66.92-second compression pass, excluding reused preparation.
+
+\subsection{Is a learned scale necessary?}
+\begin{table}[t]
+\centering\small
+\caption{Scale ablation at 75\% decoder-block retention. Means use the displayed number of calibration seeds. Fixed $c=1$ removes the shared multiplier; all other grouping, allocation and reconstruction settings match.}
+\input{table_fixed.tex}
+\label{tab:fixed}
+\end{table}
+The fixed-scale ablation isolates the value of learning $c$ from the value of adding mixed directions. \input{fixed_narrative.tex} This is a hardware-relevant alternative, not evidence that a single fixed scale dominates on every corpus or model. We retain both configurations and label the fixed-scale study as a development follow-up.
+
+\IfFileExists{table_tasks.tex}{
+\subsection{Secondary zero-shot task evaluation}
+Table~\ref{tab:tasks} evaluates the actual encoded endpoints using pinned lm-eval 0.4.4 prompts \cite{lmeval} and full task splits, with zero demonstrations and no task-specific tuning. PIQA raw accuracy \cite{piqa} and ARC-Easy length-normalized accuracy \cite{arc} are the declared primary metrics. On OPT-350M, fixed-$c=1$ LC matches dense aggregate accuracy on both tasks: 64.53\% and 40.36\%. Its gains over matched ordinary CC are 1.69 percentage points on PIQA (paired 95\% interval: 0.38--2.99) and 2.31 points on ARC-Easy (1.05--3.58). The predictions are not identical to dense: equal numbers of improved and worsened answers produce the equal aggregate scores. This seed-0 follow-up is descriptive, without a multiple-comparison correction; it does not establish statistical equivalence or universal accuracy preservation.
+\begin{table}[t]
+\centering\small
+\caption{Secondary zero-shot task evaluation, full PIQA validation (1,838 items; raw accuracy) and ARC-Easy test (2,376 items; length-normalized accuracy). Compressed endpoints use seed 0 and 75\% block retention. Values are percentages; raw items and paired intervals are provided in the data supplement.}
+\input{table_tasks.tex}
+\label{tab:tasks}
+\end{table}
+}{ }
+\section{Systolic Realization and Costs}
+\subsection{Shared arithmetic and metadata}
+One shared FP16 scale unit and two shared FP16 add/subtract units form the mixed streams for a packed input pair. A two-bit selector at each output row chooses one of the four candidates. The scale unit and pre-adds are shared over the rows; they are not replicated for every coefficient. The fixed-$c=1$ format removes the scale multiplier. Singleton columns need neither a scale nor mixed-stream generation.
+
+For $m$ output rows, $p$ pairs and $s$ singletons, coefficient storage is $16m(p+s)$ bits. Ordinary CC needs $mp$ selector bits; LC needs $2mp$ bits plus $16p$ scale bits for learned $c$. A straightforward pair/singleton map costs $(2p+s)\lceil\log_2 n\rceil$ bits. These explicit fields prevent equal coefficient-slot counts from being mislabeled equal total storage.
+
+\subsection{Measured frontend implementation}
+We implement ordinary CC, fixed-$c=1$ LC and shared-variable-$c$ LC frontends in synthesizable RTL using Berkeley HardFloat FP16 round-to-nearest-even arithmetic \cite{hardfloat}. Ordinary CC has two pipeline stages; fixed-$c$ LC has three; variable-$c$ LC has four. All accept one input pair per clock. Thus the baseline does not pay for unnecessary LC pipeline stages.
+
+The 16-row and 128-row versions are synthesized with Yosys and Nangate45, replayed at RTL and mapped-netlist level against an independent integer floating-point oracle, and physically estimated with OpenROAD \cite{yosys,openroad,nangate}. Tests cover 2,048 cycles per configuration, resets, all selection codes, random bit patterns and floating-point edge cases. The sum over all six configurations is 884,736 checked output words at each of the RTL and mapped stages.
+
+\begin{table}[t]
+\centering\small
+\caption{128-row shared-pair frontend, Nangate45 global-route estimates at a common 10 ns constraint. Area excludes MACs, SRAM and a complete array. Positive setup slack is not silicon frequency signoff.}
+\begin{tabular}{lrrr}
+\toprule Format & Stages & Area ($\mu$m$^2$) & Slack (ns)\\
+\midrule
+CC & 2 & 16,492.5 & 8.70\\
+LC, $c=1$ & 3 & 28,140.7 & 6.73\\
+LC, shared $c$ & 4 & 31,314.6 & 6.73\\
+\bottomrule
+\end{tabular}
+\label{tab:hardware}
+\end{table}
+This frontend measurement includes shared arithmetic and selection/control pipelines. It is not just a 4:1 mux substituted into the earlier CC area percentage. Its incremental area must be combined with the intended MAC, buffer, interconnect and static-configuration design. The physical flow uses an ideal clock and global-route parasitics, not detailed-route extraction or post-silicon power measurement.
+
+\subsection{Cycles, bandwidth and break-even conditions}
+\paragraph{Connected-array RTL measurement.}
+We also connect the shared scale/pre-add pipeline to a 4-by-12 weight-stationary FP16/FP32 systolic array. Six patches use actual saved LC coefficients, codes and scales from two OPT-125M calibration seeds and three layers, driven by seeded finite test activations. Each patch selects 12 combined pairs and 24 singleton columns: 48 original inputs occupy 36 packed columns. Workloads use 1, 8, 32 and 128 tokens and issue intervals of 1 or 2 cycles, giving 48 paired cases. Independent integer floating-point reference results verify every valid FP32 output, including accumulation across successive 12-column tiles.
+
+\IfFileExists{postphysical_narrative.tex}{\input{postphysical_narrative.tex}}{}
+
+\begin{table}[t]
+\centering\small
+\caption{Clocked 48-PE RTL array-run cycles, issue interval 1. The LC columns include the shared precomputation pipeline. Original activation words and external-memory timing are not reduced by this measurement.}
+\begin{tabular}{rrrr}
+\toprule Tokens & Dense & LC, shared $c$ & LC, $c=1$\\
+\midrule
+1 & 60 & 57 & 54\\
+8 & 88 & 78 & 75\\
+32 & 184 & 150 & 147\\
+128 & 568 & 438 & 435\\
+\bottomrule
+\end{tabular}
+\label{tab:array}
+\end{table}
+With a learned shared scale, array-run cycles fall by 18.48\% at 32 tokens and 22.89\% at 128 tokens (1.227$\times$ and 1.297$\times$). Fixed $c=1$ removes one precompute stage, increasing these reductions to 20.11\% and 23.42\%. These are actual clocked RTL execution counters under the specified feed schedule. They do not include external SRAM/DRAM service, and they are not a measured GPU or full-model latency result. All configurations consume the same 48 original activation words per token; the richer selection does not make those words disappear.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{array_cycles.pdf}
+\caption{Connected-array execution with actual encoded coefficients and selectors. Longer token streams better amortize pipeline fill. The independent floating-point oracle checks 81,120 valid FP32 partial-sum outputs across the three formats.}
+\label{fig:array}
+\end{figure}
+
+\paragraph{Matched original-input bandwidth.}
+We replay the same patches with a common cap of 6, 12 or 24 original FP16 activation words per clock, checking demand on every cycle. A paired tile consumes two words per issued column, while a dense or singleton tile consumes one. The issue interval is set per tile to respect the cap; all configurations still consume exactly 48 original words per token. The resulting 72 cases per format pass both RTL and mapped-netlist replay, with 121,680 checked FP32 outputs at each stage. Table~\ref{tab:bandwidth} reports this comparison under an ideal conflict-free feeder.
+\begin{table}[t]
+\centering\small
+\caption{Array-run cycles at an identical cap on original activation words. ``LC'' uses a shared learned scale. The 24-word cap permits the issue-interval-1 schedule; narrower delivery forces paired tiles to wait.}
+\input{table_bandwidth.tex}
+\label{tab:bandwidth}
+\end{table}
+At 128 tokens and 24 words per clock, fixed-$c=1$ LC runs in 435 versus 568 cycles, a 1.306$\times$ array-run speedup. At 12 words per clock the same comparison becomes 562 versus 568 cycles. Thus the positive cycle result requires sufficient original-input delivery. Packing reduces stored coefficients and occupied MAC columns, but does not proportionally reduce the original activation traffic.
+
+The explicit reset and weight/selector configuration traces add 20 clocks to dense and 15 to LC for this workload. Including these steps gives 588 versus 450 clocks for dense and fixed-$c=1$ LC (1.307$\times$). This remains a macro-level trace with the declared feeder; external memory service is outside its boundary.
+
+\paragraph{Integrated area and area--time.}
+We physically estimate the exact 48-PE netlists used in mapped replay, including MACs, coefficient registers, shared LC arithmetic and static selectors. All use the same 10 ns clock constraint and floorplan, with positive setup slack. Table~\ref{tab:macro} combines those cell areas with the measured array-run cycles at that common clock period. At 128 tokens and the 24-word cap, fixed-$c=1$ LC lowers this macro's area--time product by 9.37\%; learned-scale LC lowers it by 1.65\%. At 32 tokens, the corresponding changes are a 5.45\% reduction and a 3.97\% increase. Under this array-run metric, neither LC format lowers area--time at 1 or 8 tokens; longer streams are needed to amortize the added compute pipeline. These products compare implemented compute macros and functional cycle counts, excluding memory area and service, clock-tree synthesis and energy. The bandwidth-limited 12-word case does not improve area--time.
+\begin{table}[t]
+\centering\small
+\caption{Connected 4-by-12 macro: global-route cell area in $10^3\,\mu\mathrm{m}^2$, slack in ns, and area--time normalized to dense. AT subscripts denote token counts; both use the common 24-word/clock cap.}
+\input{table_array_physical.tex}
+\label{tab:macro}
+\end{table}
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{bandwidth_area_time.pdf}
+\caption{Measured operating boundary for the implemented 48-PE macro at 128 tokens. Left: clocked RTL array-run speedup. Right: global-route cell area multiplied by those cycles, normalized to dense. Fixed-$c=1$ LC provides the better area--time tradeoff when the input feeder sustains paired columns.}
+\label{fig:bandwidth}
+\end{figure*}
+
+\IfFileExists{table_columns.tex}{
+\paragraph{Sharing and column-boundary costs.}
+Separate single-column implementations vary the number of output rows over which arithmetic is shared. All formats include the same FP16/FP32 MAC structure and static configuration. Table~\ref{tab:columns} reports complete physical configurations at 4, 16 and 128 rows, normalized to ordinary CC within each row count. This measures the combined cost of shared precomputation, selection and pipeline alignment as a column grows; it does not extrapolate a standalone mux cost into a complete accelerator. These macros exclude SRAM and the full multi-column interconnect.
+The single-column macro also includes its row partial-sum alignment pipeline. In the connected array, that boundary pipeline is shared across all columns. Thus these are complete one-column cost ratios, not per-column multipliers for a wider array; the 48-PE area--time result uses its own integrated implementation.
+\begin{table}[t]
+\centering\small
+\caption{Single-column global-route cell area normalized to ordinary CC. Each row count uses a common floorplan and 10 ns timing target across all four formats. Raw areas and slack are retained in the supplement.}
+\input{table_columns.tex}
+\label{tab:columns}
+\end{table}
+}{ }
+
+For an $R\times C$ array and a matrix whose packed width is $g$, the static tile work is
+\begin{equation}
+ J(m,g)=\left\lceil\frac mR\right\rceil
+         \left\lceil\frac gC\right\rceil.
+\end{equation}
+Packing reduces this term but generally retains both original input values for a pair. External activation delivery therefore need not shrink with $g$. For a cold execution, charge map/selector/weight installation, original input movement, partial sums, pipeline filling and array execution. Whether components overlap depends on a declared buffer and feeder architecture.
+
+A useful conditional area--time break-even test is
+\begin{equation}
+ \frac{A_{\LC}}{A_{\CC}}
+ \frac{T_{\LC}}{T_{\CC}}<1.
+\end{equation}
+At matched nominal tile count, LC buys better quality, not fewer MAC slots than CC. At \emph{matched quality}, the improved frontier may permit a smaller LC packed width; this is the relevant opportunity for acceleration. If LC permits an ideal work speedup $S$ over a quality-matched CC endpoint, relative area overhead must stay below $S-1$ for this simplified area--time criterion. Bandwidth-limited execution can be less favorable, so tile-work speedups are labeled conditional.
+
+\section{Interpretation and Scope}
+The principal result is a matched improvement in no-retraining language-model reconstruction under a more expressive CC representation. The same groups and coefficient counts can support markedly better PPL when mixed input directions are available. A wider scale search alone does not explain the gain; the fixed-scale ablation and hardware measurements identify whether its additional flexibility is worth the multiplier.
+
+Three boundaries matter for interpretation. First, the downstream study covers two tasks and one calibration seed per model; it supports the evaluated endpoints rather than universal accuracy retention. Second, model-size trends are descriptive within this checkpoint family and protocol; they do not prove that Transformers are inherently easier to compress than CNNs. Third, the connected RTL, mapped replay and physical estimates establish a concrete compute-macro result. Full-accelerator latency and energy additionally depend on its memory, configuration and interconnect system; the matched-bandwidth sweep identifies one such limiting condition.
+
+\section{Conclusion}
+Linear-combination input selection can substantially improve the quality retained by one-shot CC without adding coefficient slots or using recovery training. Shared scale selection and joint LS make this format executable and reproducible; matched controls separate its contribution from grouping, allocation and selection score. Fixed sum/difference streams retain the central quality gain while eliminating the scale multiplier. On the implemented 48-PE macro they deliver a 1.306$\times$ array-run speedup and 9.37\% lower compute area--time relative to dense at 128 tokens with sufficient original-input bandwidth. The resulting design rule is concrete: preserve richer directions per coefficient, share their arithmetic, and provision the feeder for the original inputs.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Reproduction and Audit}
+The artifact guide, \path{paper/lc_20261201/REPRODUCE.md}, provides pinned environments, protocol and source locations, execution commands and hashes. Reproduce one endpoint with:
+\begin{quote}\small\ttfamily
+python validation/lc\_20261201/run.py\\
+--model 125m --seed 0 --rho .75\\
+--method lc --points 41 --fresh-moments\\
+--output validation/results/lc\_repro
+\end{quote}
+The release includes raw losses and task outputs, encoded endpoint identities, source snapshots, hardware vectors, RTL, netlists and physical receipts. CPU-only replay reconstructs the tables and figures; the completion audit excludes unfinished runs.
+
+\section{Observed Quality-Gate Work and Format Storage}
+For each seed, Table~\ref{tab:gatework} selects the lowest-work observed ordinary-CC and learned-scale LC endpoints meeting the same dual +10\% gate. The ratio includes the unchanged head and embedding projections. Selection uses the development pools and does not interpolate unmeasured budgets. It is a work opportunity before LC hardware overhead and memory stalls, not an observed speedup. This comparison is specific to ordinary CC: the stronger CC-axis control passes the gate at 75\% on OPT-1.3B seed 0, so an additional work margin over that control is not established there.
+\begin{table}[ht]
+\centering\small
+\caption{Lowest observed block-retention budgets passing both quality gates. $J$ is whole-linear tile work.}
+\input{table_gate_work.tex}
+\label{tab:gatework}
+\end{table}
+
+Table~\ref{tab:storage} charges the coefficient, selector, scale and input-map fields defined in the method, including unchanged linear weights. It uses seed 0 at 75\% block retention. These are ideal bit-packed field sizes; padding, small headers, biases and nonlinear parameters are excluded. They are not serialized PyTorch checkpoint sizes.
+\begin{center}\begin{minipage}{\columnwidth}
+\centering\small
+\captionsetup{hypcap=false}
+\captionof{table}{Linear-weight representation size in MiB, including format metadata.}
+\input{table_storage.tex}
+\label{tab:storage}
+\end{minipage}\end{center}
+
+\end{document}

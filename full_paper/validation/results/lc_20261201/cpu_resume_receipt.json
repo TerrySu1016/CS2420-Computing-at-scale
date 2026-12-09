@@ -1,0 +1,55 @@
+{
+  "name": "research-lc-physical",
+  "status": "RUNNING",
+  "lastStartTimestamp": "2026-12-01T00:38:01.200-08:00",
+  "lastSuspendedTimestamp": "2026-12-01T00:37:24.313-08:00",
+  "scheduling": {
+    "automaticRestart": true,
+    "instanceTerminationAction": "STOP",
+    "maxRunDuration": {
+      "nanos": 0,
+      "seconds": "7200"
+    },
+    "onHostMaintenance": "MIGRATE",
+    "preemptible": false,
+    "provisioningModel": "STANDARD"
+  },
+  "terminationTimestamp": null,
+  "networkInterfaces": [
+    {
+      "accessConfigs": [
+        {
+          "kind": "compute#accessConfig",
+          "name": "external-nat",
+          "natIP": "34.56.41.226",
+          "networkTier": "PREMIUM",
+          "type": "ONE_TO_ONE_NAT"
+        }
+      ],
+      "fingerprint": "P2KZxW_FuDQ=",
+      "kind": "compute#networkInterface",
+      "name": "nic0",
+      "network": "https://www.googleapis.com/compute/v1/projects/fcsn-report/global/networks/default",
+      "networkIP": "10.128.0.13",
+      "nicType": "GVNIC",
+      "stackType": "IPV4_ONLY",
+      "subnetwork": "https://www.googleapis.com/compute/v1/projects/fcsn-report/regions/us-central1/subnetworks/default"
+    }
+  ],
+  "scope": "Memory-preserving suspend/resume renews the CPU VM runtime window; active OpenROAD process identities are checked separately.",
+  "resourceStatus": {
+    "effectiveInstanceMetadata": {
+      "blockProjectSshKeysMetadataValue": true,
+      "enableOsloginMetadataValue": false,
+      "vmDnsSettingMetadataValue": "ZonalOnly"
+    },
+    "scheduling": {
+      "terminationTimestamp": "2026-12-01T10:37:48.261074Z"
+    }
+  },
+  "same_openroad_pids_after_resume": [
+    1529,
+    1530
+  ],
+  "python_monitor_pid": 1507
+}

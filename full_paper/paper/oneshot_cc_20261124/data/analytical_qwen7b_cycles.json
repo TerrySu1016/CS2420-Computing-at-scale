@@ -1,0 +1,4331 @@
+[
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "dense",
+    "layout": "dense",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 431536,
+    "compute_cycles": 110041680,
+    "transport_cycles": 55236608,
+    "install_cycles": 55236608,
+    "cold_cycles": 220514896,
+    "weight_payload_bits": 113124573184,
+    "metadata_bits": 0,
+    "activation_words": 55236608,
+    "partial_read_words": 55236608,
+    "partial_write_words": 55236608,
+    "issued_pe_slots": 7070285824,
+    "useful_macs": 7070285824,
+    "cycle_change_percent": 0.0,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.231315389735833,
+        "relative_change_percent": 0.0
+      },
+      "c4_development": {
+        "ppl": 12.52330710072376,
+        "relative_change_percent": 0.0
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 418992,
+    "compute_cycles": 106842960,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 215139008,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 66375680,
+    "partial_read_words": 53630976,
+    "partial_write_words": 53630976,
+    "issued_pe_slots": 6864764928,
+    "useful_macs": 6832652288,
+    "cycle_change_percent": -2.4378797521234175,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 418992,
+    "compute_cycles": 106842960,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 215139008,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 55236608,
+    "partial_read_words": 53630976,
+    "partial_write_words": 53630976,
+    "issued_pe_slots": 6864764928,
+    "useful_macs": 6832652288,
+    "cycle_change_percent": -2.4378797521234175,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w4_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 403312,
+    "compute_cycles": 102844560,
+    "transport_cycles": 51623936,
+    "install_cycles": 51623936,
+    "cold_cycles": 206092432,
+    "weight_payload_bits": 105725820928,
+    "metadata_bits": 0,
+    "activation_words": 51591008,
+    "partial_read_words": 51623936,
+    "partial_write_words": 51623936,
+    "issued_pe_slots": 6607863808,
+    "useful_macs": 6595219456,
+    "cycle_change_percent": -6.540358162470805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.802469035160362,
+        "relative_change_percent": 6.93878946901656
+      },
+      "c4_development": {
+        "ppl": 13.128961519580823,
+        "relative_change_percent": 4.836217893451322
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w8_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 417424,
+    "compute_cycles": 106443120,
+    "transport_cycles": 53430272,
+    "install_cycles": 53430272,
+    "cold_cycles": 213303664,
+    "weight_payload_bits": 109425197056,
+    "metadata_bits": 0,
+    "activation_words": 53413808,
+    "partial_read_words": 53430272,
+    "partial_write_words": 53430272,
+    "issued_pe_slots": 6839074816,
+    "useful_macs": 6832752640,
+    "cycle_change_percent": -3.2701790812354026,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.480372218391429,
+        "relative_change_percent": 3.0257233122929605
+      },
+      "c4_development": {
+        "ppl": 12.735568703252989,
+        "relative_change_percent": 1.6949325032280083
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "dense",
+    "layout": "dense",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 431536,
+    "compute_cycles": 164846752,
+    "transport_cycles": 55236608,
+    "install_cycles": 55236608,
+    "cold_cycles": 275319968,
+    "weight_payload_bits": 113124573184,
+    "metadata_bits": 0,
+    "activation_words": 7070285824,
+    "partial_read_words": 7070285824,
+    "partial_write_words": 7070285824,
+    "issued_pe_slots": 904996585472,
+    "useful_macs": 904996585472,
+    "cycle_change_percent": 0.0,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.231315389735833,
+        "relative_change_percent": 0.0
+      },
+      "c4_development": {
+        "ppl": 12.52330710072376,
+        "relative_change_percent": 0.0
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165615856,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269950352,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9503184018966668,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165516288,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269850784,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9864828692701342,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165615856,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269950352,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9503184018966668,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165516288,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269850784,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9864828692701342,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165615856,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269950352,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9503184018966668,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165516288,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269850784,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9864828692701342,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165615856,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269950352,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9503184018966668,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165516288,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269850784,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9864828692701342,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 418992,
+    "compute_cycles": 173197920,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 281493968,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 8496087040,
+    "partial_read_words": 6864764928,
+    "partial_write_words": 6864764928,
+    "issued_pe_slots": 878689910784,
+    "useful_macs": 874579492864,
+    "cycle_change_percent": 2.242481736740576,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 418992,
+    "compute_cycles": 173098352,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 281394400,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 7070285824,
+    "partial_read_words": 6864764928,
+    "partial_write_words": 6864764928,
+    "issued_pe_slots": 878689910784,
+    "useful_macs": 874579492864,
+    "cycle_change_percent": 2.2063172693671085,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w4_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 403312,
+    "compute_cycles": 154065184,
+    "transport_cycles": 51623936,
+    "install_cycles": 51623936,
+    "cold_cycles": 257313056,
+    "weight_payload_bits": 105725820928,
+    "metadata_bits": 0,
+    "activation_words": 6603649024,
+    "partial_read_words": 6607863808,
+    "partial_write_words": 6607863808,
+    "issued_pe_slots": 845806567424,
+    "useful_macs": 844188090368,
+    "cycle_change_percent": -6.540358162470805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.802469035160362,
+        "relative_change_percent": 6.93878946901656
+      },
+      "c4_development": {
+        "ppl": 13.128961519580823,
+        "relative_change_percent": 4.836217893451322
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w8_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 417424,
+    "compute_cycles": 159455968,
+    "transport_cycles": 53430272,
+    "install_cycles": 53430272,
+    "cold_cycles": 266316512,
+    "weight_payload_bits": 109425197056,
+    "metadata_bits": 0,
+    "activation_words": 6836967424,
+    "partial_read_words": 6839074816,
+    "partial_write_words": 6839074816,
+    "issued_pe_slots": 875401576448,
+    "useful_macs": 874592337920,
+    "cycle_change_percent": -3.2701790812354026,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.480372218391429,
+        "relative_change_percent": 3.0257233122929605
+      },
+      "c4_development": {
+        "ppl": 12.735568703252989,
+        "relative_change_percent": 1.6949325032280083
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "dense",
+    "layout": "dense",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 431536,
+    "compute_cycles": 993395872,
+    "transport_cycles": 55236608,
+    "install_cycles": 55236608,
+    "cold_cycles": 1103869088,
+    "weight_payload_bits": 113124573184,
+    "metadata_bits": 0,
+    "activation_words": 113124573184,
+    "partial_read_words": 113124573184,
+    "partial_write_words": 113124573184,
+    "issued_pe_slots": 14479945367552,
+    "useful_macs": 14479945367552,
+    "cycle_change_percent": 0.0,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.231315389735833,
+        "relative_change_percent": 0.0
+      },
+      "c4_development": {
+        "ppl": 12.52330710072376,
+        "relative_change_percent": 0.0
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1111576816,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1215911312,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.149955752724193,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1109971968,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1214306464,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.00457184647605,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1111576816,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1215911312,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.149955752724193,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1109971968,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1214306464,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.00457184647605,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1111576816,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1215911312,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.149955752724193,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1109971968,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1214306464,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.00457184647605,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1111576816,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1215911312,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.149955752724193,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1109971968,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1214306464,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.00457184647605,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 418992,
+    "compute_cycles": 1176359520,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 1284655568,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 135937392640,
+    "partial_read_words": 109836238848,
+    "partial_write_words": 109836238848,
+    "issued_pe_slots": 14059038572544,
+    "useful_macs": 13993271885824,
+    "cycle_change_percent": 16.37752899916336,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 418992,
+    "compute_cycles": 1174754672,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 1283050720,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 113124573184,
+    "partial_read_words": 109836238848,
+    "partial_write_words": 109836238848,
+    "issued_pe_slots": 14059038572544,
+    "useful_macs": 13993271885824,
+    "cycle_change_percent": 16.232145092915218,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w4_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 403312,
+    "compute_cycles": 928424224,
+    "transport_cycles": 51623936,
+    "install_cycles": 51623936,
+    "cold_cycles": 1031672096,
+    "weight_payload_bits": 105725820928,
+    "metadata_bits": 0,
+    "activation_words": 105658384384,
+    "partial_read_words": 105725820928,
+    "partial_write_words": 105725820928,
+    "issued_pe_slots": 13532905078784,
+    "useful_macs": 13507009445888,
+    "cycle_change_percent": -6.540358162470805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.802469035160362,
+        "relative_change_percent": 6.93878946901656
+      },
+      "c4_development": {
+        "ppl": 13.128961519580823,
+        "relative_change_percent": 4.836217893451322
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w8_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 128,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 417424,
+    "compute_cycles": 960910048,
+    "transport_cycles": 53430272,
+    "install_cycles": 53430272,
+    "cold_cycles": 1067770592,
+    "weight_payload_bits": 109425197056,
+    "metadata_bits": 0,
+    "activation_words": 109391478784,
+    "partial_read_words": 109425197056,
+    "partial_write_words": 109425197056,
+    "issued_pe_slots": 14006425223168,
+    "useful_macs": 13993477406720,
+    "cycle_change_percent": -3.2701790812354026,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.480372218391429,
+        "relative_change_percent": 3.0257233122929605
+      },
+      "c4_development": {
+        "ppl": 12.735568703252989,
+        "relative_change_percent": 1.6949325032280083
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "dense",
+    "layout": "dense",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 431536,
+    "compute_cycles": 110041680,
+    "transport_cycles": 55236608,
+    "install_cycles": 55236608,
+    "cold_cycles": 220514896,
+    "weight_payload_bits": 113124573184,
+    "metadata_bits": 0,
+    "activation_words": 55236608,
+    "partial_read_words": 55236608,
+    "partial_write_words": 55236608,
+    "issued_pe_slots": 7070285824,
+    "useful_macs": 7070285824,
+    "cycle_change_percent": 0.0,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.231315389735833,
+        "relative_change_percent": 0.0
+      },
+      "c4_development": {
+        "ppl": 12.52330710072376,
+        "relative_change_percent": 0.0
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 418992,
+    "compute_cycles": 106842960,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 215139008,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 66375680,
+    "partial_read_words": 53630976,
+    "partial_write_words": 53630976,
+    "issued_pe_slots": 6864764928,
+    "useful_macs": 6832652288,
+    "cycle_change_percent": -2.4378797521234175,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 418992,
+    "compute_cycles": 106842960,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 215139008,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 55236608,
+    "partial_read_words": 53630976,
+    "partial_write_words": 53630976,
+    "issued_pe_slots": 6864764928,
+    "useful_macs": 6832652288,
+    "cycle_change_percent": -2.4378797521234175,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w4_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 403312,
+    "compute_cycles": 102844560,
+    "transport_cycles": 51623936,
+    "install_cycles": 51623936,
+    "cold_cycles": 206092432,
+    "weight_payload_bits": 105725820928,
+    "metadata_bits": 0,
+    "activation_words": 51591008,
+    "partial_read_words": 51623936,
+    "partial_write_words": 51623936,
+    "issued_pe_slots": 6607863808,
+    "useful_macs": 6595219456,
+    "cycle_change_percent": -6.540358162470805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.802469035160362,
+        "relative_change_percent": 6.93878946901656
+      },
+      "c4_development": {
+        "ppl": 13.128961519580823,
+        "relative_change_percent": 4.836217893451322
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w8_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 417424,
+    "compute_cycles": 106443120,
+    "transport_cycles": 53430272,
+    "install_cycles": 53430272,
+    "cold_cycles": 213303664,
+    "weight_payload_bits": 109425197056,
+    "metadata_bits": 0,
+    "activation_words": 53413808,
+    "partial_read_words": 53430272,
+    "partial_write_words": 53430272,
+    "issued_pe_slots": 6839074816,
+    "useful_macs": 6832752640,
+    "cycle_change_percent": -3.2701790812354026,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.480372218391429,
+        "relative_change_percent": 3.0257233122929605
+      },
+      "c4_development": {
+        "ppl": 12.735568703252989,
+        "relative_change_percent": 1.6949325032280083
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "dense",
+    "layout": "dense",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 431536,
+    "compute_cycles": 164846752,
+    "transport_cycles": 55236608,
+    "install_cycles": 55236608,
+    "cold_cycles": 275319968,
+    "weight_payload_bits": 113124573184,
+    "metadata_bits": 0,
+    "activation_words": 7070285824,
+    "partial_read_words": 7070285824,
+    "partial_write_words": 7070285824,
+    "issued_pe_slots": 904996585472,
+    "useful_macs": 904996585472,
+    "cycle_change_percent": 0.0,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.231315389735833,
+        "relative_change_percent": 0.0
+      },
+      "c4_development": {
+        "ppl": 12.52330710072376,
+        "relative_change_percent": 0.0
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165516288,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269850784,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9864828692701342,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165516288,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269850784,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9864828692701342,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165516288,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269850784,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9864828692701342,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 165516288,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 269850784,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -1.9864828692701342,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 418992,
+    "compute_cycles": 173098352,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 281394400,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 8496087040,
+    "partial_read_words": 6864764928,
+    "partial_write_words": 6864764928,
+    "issued_pe_slots": 878689910784,
+    "useful_macs": 874579492864,
+    "cycle_change_percent": 2.2063172693671085,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 418992,
+    "compute_cycles": 160054944,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 268350992,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 7070285824,
+    "partial_read_words": 6864764928,
+    "partial_write_words": 6864764928,
+    "issued_pe_slots": 878689910784,
+    "useful_macs": 874579492864,
+    "cycle_change_percent": -2.5312279565570805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w4_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 403312,
+    "compute_cycles": 154065184,
+    "transport_cycles": 51623936,
+    "install_cycles": 51623936,
+    "cold_cycles": 257313056,
+    "weight_payload_bits": 105725820928,
+    "metadata_bits": 0,
+    "activation_words": 6603649024,
+    "partial_read_words": 6607863808,
+    "partial_write_words": 6607863808,
+    "issued_pe_slots": 845806567424,
+    "useful_macs": 844188090368,
+    "cycle_change_percent": -6.540358162470805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.802469035160362,
+        "relative_change_percent": 6.93878946901656
+      },
+      "c4_development": {
+        "ppl": 13.128961519580823,
+        "relative_change_percent": 4.836217893451322
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w8_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 417424,
+    "compute_cycles": 159455968,
+    "transport_cycles": 53430272,
+    "install_cycles": 53430272,
+    "cold_cycles": 266316512,
+    "weight_payload_bits": 109425197056,
+    "metadata_bits": 0,
+    "activation_words": 6836967424,
+    "partial_read_words": 6839074816,
+    "partial_write_words": 6839074816,
+    "issued_pe_slots": 875401576448,
+    "useful_macs": 874592337920,
+    "cycle_change_percent": -3.2701790812354026,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.480372218391429,
+        "relative_change_percent": 3.0257233122929605
+      },
+      "c4_development": {
+        "ppl": 12.735568703252989,
+        "relative_change_percent": 1.6949325032280083
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "dense",
+    "layout": "dense",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 431536,
+    "compute_cycles": 993395872,
+    "transport_cycles": 55236608,
+    "install_cycles": 55236608,
+    "cold_cycles": 1103869088,
+    "weight_payload_bits": 113124573184,
+    "metadata_bits": 0,
+    "activation_words": 113124573184,
+    "partial_read_words": 113124573184,
+    "partial_write_words": 113124573184,
+    "issued_pe_slots": 14479945367552,
+    "useful_macs": 14479945367552,
+    "cycle_change_percent": 0.0,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.231315389735833,
+        "relative_change_percent": 0.0
+      },
+      "c4_development": {
+        "ppl": 12.52330710072376,
+        "relative_change_percent": 0.0
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1109971968,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1214306464,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.00457184647605,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1109971968,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1214306464,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.00457184647605,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1109971968,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1214306464,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.00457184647605,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 1109971968,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1214306464,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": 10.00457184647605,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 418992,
+    "compute_cycles": 1174754672,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 1283050720,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 135937392640,
+    "partial_read_words": 109836238848,
+    "partial_write_words": 109836238848,
+    "issued_pe_slots": 14059038572544,
+    "useful_macs": 13993271885824,
+    "cycle_change_percent": 16.232145092915218,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 418992,
+    "compute_cycles": 964519584,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 1072815632,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 113124573184,
+    "partial_read_words": 109836238848,
+    "partial_write_words": 109836238848,
+    "issued_pe_slots": 14059038572544,
+    "useful_macs": 13993271885824,
+    "cycle_change_percent": -2.813146625589713,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w4_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 403312,
+    "compute_cycles": 928424224,
+    "transport_cycles": 51623936,
+    "install_cycles": 51623936,
+    "cold_cycles": 1031672096,
+    "weight_payload_bits": 105725820928,
+    "metadata_bits": 0,
+    "activation_words": 105658384384,
+    "partial_read_words": 105725820928,
+    "partial_write_words": 105725820928,
+    "issued_pe_slots": 13532905078784,
+    "useful_macs": 13507009445888,
+    "cycle_change_percent": -6.540358162470805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.802469035160362,
+        "relative_change_percent": 6.93878946901656
+      },
+      "c4_development": {
+        "ppl": 13.128961519580823,
+        "relative_change_percent": 4.836217893451322
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w8_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 192,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 417424,
+    "compute_cycles": 960910048,
+    "transport_cycles": 53430272,
+    "install_cycles": 53430272,
+    "cold_cycles": 1067770592,
+    "weight_payload_bits": 109425197056,
+    "metadata_bits": 0,
+    "activation_words": 109391478784,
+    "partial_read_words": 109425197056,
+    "partial_write_words": 109425197056,
+    "issued_pe_slots": 14006425223168,
+    "useful_macs": 13993477406720,
+    "cycle_change_percent": -3.2701790812354026,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.480372218391429,
+        "relative_change_percent": 3.0257233122929605
+      },
+      "c4_development": {
+        "ppl": 12.735568703252989,
+        "relative_change_percent": 1.6949325032280083
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "dense",
+    "layout": "dense",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 431536,
+    "compute_cycles": 110041680,
+    "transport_cycles": 55236608,
+    "install_cycles": 55236608,
+    "cold_cycles": 220514896,
+    "weight_payload_bits": 113124573184,
+    "metadata_bits": 0,
+    "activation_words": 55236608,
+    "partial_read_words": 55236608,
+    "partial_write_words": 55236608,
+    "issued_pe_slots": 7070285824,
+    "useful_macs": 7070285824,
+    "cycle_change_percent": 0.0,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.231315389735833,
+        "relative_change_percent": 0.0
+      },
+      "c4_development": {
+        "ppl": 12.52330710072376,
+        "relative_change_percent": 0.0
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 62662656,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 404096,
+    "compute_cycles": 103044480,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 207378976,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 55236608,
+    "partial_read_words": 51724288,
+    "partial_write_words": 51724288,
+    "issued_pe_slots": 6620708864,
+    "useful_macs": 6595018752,
+    "cycle_change_percent": -5.956930909556335,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 418992,
+    "compute_cycles": 106842960,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 215139008,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 66375680,
+    "partial_read_words": 53630976,
+    "partial_write_words": 53630976,
+    "issued_pe_slots": 6864764928,
+    "useful_macs": 6832652288,
+    "cycle_change_percent": -2.4378797521234175,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 418992,
+    "compute_cycles": 106842960,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 215139008,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 55236608,
+    "partial_read_words": 53630976,
+    "partial_write_words": 53630976,
+    "issued_pe_slots": 6864764928,
+    "useful_macs": 6832652288,
+    "cycle_change_percent": -2.4378797521234175,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w4_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 403312,
+    "compute_cycles": 102844560,
+    "transport_cycles": 51623936,
+    "install_cycles": 51623936,
+    "cold_cycles": 206092432,
+    "weight_payload_bits": 105725820928,
+    "metadata_bits": 0,
+    "activation_words": 51591008,
+    "partial_read_words": 51623936,
+    "partial_write_words": 51623936,
+    "issued_pe_slots": 6607863808,
+    "useful_macs": 6595219456,
+    "cycle_change_percent": -6.540358162470805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.802469035160362,
+        "relative_change_percent": 6.93878946901656
+      },
+      "c4_development": {
+        "ppl": 13.128961519580823,
+        "relative_change_percent": 4.836217893451322
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w8_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 1,
+    "tile_count": 417424,
+    "compute_cycles": 106443120,
+    "transport_cycles": 53430272,
+    "install_cycles": 53430272,
+    "cold_cycles": 213303664,
+    "weight_payload_bits": 109425197056,
+    "metadata_bits": 0,
+    "activation_words": 53413808,
+    "partial_read_words": 53430272,
+    "partial_write_words": 53430272,
+    "issued_pe_slots": 6839074816,
+    "useful_macs": 6832752640,
+    "cycle_change_percent": -3.2701790812354026,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.480372218391429,
+        "relative_change_percent": 3.0257233122929605
+      },
+      "c4_development": {
+        "ppl": 12.735568703252989,
+        "relative_change_percent": 1.6949325032280083
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "dense",
+    "layout": "dense",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 431536,
+    "compute_cycles": 164846752,
+    "transport_cycles": 55236608,
+    "install_cycles": 55236608,
+    "cold_cycles": 275319968,
+    "weight_payload_bits": 113124573184,
+    "metadata_bits": 0,
+    "activation_words": 7070285824,
+    "partial_read_words": 7070285824,
+    "partial_write_words": 7070285824,
+    "issued_pe_slots": 904996585472,
+    "useful_macs": 904996585472,
+    "cycle_change_percent": 0.0,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.231315389735833,
+        "relative_change_percent": 0.0
+      },
+      "c4_development": {
+        "ppl": 12.52330710072376,
+        "relative_change_percent": 0.0
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 8020819968,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 404096,
+    "compute_cycles": 154364672,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 258699168,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 7070285824,
+    "partial_read_words": 6620708864,
+    "partial_write_words": 6620708864,
+    "issued_pe_slots": 847450734592,
+    "useful_macs": 844162400256,
+    "cycle_change_percent": -6.036903215098444,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 418992,
+    "compute_cycles": 160054944,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 268350992,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 8496087040,
+    "partial_read_words": 6864764928,
+    "partial_write_words": 6864764928,
+    "issued_pe_slots": 878689910784,
+    "useful_macs": 874579492864,
+    "cycle_change_percent": -2.5312279565570805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 418992,
+    "compute_cycles": 160054944,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 268350992,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 7070285824,
+    "partial_read_words": 6864764928,
+    "partial_write_words": 6864764928,
+    "issued_pe_slots": 878689910784,
+    "useful_macs": 874579492864,
+    "cycle_change_percent": -2.5312279565570805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w4_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 403312,
+    "compute_cycles": 154065184,
+    "transport_cycles": 51623936,
+    "install_cycles": 51623936,
+    "cold_cycles": 257313056,
+    "weight_payload_bits": 105725820928,
+    "metadata_bits": 0,
+    "activation_words": 6603649024,
+    "partial_read_words": 6607863808,
+    "partial_write_words": 6607863808,
+    "issued_pe_slots": 845806567424,
+    "useful_macs": 844188090368,
+    "cycle_change_percent": -6.540358162470805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.802469035160362,
+        "relative_change_percent": 6.93878946901656
+      },
+      "c4_development": {
+        "ppl": 13.128961519580823,
+        "relative_change_percent": 4.836217893451322
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w8_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 128,
+    "tile_count": 417424,
+    "compute_cycles": 159455968,
+    "transport_cycles": 53430272,
+    "install_cycles": 53430272,
+    "cold_cycles": 266316512,
+    "weight_payload_bits": 109425197056,
+    "metadata_bits": 0,
+    "activation_words": 6836967424,
+    "partial_read_words": 6839074816,
+    "partial_write_words": 6839074816,
+    "issued_pe_slots": 875401576448,
+    "useful_macs": 874592337920,
+    "cycle_change_percent": -3.2701790812354026,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.480372218391429,
+        "relative_change_percent": 3.0257233122929605
+      },
+      "c4_development": {
+        "ppl": 12.735568703252989,
+        "relative_change_percent": 1.6949325032280083
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "dense",
+    "layout": "dense",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 431536,
+    "compute_cycles": 993395872,
+    "transport_cycles": 55236608,
+    "install_cycles": 55236608,
+    "cold_cycles": 1103869088,
+    "weight_payload_bits": 113124573184,
+    "metadata_bits": 0,
+    "activation_words": 113124573184,
+    "partial_read_words": 113124573184,
+    "partial_write_words": 113124573184,
+    "issued_pe_slots": 14479945367552,
+    "useful_macs": 14479945367552,
+    "cycle_change_percent": 0.0,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.231315389735833,
+        "relative_change_percent": 0.0
+      },
+      "c4_development": {
+        "ppl": 12.52330710072376,
+        "relative_change_percent": 0.0
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.354239169493269,
+        "relative_change_percent": 1.4933673895027422
+      },
+      "c4_development": {
+        "ppl": 12.670448274309642,
+        "relative_change_percent": 1.1749386356370461
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "wanda_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.351557913398542,
+        "relative_change_percent": 1.4607935423376794
+      },
+      "c4_development": {
+        "ppl": 12.681011088367782,
+        "relative_change_percent": 1.2592838806524842
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "fixed_w4_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.401690652314436,
+        "relative_change_percent": 2.0698424797457537
+      },
+      "c4_development": {
+        "ppl": 12.71722277540052,
+        "relative_change_percent": 1.548438228952742
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 128333119488,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w4_no_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 404096,
+    "compute_cycles": 930228992,
+    "transport_cycles": 52610208,
+    "install_cycles": 51724288,
+    "cold_cycles": 1034563488,
+    "weight_payload_bits": 105931341824,
+    "metadata_bits": 1696952320,
+    "activation_words": 113124573184,
+    "partial_read_words": 105931341824,
+    "partial_write_words": 105931341824,
+    "issued_pe_slots": 13559211753472,
+    "useful_macs": 13506598404096,
+    "cycle_change_percent": -6.278425653314423,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.404167373342979,
+        "relative_change_percent": 2.099931486317308
+      },
+      "c4_development": {
+        "ppl": 12.721196103044921,
+        "relative_change_percent": 1.5801656920936047
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "independent",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 418992,
+    "compute_cycles": 964519584,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 1072815632,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 135937392640,
+    "partial_read_words": 109836238848,
+    "partial_write_words": 109836238848,
+    "issued_pe_slots": 14059038572544,
+    "useful_macs": 13993271885824,
+    "cycle_change_percent": -2.813146625589713,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "ria_w8_ls",
+    "layout": "shared",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 418992,
+    "compute_cycles": 964519584,
+    "transport_cycles": 54665072,
+    "install_cycles": 53630976,
+    "cold_cycles": 1072815632,
+    "weight_payload_bits": 109836238848,
+    "metadata_bits": 1944821760,
+    "activation_words": 113124573184,
+    "partial_read_words": 109836238848,
+    "partial_write_words": 109836238848,
+    "issued_pe_slots": 14059038572544,
+    "useful_macs": 13993271885824,
+    "cycle_change_percent": -2.813146625589713,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.250698391948175,
+        "relative_change_percent": 0.23547879402741057
+      },
+      "c4_development": {
+        "ppl": 12.548012752061386,
+        "relative_change_percent": 0.19727737361161513
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w4_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 403312,
+    "compute_cycles": 928424224,
+    "transport_cycles": 51623936,
+    "install_cycles": 51623936,
+    "cold_cycles": 1031672096,
+    "weight_payload_bits": 105725820928,
+    "metadata_bits": 0,
+    "activation_words": 105658384384,
+    "partial_read_words": 105725820928,
+    "partial_write_words": 105725820928,
+    "issued_pe_slots": 13532905078784,
+    "useful_macs": 13507009445888,
+    "cycle_change_percent": -6.540358162470805,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.802469035160362,
+        "relative_change_percent": 6.93878946901656
+      },
+      "c4_development": {
+        "ppl": 13.128961519580823,
+        "relative_change_percent": 4.836217893451322
+      }
+    }
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B",
+    "method": "channel_match_w8_ls",
+    "layout": "channel",
+    "config": {
+      "rows": 128,
+      "columns": 128,
+      "input_words": 256,
+      "partial_words": 128,
+      "load_words": 128,
+      "value_bits": 16
+    },
+    "tokens": 2048,
+    "tile_count": 417424,
+    "compute_cycles": 960910048,
+    "transport_cycles": 53430272,
+    "install_cycles": 53430272,
+    "cold_cycles": 1067770592,
+    "weight_payload_bits": 109425197056,
+    "metadata_bits": 0,
+    "activation_words": 109391478784,
+    "partial_read_words": 109425197056,
+    "partial_write_words": 109425197056,
+    "issued_pe_slots": 14006425223168,
+    "useful_macs": 13993477406720,
+    "cycle_change_percent": -3.2701790812354026,
+    "measured_gpu_ppl": {
+      "wikitext_validation": {
+        "ppl": 8.480372218391429,
+        "relative_change_percent": 3.0257233122929605
+      },
+      "c4_development": {
+        "ppl": 12.735568703252989,
+        "relative_change_percent": 1.6949325032280083
+      }
+    }
+  }
+]

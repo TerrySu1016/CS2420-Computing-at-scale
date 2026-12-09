@@ -1,0 +1,432 @@
+{
+  "updated_utc": "2026-12-04T23:12:02.418356+00:00",
+  "rows": [
+    {
+      "model": "125m",
+      "seed": 0,
+      "rho": 0.75,
+      "max_group": 2,
+      "representation": "axes_plus_full_signed_sums",
+      "shared_scale": "fixed_one",
+      "wt_ppl": 29.090213012385757,
+      "c4_ppl": 23.91120936083962,
+      "wt_delta_pct": 0.9977604969060527,
+      "c4_delta_pct": 2.7573364873035633,
+      "tiles": 3888,
+      "hardware_counts": {
+        "tiles": 3888,
+        "dense_tiles": 5184,
+        "unchanged_linear_tiles": 2358,
+        "whole_linear_tile_ratio": 0.8281622911694511,
+        "compressed_operator_cost_counts": {
+          "coefficient_bits": 452984832,
+          "direction_bits_minimum": 42467328,
+          "input_map_bits": 718848,
+          "candidate_streams": 119808,
+          "prefix_adds_per_token": 55296
+        },
+        "group_size_histogram": {
+          "1": 9216,
+          "2": 27648
+        },
+        "max_preadd_dependent_stages": 1,
+        "scope": "Tile counts and analytical candidate-bank costs, not synthesized area or measured systolic speedup"
+      },
+      "compression_seconds": 121.15420850005466,
+      "evaluation_seconds": 29.09917270008009,
+      "peak_allocated_MiB": 1319.2978515625,
+      "fallback_rows": 0,
+      "dense_reference_source": "validation\\results\\phase3.jsonl",
+      "both_gates_pass": true,
+      "versus_two_columns": {
+        "validation": {
+          "ppl_ratio": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "c4_heldout": {
+          "ppl_ratio": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "model": "125m",
+      "seed": 0,
+      "rho": 0.75,
+      "max_group": 4,
+      "representation": "axes_plus_full_signed_sums",
+      "shared_scale": "fixed_one",
+      "wt_ppl": 32.84156269028419,
+      "c4_ppl": 25.814914713100308,
+      "wt_delta_pct": 14.022000510109688,
+      "c4_delta_pct": 10.938423796727026,
+      "tiles": 3888,
+      "hardware_counts": {
+        "tiles": 3888,
+        "dense_tiles": 5184,
+        "unchanged_linear_tiles": 2358,
+        "whole_linear_tile_ratio": 0.8281622911694511,
+        "compressed_operator_cost_counts": {
+          "coefficient_bits": 452984832,
+          "direction_bits_minimum": 28321536,
+          "input_map_bits": 718848,
+          "candidate_streams": 138216,
+          "prefix_adds_per_token": 128950
+        },
+        "group_size_histogram": {
+          "1": 27635,
+          "4": 9204,
+          "3": 11,
+          "2": 14
+        },
+        "max_preadd_dependent_stages": 3,
+        "scope": "Tile counts and analytical candidate-bank costs, not synthesized area or measured systolic speedup"
+      },
+      "compression_seconds": 216.50432519998867,
+      "evaluation_seconds": 32.566095100017264,
+      "peak_allocated_MiB": 1346.57421875,
+      "fallback_rows": 0,
+      "dense_reference_source": "validation\\results\\phase3.jsonl",
+      "both_gates_pass": false,
+      "versus_two_columns": {
+        "validation": {
+          "ppl_ratio": 1.1289557307917,
+          "ci95": [
+            1.1230998708312538,
+            1.1345636078425345
+          ]
+        },
+        "c4_heldout": {
+          "ppl_ratio": 1.079615603022508,
+          "ci95": [
+            1.0737502568745698,
+            1.0859864435533704
+          ]
+        }
+      }
+    },
+    {
+      "model": "125m",
+      "seed": 0,
+      "rho": 0.75,
+      "max_group": 8,
+      "representation": "axes_plus_full_signed_sums",
+      "shared_scale": "fixed_one",
+      "wt_ppl": 37.52990597761089,
+      "c4_ppl": 28.21473647710762,
+      "wt_delta_pct": 30.29937091846977,
+      "c4_delta_pct": 21.25154885837781,
+      "tiles": 3888,
+      "hardware_counts": {
+        "tiles": 3888,
+        "dense_tiles": 5184,
+        "unchanged_linear_tiles": 2358,
+        "whole_linear_tile_ratio": 0.8281622911694511,
+        "compressed_operator_cost_counts": {
+          "coefficient_bits": 452984832,
+          "direction_bits_minimum": 24284160,
+          "input_map_bits": 718848,
+          "candidate_streams": 567852,
+          "prefix_adds_per_token": 998736
+        },
+        "group_size_histogram": {
+          "1": 32892,
+          "4": 12,
+          "8": 3924,
+          "3": 11,
+          "7": 11,
+          "5": 14
+        },
+        "max_preadd_dependent_stages": 7,
+        "scope": "Tile counts and analytical candidate-bank costs, not synthesized area or measured systolic speedup"
+      },
+      "compression_seconds": 163.33701870008372,
+      "evaluation_seconds": 83.11732680001296,
+      "peak_allocated_MiB": 1972.2705078125,
+      "fallback_rows": 2,
+      "dense_reference_source": "validation\\results\\phase3.jsonl",
+      "both_gates_pass": false,
+      "versus_two_columns": {
+        "validation": {
+          "ppl_ratio": 1.2901213876169189,
+          "ci95": [
+            1.2808670217595606,
+            1.2990810593393514
+          ]
+        },
+        "c4_heldout": {
+          "ppl_ratio": 1.1799794837360282,
+          "ci95": [
+            1.1674139913266577,
+            1.1935542987013288
+          ]
+        }
+      }
+    },
+    {
+      "model": "125m",
+      "seed": 0,
+      "rho": 0.875,
+      "max_group": 2,
+      "representation": "axes_plus_full_signed_sums",
+      "shared_scale": "fixed_one",
+      "wt_ppl": 28.205913271404608,
+      "c4_ppl": 23.475284649487524,
+      "wt_delta_pct": -2.072423052766259,
+      "c4_delta_pct": 0.8839698343855451,
+      "tiles": 4536,
+      "hardware_counts": {
+        "tiles": 4536,
+        "dense_tiles": 5184,
+        "unchanged_linear_tiles": 2358,
+        "whole_linear_tile_ratio": 0.9140811455847255,
+        "compressed_operator_cost_counts": {
+          "coefficient_bits": 283115520,
+          "direction_bits_minimum": 21233664,
+          "input_map_bits": 442368,
+          "candidate_streams": 64512,
+          "prefix_adds_per_token": 27648
+        },
+        "group_size_histogram": {
+          "1": 9216,
+          "2": 13824
+        },
+        "max_preadd_dependent_stages": 1,
+        "scope": "Tile counts and analytical candidate-bank costs, not synthesized area or measured systolic speedup"
+      },
+      "compression_seconds": 49.072459100047126,
+      "evaluation_seconds": 24.197557300096378,
+      "peak_allocated_MiB": 1279.896484375,
+      "fallback_rows": 0,
+      "dense_reference_source": "validation\\results\\phase3.jsonl",
+      "both_gates_pass": true,
+      "versus_two_columns": {
+        "validation": {
+          "ppl_ratio": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "c4_heldout": {
+          "ppl_ratio": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "model": "125m",
+      "seed": 0,
+      "rho": 0.875,
+      "max_group": 4,
+      "representation": "axes_plus_full_signed_sums",
+      "shared_scale": "fixed_one",
+      "wt_ppl": 29.132489916131167,
+      "c4_ppl": 24.09990271054877,
+      "wt_delta_pct": 1.1445408796145529,
+      "c4_delta_pct": 3.5682375896432417,
+      "tiles": 4536,
+      "hardware_counts": {
+        "tiles": 4536,
+        "dense_tiles": 5184,
+        "unchanged_linear_tiles": 2358,
+        "whole_linear_tile_ratio": 0.9140811455847255,
+        "compressed_operator_cost_counts": {
+          "coefficient_bits": 283115520,
+          "direction_bits_minimum": 14157312,
+          "input_map_bits": 442368,
+          "candidate_streams": 73722,
+          "prefix_adds_per_token": 64496
+        },
+        "group_size_histogram": {
+          "1": 18430,
+          "3": 4,
+          "4": 4605,
+          "2": 1
+        },
+        "max_preadd_dependent_stages": 3,
+        "scope": "Tile counts and analytical candidate-bank costs, not synthesized area or measured systolic speedup"
+      },
+      "compression_seconds": 88.81774530000985,
+      "evaluation_seconds": 26.362384499865584,
+      "peak_allocated_MiB": 1292.2705078125,
+      "fallback_rows": 0,
+      "dense_reference_source": "validation\\results\\phase3.jsonl",
+      "both_gates_pass": true,
+      "versus_two_columns": {
+        "validation": {
+          "ppl_ratio": 1.0328504394029292,
+          "ci95": [
+            1.0299802756578513,
+            1.0357597135102077
+          ]
+        },
+        "c4_heldout": {
+          "ppl_ratio": 1.026607475495505,
+          "ci95": [
+            1.023560511680661,
+            1.0297748974513872
+          ]
+        }
+      }
+    },
+    {
+      "model": "125m",
+      "seed": 0,
+      "rho": 0.875,
+      "max_group": 8,
+      "representation": "axes_plus_full_signed_sums",
+      "shared_scale": "fixed_one",
+      "wt_ppl": 30.506824662059415,
+      "c4_ppl": 24.903361286634187,
+      "wt_delta_pct": 5.916067696992555,
+      "c4_delta_pct": 7.021064337571481,
+      "tiles": 4536,
+      "hardware_counts": {
+        "tiles": 4536,
+        "dense_tiles": 5184,
+        "unchanged_linear_tiles": 2358,
+        "whole_linear_tile_ratio": 0.9140811455847255,
+        "compressed_operator_cost_counts": {
+          "coefficient_bits": 283115520,
+          "direction_bits_minimum": 12137472,
+          "input_map_bits": 442368,
+          "candidate_streams": 289190,
+          "prefix_adds_per_token": 500692
+        },
+        "group_size_histogram": {
+          "1": 21060,
+          "8": 1970,
+          "4": 4,
+          "7": 1,
+          "5": 2,
+          "3": 1,
+          "6": 1,
+          "2": 1
+        },
+        "max_preadd_dependent_stages": 7,
+        "scope": "Tile counts and analytical candidate-bank costs, not synthesized area or measured systolic speedup"
+      },
+      "compression_seconds": 82.66723609995097,
+      "evaluation_seconds": 50.550602499977686,
+      "peak_allocated_MiB": 1609.3525390625,
+      "fallback_rows": 0,
+      "dense_reference_source": "validation\\results\\phase3.jsonl",
+      "both_gates_pass": true,
+      "versus_two_columns": {
+        "validation": {
+          "ppl_ratio": 1.0815754969007674,
+          "ci95": [
+            1.0783768940655514,
+            1.084846393621233
+          ]
+        },
+        "c4_heldout": {
+          "ppl_ratio": 1.0608331979130161,
+          "ci95": [
+            1.0551181191100576,
+            1.0672368970003674
+          ]
+        }
+      }
+    }
+  ],
+  "states": [
+    {
+      "file": "opt125m_lc_a2_r0.75_s0.json",
+      "config": {
+        "model": "125m",
+        "seed": 0,
+        "rho": 0.75,
+        "max_group": 2,
+        "representation": "axes_plus_full_signed_sums",
+        "shared_scale": "fixed_one"
+      },
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "opt125m_lc_a2_r0.875_s0.json",
+      "config": {
+        "model": "125m",
+        "seed": 0,
+        "rho": 0.875,
+        "max_group": 2,
+        "representation": "axes_plus_full_signed_sums",
+        "shared_scale": "fixed_one"
+      },
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "opt125m_lc_a4_r0.75_s0.json",
+      "config": {
+        "model": "125m",
+        "seed": 0,
+        "rho": 0.75,
+        "max_group": 4,
+        "representation": "axes_plus_full_signed_sums",
+        "shared_scale": "fixed_one"
+      },
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "opt125m_lc_a4_r0.875_s0.json",
+      "config": {
+        "model": "125m",
+        "seed": 0,
+        "rho": 0.875,
+        "max_group": 4,
+        "representation": "axes_plus_full_signed_sums",
+        "shared_scale": "fixed_one"
+      },
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "opt125m_lc_a8_r0.75_s0.json",
+      "config": {
+        "model": "125m",
+        "seed": 0,
+        "rho": 0.75,
+        "max_group": 8,
+        "representation": "axes_plus_full_signed_sums",
+        "shared_scale": "fixed_one"
+      },
+      "status": "completed",
+      "error": null
+    },
+    {
+      "file": "opt125m_lc_a8_r0.875_s0.json",
+      "config": {
+        "model": "125m",
+        "seed": 0,
+        "rho": 0.875,
+        "max_group": 8,
+        "representation": "axes_plus_full_signed_sums",
+        "shared_scale": "fixed_one"
+      },
+      "status": "completed",
+      "error": null
+    }
+  ],
+  "source_sha256": {
+    "opt125m_lc_a2_r0.75_s0.json": "4378e273d90a7d788deb20d717213080645588775c353b734b428abf484419b2",
+    "opt125m_lc_a2_r0.875_s0.json": "f8ff83999fe0a3cda4d2dcaf8a3041090b1d94163f2cb2454e712cdd61d07e1a",
+    "opt125m_lc_a4_r0.75_s0.json": "e406067df1de4eb61486a5830b6cdb83146982766f0a2dd37be6561a1b0dc444",
+    "opt125m_lc_a4_r0.875_s0.json": "a2b6a91f05b7ff4cc9a75f92a8386607449f2f7f1d9fae2801edb6e2bf0ce156",
+    "opt125m_lc_a8_r0.75_s0.json": "dc2cd5c10f58a0673458642bdf5bd6720b9251a138ae2e8eeb77d5aadfd0a291",
+    "opt125m_lc_a8_r0.875_s0.json": "89e3cb3ed1711cf48bbab1cca0a3ace0f6de4fa11bdf03f55009fd44f6cb9e8c"
+  },
+  "raw_corpus_values_replayed": 12
+}

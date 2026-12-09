@@ -1,0 +1,69 @@
+\section*{Supplement: Evidence and Reproduction}
+This supplement is outside the three-page main report. It preserves absolute measurements, protocol details, and additional controls. The submission ZIP includes scientific code, raw evaluation records, hardware sources/netlists, figure-generation code, and a root README. No new model fitting was performed while preparing this final report.
+
+\subsection*{A. Absolute quality results}
+Table~\ref{tab:quality} separates dense, ordinary CC with LS, learned-scale LC, and fixed-scale LC. Means and sample standard deviations are over calibration seeds 0--2; the dense reference is deterministic in this protocol. A pass requires both corpus PPL increases to be at most 10\%. Slight improvements over dense are observations on these development evaluation pools, not evidence that compression improves general capability.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Absolute PPL at 75\% decoder-block tile retention (three seeds). WT is WikiText-2 validation; C4 is the document-disjoint development holdout.}
+\label{tab:quality}
+\input{table_quality.tex}
+\end{table}
+
+We bootstrap paired loss differences with 5,000 resamples: circular blocks of four WikiText windows, and individual C4 documents. Intervals are conditional on each calibration seed, with no multiplicity correction. Raw window losses and per-seed intervals are stored alongside endpoint hashes. Main figures use across-seed standard deviations, not confidence intervals, and never mix the two.
+
+\subsection*{B. Fairness and compression scope}
+Input groups are reused across CC and LC. A CC-derived sensitivity allocator assigns 128-column units and is also reused; LC receives no separate allocation advantage. FFN expansion and value projections stay dense. The block-tile budget includes these unchanged matrices; vocabulary and embedding projections are charged separately. At 75\% block retention, whole-linear tile savings are 17.18\% (125M), 22.96\% (350M), and 23.04\% (1.3B). These counts do not include attention softmax, memory stalls, or all runtime overhead and are not latency measurements.
+
+CC-axis restricts LC's inverse-metric selector to the two original inputs before joint LS. At 75\%, its mean WT/C4 PPL is 34.495/26.369 on 125M and 28.554/23.314 on 350M (three seeds); both fail the dual gate in all three seeds. Its 1.3B seed-0 result is 16.517/15.506 and passes, compared with LC's 15.249/14.362. The conservative calibration fallback to CC never triggers in the nine main learned-scale endpoints.
+
+\subsection*{C. Shared-scale and budget controls}
+Table~\ref{tab:c} reports the inverse-metric reference search. Searching more finely does not consistently improve held-out PPL. The 41-point search consumes 1.59/66.92 = 2.38\% of its measured fit. These timings reuse calibration moments and are not isolated end-to-end compression benchmarks.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Reference scale search: OPT-125M, 75\%, seed 0; times in seconds. Fixed $c=1$ is a separately fitted ablation.}
+\label{tab:c}
+\begin{tabular}{lrrrr}\toprule
+Setting & WT PPL & C4 PPL & Search & Fit\\\midrule
+Fixed $c=1$ & 29.090 & 23.911 & 0.11 & 70.91\\
+11-point & 29.517 & 23.820 & 0.65 & 75.11\\
+21-point & 29.432 & 23.805 & 1.23 & 77.71\\
+41-point & 29.431 & 23.807 & 1.59 & 66.92\\
+41 + refinement & 29.467 & 23.804 & 4.34 & 81.63\\
+81-point & 29.448 & 23.804 & 5.09 & 85.32\\\bottomrule
+\end{tabular}
+\end{table}
+
+At 87.5\% retention, mean WT/C4 PPL for CC versus LC is 30.23/24.58 versus 28.56/23.43 (125M), 25.08/21.28 versus 23.06/19.89 (350M), and 15.60/14.90 versus 14.84/14.23 (1.3B), each over three seeds. The archive also contains seed-0 budget curves and 90\% retention for 1.3B. Thus 75\% is a matched comparison point within a measured budget sweep, not the only tested setting.
+
+\subsection*{D. Activation-normalized LC replication}
+The integrated team branch uses activation-normalized weights, a 41-point normalized-scale grid in $[0.1,10]$, and FP64 joint LS. It is a distinct scale-selection implementation of the same four-stream format and is not pooled with the main inverse-metric results. Its 34 fitted configurations produce 68 expanded/encoded quality readouts and 136 corpus PPL values. At 75\%, three-seed mean encoded WT/C4 PPL is 29.270/23.837 (125M), 23.625/20.274 (350M), and 15.017/14.378 (1.3B). All nine endpoints pass; the largest individual increase on either corpus is 4.02\%.
+
+Across all 34 configurations, the largest absolute PPL change from expanded-weight inference to explicit FP16 packed execution is 0.0097\%. The branch's 41-point search proxy is 0.1186\% above its local refined reference; search takes 2.63\% of the cached-moment fit. Local refinement is not a certified global optimum. Actual C4 activation replay checks 56,784 outputs in RTL and again in the physical netlist. This replication supports execution fidelity without changing the fixed-$c=1$ hardware headline.
+
+\subsection*{E. Downstream tasks}
+PIQA uses raw accuracy on all 1,838 validation items; ARC-Easy uses length-normalized accuracy on all 2,376 test items. These are zero-shot evaluations using lm-eval-harness 0.4.4, with no additional fitting. Table~\ref{tab:tasks} reports the reference implementation at 75\% retention, seed 0. Matching aggregate scores does not mean matching all individual predictions.
+\begin{table}[h]\centering\footnotesize
+\caption{Full downstream evaluations, seed 0 (accuracy, \%).}
+\label{tab:tasks}
+\input{../lc_branch_20261201/table_tasks.tex}
+\end{table}
+
+\subsection*{F. Hardware scope and counters}
+The connected array contains 48 PEs arranged as four rows and twelve columns. It implements FP16 multiply/FP32 accumulate and includes LC's mixed-stream frontend. The three global-route cell areas are 232,609~$\mu$m$^2$ (dense), 296,665~$\mu$m$^2$ (learned-scale LC), and 275,284~$\mu$m$^2$ (fixed-scale LC). All satisfy the common 10-ns constraint with reported positive setup slack of 2.795, 2.625, and 2.712 ns, respectively, under ideal clocks.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Array-run cycles under a common cap of original FP16 input words per clock. Configuration is not included in these run counters.}
+\input{../lc_branch_20261201/table_bandwidth.tex}
+\end{table}
+
+Each token always supplies 48 original inputs; mixed streams are constructed on chip. Both the learned and fixed variants therefore require sufficient instantaneous input delivery, even though they occupy fewer packed columns. At 24 words/clock and 128 tokens, fixed LC reduces run cycles by 23.42\%; area--time is $(275284/232609)(435/568)=0.9063$. At 12 words/clock, the area--time ratio is instead about 1.171, illustrating the cost of bandwidth starvation. Including the archived configuration trace gives 588 dense versus 450 fixed-LC cycles at the high-bandwidth point; this does not account for a full external-memory subsystem.
+
+The reference array oracle checks 81,120 outputs across formats; matched-bandwidth replay checks 121,680 outputs at each of RTL and mapped stages. The arithmetic frontend is additionally tested on finite FP16 stimuli. Tools are Yosys 0.33, OpenROAD 26Q2-1164-g08f67ee5ec, Verilator 5.020, Icarus 12, Berkeley HardFloat Release 1, and the open Nangate45 platform. Global routing and zero-delay netlist replay are not timing signoff, SRAM modeling, measured power, or fabricated-chip validation.
+
+\subsection*{G. Reproduction and provenance}
+The ZIP root README gives a fast CPU-only result/figure replay and commands to reproduce GPU fits. The frozen token sets, group/sensitivity templates, raw per-window losses, per-item task outputs, protocols, source hashes, hardware RTL, netlists, and open-library licenses are included. Public OPT weights are downloaded separately at pinned revisions. Large fitted model binaries and reusable moment caches are excluded; fitting afresh regenerates them. No cloud account or credential is required to inspect the results.
+
+The reference fit environment uses PyTorch 2.3.1+cu121, Transformers 4.42.3, NumPy 1.26.4, SciPy 1.13.1, pandas 2.2.2, and Hugging Face Hub 0.23.4, with TF32 disabled. Calibration uses 128 sequences of 2048 tokens; evaluation uses full, frozen windows and separate C4 documents. The release includes earlier detailed manuscripts for the complete mathematical derivation and additional measurements; this report is the course submission version.

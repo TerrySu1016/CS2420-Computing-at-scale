@@ -1,0 +1,38 @@
+All 34 configurations are retained. Expanded denotes the independently rounded dense effective weights used by the supplied runner; packed denotes explicit FP16 coefficients, scales and pre-adds. The gate applies to packed PPL on both corpora.
+\begin{center}\small\begin{tabular}{lrrlrrrrl}\toprule Model & Retention (\%) & Seed & Search & Packed WT & Packed C4 & Expanded WT & Expanded C4 & Gate\\\midrule
+1.3B & 90 & 0 & grid 41 & 14.7808 & 14.2008 & 14.7816 & 14.2006 & pass \\
+1.3B & 90 & 1 & grid 41 & 14.6358 & 14.2204 & 14.6351 & 14.2202 & pass \\
+1.3B & 90 & 2 & grid 41 & 14.7033 & 14.2131 & 14.7032 & 14.2134 & pass \\
+1.3B & 87.5 & 0 & grid 41 & 14.8284 & 14.2267 & 14.8290 & 14.2270 & pass \\
+1.3B & 87.5 & 1 & grid 41 & 14.6702 & 14.2507 & 14.6694 & 14.2514 & pass \\
+1.3B & 87.5 & 2 & grid 41 & 14.7016 & 14.2432 & 14.7019 & 14.2436 & pass \\
+1.3B & 75 & 0 & grid 41 & 15.1298 & 14.3704 & 15.1299 & 14.3698 & pass \\
+1.3B & 75 & 1 & grid 41 & 14.9357 & 14.3848 & 14.9358 & 14.3842 & pass \\
+1.3B & 75 & 2 & grid 41 & 14.9863 & 14.3783 & 14.9877 & 14.3783 & pass \\
+125M & 95 & 0 & grid 41 & 28.0308 & 23.3026 & 28.0309 & 23.3024 & pass \\
+125M & 90 & 0 & grid 41 & 28.1061 & 23.3777 & 28.1069 & 23.3779 & pass \\
+125M & 87.5 & 0 & grid 41 & 28.1960 & 23.4320 & 28.1963 & 23.4319 & pass \\
+125M & 87.5 & 1 & grid 41 & 28.2616 & 23.4681 & 28.2615 & 23.4681 & pass \\
+125M & 87.5 & 2 & grid 41 & 28.4990 & 23.4510 & 28.4990 & 23.4512 & pass \\
+125M & 85 & 0 & grid 41 & 28.3045 & 23.5064 & 28.3049 & 23.5063 & pass \\
+125M & 80 & 0 & grid 41 & 28.6961 & 23.6593 & 28.6960 & 23.6589 & pass \\
+125M & 75 & 0 & alternate 41 & 29.2520 & 23.8372 & 29.2521 & 23.8371 & pass \\
+125M & 75 & 0 & grid 11 & 29.3394 & 23.8467 & 29.3395 & 23.8466 & pass \\
+125M & 75 & 0 & grid 21 & 29.0744 & 23.8358 & 29.0748 & 23.8356 & pass \\
+125M & 75 & 0 & grid 41 & 29.2263 & 23.8309 & 29.2260 & 23.8308 & pass \\
+125M & 75 & 0 & grid 81 & 29.1904 & 23.8340 & 29.1902 & 23.8339 & pass \\
+125M & 75 & 0 & refine 41 & 29.2185 & 23.8363 & 29.2181 & 23.8367 & pass \\
+125M & 75 & 1 & grid 41 & 28.9839 & 23.8524 & 28.9838 & 23.8525 & pass \\
+125M & 75 & 2 & grid 41 & 29.6012 & 23.8264 & 29.6009 & 23.8264 & pass \\
+350M & 95 & 0 & grid 41 & 22.8396 & 19.7442 & 22.8393 & 19.7436 & pass \\
+350M & 90 & 0 & grid 41 & 23.0199 & 19.8414 & 23.0200 & 19.8411 & pass \\
+350M & 87.5 & 0 & grid 41 & 23.1354 & 19.8937 & 23.1352 & 19.8937 & pass \\
+350M & 87.5 & 1 & grid 41 & 23.0734 & 19.9253 & 23.0734 & 19.9254 & pass \\
+350M & 87.5 & 2 & grid 41 & 23.0192 & 19.9176 & 23.0195 & 19.9174 & pass \\
+350M & 85 & 0 & grid 41 & 23.1901 & 19.9730 & 23.1896 & 19.9730 & pass \\
+350M & 80 & 0 & grid 41 & 23.3165 & 20.1214 & 23.3161 & 20.1215 & pass \\
+350M & 75 & 0 & grid 41 & 23.6395 & 20.2668 & 23.6389 & 20.2669 & pass \\
+350M & 75 & 1 & grid 41 & 23.7033 & 20.2989 & 23.7035 & 20.2986 & pass \\
+350M & 75 & 2 & grid 41 & 23.5337 & 20.2566 & 23.5339 & 20.2571 & pass \\
+\bottomrule\end{tabular}\end{center}
+Nominal retention is shown; exact integer tile counts are provided in the machine-readable endpoint table. The unchanged vocabulary head and embedding projections are charged separately in the full paper.

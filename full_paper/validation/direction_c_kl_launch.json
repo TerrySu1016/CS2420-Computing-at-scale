@@ -1,0 +1,190 @@
+{
+  "created_utc": "2026-11-09T19:45:06.669905+00:00",
+  "supersedes_unexecuted_draft": "direction_c_launch.json",
+  "source_sha256": {
+    "validation/DIRECTIONS_SCREEN_PROTOCOL.md": "cea453613c59b034c206ad66884dbb25cefa0261061bb9213bb7f9e246a19497",
+    "ccpack/hybrid.py": "0de7ba0b074b72ad591f0c39f49efc5a673aec34102fce0f7b38ece041df2759",
+    "ccpack/moderate.py": "317246b3cf4606f0f2c89548d5051698e707dc1e8e865ee0e4ef64887b7e10a7",
+    "ccpack/dual_ls.py": "cf75ba4259f0781174a51debaa1c87ee8cdfa212d9d00167a306d4debeaa4f95",
+    "validation/run_phase3.py": "23dd5075bb6305caca617d442f9518221c6e6255c93b856967d9d2c8305d7fe4",
+    "validation/run_phase4_curves.py": "f91736b55af2df1f34415a88250625b5f6ab29a8ef898ec912e8493d97c4cfab",
+    "validation/run_compaction_followup.py": "02f12a8a2d563dd6dc1736adf7d5ae8c62b394ee0f584d04b2b02b3a31998f88",
+    "validation/run_opt.py": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3",
+    "validation/DIRECTION_C_EXECUTION_PROTOCOL.md": "0ffbd931eb04c030eabb354ed887006d4deab4354aa3ceda56361a674a968011",
+    "validation/test_recovery_invariants.py": "15320dc999bd30eeae9e4073c4743ef160f46139ef545263a1a67d5aff703cb3",
+    "validation/create_c_cost_control.py": "7a7db91caca09de2ba00e4e6d2a8c2841c5bafba4da111e88fb56f78b85bb2ca",
+    "validation/DIRECTION_C_COST_CONTROL.md": "2af543a70aed75940a4e566b448fbd173368374adba693dce4a3ae9950d5c0af",
+    "ccpack/frontier.py": "170e7294cbc15aeb38f9f526028f2d6f920d23d74ad9c650d05ea94b1ecca1b8",
+    "validation/run_direction_c_kl.py": "b4aa02e4ff70b0591d3b0de427992fcec503f82283fc03d0f1d78390502f367b",
+    "validation/create_c_kl_control.py": "5e0c3b1b60b03a15c7a618533addb4404a6e0cd49355dd414944dc8d5fb238ac",
+    "validation/DIRECTION_C_KL_CONTROL.md": "49e5946153498f9b1b692b061ac5eded91db23c2906cd84673d154373a46bd0b",
+    "validation/run_direction_d.py": "ba1f0f1f9b91677a6f2b90e58ffef73dd88ae001534eee5421b846fe3cd3673d"
+  },
+  "asset_sha256": {
+    "validation\\directions_data.json": "af5c475db67721b1c9eef1b5478214e94dac885f7f23e66d58f17eef3e35b589",
+    "validation\\compaction_followup_launch.json": "cfd0f78406dde2e951bbdc791efa2f1aa50d6adf4a193ddf450056938b85751c",
+    "validation\\results\\recovery_invariants.json": "2634e50c4852dc054ec4853c4a3cacfeeb16826e796c3a4d08c28e0a5e46549e"
+  },
+  "plans": [
+    {
+      "mode": "graph"
+    }
+  ],
+  "parent_launch_sha256": "1f1fd7d44df0205bbfc288975b23bdb7bf5ff88f8d193ad34e9ae9c4535014b2",
+  "cost_match": {
+    "packing_area_ratio": 1.0210592397160816,
+    "packing_full_tiles": 6246,
+    "graph_full_tiles": 6366,
+    "graph_block_tiles": 4008,
+    "physical_summary_sha256": "a334ca35fdba426ea9a47bb715cdeb5ac9a9354baf7f6da08bf648947ed37413"
+  },
+  "purpose": "Same area-budget graph recovery, using actual whole-model KL candidate allocation instead of the quadratic sensitivity approximation.",
+  "literal_graph_choice": {
+    "architecture_k": 0,
+    "area_ratio": 1.0,
+    "tiles": 6366,
+    "block_tiles": 4008,
+    "area_adjusted_tiles": 6366.0,
+    "linear_storage_bits": 1668415488,
+    "proxy": 0.13399086582497613,
+    "choices": [
+      {
+        "id": "0_dense",
+        "block": 0,
+        "kind": "dense",
+        "tiles": 288,
+        "proxy": 0.0,
+        "value_bits": 75497472
+      },
+      {
+        "id": "1_graph_1536",
+        "block": 1,
+        "kind": "graph",
+        "width": 1536,
+        "tiles": 144,
+        "proxy": 0.016179791294515102,
+        "raw_model_kl": 0.016179791294515102,
+        "local_nmse": 0.030236704334863394,
+        "value_bits": 37748736,
+        "selected_indices_sha256": "903ab29627ca0eb600241b6c14fe804e2fde04574141a66c6efa62c6267be7fd"
+      },
+      {
+        "id": "2_graph_1536",
+        "block": 2,
+        "kind": "graph",
+        "width": 1536,
+        "tiles": 144,
+        "proxy": 0.00949043470458048,
+        "raw_model_kl": 0.00949043470458048,
+        "local_nmse": 0.003576205266696608,
+        "value_bits": 37748736,
+        "selected_indices_sha256": "a45701f582ceff107a966ee3da1d6628e371d01f7f447a24e01f3c79a3715d24"
+      },
+      {
+        "id": "3_graph_1536",
+        "block": 3,
+        "kind": "graph",
+        "width": 1536,
+        "tiles": 144,
+        "proxy": 0.0008463916247305663,
+        "raw_model_kl": 0.0008463916247305663,
+        "local_nmse": 0.003127093260315003,
+        "value_bits": 37748736,
+        "selected_indices_sha256": "1193076f3f6cc12448de573ff0f7da94836579430f309e370ad06f4b9fc3ae8c"
+      },
+      {
+        "id": "4_graph_1536",
+        "block": 4,
+        "kind": "graph",
+        "width": 1536,
+        "tiles": 144,
+        "proxy": 0.011081925021419888,
+        "raw_model_kl": 0.011081925021419888,
+        "local_nmse": 0.07310946211464146,
+        "value_bits": 37748736,
+        "selected_indices_sha256": "fc608a4e6816da274e2071da0b1f746ddd55bd2b77406a841b5ed2238a4c8312"
+      },
+      {
+        "id": "5_graph_1536",
+        "block": 5,
+        "kind": "graph",
+        "width": 1536,
+        "tiles": 144,
+        "proxy": 0.02090802514296831,
+        "raw_model_kl": 0.02090802514296831,
+        "local_nmse": 0.22221895158666763,
+        "value_bits": 37748736,
+        "selected_indices_sha256": "119aa75f964e1e33114c3b8b9e4b1e98e7e1003b228bc09dc36122eb95686802"
+      },
+      {
+        "id": "6_graph_1536",
+        "block": 6,
+        "kind": "graph",
+        "width": 1536,
+        "tiles": 144,
+        "proxy": 0.02401904507736258,
+        "raw_model_kl": 0.02401904507736258,
+        "local_nmse": 0.24989815786162844,
+        "value_bits": 37748736,
+        "selected_indices_sha256": "2fedc2115362f47b7b1bc6f43a45da3deb6953cd7cb0d3463356a9be619ecf68"
+      },
+      {
+        "id": "7_graph_1536",
+        "block": 7,
+        "kind": "graph",
+        "width": 1536,
+        "tiles": 144,
+        "proxy": 0.025058136889861162,
+        "raw_model_kl": 0.025058136889861162,
+        "local_nmse": 0.2589481139356222,
+        "value_bits": 37748736,
+        "selected_indices_sha256": "514f5aa6d60f0f81ce4b696cc534ad77c28b77381bc0ae2318ad5de41c5785c6"
+      },
+      {
+        "id": "8_graph_2304",
+        "block": 8,
+        "kind": "graph",
+        "width": 2304,
+        "tiles": 216,
+        "proxy": 0.010717814421516893,
+        "raw_model_kl": 0.010717814421516893,
+        "local_nmse": 0.09210221370440512,
+        "value_bits": 56623104,
+        "selected_indices_sha256": "1a332c2f9bfce1c70778a6c86afe902fcc522149e6295d1a3a54747798a61aef"
+      },
+      {
+        "id": "9_graph_2304",
+        "block": 9,
+        "kind": "graph",
+        "width": 2304,
+        "tiles": 216,
+        "proxy": 0.01205771495408411,
+        "raw_model_kl": 0.01205771495408411,
+        "local_nmse": 0.08954574584864856,
+        "value_bits": 56623104,
+        "selected_indices_sha256": "a06e31aa281a350d3881514f091b6d496b3fdd51c321f7cff68f047fe34d5458"
+      },
+      {
+        "id": "10_graph_2816",
+        "block": 10,
+        "kind": "graph",
+        "width": 2816,
+        "tiles": 264,
+        "proxy": 0.0036315866939370437,
+        "raw_model_kl": 0.0036315866939370437,
+        "local_nmse": 0.01864475471333692,
+        "value_bits": 69206016,
+        "selected_indices_sha256": "41014f6de0ff55aafb47f07e479f8ec78a0c838375e5088e57fd04af5fd53213"
+      },
+      {
+        "id": "11_dense",
+        "block": 11,
+        "kind": "dense",
+        "tiles": 288,
+        "proxy": 0.0,
+        "value_bits": 75497472
+      }
+    ]
+  },
+  "selection_candidate_cache_sha256": "faa71623811a90a90f2ca303350c4a6b879cd566299fd8cf3db9fc1be8a5b9a9"
+}

@@ -1,0 +1,12 @@
+{
+  "declared_date":"2026-11-08",
+  "motivation":"The OPT role screen found that fc1 and fc2 packing have very different task effects despite equal removed matrix work. Test a narrower common operator role in the existing CNN/ViT comparison.",
+  "models":["convnext_base.fb_in1k","deit_base_patch16_224.fb_in1k"],
+  "data":"Reuse the exact existing public ImageNet-V2 split: 2000 calibration images and 8000 held-out evaluation images. Same checkpoints and preprocessing. This is an adaptive development extension.",
+  "scope":"Only names ending in mlp.fc2, including equivalent ungrouped pointwise Conv2d operators. Everything else remains dense. Report the unequal model-level pruned fractions explicitly.",
+  "mask":"Fixed contiguous pairs, keep one weight in each pair by the same dense-calibration Wanda score. Freeze identical masks for the two compensation variants.",
+  "methods":["fc2_fixed_none","fc2_fixed_exact_ls"],
+  "compensation":"Exact anchored row LS, eta=0.01, float32 weights/moments. Bias unchanged. No optimizer or gradient steps.",
+  "statistics":"Reuse unchanged dense references from the first pilot. Paired per-image outcomes. Single calibration split, so no architecture-causal or population-wide superiority claim.",
+  "interpretation":"Test whether compensation helps the same functional role in both model families. This does not match whole-model cost, depth or training recipes. Do not infer a universal Transformer/CNN difference."
+}

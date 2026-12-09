@@ -1,0 +1,317 @@
+{
+  "status": "completed",
+  "records": [
+    {
+      "model": "125m",
+      "method": "cc",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 35.70043635449243,
+      "c4_mean": 27.003549554121843,
+      "both_gates": 0,
+      "sources": [
+        "validation\\results\\lc_20261201\\opt125m_cc_r0.75_s0_g41.json",
+        "validation\\results\\phase4_curves.jsonl",
+        "validation\\results\\phase4_curves.jsonl"
+      ]
+    },
+    {
+      "model": "125m",
+      "method": "cc_axis",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 34.494494930080585,
+      "c4_mean": 26.369117654110685,
+      "both_gates": 0,
+      "sources": [
+        "validation\\results\\lc_20261201\\opt125m_cc_axis_r0.75_s0_g41.json",
+        "validation\\results\\lc_20261201\\opt125m_cc_axis_r0.75_s1_g41.json",
+        "validation\\results\\lc_20261201\\opt125m_cc_axis_r0.75_s2_g41.json"
+      ]
+    },
+    {
+      "model": "125m",
+      "method": "lc",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 29.380962258975387,
+      "c4_mean": 23.81250862982347,
+      "both_gates": 3,
+      "sources": [
+        "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s0_g41.json",
+        "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s1_g41.json",
+        "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s2_g41.json"
+      ]
+    },
+    {
+      "model": "350m",
+      "method": "cc",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 30.190462556755296,
+      "c4_mean": 23.968878430527237,
+      "both_gates": 0,
+      "sources": [
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_cc_r0.75_s0_g41.json",
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_cc_r0.75_s1_g41.json",
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_cc_r0.75_s2_g41.json"
+      ]
+    },
+    {
+      "model": "350m",
+      "method": "cc_axis",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 28.553649843041825,
+      "c4_mean": 23.313839637420383,
+      "both_gates": 0,
+      "sources": [
+        "validation\\results\\lc_20261201\\opt350m_cc_axis_r0.75_s0_g41.json",
+        "validation\\results\\lc_20261201\\opt350m_cc_axis_r0.75_s1_g41.json",
+        "validation\\results\\lc_20261201\\opt350m_cc_axis_r0.75_s2_g41.json"
+      ]
+    },
+    {
+      "model": "350m",
+      "method": "lc",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 23.569568850055845,
+      "c4_mean": 20.22474610038248,
+      "both_gates": 3,
+      "sources": [
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s0_g41.json",
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s1_g41.json",
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s2_g41.json"
+      ]
+    },
+    {
+      "model": "1.3b",
+      "method": "cc",
+      "seeds": [
+        0
+      ],
+      "wt_mean": 17.00522638623738,
+      "c4_mean": 15.831454747192286,
+      "both_gates": 0,
+      "sources": [
+        "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_cc_r0.75_s0_g41.json"
+      ]
+    },
+    {
+      "model": "1.3b",
+      "method": "cc_axis",
+      "seeds": [
+        0
+      ],
+      "wt_mean": 16.517075678333548,
+      "c4_mean": 15.505458121671817,
+      "both_gates": 1,
+      "sources": [
+        "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_cc_axis_r0.75_s0_g41.json"
+      ]
+    },
+    {
+      "model": "1.3b",
+      "method": "lc",
+      "seeds": [
+        0
+      ],
+      "wt_mean": 15.249239723164141,
+      "c4_mean": 14.36195663376484,
+      "both_gates": 1,
+      "sources": [
+        "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s0_g41.json"
+      ]
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "model": "125m",
+      "seed": 0,
+      "corpus": "validation",
+      "lc_over_cc_axis_ppl_ratio": 0.8492149485052988,
+      "ci95_ratio": [
+        0.8426490192692742,
+        0.855780621392698
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt125m_cc_axis_r0.75_s0_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s0_g41.json"
+    },
+    {
+      "model": "125m",
+      "seed": 0,
+      "corpus": "c4_heldout",
+      "lc_over_cc_axis_ppl_ratio": 0.9045957412664036,
+      "ci95_ratio": [
+        0.8967226247228349,
+        0.9117584561639567
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt125m_cc_axis_r0.75_s0_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s0_g41.json"
+    },
+    {
+      "model": "125m",
+      "seed": 1,
+      "corpus": "validation",
+      "lc_over_cc_axis_ppl_ratio": 0.8462736014653037,
+      "ci95_ratio": [
+        0.8389624278413446,
+        0.8533089316857727
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt125m_cc_axis_r0.75_s1_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s1_g41.json"
+    },
+    {
+      "model": "125m",
+      "seed": 1,
+      "corpus": "c4_heldout",
+      "lc_over_cc_axis_ppl_ratio": 0.9018970399969028,
+      "ci95_ratio": [
+        0.8919370951731608,
+        0.9104363208820568
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt125m_cc_axis_r0.75_s1_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s1_g41.json"
+    },
+    {
+      "model": "125m",
+      "seed": 2,
+      "corpus": "validation",
+      "lc_over_cc_axis_ppl_ratio": 0.8598228815095461,
+      "ci95_ratio": [
+        0.8531872543223529,
+        0.8665637260659743
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt125m_cc_axis_r0.75_s2_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s2_g41.json"
+    },
+    {
+      "model": "125m",
+      "seed": 2,
+      "corpus": "c4_heldout",
+      "lc_over_cc_axis_ppl_ratio": 0.9026477078778036,
+      "ci95_ratio": [
+        0.8937924219746302,
+        0.9106145213354174
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt125m_cc_axis_r0.75_s2_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s2_g41.json"
+    },
+    {
+      "model": "350m",
+      "seed": 0,
+      "corpus": "validation",
+      "lc_over_cc_axis_ppl_ratio": 0.8245043780969868,
+      "ci95_ratio": [
+        0.8185198435392407,
+        0.8305738040417466
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt350m_cc_axis_r0.75_s0_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s0_g41.json"
+    },
+    {
+      "model": "350m",
+      "seed": 0,
+      "corpus": "c4_heldout",
+      "lc_over_cc_axis_ppl_ratio": 0.8695215087424121,
+      "ci95_ratio": [
+        0.8593913320564629,
+        0.8789798238439666
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt350m_cc_axis_r0.75_s0_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s0_g41.json"
+    },
+    {
+      "model": "350m",
+      "seed": 1,
+      "corpus": "validation",
+      "lc_over_cc_axis_ppl_ratio": 0.8378007664361413,
+      "ci95_ratio": [
+        0.830370917717897,
+        0.8450577942799107
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt350m_cc_axis_r0.75_s1_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s1_g41.json"
+    },
+    {
+      "model": "350m",
+      "seed": 1,
+      "corpus": "c4_heldout",
+      "lc_over_cc_axis_ppl_ratio": 0.8685348718868703,
+      "ci95_ratio": [
+        0.8568709638692888,
+        0.8792541266693978
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt350m_cc_axis_r0.75_s1_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s1_g41.json"
+    },
+    {
+      "model": "350m",
+      "seed": 2,
+      "corpus": "validation",
+      "lc_over_cc_axis_ppl_ratio": 0.8143060368379368,
+      "ci95_ratio": [
+        0.8079813823309202,
+        0.8208570820082359
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt350m_cc_axis_r0.75_s2_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s2_g41.json"
+    },
+    {
+      "model": "350m",
+      "seed": 2,
+      "corpus": "c4_heldout",
+      "lc_over_cc_axis_ppl_ratio": 0.8644545955914826,
+      "ci95_ratio": [
+        0.8521260695894748,
+        0.8754389242447342
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\opt350m_cc_axis_r0.75_s2_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s2_g41.json"
+    },
+    {
+      "model": "1.3b",
+      "seed": 0,
+      "corpus": "validation",
+      "lc_over_cc_axis_ppl_ratio": 0.9232408944621774,
+      "ci95_ratio": [
+        0.9175820770950488,
+        0.929024991239045
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_cc_axis_r0.75_s0_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s0_g41.json"
+    },
+    {
+      "model": "1.3b",
+      "seed": 0,
+      "corpus": "c4_heldout",
+      "lc_over_cc_axis_ppl_ratio": 0.9262516799610897,
+      "ci95_ratio": [
+        0.918036444636262,
+        0.9337902536754736
+      ],
+      "cc_axis_source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_cc_axis_r0.75_s0_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s0_g41.json"
+    }
+  ],
+  "scope": "Stronger axis-selection control, 75% retention, same pair groups/subset, calibration, allocation and joint LS; 3 seeds on 125M/350M and seed 0 on 1.3B."
+}

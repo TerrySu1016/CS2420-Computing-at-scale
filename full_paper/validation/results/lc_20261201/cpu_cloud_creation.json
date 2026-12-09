@@ -1,0 +1,29 @@
+[
+  {
+    "machineType": "https://www.googleapis.com/compute/v1/projects/fcsn-report/zones/us-central1-a/machineTypes/c3-standard-8",
+    "name": "research-lc-physical",
+    "networkInterfaces": [
+      {
+        "accessConfigs": [
+          {
+            "kind": "compute#accessConfig",
+            "name": "external-nat",
+            "natIP": "136.116.210.172",
+            "networkTier": "PREMIUM",
+            "type": "ONE_TO_ONE_NAT"
+          }
+        ],
+        "fingerprint": "h06I2RH651U=",
+        "kind": "compute#networkInterface",
+        "name": "nic0",
+        "network": "https://www.googleapis.com/compute/v1/projects/fcsn-report/global/networks/default",
+        "networkIP": "10.128.0.13",
+        "nicType": "GVNIC",
+        "stackType": "IPV4_ONLY",
+        "subnetwork": "https://www.googleapis.com/compute/v1/projects/fcsn-report/regions/us-central1/subnetworks/default"
+      }
+    ],
+    "status": "RUNNING",
+    "zone": "https://www.googleapis.com/compute/v1/projects/fcsn-report/zones/us-central1-a"
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "run_id": "buffered-systolic-cloud-20261124",
+  "project": "fcsn-report",
+  "instance": "cc-systolic-cpu-20261124",
+  "zone": "us-central1-c",
+  "machine_type": "e2-standard-8",
+  "vcpus": 8,
+  "memory_gib": 32,
+  "gpu_count": 0,
+  "image": "ubuntu-2404-noble-amd64-v20261105",
+  "image_project": "ubuntu-os-cloud",
+  "created_utc": "2026-11-24T05:08:16.936Z",
+  "input_sha256": "92db53f8442ddb7c53ee0fcc133d5ed0ba88271f076ac23a720c772996f91ac5",
+  "input_bytes": 76096293,
+  "input_gcs": "gs://fcsn-report-cc-research-20261121/inputs/buffered-systolic-cloud-20261124/input.tar.gz",
+  "output_gcs": "gs://fcsn-report-cc-research-20261121/runs/buffered-systolic-cloud-20261124/output",
+  "verified_compute_engine_stop_seconds": 7200,
+  "closure_source_sha256": "aa8e475abf59ac71066cedc4ec0be679e0a694667046312098c6c4aff279fec6",
+  "initial_run_backup_exit_code": 0,
+  "initial_run_finished_utc": "2026-11-24T05:40:55Z",
+  "closure_before_restart_verified_absolute_stop_utc": "2026-11-24T07:08:16Z",
+  "closure_cleared_relative_deadline": true,
+  "guest_stop_minutes": 115,
+  "automatic_restart": false,
+  "maintenance": "MIGRATE",
+  "service_account": "715058964235-compute@developer.gserviceaccount.com",
+  "temporary_backup_permission": {
+    "role": "roles/storage.objectUser",
+    "condition_file": "validation/buffered_systolic_20261124/cloud_backup_condition.json",
+    "scope": "Only objects under runs/buffered-systolic-cloud-20261124/",
+    "expires_utc": "2026-11-24T07:20:00Z",
+    "remove_after_verified_backup": true
+  },
+  "purpose": "Finish frozen mapped-netlist validation and physical estimates after local WSL failure; no GPU or model evaluation.",
+  "final_status": "completed",
+  "closure_output_gcs": "gs://fcsn-report-cc-research-20261121/runs/buffered-systolic-cloud-20261124/closure/output",
+  "closure_final_backup_exit_code": 0,
+  "closure_finished_utc": "2026-11-24T06:20:15Z",
+  "both_setup_and_hold_nonnegative": true,
+  "post_physical_simulation": "passed for both designs, all 72 paired workloads",
+  "cleanup": {
+    "cleaned_utc": "2026-11-24T06:24:51.809634+00:00",
+    "instance": "cc-systolic-cpu-20261124",
+    "zone": "us-central1-c",
+    "instance_id": "6157050645106435375",
+    "instance_deleted": true,
+    "boot_disk_auto_delete": true,
+    "temporary_iam_binding_removed": true,
+    "final_cloud_backup_verified": true,
+    "local_objects_verified": 72,
+    "remaining_instances": [
+      {
+        "name": "research-a100",
+        "status": "TERMINATED",
+        "zone": "https://www.googleapis.com/compute/v1/projects/fcsn-report/zones/us-central1-a"
+      },
+      {
+        "name": "research-a100-40",
+        "status": "TERMINATED",
+        "zone": "https://www.googleapis.com/compute/v1/projects/fcsn-report/zones/us-central1-b"
+      },
+      {
+        "name": "research-a100-opt",
+        "status": "TERMINATED",
+        "zone": "https://www.googleapis.com/compute/v1/projects/fcsn-report/zones/us-central1-c"
+      },
+      {
+        "name": "research-a100-qwen",
+        "status": "RUNNING",
+        "zone": "https://www.googleapis.com/compute/v1/projects/fcsn-report/zones/us-central1-f"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+read_verilog -sv -I/mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source -I/mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/RISCV /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_primitives.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/HardFloat_rawFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/isSigNaNRecFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/fNToRecFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/recFNToFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/addRecFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/mulRecFN.v /mnt/d/CS2420/Project/.cache/proposalc/hardware/hardfloat/HardFloat-1/source/RISCV/HardFloat_specialize.v /mnt/d/CS2420/Project/hardware/lc_shared_frontend.sv
+chparam -set ROWS 16 -set MODE 0 lc_shared_frontend
+hierarchy -check -top lc_shared_frontend
+synth -top lc_shared_frontend -flatten
+dfflibmap -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+abc -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib -D 10000
+read_liberty -lib /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+clean
+check -assert
+tee -o /mnt/d/CS2420/Project/validation/results/lc_20261201/hardware/r16_m0/stat.json stat -json -liberty /mnt/d/CS2420/Project/.cache/proposalc/hardware/nangate45/lib/NangateOpenCellLibrary_typical.lib
+write_verilog -noattr -noexpr /mnt/d/CS2420/Project/validation/results/lc_20261201/hardware/r16_m0/mapped.v

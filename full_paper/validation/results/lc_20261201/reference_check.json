@@ -1,0 +1,672 @@
+{
+  "checked_utc": "2026-12-01T07:25:02.732459+00:00",
+  "scope": "Primary URL reachability and supplied bibliographic metadata only. This does not assert that all methodological claims were independently replicated or establish novelty priority.",
+  "records": [
+    {
+      "key": "aqlm",
+      "url": "https://proceedings.mlr.press/v235/egiazarian24a.html",
+      "http_status": 200,
+      "final_url": "https://proceedings.mlr.press/v235/egiazarian24a.html",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "4a61fec267aac0983c61f94ffd6757c82c3a56ef2e0e275668adceaa5ccdb71e",
+      "metadata": {
+        "citation_publisher": [
+          "PMLR"
+        ],
+        "citation_title": [
+          "Extreme Compression of Large Language Models via Additive Quantization"
+        ],
+        "citation_language": [
+          "en"
+        ],
+        "citation_abstract_html_url": [
+          "https://proceedings.mlr.press/v235/egiazarian24a.html"
+        ],
+        "citation_pdf_url": [
+          "https://raw.githubusercontent.com/mlresearch/v235/main/assets/egiazarian24a/egiazarian24a.pdf"
+        ],
+        "citation_firstpage": [
+          "12284"
+        ],
+        "citation_lastpage": [
+          "12303"
+        ],
+        "citation_author": [
+          "Vage Egiazarian",
+          "Andrei Panferov",
+          "Denis Kuznedelev",
+          "Elias Frantar",
+          "Artem Babenko",
+          "Dan Alistarh"
+        ],
+        "citation_publication_date": [
+          "2024/07/08"
+        ],
+        "citation_inbook_title": [
+          "International Conference on Machine Learning"
+        ],
+        "citation_conference_title": [
+          "International Conference on Machine Learning"
+        ],
+        "citation_issn": [
+          "2640-3498"
+        ]
+      },
+      "page_title": "Extreme Compression of Large Language Models via Additive Quantization",
+      "status": "reachable"
+    },
+    {
+      "key": "arc",
+      "url": "https://arxiv.org/abs/1803.05457",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/1803.05457",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "7d1ce5a72c426974aa10b02f132e11f204ad8faa529c111ec5e34bbff293617d",
+      "metadata": {
+        "citation_title": [
+          "Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge"
+        ],
+        "citation_author": [
+          "Clark, Peter",
+          "Cowhey, Isaac",
+          "Etzioni, Oren",
+          "Khot, Tushar",
+          "Sabharwal, Ashish",
+          "Schoenick, Carissa",
+          "Tafjord, Oyvind"
+        ],
+        "citation_date": [
+          "2018/03/14"
+        ],
+        "citation_online_date": [
+          "2018/03/14"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/1803.05457"
+        ],
+        "citation_arxiv_id": [
+          "1803.05457"
+        ],
+        "citation_abstract": [
+          "We present a new question set, text corpus, and baselines assembled to encourage AI research in advanced question answering. Together, these constitute the AI2 Reasoning Challenge (ARC), which requires far more powerful knowledge and reasoning than previous challenges such as SQuAD or SNLI. The ARC question set is partitioned into a Challenge Set and an Easy Set, where the Challenge Set contains only questions answered incorrectly by both a retrieval-based algorithm and a word co-occurence algorithm. The dataset contains only natural, grade-school science questions (authored for human tests), and is the largest public-domain set of this kind (7,787 questions). We test several baselines on the Challenge Set, including leading neural models from the SQuAD and SNLI tasks, and find that none are able to significantly outperform a random baseline, reflecting the difficult nature of this task. We are also releasing the ARC Corpus, a corpus of 14M science sentences relevant to the task, and implementations of the three neural baseline models tested. Can your model perform better? We pose ARC as a challenge to the community."
+        ]
+      },
+      "page_title": "[1803.05457] Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge",
+      "status": "reachable"
+    },
+    {
+      "key": "gptvq",
+      "url": "https://arxiv.org/abs/2402.15319",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2402.15319",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "3bec03de042b997e699fc0b152ca18a75fd4b4b7da9c27d31dca7dc6913b12f3",
+      "metadata": {
+        "citation_title": [
+          "GPTVQ: The Blessing of Dimensionality for LLM Quantization"
+        ],
+        "citation_author": [
+          "van Baalen, Mart",
+          "Kuzmin, Andrey",
+          "Koryakovskiy, Ivan",
+          "Nagel, Markus",
+          "Couperus, Peter",
+          "Bastoul, Cedric",
+          "Mahurin, Eric",
+          "Blankevoort, Tijmen",
+          "Whatmough, Paul"
+        ],
+        "citation_date": [
+          "2024/02/23"
+        ],
+        "citation_online_date": [
+          "2025/06/03"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2402.15319"
+        ],
+        "citation_arxiv_id": [
+          "2402.15319"
+        ],
+        "citation_abstract": [
+          "In this work we show that the size versus accuracy trade-off of neural network quantization can be significantly improved by increasing the quantization dimensionality. We propose the GPTVQ method, a new fast method for post-training vector quantization (VQ) that scales well to Large Language Models (LLMs). Our method interleaves quantization of one or more columns with updates to the remaining unquantized weights, using information from the Hessian of the per-layer output reconstruction MSE. Quantization codebooks are initialized using an efficient data-aware version of the EM algorithm. The codebooks are then updated, and further compressed by using integer quantization and SVD-based compression. GPTVQ establishes a new state-of-the art in the size vs accuracy trade-offs on a wide range of LLMs such as Llama-v2 and Mistral. Furthermore, our method is efficient: on a single H100 it takes between 3 and 11 hours to process a Llamav2-70B model, depending on quantization setting. Lastly, with on-device timings for VQ decompression on a mobile CPU we show that VQ leads to improved latency compared to using a 4-bit integer format."
+        ]
+      },
+      "page_title": "[2402.15319] GPTVQ: The Blessing of Dimensionality for LLM Quantization",
+      "status": "reachable"
+    },
+    {
+      "key": "hardfloat",
+      "url": "https://www.jhauser.us/arithmetic/HardFloat.html",
+      "http_status": 200,
+      "final_url": "https://www.jhauser.us/arithmetic/HardFloat.html",
+      "content_type": "text/html; charset=UTF-8",
+      "body_sha256": "87659264eb7d753bdc1352af1a42638be01f3d5248b621ac5245921caf4ed83c",
+      "metadata": {},
+      "page_title": "Berkeley HardFloat",
+      "status": "reachable"
+    },
+    {
+      "key": "hubara2021",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/b0490b85e92b64dbb5db76bf8fca6a82-Abstract.html",
+      "http_status": 200,
+      "final_url": "https://proceedings.neurips.cc/paper/2021/hash/b0490b85e92b64dbb5db76bf8fca6a82-Abstract.html",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "097cd620752957f4c32abc49c040e1384e5c8e7ab662d850d6224be7184265e8",
+      "metadata": {
+        "citation_title": [
+          "Accelerated Sparse Neural Training: A Provable and Efficient Method to Find N:M Transposable Masks"
+        ],
+        "citation_author": [
+          "Hubara, Itay",
+          "Chmiel, Brian",
+          "Island, Moshe",
+          "Banner, Ron",
+          "Naor, Joseph",
+          "Soudry, Daniel"
+        ],
+        "citation_journal_title": [
+          "Advances in Neural Information Processing Systems"
+        ],
+        "citation_volume": [
+          "34"
+        ],
+        "citation_firstpage": [
+          "21099"
+        ],
+        "citation_lastpage": [
+          "21111"
+        ],
+        "citation_pdf_url": [
+          "https://proceedings.neurips.cc/paper_files/paper/2021/file/b0490b85e92b64dbb5db76bf8fca6a82-Paper.pdf"
+        ],
+        "citation_publication_date": [
+          "2021-12-06"
+        ]
+      },
+      "page_title": "Accelerated Sparse Neural Training: A Provable and Efficient Method to Find N:M Transposable Masks",
+      "status": "reachable"
+    },
+    {
+      "key": "kung2019",
+      "url": "https://www.eecs.harvard.edu/~htk/publication/2019-asplos-kung-mcdanel-zhang.pdf",
+      "http_status": 200,
+      "final_url": "https://www.eecs.harvard.edu/~htk/publication/2019-asplos-kung-mcdanel-zhang.pdf",
+      "content_type": "application/pdf",
+      "body_sha256": "02387888b76aab82abca6201343829ae73b1a828010171d95900e7b1b5a2476c",
+      "status": "reachable"
+    },
+    {
+      "key": "lmeval",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness/tree/v0.4.4",
+      "http_status": 200,
+      "final_url": "https://github.com/EleutherAI/lm-evaluation-harness/tree/v0.4.4",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "2e256afd0c2a0251a243e270d2c038298c95d8642b59472a3d7c1504d86cccba",
+      "metadata": {},
+      "page_title": "GitHub - EleutherAI/lm-evaluation-harness at v0.4.4 \u00b7 GitHub",
+      "status": "reachable"
+    },
+    {
+      "key": "lutgemm",
+      "url": "https://arxiv.org/abs/2206.09557v4",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2206.09557v4",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "fddfecdca3e95896b7bf6ff1adec9b6da9ee420061f9099bcdd4558d04fad0ba",
+      "metadata": {
+        "citation_title": [
+          "LUT-GEMM: Quantized Matrix Multiplication based on LUTs for Efficient Inference in Large-Scale Generative Language Models"
+        ],
+        "citation_author": [
+          "Park, Gunho",
+          "Park, Baeseong",
+          "Kim, Minsub",
+          "Lee, Sungjae",
+          "Kim, Jeonghoon",
+          "Kwon, Beomseok",
+          "Kwon, Se Jung",
+          "Kim, Byeongwook",
+          "Lee, Youngjoo",
+          "Lee, Dongsoo"
+        ],
+        "citation_date": [
+          "2022/06/20"
+        ],
+        "citation_online_date": [
+          "2024/04/01"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2206.09557"
+        ],
+        "citation_arxiv_id": [
+          "2206.09557"
+        ],
+        "citation_abstract": [
+          "Recent advances in self-supervised learning and the Transformer architecture have significantly improved natural language processing (NLP), achieving remarkably low perplexity. However, the growing size of NLP models introduces a memory wall problem during the generation phase. To mitigate this issue, recent efforts have focused on quantizing model weights to sub-4-bit precision while preserving full precision for activations, resulting in practical speed-ups during inference on a single GPU. However, these improvements primarily stem from reduced memory movement, which necessitates a resource-intensive dequantization process rather than actual computational reduction. In this paper, we introduce LUT-GEMM, an efficient kernel for quantized matrix multiplication, which not only eliminates the resource-intensive dequantization process but also reduces computational costs compared to previous kernels for weight-only quantization. Furthermore, we proposed group-wise quantization to offer a flexible trade-off between compression ratio and accuracy. The impact of LUT-GEMM is facilitated by implementing high compression ratios through low-bit quantization and efficient LUT-based operations. We show experimentally that when applied to the OPT-175B model with 3-bit quantization, LUT-GEMM substantially accelerates token generation latency, achieving a remarkable 2.1$\\times$ improvement on a single GPU when compared to OPTQ, which relies on the costly dequantization process."
+        ]
+      },
+      "page_title": "[2206.09557v4] LUT-GEMM: Quantized Matrix Multiplication based on LUTs for Efficient Inference in Large-Scale Generative Language Models",
+      "status": "reachable"
+    },
+    {
+      "key": "nangate",
+      "url": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/master/flow/platforms/nangate45",
+      "http_status": 200,
+      "final_url": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/master/flow/platforms/nangate45",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "0873fa823ea7c8cb3b363906633496ad8469c931cdaacc93cb357e258795e3ce",
+      "metadata": {},
+      "page_title": "OpenROAD-flow-scripts/flow/platforms/nangate45 at master \u00b7 The-OpenROAD-Project/OpenROAD-flow-scripts \u00b7 GitHub",
+      "status": "reachable"
+    },
+    {
+      "key": "openroad",
+      "url": "https://openroad.readthedocs.io/",
+      "http_status": 200,
+      "final_url": "https://openroad.readthedocs.io/en/latest/",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "0d53d002581ff07e7c7f60dc975f9553e444b8ad61595be491daeaf01aafcef3",
+      "metadata": {},
+      "page_title": "Welcome to OpenROAD\u2019s documentation! \u2014 OpenROAD  documentation",
+      "status": "reachable"
+    },
+    {
+      "key": "opt",
+      "url": "https://arxiv.org/abs/2205.01068",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2205.01068",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "46c5c6a834c7f9e0df7af275ec87eead19cafc8647c75e90002892dc1483f373",
+      "metadata": {
+        "citation_title": [
+          "OPT: Open Pre-trained Transformer Language Models"
+        ],
+        "citation_author": [
+          "Zhang, Susan",
+          "Roller, Stephen",
+          "Goyal, Naman",
+          "Artetxe, Mikel",
+          "Chen, Moya",
+          "Chen, Shuohui",
+          "Dewan, Christopher",
+          "Diab, Mona",
+          "Li, Xian",
+          "Lin, Xi Victoria",
+          "Mihaylov, Todor",
+          "Ott, Myle",
+          "Shleifer, Sam",
+          "Shuster, Kurt",
+          "Simig, Daniel",
+          "Koura, Punit Singh",
+          "Sridhar, Anjali",
+          "Wang, Tianlu",
+          "Zettlemoyer, Luke"
+        ],
+        "citation_date": [
+          "2022/05/02"
+        ],
+        "citation_online_date": [
+          "2022/06/21"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/2205.01068"
+        ],
+        "citation_arxiv_id": [
+          "2205.01068"
+        ],
+        "citation_abstract": [
+          "Large language models, which are often trained for hundreds of thousands of compute days, have shown remarkable capabilities for zero- and few-shot learning. Given their computational cost, these models are difficult to replicate without significant capital. For the few that are available through APIs, no access is granted to the full model weights, making them difficult to study. We present Open Pre-trained Transformers (OPT), a suite of decoder-only pre-trained transformers ranging from 125M to 175B parameters, which we aim to fully and responsibly share with interested researchers. We show that OPT-175B is comparable to GPT-3, while requiring only 1/7th the carbon footprint to develop. We are also releasing our logbook detailing the infrastructure challenges we faced, along with code for experimenting with all of the released models."
+        ]
+      },
+      "page_title": "[2205.01068] OPT: Open Pre-trained Transformer Language Models",
+      "status": "reachable"
+    },
+    {
+      "key": "piqa",
+      "url": "https://arxiv.org/abs/1911.11641",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/1911.11641",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "cb22ae346daa067e512d94a247eac71325f54b6afeaf857880d1228c7bb80ec1",
+      "metadata": {
+        "citation_title": [
+          "PIQA: Reasoning about Physical Commonsense in Natural Language"
+        ],
+        "citation_author": [
+          "Bisk, Yonatan",
+          "Zellers, Rowan",
+          "Bras, Ronan Le",
+          "Gao, Jianfeng",
+          "Choi, Yejin"
+        ],
+        "citation_date": [
+          "2019/11/26"
+        ],
+        "citation_online_date": [
+          "2019/11/26"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/1911.11641"
+        ],
+        "citation_arxiv_id": [
+          "1911.11641"
+        ],
+        "citation_abstract": [
+          "To apply eyeshadow without a brush, should I use a cotton swab or a toothpick? Questions requiring this kind of physical commonsense pose a challenge to today's natural language understanding systems. While recent pretrained models (such as BERT) have made progress on question answering over more abstract domains - such as news articles and encyclopedia entries, where text is plentiful - in more physical domains, text is inherently limited due to reporting bias. Can AI systems learn to reliably answer physical common-sense questions without experiencing the physical world? In this paper, we introduce the task of physical commonsense reasoning and a corresponding benchmark dataset Physical Interaction: Question Answering or PIQA. Though humans find the dataset easy (95% accuracy), large pretrained models struggle (77%). We provide analysis about the dimensions of knowledge that existing models lack, which offers significant opportunities for future research."
+        ]
+      },
+      "page_title": "[1911.11641] PIQA: Reasoning about Physical Commonsense in Natural Language",
+      "status": "reachable"
+    },
+    {
+      "key": "pool2021",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/6e8404c3b93a9527c8db241a1846599a-Abstract.html",
+      "http_status": 200,
+      "final_url": "https://proceedings.neurips.cc/paper/2021/hash/6e8404c3b93a9527c8db241a1846599a-Abstract.html",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "963033cf4a8d220cfeed08f141c761a5329571a4cbbd25c6635e7089c709a641",
+      "metadata": {
+        "citation_title": [
+          "Channel Permutations for N:M Sparsity"
+        ],
+        "citation_author": [
+          "Pool, Jeff",
+          "Yu, Chong"
+        ],
+        "citation_journal_title": [
+          "Advances in Neural Information Processing Systems"
+        ],
+        "citation_volume": [
+          "34"
+        ],
+        "citation_firstpage": [
+          "13316"
+        ],
+        "citation_lastpage": [
+          "13327"
+        ],
+        "citation_pdf_url": [
+          "https://proceedings.neurips.cc/paper_files/paper/2021/file/6e8404c3b93a9527c8db241a1846599a-Paper.pdf"
+        ],
+        "citation_publication_date": [
+          "2021-12-06"
+        ]
+      },
+      "page_title": "Channel Permutations for N:M Sparsity",
+      "status": "reachable"
+    },
+    {
+      "key": "ria",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/db6ccc979860d7a233ecaf588bb23512-Abstract-Conference.html",
+      "http_status": 200,
+      "final_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/db6ccc979860d7a233ecaf588bb23512-Abstract-Conference.html",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "76f43675bc1d677b276fc5ab0bfa581fe4a3d12659d368509e8bae3ac4772f29",
+      "metadata": {
+        "citation_title": [
+          "Plug-and-Play: An Efficient Post-training Pruning Method for Large Language Models"
+        ],
+        "citation_author": [
+          "Zhang, Yingtao",
+          "Bai, Haoli",
+          "Lin, Haokun",
+          "Zhao, Jialin",
+          "HOU, LU",
+          "Cannistraci, Carlo Vittorio"
+        ],
+        "citation_journal_title": [
+          "International Conference on Learning Representations"
+        ],
+        "citation_volume": [
+          "2024"
+        ],
+        "citation_firstpage": [
+          "50490"
+        ],
+        "citation_lastpage": [
+          "50508"
+        ],
+        "citation_pdf_url": [
+          "https://proceedings.iclr.cc/paper_files/paper/2024/file/db6ccc979860d7a233ecaf588bb23512-Paper-Conference.pdf"
+        ],
+        "citation_publication_date": [
+          "2024-05-31"
+        ]
+      },
+      "page_title": "Plug-and-Play: An Efficient Post-training Pruning Method for Large Language Models",
+      "status": "reachable"
+    },
+    {
+      "key": "slicegpt",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/316648eb8b4ffb6010f531b07848c300-Abstract-Conference.html",
+      "http_status": 200,
+      "final_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/316648eb8b4ffb6010f531b07848c300-Abstract-Conference.html",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "26d5d07cddce1b761b4a8df07ded37b32eb3e4d46356f44c70ff02798228738f",
+      "metadata": {
+        "citation_title": [
+          "SliceGPT: Compress Large Language Models by Deleting Rows and Columns"
+        ],
+        "citation_author": [
+          "Ashkboos, Saleh",
+          "Croci, Maximilian",
+          "Gennari do Nascimento, Marcelo",
+          "Hoefler, Torsten",
+          "Hensman, James"
+        ],
+        "citation_journal_title": [
+          "International Conference on Learning Representations"
+        ],
+        "citation_volume": [
+          "2024"
+        ],
+        "citation_firstpage": [
+          "11682"
+        ],
+        "citation_lastpage": [
+          "11701"
+        ],
+        "citation_pdf_url": [
+          "https://proceedings.iclr.cc/paper_files/paper/2024/file/316648eb8b4ffb6010f531b07848c300-Paper-Conference.pdf"
+        ],
+        "citation_publication_date": [
+          "2024-05-31"
+        ]
+      },
+      "page_title": "SliceGPT: Compress Large Language Models by Deleting Rows and Columns",
+      "status": "reachable"
+    },
+    {
+      "key": "sparsegpt",
+      "url": "https://proceedings.mlr.press/v202/frantar23a.html",
+      "http_status": 200,
+      "final_url": "https://proceedings.mlr.press/v202/frantar23a.html",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "4557176ac79596279dad89e50cf846d6f1fd663ad176840538bdb0fd2ba4d614",
+      "metadata": {
+        "citation_publisher": [
+          "PMLR"
+        ],
+        "citation_title": [
+          "SparseGPT: Massive Language Models Can be Accurately Pruned in One-Shot"
+        ],
+        "citation_language": [
+          "en"
+        ],
+        "citation_abstract_html_url": [
+          "https://proceedings.mlr.press/v202/frantar23a.html"
+        ],
+        "citation_pdf_url": [
+          "https://proceedings.mlr.press/v202/frantar23a/frantar23a.pdf"
+        ],
+        "citation_firstpage": [
+          "10323"
+        ],
+        "citation_lastpage": [
+          "10337"
+        ],
+        "citation_author": [
+          "Elias Frantar",
+          "Dan Alistarh"
+        ],
+        "citation_publication_date": [
+          "2023/07/03"
+        ],
+        "citation_inbook_title": [
+          "International Conference on Machine Learning"
+        ],
+        "citation_conference_title": [
+          "International Conference on Machine Learning"
+        ],
+        "citation_issn": [
+          "2640-3498"
+        ]
+      },
+      "page_title": "SparseGPT: Massive Language Models Can be Accurately Pruned in One-Shot",
+      "status": "reachable"
+    },
+    {
+      "key": "t5",
+      "url": "https://jmlr.org/papers/v21/20-074.html",
+      "http_status": 200,
+      "final_url": "https://jmlr.org/papers/v21/20-074.html",
+      "content_type": "text/html",
+      "body_sha256": "a1719019005db59d9b6d11389bfff80f7d899591be9f2f46d73165d4742da00f",
+      "metadata": {
+        "citation_title": [
+          "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer"
+        ],
+        "citation_author": [
+          "Colin Raffel",
+          "Noam Shazeer",
+          "Adam Roberts",
+          "Katherine Lee",
+          "Sharan Narang",
+          "Michael Matena",
+          "Yanqi Zhou",
+          "Wei Li",
+          "Peter J. Liu"
+        ],
+        "citation_journal_title": [
+          "Journal of Machine Learning Research"
+        ],
+        "citation_volume": [
+          "21"
+        ],
+        "citation_issue": [
+          "140"
+        ],
+        "citation_firstpage": [
+          "1"
+        ],
+        "citation_lastpage": [
+          "67"
+        ],
+        "citation_pdf_url": [
+          "http://jmlr.org/papers/volume21/20-074/20-074.pdf"
+        ],
+        "citation_publication_date": [
+          "2020"
+        ],
+        "citation_public_url": [
+          "http://jmlr.org/papers/v21/20-074.html"
+        ],
+        "citation_abstract_html_url": [
+          "http://jmlr.org/papers/v21/20-074.html"
+        ],
+        "citation_issn": [
+          "1533-7928"
+        ]
+      },
+      "page_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+      "status": "reachable"
+    },
+    {
+      "key": "wanda",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/14c856c7a41297804de4c4890e846b25-Abstract-Conference.html",
+      "http_status": 200,
+      "final_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/14c856c7a41297804de4c4890e846b25-Abstract-Conference.html",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "cd71f7e8e85edbb545cba8dff92513763fd7ea42bb23b506a1e1161c0265f3ec",
+      "metadata": {
+        "citation_title": [
+          "A Simple and Effective Pruning Approach for Large Language Models"
+        ],
+        "citation_author": [
+          "Sun, Mingjie",
+          "Liu, Zhuang",
+          "Bair, Anna",
+          "Kolter, Zico"
+        ],
+        "citation_journal_title": [
+          "International Conference on Learning Representations"
+        ],
+        "citation_volume": [
+          "2024"
+        ],
+        "citation_firstpage": [
+          "4942"
+        ],
+        "citation_lastpage": [
+          "4964"
+        ],
+        "citation_pdf_url": [
+          "https://proceedings.iclr.cc/paper_files/paper/2024/file/14c856c7a41297804de4c4890e846b25-Paper-Conference.pdf"
+        ],
+        "citation_publication_date": [
+          "2024-05-31"
+        ]
+      },
+      "page_title": "A Simple and Effective Pruning Approach for Large Language Models",
+      "status": "reachable"
+    },
+    {
+      "key": "wikitext",
+      "url": "https://arxiv.org/abs/1609.07843",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/1609.07843",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "df982cfe3b145d9e2fcbca0da286ebaafa803c2aa1c1d1f4c70af410c7755cc9",
+      "metadata": {
+        "citation_title": [
+          "Pointer Sentinel Mixture Models"
+        ],
+        "citation_author": [
+          "Merity, Stephen",
+          "Xiong, Caiming",
+          "Bradbury, James",
+          "Socher, Richard"
+        ],
+        "citation_date": [
+          "2016/09/26"
+        ],
+        "citation_online_date": [
+          "2016/09/26"
+        ],
+        "citation_pdf_url": [
+          "https://arxiv.org/pdf/1609.07843"
+        ],
+        "citation_arxiv_id": [
+          "1609.07843"
+        ],
+        "citation_abstract": [
+          "Recent neural network sequence models with softmax classifiers have achieved their best language modeling performance only with very large hidden states and large vocabularies. Even then they struggle to predict rare or unseen words even if the context makes the prediction unambiguous. We introduce the pointer sentinel mixture architecture for neural sequence models which has the ability to either reproduce a word from the recent context or produce a word from a standard softmax classifier. Our pointer sentinel-LSTM model achieves state of the art language modeling performance on the Penn Treebank (70.9 perplexity) while using far fewer parameters than a standard softmax LSTM. In order to evaluate how well language models can exploit longer contexts and deal with more realistic vocabularies and larger corpora we also introduce the freely available WikiText corpus."
+        ]
+      },
+      "page_title": "[1609.07843] Pointer Sentinel Mixture Models",
+      "status": "reachable"
+    },
+    {
+      "key": "yosys",
+      "url": "https://yosyshq.net/yosys/",
+      "http_status": 200,
+      "final_url": "https://yosyshq.net/yosys/",
+      "content_type": "text/html; charset=utf-8",
+      "body_sha256": "a5d890d6f3bbdde7a22600c0416b6e607458ca0f6d45c9dfe61cab23798e324e",
+      "metadata": {},
+      "page_title": "Yosys Open SYnthesis Suite :: About",
+      "status": "reachable"
+    }
+  ]
+}

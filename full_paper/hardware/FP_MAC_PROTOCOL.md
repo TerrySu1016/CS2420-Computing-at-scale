@@ -1,0 +1,9 @@
+# Arithmetic anchor for the selector cost
+
+This extends, without replacing, the completed frontend study. Use unmodified author-hosted Berkeley HardFloat Release 1, pinned by archive SHA-256, with the RISC-V NaN specialization. Preserve its license. Construct a single registered streaming PE: selected FP16 activation times FP16 weight plus FP32 partial sum, fused round-to-nearest-even into FP32 output. Alpha is 1/2/4/8; alpha 1 is the baseline. No exception-status output is provisioned. Exact FP16-to-FP32 widening precedes the generic FMA and constant logic is available to synthesis.
+
+Validate each alpha against an independent exact-integer arithmetic oracle: all 3,072 combinations of selected edge operands, plus 10,000 reproducible random bit-pattern triples. Include subnormal values, cancellation, signed zeros, infinities and canonical NaNs. Verify both RTL and mapped logic. This is targeted validation, not exhaustive IEEE certification or a claim of reproducing NVIDIA's arithmetic implementation.
+
+Use the same pinned Nangate45 library, Yosys and OpenROAD as the frontend report, 5 ns constraints, 5 fF output load and global-route RC estimation. Use a common die side for all four designs, computed from the largest mapped cell area before any physical timing outcome. Report cell area, worst timing and all electrical violations. Retain failures rather than silently relax constraints.
+
+Scope: this is one streaming MAC PE with selection, not a complete array. It lacks a 128-row shared broadcast network, SRAM, controllers, CTS, detailed routing, power and silicon measurements. Its area ratio is an arithmetic anchor, not the full-chip overhead. Do not add its complete area to the earlier frontend area without accounting for shared registers and control. The 128-receiver frontend and single-PE results describe different physical contexts; they must remain separately labeled.

@@ -1,0 +1,77 @@
+\section{Activation-Normalized LC Results}
+
+\label{sec:branch}
+
+We evaluate activation-normalized scale selection in 34 additional fitted configurations and 68 complete quality readouts: both small models at 75\% and 87.5\% retention with three seeds, seed-0 budget curves, six scale-search settings, and OPT-1.3B at 75\%, 87.5\% and 90\% with three seeds. The implementation is preserved byte-for-byte, including its 15 source files; eight shared grouping, compensation and evaluation helpers also match the archived source. Calibration moments, token identities, pair partitions and layer budgets are checked against the reused controls. These remain development measurements on the same evaluation pools.
+
+\begin{table*}[t]\centering\small
+
+\caption{Activation-normalized LC at 75\% decoder-block tile retention. Means and sample standard deviations use three calibration seeds. The primary LC column executes the FP16 packed format. CC and dense values are the matched prior controls.}
+
+\begin{tabular}{lrrrrr}\toprule Model & Dense WT/C4 & CC WT/C4 & LC WT & LC C4 & Dual gates\\\midrule
+
+OPT-125M & 28.80/23.27 & 35.70/27.00 & $29.27\pm0.31$ & $23.84\pm0.01$ & 3/3 \\
+
+OPT-350M & 22.79/19.65 & 30.19/23.97 & $23.63\pm0.09$ & $20.27\pm0.02$ & 3/3 \\
+
+OPT-1.3B & 15.13/14.16 & 17.29/15.92 & $15.02\pm0.10$ & $14.38\pm0.01$ & 3/3 \\
+
+\bottomrule\end{tabular}\end{table*}
+
+\begin{figure*}[t]\centering\includegraphics[width=0.98\textwidth]{branch_frontier.pdf}
+
+\caption{Activation-normalized variant and the original reference at matched decoder-block tile budgets, seed 0, on both corpora. LC 95\% intervals use paired four-window blocks for WikiText and documents for C4, conditional on this calibration seed. Dashed lines mark the +10\% PPL gate. These curves measure quality versus work, not end-to-end latency.}\end{figure*}
+
+\paragraph{Quality and rounding.}
+
+On OPT-125M, activation-normalized LC lowers mean WT PPL from 35.70 to 29.27 versus matched CC (18.0\% lower), and passes 3/3 dual gates.
+
+On OPT-350M, activation-normalized LC lowers mean WT PPL from 30.19 to 23.63 versus matched CC (21.7\% lower), and passes 3/3 dual gates.
+
+On OPT-1.3B, activation-normalized LC lowers mean WT PPL from 17.29 to 15.02 versus matched CC (13.2\% lower), and passes 3/3 dual gates.
+
+Across these nine main endpoints, the largest observed single-seed PPL increase on either corpus is 4.02\%, providing margin below the predeclared 10\% threshold.
+
+Across all 34 settings and both corpora, the largest absolute PPL change from expanded-weight to explicit packed execution is 0.0097\%. Pre-quantization scales span 5.037e-06--84.61. These measurements directly address the source runner's representation gap. Paired bootstrap intervals and all individual seeds are retained with the raw loss records.
+
+\paragraph{How finely should the scale be searched?}
+
+The 41-point grid proxy is 0.1186\% above the branch's local refined solution. Search takes 2.63\% of the measured fit time with calibration moments cached. Golden-section refinement searches a local bracket; alternating fitting can move beyond the original grid range. Neither result certifies a global optimum, and proxy improvement need not improve held-out PPL.
+
+\begin{table}[t]\centering\small\caption{Activation-normalized scale search, OPT-125M, 75\%, seed 0. Times are seconds; fits reuse cached moments but no fitted layer weights.}
+
+\begin{tabular}{lrrrr}\toprule Search & WT & C4 & Search & Fit\\\midrule
+
+11 & 29.339 & 23.847 & 0.41 & 35.75 \\
+
+21 & 29.074 & 23.836 & 0.56 & 35.80 \\
+
+41 & 29.226 & 23.831 & 0.97 & 36.80 \\
+
+81 & 29.190 & 23.834 & 1.51 & 36.82 \\
+
+refine & 29.218 & 23.836 & 1.78 & 37.20 \\
+
+alternate & 29.252 & 23.837 & 1.53 & 36.82 \\
+
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Secondary task check.}
+
+A separately declared follow-up evaluates activation-normalized grid-41 LC at 75\% retention on the complete, unchanged PIQA and ARC-Easy tasks, seed 0. The same item, prompt and target hashes are checked against all previous task baselines. These are full zero-shot evaluations without additional fitting, and are descriptive single-seed comparisons.
+
+\begin{table}[t]\centering\small\caption{Activation-normalized LC: complete downstream tasks, seed 0. PIQA uses raw accuracy; ARC-Easy uses length-normalized accuracy.}
+
+\begin{tabular}{lrr}\toprule Model & PIQA (\%) & ARC-Easy (\%)\\\midrule
+
+OPT-125M & 62.68 & 39.77 \\
+
+OPT-350M & 64.85 & 40.53 \\
+
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Connection to the implemented array.}
+
+The activation-normalized weights, selectors and scales use the existing variable-$c$ LC datapath without changing its RTL. We replay six actual layer patches from two 125M calibration seeds with recorded dense-model held-out C4 activations, over four token counts and two injection intervals. All 56,784 checked FP32 outputs match the independent integer arithmetic oracle at both RTL and post-physical zero-delay netlist stages. This is operand-level execution evidence, not a full-model hardware run.
+
+At 128 tokens and sufficient input bandwidth, this variable-scale format uses 438 array-run cycles versus 568 for dense (1.297$\times$), with the existing 1.275$\times$ compute-macro area ratio: about 1.65\% lower area--time product under that specific configuration. The larger fixed-$c=1$ area--time gain belongs to the separate fixed-scale variant. These results support the four-stream representation across two selection rules; they do not establish a universally best selector or monotonically increasing gains with model size.

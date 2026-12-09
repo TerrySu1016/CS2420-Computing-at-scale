@@ -1,0 +1,128 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{cite}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\ppl}{\operatorname{PPL}}
+\title{One-Shot Linear-Combination Column Combining\\for Transformer Systolic Arrays}
+\author{\IEEEauthorblockN{Terry Su, Simon Kang, Kyle Wang, and Mark Hu}
+\IEEEauthorblockA{Team 5 --- CS2420, Harvard University\\
+\{terrysu, skang2, kylewang, markhu\}@g.harvard.edu}}
+\hypersetup{pdftitle={One-Shot Linear-Combination Column Combining for Transformer Systolic Arrays},
+pdfauthor={Terry Su, Simon Kang, Kyle Wang, Mark Hu}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Column combining reduces systolic-array work by packing weight columns, but choosing only one input per packed cell can damage a pretrained Transformer. We study linear-combination column combining (LC): each cell selects an original input or a shared sum/difference stream and stores one coefficient. Calibration-based constrained least squares fits the representation without retraining. At 75\% decoder-block tile retention, LC passes a +10\% perplexity gate on both evaluation corpora for all nine model--seed combinations across OPT-125M, OPT-350M, and OPT-1.3B; matched ordinary combining passes none. Fixing the shared scale to one preserves these passes while simplifying hardware. A 48-PE implementation achieves 1.31$\times$ simulated cycle speedup and 9.37\% lower estimated area--time than dense execution at the stated bandwidth. Our contribution is a concrete packing format, controlled quality evidence, and a measured hardware tradeoff.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Transformer inference spends substantial work on matrix multiplication. Pruning weights helps only if the remaining computation maps efficiently to hardware. Column combining (CC), introduced for CNN systolic arrays~\cite{kung2019}, packs multiple logical columns into fewer physical columns. Different output rows can select different inputs, but a collision forces ordinary CC to discard all but one contribution. Can we preserve useful contributions while retaining the compact execution structure, \emph{without retraining the Transformer}?
+
+We study \emph{linear-combination column combining} (LC). For two inputs, a packed cell can select either original input or their scaled sum or difference. A shared frontend constructs the mixed streams once for all output rows. Each cell still stores one coefficient, plus a two-bit choice. Figure~\ref{fig:teaser} illustrates the idea and the two separate validation paths: model quality and array execution cost.
+
+Our contributions are (1) a four-stream CC format with a particularly simple fixed-scale variant (Sec.~\ref{sec:approach}); (2) controlled, three-seed comparisons across three OPT sizes showing a substantial quality advantage over matched CC with the same compensation (Secs.~\ref{sec:implementation}--\ref{sec:results}); and (3) synthesizable hardware and matched-bandwidth measurements identifying when the added expressivity pays for its circuitry (Sec.~\ref{sec:results}). Least squares and shared precomputation are established techniques; our contribution is their specific restriction to, and evaluation within, a one-shot CC execution format.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{teaser.pdf}
+\caption{LC retains both terms of an equal-weight pair in one packed cell. Fixed $c=1$ passes both +10\% PPL gates at 75\% block-tile retention for three OPT sizes and three seeds. Hardware numbers use a 48-PE macro, 128 tokens, and 24 original FP16 input words/clock; area--time includes the frontend.}
+\label{fig:teaser}
+\end{figure}
+
+\section{Approach}\label{sec:approach}
+\subsection{More useful directions per coefficient}
+Partition the $n$ inputs of a linear layer into $p$ pairs and $s$ singletons. Since $n=2p+s$, the packed width is $g=p+s=n-p$. For each pair $(a,b)$ and output row, store one coefficient $\beta$ and a direction code selecting
+\begin{equation}
+ \beta x_a,\quad \beta x_b,\quad
+ \beta(x_a+c x_b),\quad \beta(x_a-c x_b).
+ \label{eq:streams}
+\end{equation}
+The positive scale $c$ is shared across rows of a pair. Ordinary CC permits only the first two choices. For example, $2x_a+2x_b$ needs two ordinary dense coefficients but only one LC coefficient on $x_a+x_b$; axis-only CC loses one term. This illustrates representation capacity, not a guarantee of whole-model accuracy.
+
+Our practical \emph{secret weapon} is the fixed choice $c=1$: sum/difference directions retain much of the quality benefit while eliminating scale search and the shared multiplier. Pre-adds are amortized across rows. The tradeoff is explicit: LC doubles the selector choices and uses two direction bits rather than CC's one.
+
+\subsection{One-shot selection and compensation}
+We reuse RIA-style input pairing~\cite{ria} and a sensitivity-based allocator in 128-column units. CC and LC receive identical groups, layer budgets, and calibration examples. For inputs $X$, form $H=X^\top X/N$, $A=H+\lambda I$, $\lambda=0.01\operatorname{mean}(\operatorname{diag}H)$, and $G=A^{-1}$. For a candidate direction with orthogonal unit normal $q$, the isolated constraint cost for weight row $w$ is
+\begin{equation}
+ \ell(w,q)=(q^\top w)^2/(q^\top Gq).
+\end{equation}
+For each pair, select $c$ from 41 log-spaced, FP16-rounded values in $[1/4,4]$ by minimizing the sum of per-row best-direction costs. After fixing all directions, stack their constraint normals into $Q$ and solve the joint quadratic projection
+\begin{equation}
+ \widehat w=w-GQ^\top(QGQ^\top)^{-1}Qw.
+ \label{eq:ls}
+\end{equation}
+This standard constrained least-squares projection jointly compensates coefficients for the selected pair directions. No gradient update or recovery training follows. We store FP16 coefficients/scales and evaluate explicit FP16 pre-add rounding with FP32 accumulation. A stronger \emph{CC-axis} control uses the same selection cost with only the two original-input directions.
+
+\section{Implementation}\label{sec:implementation}
+We evaluate public OPT-125M, OPT-350M, and OPT-1.3B checkpoints~\cite{opt}. Each fit uses 128 C4 sequences of length 2048 and calibration seeds 0, 1, and 2. Quality is measured on all 122 complete WikiText-2 validation windows~\cite{wikitext} and 64 document-disjoint sequences from a pinned C4 training shard~\cite{t5}. The latter is a development holdout, not official C4 validation. A run passes if PPL increases by at most 10\% relative to dense on \emph{both} corpora.
+
+The 75\% target counts tiles for all six decoder-block linear projections; FFN expansion and value projections remain dense. We separately charge unchanged vocabulary/embedding projections. CC receives the same least-squares compensation as LC. Additional experiments cover 87.5\% retention, scale-search resolution, fixed $c=1$, CC-axis, and zero-shot PIQA/ARC-Easy tasks~\cite{piqa,arc}. PyTorch/Transformers fits run on NVIDIA A100 GPUs; the supplement and code ZIP preserve software versions, raw losses, and source hashes.
+
+For hardware, we implement a weight-stationary $4\times12$ array with FP16 multiplication and FP32 accumulation, plus the shared LC frontend. Verilator/Icarus simulation and mapped-netlist replay check arithmetic; Yosys and OpenROAD with Nangate45 estimate cell area and timing. Dense and LC use the same 48 PEs, 10-ns timing constraint, and original-input bandwidth cap. Six real weight patches map 48 logical input columns to 36 packed columns. These are array-macro measurements, separate from GPU quality evaluation.
+
+\section{Results}\label{sec:results}
+\subsection{Quality at matched tile work}
+At 75\% decoder-block tile retention, learned-scale LC passes both PPL gates in \textbf{9/9} model--seed combinations, versus \textbf{0/9} for ordinary CC+LS (Fig.~\ref{fig:quality}). Mean WikiText PPL changes from 35.70 to 29.38 on 125M, 30.19 to 23.57 on 350M, and 17.29 to 15.12 on 1.3B: LC is 12.6--21.9\% lower than CC. Dense values are 28.80, 22.79, and 15.13. Charging unchanged linear projections gives 17.18\%, 22.96\%, and 23.04\% less whole-linear tile work, respectively.
+
+\begin{table}[t]\centering\small
+\caption{Mean PPL at 75\% block-tile retention, three calibration seeds; lower is better. WT: WikiText-2 validation.}
+\label{tab:main}
+\begin{tabular}{llrrrr}\toprule
+OPT & Split & Dense & CC+LS & LC & LC, $c=1$\\\midrule
+125M & WT & 28.80 & 35.70 & 29.38 & 29.11\\
+     & C4 & 23.27 & 27.00 & 23.81 & 23.93\\
+350M & WT & 22.79 & 30.19 & 23.57 & 23.58\\
+     & C4 & 19.65 & 23.97 & 20.22 & 20.26\\
+1.3B & WT & 15.13 & 17.29 & 15.12 & 15.02\\
+     & C4 & 14.16 & 15.92 & 14.36 & 14.41\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{quality.pdf}
+\caption{Quality at 75\% block-tile retention. Lower is better; bars show three-seed means and error bars show sample standard deviations. Both LC variants pass the two PPL gates in all nine runs. Absolute values and paired bootstrap intervals are in the supplement and archived data.}
+\label{fig:quality}
+\end{figure}
+
+The advantage survives the stronger selection control: LC lowers mean WikiText PPL by 14.82\% and 17.46\% versus CC-axis on 125M and 350M (three seeds). On 1.3B, both methods pass in the one tested control seed, but LC retains a larger quality margin. Thus the result is not explained solely by using a better selection score.
+
+Fixed $c=1$ also passes \textbf{9/9}, with mean WikiText PPL 29.11, 23.58, and 15.02. On 350M, its seed-0 PIQA and ARC-Easy aggregate accuracies equal dense (64.53\% and 40.36\%); improvements over CC are 1.69 and 2.31 percentage points, with paired 95\% intervals $[0.38,2.99]$ and $[1.05,3.58]$. This is a task-level check, not a claim of statistical equivalence. In seed-0 learned-scale fits, 48.1--48.8\% of paired cells select a mixed direction and the reconstruction objective falls to 28.2--30.2\% of CC's value, supporting the proposed mechanism.
+
+The calibration fallback to CC is unused in all nine main LC fits. The scale-search ablation compares 11, 21, 41, and 81 grid points with local refinement on 125M, seed 0. The 41-point setting reaches WT/C4 PPL 29.431/23.807; refinement gives 29.467/23.804. A more accurate local search therefore does not consistently improve held-out quality. Search consumes 2.38\% of the cached-moment fit in this run. Together with Table~\ref{tab:main}, this motivates spending hardware complexity on mixed directions before spending it on a learned scale.
+
+\subsection{When the hardware benefit survives overhead}
+At 128 tokens and a common cap of 24 original FP16 words/clock, dense execution takes 568 array-run cycles, learned-scale LC 438, and fixed-scale LC \textbf{435}: a \textbf{1.31$\times$ speedup} for the fixed variant. Its global-route cell area is 1.183$\times$ dense, including the frontend, so area multiplied by run time is 0.906$\times$ dense (\textbf{9.37\% lower}). Learned-scale LC has 1.275$\times$ area and only 1.65\% lower area--time. The multiplier-free simplification therefore matters beyond quality preservation.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{hardware.pdf}
+\caption{Bandwidth determines the payoff (128 tokens). Speedup and area--time are relative to dense under the same input cap. All designs consume the same 48 original input words per token; LC benefits when its packed schedule can be fed faster. These are simulated macro cycles and estimated cell areas.}
+\label{fig:hardware}
+\end{figure}
+
+At 12 words/clock, fixed LC needs 562 versus 568 cycles, so extra area outweighs the small cycle gain (Fig.~\ref{fig:hardware}). Longer sequences amortize pipeline costs. The physical flow stops after global routing with ideal clocks, and netlist replay checks function without delay annotation; full memory, clock-tree, energy, and chip-level latency remain unmeasured. These results establish a feasible, bandwidth-dependent array benefit, not measured GPU or end-to-end silicon acceleration.
+
+\subsection{Scope of the evidence}
+All three sizes are from the OPT family, evaluation pools were reused during development, and downstream tests use one seed. Three calibration seeds and paired loss bootstraps quantify observed variation, not generalization to new families. The evidence does not establish a monotonic scaling law or that Transformers compress more easily than CNNs. The expanded scale-search and activation-normalized replication are reported separately in the supplement.
+
+A separate activation-normalized implementation provides a useful robustness check: its nine main endpoints also pass, with a largest individual PPL increase of 4.02\%. Across 34 fitted settings, expanded-weight and explicit packed inference differ by at most 0.0097\% PPL. This helps connect the quality evaluator to the encoded arithmetic; it is a replication on the same evaluation pools, not independent confirmation on new data.
+
+\balance
+\section{Related Work}\label{sec:related}
+\textbf{Kung et al.}~\cite{kung2019} establish CC for CNN systolic arrays. We retain its per-cell input selection but add shared mixed streams and test a post-training Transformer setting. \textbf{SparseGPT}~\cite{sparsegpt} establishes one-shot language-model pruning with second-order reconstruction; LC constrains reconstruction to an explicit packed-array format. \textbf{LUT-GEMM}~\cite{lutgemm} exploits shared precomputation for quantized inference. LC exposes a four-direction pair vocabulary to a systolic frontend, with one coefficient per cell and measured selector/pre-add costs. Our distinct contribution is this restricted CC representation, evaluated through matched reconstruction controls and an implemented array with shared input arithmetic.
+
+\section{Conclusion}\label{sec:conclusion}
+The project achieves its central goal within the evaluated scope: one-shot LC preserves Transformer quality at a tile budget where matched ordinary CC fails the chosen gate, and a concrete array implementation shows a net area--time benefit when sufficiently fed. The key lesson is that fixed sum/difference directions can deliver most of the quality benefit at lower hardware cost than learned scales. A further semester would test untouched model families and tasks, build a larger memory-integrated array with clock-tree and power analysis, and optimize layer budgets against measured bandwidth and area rather than tile count alone.
+
+\section*{Team Contribution Statement}
+Terry Su led model-scale experiments, array validation, and report integration. Simon Kang developed LC and investigated scale selection and fixed-scale variants. Kyle Wang explored higher-order combining and hardware cost analysis. Mark Hu explored activation combining and RTL designs. All members contributed to the experimental pipeline and project discussion.
+
+% The references and supplement are explicitly outside the three-page main report.
+\clearpage
+\nobalance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\clearpage
+\input{supplement.tex}
+\end{document}

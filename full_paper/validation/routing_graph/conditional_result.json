@@ -1,0 +1,441 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-22T15:20:54.735448+00:00",
+  "launch_sha256": "2860b02bd64c6b2ddc3869a32bef064f14daff2feb7cfdf5c4720b33d04c29b2",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "records": [
+    {
+      "model": "opt-125m",
+      "block": 0,
+      "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-conditional\\opt-125m-0.pt",
+      "endpoint_sha256": "7b995a089d3c7e878f8dfb6bf169cb12a8ad2c08e1f974704cd009bfdd6b3a01",
+      "parent_endpoint_sha256": "d761674297b719394472bbd27e55feaa677580daf72247d075bd379f2ef6ce1f",
+      "calibration_h_sha256": "436687898b9ffe6f10e9c77dca3ad0e13aa454aca86ea074a8200aa675c091b6",
+      "development_h_sha256": "b2fa482f3282fcdd0720b2dab501a2ff83b7e0f194def3824683954d53bf2b9a",
+      "seconds": 3.8128590999986045,
+      "detail": {
+        "sweeps": 2,
+        "initial_joint_proxy": 0.010466471139807254,
+        "final_joint_proxy": 0.010463464583153836,
+        "changed_codes": 7018,
+        "inference_format_changed": false,
+        "objective_scope": "within-eight joint constraints; cross-macro interactions remain approximated"
+      },
+      "fit_detail": {
+        "max_solve_relative_residual": 2.1192918211454526e-06,
+        "post_cast_tangent_gradient_norm": 0.00014536608068738133,
+        "sum_difference_fraction": 0.4984249472618103,
+        "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+      },
+      "fits": [
+        {
+          "method": "base",
+          "calibration": {
+            "error": 0.012258411385118961,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011828292083196836
+          },
+          "development": {
+            "error": 0.01292252354323864,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012666076136282802
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 211.72269821166992,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.001266607914032005
+          }
+        },
+        {
+          "method": "conditional",
+          "calibration": {
+            "error": 0.01225358061492443,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011823630813554908
+          },
+          "development": {
+            "error": 0.01292072981595993,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012664318005511839
+          },
+          "rounded_forward": {
+            "error": 211.69336891174316,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.001266432454699047
+          }
+        }
+      ]
+    },
+    {
+      "model": "opt-125m",
+      "block": 5,
+      "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-conditional\\opt-125m-5.pt",
+      "endpoint_sha256": "fcc23e5048ba354ea78121120462f91036b8e47351c852952b29186f56859039",
+      "parent_endpoint_sha256": "a0302a55db07ec6a6de10fc16f35b9fbb96fe45e364ca8525ca316a6aaad2b1b",
+      "calibration_h_sha256": "c6d2c987f756c1901d4d94f75b60087c5d02bf36710f737c0409b3c82627880a",
+      "development_h_sha256": "0ebab3adf2d74c805c60c2dd1729088cedfececc0fdc425d1397a82d49e60672",
+      "seconds": 3.7327942000119947,
+      "detail": {
+        "sweeps": 2,
+        "initial_joint_proxy": 0.02592555058072321,
+        "final_joint_proxy": 0.025921080930856988,
+        "changed_codes": 4393,
+        "inference_format_changed": false,
+        "objective_scope": "within-eight joint constraints; cross-macro interactions remain approximated"
+      },
+      "fit_detail": {
+        "max_solve_relative_residual": 7.402514370369317e-07,
+        "post_cast_tangent_gradient_norm": 7.80556074460037e-05,
+        "sum_difference_fraction": 0.5177298784255981,
+        "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+      },
+      "fits": [
+        {
+          "method": "base",
+          "calibration": {
+            "error": 0.026989202946424484,
+            "energy": 0.7603532075881958,
+            "nmse": 0.035495612666688096
+          },
+          "development": {
+            "error": 0.028843367472290993,
+            "energy": 0.7675331830978394,
+            "nmse": 0.03757931006432364
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 472.5697708129883,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03757931784007476
+          }
+        },
+        {
+          "method": "conditional",
+          "calibration": {
+            "error": 0.026986028999090195,
+            "energy": 0.7603532075881958,
+            "nmse": 0.03549143836019131
+          },
+          "development": {
+            "error": 0.028835993260145187,
+            "energy": 0.7675331830978394,
+            "nmse": 0.03756970238571352
+          },
+          "rounded_forward": {
+            "error": 472.4489555358887,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03756971046360154
+          }
+        }
+      ]
+    },
+    {
+      "model": "opt-125m",
+      "block": 11,
+      "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-conditional\\opt-125m-11.pt",
+      "endpoint_sha256": "201ba32be1801fff1e79f71b5d55f3b2fe35c1d11c01464fdab23f333a208fd6",
+      "parent_endpoint_sha256": "56bfa9582fdbd755c792fe978acdf838874eb98c90d2c9bd83a2978051dc4a74",
+      "calibration_h_sha256": "c6f46a1e2cc4e4a3c2f6664144aa395140ad3968d768a91143f96362db4d324b",
+      "development_h_sha256": "4a1aa888783e34f15cbfb5b8a13e67f5f0bff183190dded7d70e56aa9febb40c",
+      "seconds": 3.6549564999877475,
+      "detail": {
+        "sweeps": 2,
+        "initial_joint_proxy": 0.19056573999114335,
+        "final_joint_proxy": 0.19053124240599573,
+        "changed_codes": 5504,
+        "inference_format_changed": false,
+        "objective_scope": "within-eight joint constraints; cross-macro interactions remain approximated"
+      },
+      "fit_detail": {
+        "max_solve_relative_residual": 8.895657401808421e-07,
+        "post_cast_tangent_gradient_norm": 0.0007895926828496158,
+        "sum_difference_fraction": 0.5098317265510559,
+        "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+      },
+      "fits": [
+        {
+          "method": "base",
+          "calibration": {
+            "error": 0.2119404375553131,
+            "energy": 76.69816589355469,
+            "nmse": 0.0027633051597277304
+          },
+          "development": {
+            "error": 0.22426199913024902,
+            "energy": 76.06278228759766,
+            "nmse": 0.0029483801720833953
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 3674.31005859375,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.0029483815323537244
+          }
+        },
+        {
+          "method": "conditional",
+          "calibration": {
+            "error": 0.21189746260643005,
+            "energy": 76.69816589355469,
+            "nmse": 0.002762744847125957
+          },
+          "development": {
+            "error": 0.22420527040958405,
+            "energy": 76.06278228759766,
+            "nmse": 0.0029476343576527522
+          },
+          "rounded_forward": {
+            "error": 3673.380889892578,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.002947635938270675
+          }
+        }
+      ]
+    },
+    {
+      "model": "opt-350m",
+      "block": 0,
+      "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-conditional\\opt-350m-0.pt",
+      "endpoint_sha256": "2928fadcbec3f1e70ecbcc5ac69a78cd68b95ee5c4bac6ecf5f9c76b6560dcee",
+      "parent_endpoint_sha256": "da7b40b039405e65e35121edb2f0533bf02e07567a5c90e208b3ed129ecdb24b",
+      "calibration_h_sha256": "35c95401b6b8706f60f70b18cfabde9e0971e463d3d9112a52939f7b519ab273",
+      "development_h_sha256": "4491f0d7efabde4423abc9c1308bdd90794adb4780f7089f60195fd8f5aed8d6",
+      "seconds": 7.913733900000807,
+      "detail": {
+        "sweeps": 2,
+        "initial_joint_proxy": 0.45378679409623146,
+        "final_joint_proxy": 0.45365695655345917,
+        "changed_codes": 12701,
+        "inference_format_changed": false,
+        "objective_scope": "within-eight joint constraints; cross-macro interactions remain approximated"
+      },
+      "fit_detail": {
+        "max_solve_relative_residual": 1.1626062814684701e-06,
+        "post_cast_tangent_gradient_norm": 0.00050864223157987,
+        "sum_difference_fraction": 0.5046172142028809,
+        "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+      },
+      "fits": [
+        {
+          "method": "base",
+          "calibration": {
+            "error": 0.5739178657531738,
+            "energy": 19.21614646911621,
+            "nmse": 0.029866438969725934
+          },
+          "development": {
+            "error": 0.7197768688201904,
+            "energy": 21.448022842407227,
+            "nmse": 0.03355912449874126
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 11792.82373046875,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03355912254965718
+          }
+        },
+        {
+          "method": "conditional",
+          "calibration": {
+            "error": 0.5736851096153259,
+            "energy": 19.21614646911621,
+            "nmse": 0.02985432644038911
+          },
+          "development": {
+            "error": 0.7192692756652832,
+            "energy": 21.448022842407227,
+            "nmse": 0.03353545830075943
+          },
+          "rounded_forward": {
+            "error": 11784.505493164062,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03353545114139353
+          }
+        }
+      ]
+    },
+    {
+      "model": "opt-350m",
+      "block": 11,
+      "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-conditional\\opt-350m-11.pt",
+      "endpoint_sha256": "1212eeae47c5e570d07e8b0818310221fc85e7989ea9c5ab3a860b3f45b45d0c",
+      "parent_endpoint_sha256": "d4168545869905ce5dadcf92b4ed4a7c9ae2783524ad409166015143ac998b8c",
+      "calibration_h_sha256": "18cf0440452ef6e48589f70df6beab5d328366758d9e528e6e350f3a44ca21d6",
+      "development_h_sha256": "d93787c70047ee655a33d8613637088153db3d9d54935b7798f08691035092b4",
+      "seconds": 8.047609100001864,
+      "detail": {
+        "sweeps": 2,
+        "initial_joint_proxy": 1.888978511095047,
+        "final_joint_proxy": 1.8886977080255747,
+        "changed_codes": 9134,
+        "inference_format_changed": false,
+        "objective_scope": "within-eight joint constraints; cross-macro interactions remain approximated"
+      },
+      "fit_detail": {
+        "max_solve_relative_residual": 9.827562053033034e-07,
+        "post_cast_tangent_gradient_norm": 0.004958094097673893,
+        "sum_difference_fraction": 0.4995269775390625,
+        "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+      },
+      "fits": [
+        {
+          "method": "base",
+          "calibration": {
+            "error": 2.106541395187378,
+            "energy": 55.8520393371582,
+            "nmse": 0.03771646335903624
+          },
+          "development": {
+            "error": 2.201726198196411,
+            "energy": 58.326412200927734,
+            "nmse": 0.03774835644976275
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 36073.091064453125,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.03774837423481531
+          }
+        },
+        {
+          "method": "conditional",
+          "calibration": {
+            "error": 2.1058263778686523,
+            "energy": 55.8520393371582,
+            "nmse": 0.03770366136778916
+          },
+          "development": {
+            "error": 2.201045513153076,
+            "energy": 58.326412200927734,
+            "nmse": 0.03773668617865144
+          },
+          "rounded_forward": {
+            "error": 36061.938720703125,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.03773670396112797
+          }
+        }
+      ]
+    },
+    {
+      "model": "opt-350m",
+      "block": 23,
+      "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-conditional\\opt-350m-23.pt",
+      "endpoint_sha256": "98349b8b087eed753a701c01bb19af19e08935b72c261236cee45cc89b3a1556",
+      "parent_endpoint_sha256": "124d121c5996e06765abd6188eb29b723e37657a2e300a80b28190a79384f6eb",
+      "calibration_h_sha256": "c2ca3630e0b8141d8c3be43c0d9ae102116fcb7a5dd9e23e25f30f832d9e0732",
+      "development_h_sha256": "01d7dd020f463b838002735d7141aa496842265281523932e393c8e292b055bc",
+      "seconds": 8.030816599988611,
+      "detail": {
+        "sweeps": 2,
+        "initial_joint_proxy": 1.2465812116861343,
+        "final_joint_proxy": 1.2463508360087872,
+        "changed_codes": 10093,
+        "inference_format_changed": false,
+        "objective_scope": "within-eight joint constraints; cross-macro interactions remain approximated"
+      },
+      "fit_detail": {
+        "max_solve_relative_residual": 1.2204255881442805e-06,
+        "post_cast_tangent_gradient_norm": 0.009293830953538418,
+        "sum_difference_fraction": 0.5014986991882324,
+        "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+      },
+      "fits": [
+        {
+          "method": "base",
+          "calibration": {
+            "error": 1.418266773223877,
+            "energy": 60.218502044677734,
+            "nmse": 0.023552010180718654
+          },
+          "development": {
+            "error": 1.6164100170135498,
+            "energy": 56.054359436035156,
+            "nmse": 0.02883647290373678
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 26483.257568359375,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.028836483102741187
+          }
+        },
+        {
+          "method": "conditional",
+          "calibration": {
+            "error": 1.4180002212524414,
+            "energy": 60.218502044677734,
+            "nmse": 0.023547583767533586
+          },
+          "development": {
+            "error": 1.6162322759628296,
+            "energy": 56.054359436035156,
+            "nmse": 0.02883330203437874
+          },
+          "rounded_forward": {
+            "error": 26480.342529296875,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.02883330904175369
+          }
+        }
+      ]
+    }
+  ],
+  "new_ppl_evaluations": 0,
+  "decision": {
+    "promote": false,
+    "geomean_ratio": {
+      "opt-125m": 0.9997843100421752,
+      "opt-350m": 0.9996251043790609
+    },
+    "rows": [
+      {
+        "model": "opt-125m",
+        "block": 0,
+        "rounded_nmse_ratio": 0.9998614730485936
+      },
+      {
+        "model": "opt-125m",
+        "block": 5,
+        "rounded_nmse_ratio": 0.9997443440428028
+      },
+      {
+        "model": "opt-125m",
+        "block": 11,
+        "rounded_nmse_ratio": 0.9997471175033258
+      },
+      {
+        "model": "opt-350m",
+        "block": 0,
+        "rounded_nmse_ratio": 0.9992946356619241
+      },
+      {
+        "model": "opt-350m",
+        "block": 11,
+        "rounded_nmse_ratio": 0.9996908403626937
+      },
+      {
+        "model": "opt-350m",
+        "block": 23,
+        "rounded_nmse_ratio": 0.9998899289841903
+      }
+    ],
+    "novelty_established": false
+  },
+  "finished_utc": "2026-11-22T15:21:38.399384+00:00",
+  "seconds": 43.66411149999476
+}

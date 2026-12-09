@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-11-09T09:39:52.101441+00:00",
+  "calibration_seeds": [
+    3,
+    4
+  ],
+  "choices": {
+    "cc_sensitive": {
+      "tiles": 4404,
+      "nominal_ratio": 0.85
+    },
+    "graph_sensitive": {
+      "tiles": 4404,
+      "nominal_ratio": 0.85
+    }
+  },
+  "selection_rule": "For each frozen alpha-2 method, cheapest measured coarse-or-refined development point passing +10% on both datasets for every development seed. Dense fallback if none.",
+  "curve_summary_sha256": "3cd96053b049ea8b20cda39428d433aae67f12bf19695cd2154988f06118402a",
+  "confirmation_manifest_sha256": "36ab94535de4eef55e41cc5edb09210cefdbf27f3d57a05aa0047b3b5d255f09",
+  "confirmation_gate": "Both fresh calibration seeds must individually have C4 PPL <=1.10 times the new dense C4 baseline. Report per-seed paired document intervals; uncertainty crossing the gate remains visible.",
+  "scope": "Confirms the two primary alpha-2 pipelines only. Alpha-4/8, downstream tasks and OPT-350M initial runs remain development evidence.",
+  "source_sha256": "db335902c18b0d934c0e7cad14a3f82244b588baf4f94bc16ad70713a4eb26d8"
+}

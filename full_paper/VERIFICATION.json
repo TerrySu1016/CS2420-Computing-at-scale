@@ -1,0 +1,93 @@
+{
+  "local_integrity": {
+    "status": "passed",
+    "scope": "all_local_data",
+    "files_checked": 3324,
+    "bytes_expected": 11635744524,
+    "missing": [],
+    "mismatched": []
+  },
+  "git_integrity": {
+    "status": "passed",
+    "scope": "git",
+    "files_checked": 2887,
+    "bytes_expected": 172873971,
+    "missing": [],
+    "mismatched": []
+  },
+  "restored_evidence": {
+    "status": "passed",
+    "scope": "paper_evidence",
+    "files_checked": 3040,
+    "bytes_expected": 1995574032,
+    "missing": [],
+    "mismatched": []
+  },
+  "restore_safety": {
+    "status": "passed",
+    "modified_local_file_preserved": true
+  },
+  "scientific_replay": {
+    "scope": "Independent copy and CPU evidence replay; no model fits, cloud calls, or new synthesis.",
+    "unit_tests": {
+      "passed": 31,
+      "skipped": 5
+    },
+    "steps": [
+      {
+        "script": "validation/lc_20261201/summarize.py",
+        "exit_code": 0
+      },
+      {
+        "script": "validation/lc_20261201/report_extras.py",
+        "exit_code": 0
+      },
+      {
+        "script": "validation/lc_20261201/summarize_axes.py",
+        "exit_code": 0
+      },
+      {
+        "script": "validation/lc_20261201/summarize_tasks.py",
+        "exit_code": 0
+      },
+      {
+        "script": "validation/lc_20261201/hardware_report.py",
+        "exit_code": 0
+      },
+      {
+        "script": "validation/lc_20261201/audit.py",
+        "exit_code": 0
+      },
+      {
+        "script": "validation/lc_20261201/finalize_text.py",
+        "exit_code": 0
+      },
+      {
+        "script": "validation/lc_branch_20261201/summarize.py",
+        "exit_code": 0
+      },
+      {
+        "script": "validation/lc_branch_20261201/summarize_tasks.py",
+        "exit_code": 0
+      },
+      {
+        "script": "validation/lc_branch_20261201/audit.py",
+        "exit_code": 0
+      },
+      {
+        "script": "paper/final_report_20261203/make_figures.py",
+        "exit_code": 0
+      },
+      {
+        "script": "validation/lc_mway_20261204/summarize.py",
+        "exit_code": 0
+      }
+    ],
+    "status": "passed",
+    "reference_headline_identical": true,
+    "branch_headline_identical": true
+  },
+  "independent_branch_ppl_replays": 136,
+  "unit_test_skip_reason": "Five FP16/CUDA checks skipped because CUDA is unavailable in the verification environment.",
+  "scope": "Local checks of the assembled handoff and restoration from the staged Git snapshot. Remote release asset verification is recorded separately."
+}

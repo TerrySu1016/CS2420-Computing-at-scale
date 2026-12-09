@@ -1,0 +1,56 @@
+{
+  "source": "https://export.arxiv.org/api/query?search_query=ti:LUT-GEMM&max_results=3",
+  "entries": [
+    {
+      "title": "LUT-GEMM: Quantized Matrix Multiplication based on LUTs for Efficient Inference in Large-Scale Generative Language Models",
+      "id": "http://arxiv.org/abs/2206.09557v4",
+      "authors": [
+        "Gunho Park",
+        "Baeseong Park",
+        "Minsub Kim",
+        "Sungjae Lee",
+        "Jeonghoon Kim",
+        "Beomseok Kwon",
+        "Se Jung Kwon",
+        "Byeongwook Kim",
+        "Youngjoo Lee",
+        "Dongsoo Lee"
+      ],
+      "published": "2022-06-20T03:48:17Z",
+      "summary": "Recent advances in self-supervised learning and the Transformer architecture have significantly improved natural language processing (NLP), achieving remarkably low perplexity. However, the growing size of NLP models introduces a memory wall problem during the generation phase. To mitigate this issue, recent efforts have focused on quantizing model weights to sub-4-bit precision while preserving full precision for activations, resulting in practical speed-ups during inference on a single GPU. However, these improvements primarily stem from reduced memory movement, which necessitates a resource-intensive dequantization process rather than actual computational reduction. In this paper, we introduce LUT-GEMM, an efficient kernel for quantized matrix multiplication, which not only eliminates the resource-intensive dequantization process but also reduces computational costs compared to previous kernels for weight-only quantization. Furthermore, we proposed group-wise quantization to offer a flexible trade-off between compression ratio and accuracy. The impact of LUT-GEMM is facilitated by implementing high compression ratios through low-bit quantization and efficient LUT-based operations. We show experimentally that when applied to the OPT-175B model with 3-bit quantization, LUT-GEMM substantially accelerates token generation latency, achieving a remarkable 2.1$\\times$ improvement on a single GPU when compared to OPTQ, which relies on the costly dequantization process."
+    },
+    {
+      "title": "MxGLUT: A Reconfigurable LUT-Centric Broadcast Dataflow Accelerator for Mixed-Precision GEMM",
+      "id": "http://arxiv.org/abs/2607.01607v1",
+      "authors": [
+        "Weiyu Zhou",
+        "Chen Ding",
+        "Mingyuan Liu",
+        "Liangyu Gan",
+        "Yukun Feng",
+        "Hao Jia",
+        "Haoming Chu",
+        "Lirong Zheng",
+        "Ning Ma",
+        "Yuxiang Huan"
+      ],
+      "published": "2026-07-02T02:14:32Z",
+      "summary": "Large language model (LLM) inference suffers from growing inefficiency across the prefill and decode phases, especially under weight-only quantization, where activations remain in FP8 while weights are compressed to low-bit integers. Existing LUT-based accelerators mainly target FP8-INT4 computation and still rely on separate floating-point (FP) datapaths for attention GEMM operations, leading to redundant hardware and non-unified mixed-precision execution. Moreover, their static dataflows are poorly matched to the distinct prefill and decode phases. To address these challenges, we propose MxGLUT, a reconfigurable LUT-centric broadcast (RLB) dataflow accelerator built on mixed-precision LUT-based processing elements (MxLPEs). Guided by a unified LUT-based execution framework, MxGLUT organizes both FP8-INT4 and FP8-FP8 GEMMs under a single LUT-based compute mechanism without dedicated FP multipliers or additional FP datapaths, and further adopts the RLB dataflow that localizes heavy partial-sum accumulation during the prefill phase and exploits weight reuse in the decode phase. Synthesized in UMC $28\\,\\mathrm{nm}$ CMOS at $200~\\mathrm{MHz}$, MxGLUT reduces multiplier area by up to $56.92\\%$ and power by up to $77.07\\%$ and $78.35\\%$ in FP8-INT4 and FP8-FP8 modes, respectively. At the accelerator level, MxGLUT achieves an area efficiency of $0.492~\\mathrm{TFLOPS/mm^2}$ and an energy efficiency of $11.58~\\mathrm{TFLOPS/W}$, while adding native FP8-FP8 support incurs only $2.57\\%$ and $3.34\\%$ reductions in area and energy efficiency, respectively, relative to the FP8-INT4-only FIGLUT baseline. Across the Llama family, MxGLUT achieves up to $2.16\\times$ and $1.49\\times$ latency speedup, and reduces normalized energy to $0.44\\times$ and $0.71\\times$ in prefill and decode, respectively, with at most $1.70\\%$ perplexity increase."
+    },
+    {
+      "title": "OASIS: Outlier-Aware LUT-Based GEMM with Dual-Side Quantization for LLM Inference Acceleration",
+      "id": "http://arxiv.org/abs/2507.23035v4",
+      "authors": [
+        "Xueying Wu",
+        "Baijun Zhou",
+        "Zhihui Gao",
+        "Yuzhe Fu",
+        "Qilin Zheng",
+        "Yintao He",
+        "Hai Li"
+      ],
+      "published": "2025-07-30T19:01:25Z",
+      "summary": "Large language models (LLMs) have demonstrated impressive capabilities across a wide range of applications, but demand substantial memory and compute resources during inference. Existing quantization methods expose a trade-off between efficiency and accuracy: weight-only quantization (WOQ) incurs costly dequantization overheads, while integer weight-and-activation quantization (INT-WAQ) reduces precision and degrades model quality. Non-uniform weight-and-activation quantization (NU-WAQ) can better capture the non-uniform distributions of LLM weights and activations, yet remains incompatible with conventional low-precision compute units.\n  This paper presents OASIS, a lookup table (LUT)-based architecture that enables efficient general matrix multiplication (GEMM) between non-uniformly quantized weights and activations without requiring dequantization. OASIS employs pre-computed Cartesian Product LUTs, achieving a 64x reduction in LUT size and enabling a 1024x higher computational parallelism over existing LUT-based GEMM methods. To preserve accuracy under aggressive activation quantization, OASIS introduces an outlier-aware quantization scheme with concurrent LUT-based GEMM and error compensation for outliers. Furthermore, we design Orizuru, an efficient top-k detection engine for real-time activation outlier identification.\n  According to extensive evaluations, OASIS incurs an average accuracy drop of only 1.98% compared to the FP16 baseline, which is 5.18% lower than Atom. On the hardware side, OASIS achieves an average 3.00x speedup and a 1.44x energy efficiency improvement compared to the FIGLUT accelerator."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/opt/cc-research/lc-20261201-seed2/output/hardware_shard.py", line 39, in <module>
+    if __name__=='__main__':main()
+  File "/opt/cc-research/lc-20261201-seed2/output/hardware_shard.py", line 33, in main
+    for result in pool.map(job,(2,3)):
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/opt/cc-research/lc-20261201-seed2/output/hardware_shard.py", line 15, in job
+    subprocess.run(['chroot',str(CHROOT),'/usr/bin/yosys','-s',f'/mnt/d/CS2420/Project/validation/results/lc_20261201/column_cost/r128_f{fmt}/synth.ys'],
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['chroot', '/opt/cc-research/lc-20261201-seed2/hwroot', '/usr/bin/yosys', '-s', '/mnt/d/CS2420/Project/validation/results/lc_20261201/column_cost/r128_f2/synth.ys']' returned non-zero exit status 1.
+Copying file:///opt/cc-research/lc-20261201-seed2/output/hardware128/r128_f3.tar.gz to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-seed2/output/hardware128/r128_f3.tar.gz
+  
+..
+Copying file:///opt/cc-research/lc-20261201-seed2/output/hardware128/r128_f2.tar.gz to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-seed2/output/hardware128/r128_f2.tar.gz
+  
+.

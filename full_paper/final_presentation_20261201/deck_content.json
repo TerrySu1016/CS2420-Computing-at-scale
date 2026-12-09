@@ -1,0 +1,1248 @@
+{
+  "title": "Team 5 Final Presentation: One-Shot Linear-Combination Column Combining",
+  "width": 960,
+  "height": 540,
+  "font": "Calibri",
+  "slides": [
+    {
+      "background": "#17263B",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Linear-Combination Column Combining",
+          "x": 64,
+          "y": 65,
+          "w": 835,
+          "h": 72,
+          "size": 37,
+          "bold": true,
+          "color": "#F4F5F8"
+        },
+        {
+          "type": "text",
+          "text": "One-shot Transformer compression for systolic arrays",
+          "x": 64,
+          "y": 145,
+          "w": 835,
+          "h": 40,
+          "size": 22,
+          "bold": false,
+          "color": "#BCC8D9"
+        },
+        {
+          "type": "text",
+          "text": "Team 5  ·  CS 2420 Computing at Scale  ·  Final presentation",
+          "x": 64,
+          "y": 192,
+          "w": 835,
+          "h": 31,
+          "size": 18,
+          "bold": true,
+          "color": "#F4F5F8"
+        },
+        {
+          "type": "text",
+          "text": "Results through December 1, 2026",
+          "x": 64,
+          "y": 232,
+          "w": 835,
+          "h": 26,
+          "size": 15,
+          "bold": false,
+          "color": "#BCC8D9"
+        },
+        {
+          "type": "text",
+          "text": "Near-dense quality with 25% fewer decoder-block tiles",
+          "x": 64,
+          "y": 287,
+          "w": 835,
+          "h": 44,
+          "size": 23,
+          "bold": true,
+          "color": "#8CDBC8"
+        },
+        {
+          "type": "image",
+          "path": "assets/terry.png",
+          "x": 64,
+          "y": 338,
+          "w": 100,
+          "h": 118
+        },
+        {
+          "type": "text",
+          "text": "Terry Su",
+          "x": 64,
+          "y": 465,
+          "w": 208,
+          "h": 22,
+          "size": 17,
+          "bold": true,
+          "color": "#F4F5F8"
+        },
+        {
+          "type": "text",
+          "text": "terrysu@g.harvard.edu",
+          "x": 64,
+          "y": 488,
+          "w": 208,
+          "h": 21,
+          "size": 12.5,
+          "bold": false,
+          "color": "#BCC8D9"
+        },
+        {
+          "type": "image",
+          "path": "assets/simon.png",
+          "x": 278,
+          "y": 338,
+          "w": 100,
+          "h": 118
+        },
+        {
+          "type": "text",
+          "text": "Simon Kang",
+          "x": 278,
+          "y": 465,
+          "w": 208,
+          "h": 22,
+          "size": 17,
+          "bold": true,
+          "color": "#F4F5F8"
+        },
+        {
+          "type": "text",
+          "text": "skang2@g.harvard.edu",
+          "x": 278,
+          "y": 488,
+          "w": 208,
+          "h": 21,
+          "size": 12.5,
+          "bold": false,
+          "color": "#BCC8D9"
+        },
+        {
+          "type": "image",
+          "path": "assets/kyle.png",
+          "x": 492,
+          "y": 338,
+          "w": 100,
+          "h": 118
+        },
+        {
+          "type": "text",
+          "text": "Kyle Wang",
+          "x": 492,
+          "y": 465,
+          "w": 208,
+          "h": 22,
+          "size": 17,
+          "bold": true,
+          "color": "#F4F5F8"
+        },
+        {
+          "type": "text",
+          "text": "kylewang@g.harvard.edu",
+          "x": 492,
+          "y": 488,
+          "w": 208,
+          "h": 21,
+          "size": 12.5,
+          "bold": false,
+          "color": "#BCC8D9"
+        },
+        {
+          "type": "image",
+          "path": "assets/mark.png",
+          "x": 706,
+          "y": 338,
+          "w": 100,
+          "h": 118
+        },
+        {
+          "type": "text",
+          "text": "Mark Hu",
+          "x": 706,
+          "y": 465,
+          "w": 208,
+          "h": 22,
+          "size": 17,
+          "bold": true,
+          "color": "#F4F5F8"
+        },
+        {
+          "type": "text",
+          "text": "markhu@g.harvard.edu",
+          "x": 706,
+          "y": 488,
+          "w": 208,
+          "h": 21,
+          "size": 12.5,
+          "bold": false,
+          "color": "#BCC8D9"
+        }
+      ],
+      "notes": "About 25 seconds. We study linear-combination column combining for Transformer systolic arrays. Our goal is to remove scheduled decoder-block tiles while retaining language-model quality, using calibration but no gradient recovery training. We now have completed results on OPT-125M, OPT-350M and OPT-1.3B. The 25% number refers to decoder-block linear tile work, not whole-model wall time.\n\nSource: validation/results/lc_branch_20261201/REPORT.md. Portraits, names and emails come from the supplied Team_5__Terry_Su__Simon_Kang__Kyle_Wang__Mark_Hu-3 (1).pdf. The presentation date is not inferred from the Canvas screenshot."
+    },
+    {
+      "background": "#F8F7F4",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Problem and method",
+          "x": 64,
+          "y": 49,
+          "w": 830,
+          "h": 22,
+          "size": 14,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "LC keeps mixed input contributions",
+          "x": 64,
+          "y": 78,
+          "w": 836,
+          "h": 61,
+          "size": 31,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Goal: remove 25% of decoder-block tiles using calibration only",
+          "x": 64,
+          "y": 143,
+          "w": 835,
+          "h": 32,
+          "size": 17,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "text",
+          "text": "Ordinary CC",
+          "x": 64,
+          "y": 193,
+          "w": 204,
+          "h": 27,
+          "size": 20,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Linear-combination CC",
+          "x": 284,
+          "y": 193,
+          "w": 228,
+          "h": 27,
+          "size": 20,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "table",
+          "values": [
+            [
+              "Row",
+              "Chosen input"
+            ],
+            [
+              "1",
+              "x₁"
+            ],
+            [
+              "2",
+              "x₂"
+            ],
+            [
+              "3",
+              "x₁"
+            ]
+          ],
+          "x": 64,
+          "y": 232,
+          "w": 200,
+          "h": 128,
+          "widths": [
+            55,
+            145
+          ],
+          "row_h": 32,
+          "size": 17,
+          "highlight_cols": [],
+          "highlight_rows": []
+        },
+        {
+          "type": "table",
+          "values": [
+            [
+              "Row",
+              "Chosen input"
+            ],
+            [
+              "1",
+              "x₁ + c x₂"
+            ],
+            [
+              "2",
+              "x₁ − c x₂"
+            ],
+            [
+              "3",
+              "x₁"
+            ]
+          ],
+          "x": 284,
+          "y": 232,
+          "w": 228,
+          "h": 128,
+          "widths": [
+            55,
+            173
+          ],
+          "row_h": 32,
+          "size": 17,
+          "highlight_cols": [
+            1
+          ],
+          "highlight_rows": []
+        },
+        {
+          "type": "text",
+          "text": "Both store one coefficient per row and pair",
+          "x": 64,
+          "y": 378,
+          "w": 452,
+          "h": 30,
+          "size": 18,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Example: 2x₁ + 2x₂ = 2(x₁ + x₂)",
+          "x": 64,
+          "y": 419,
+          "w": 452,
+          "h": 30,
+          "size": 19,
+          "bold": true,
+          "color": "#147D69"
+        },
+        {
+          "type": "text",
+          "text": "LC uses a 2-bit selector and shared precomputation",
+          "x": 64,
+          "y": 463,
+          "w": 452,
+          "h": 32,
+          "size": 13.5,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "text",
+          "text": "1. Match the packing",
+          "x": 558,
+          "y": 194,
+          "w": 336,
+          "h": 27,
+          "size": 20,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Reuse CC's groups and per-layer\ntile budgets.",
+          "x": 558,
+          "y": 227,
+          "w": 336,
+          "h": 58,
+          "size": 18,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "2. Fit once on calibration",
+          "x": 558,
+          "y": 300,
+          "w": 336,
+          "h": 27,
+          "size": 20,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Search one shared c per pair, then\nsolve joint constrained least squares.",
+          "x": 558,
+          "y": 333,
+          "w": 336,
+          "h": 58,
+          "size": 18,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "3. Execute the stored format",
+          "x": 558,
+          "y": 406,
+          "w": 336,
+          "h": 27,
+          "size": 20,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "FP16 coefficients, scales and pre-adds.\nNo gradient recovery.",
+          "x": 558,
+          "y": 440,
+          "w": 336,
+          "h": 58,
+          "size": 18,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Team 5 · CS 2420 Computing at Scale",
+          "x": 64,
+          "y": 521,
+          "w": 817,
+          "h": 15,
+          "size": 10.5,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "text",
+          "text": "2",
+          "x": 896,
+          "y": 520,
+          "w": 24,
+          "h": 15,
+          "size": 11,
+          "bold": false,
+          "color": "#566171",
+          "align": "right"
+        }
+      ],
+      "notes": "About 65 seconds. In our tiled array schedule, isolated zeros do not remove a scheduled tile. Column combining packs input columns so fewer tiles remain. Ordinary CC retains one member of a pair in each output row. LC also allows a shared sum or difference stream. For example, 2xa plus 2xb is represented by one coefficient 2 multiplying xa plus xb. The choice is row-specific, but c and its input arithmetic are shared across rows. We preserve RIA-style groups, the combined pair subset and CC layer allocation, then solve all selected constraints jointly. The fitted format has one FP16 coefficient and two selector bits per paired cell. Learned c adds one FP16 scale per pair. The primary evaluator includes FP16 scale and pre-add rounding. One-shot means calibration and one-time reconstruction with zero gradient updates.\n\nSources: ccpack/lc.py; validation/lc_branch_20261201/PROTOCOL.md; paper/lc_branch_20261201/paper.tex, Sections 3.1-3.6. Original CC: Kung, McDanel and Zhang, ASPLOS 2019, https://www.eecs.harvard.edu/~htk/publication/2019-asplos-kung-mcdanel-zhang.pdf"
+    },
+    {
+      "background": "#F8F7F4",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Final model results",
+          "x": 64,
+          "y": 49,
+          "w": 830,
+          "h": 22,
+          "size": 14,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "LC stays close to dense at 75% tile retention",
+          "x": 64,
+          "y": 78,
+          "w": 836,
+          "h": 61,
+          "size": 31,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Three-seed means; matched groups and per-layer tile budgets",
+          "x": 64,
+          "y": 143,
+          "w": 835,
+          "h": 32,
+          "size": 17,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "chart",
+          "x": 56,
+          "y": 188,
+          "w": 525,
+          "h": 236,
+          "title": "WikiText-2 PPL increase over dense (%)",
+          "kind": "column",
+          "categories": [
+            "OPT-125M",
+            "OPT-350M",
+            "OPT-1.3B"
+          ],
+          "series": [
+            {
+              "name": "CC + LS",
+              "values": [
+                23.947669927025927,
+                32.48271722482776,
+                14.335203229426563
+              ],
+              "color": "#89939F"
+            },
+            {
+              "name": "LC",
+              "values": [
+                1.6236113510548877,
+                3.6741012209744683,
+                -0.7205830976198424
+              ],
+              "color": "#2164AD"
+            },
+            {
+              "name": "+10% gate",
+              "values": [
+                10,
+                10,
+                10
+              ],
+              "color": "#C96B3C",
+              "line": true
+            }
+          ],
+          "minimum": -10,
+          "maximum": 40,
+          "major": 10,
+          "format": "0.0",
+          "legend": true
+        },
+        {
+          "type": "text",
+          "text": "9/9",
+          "x": 635,
+          "y": 184,
+          "w": 257,
+          "h": 72,
+          "size": 52,
+          "bold": true,
+          "color": "#147D69"
+        },
+        {
+          "type": "text",
+          "text": "model / seed runs pass\nboth +10% PPL gates",
+          "x": 635,
+          "y": 260,
+          "w": 263,
+          "h": 60,
+          "size": 20,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "≤ 4.02%",
+          "x": 635,
+          "y": 335,
+          "w": 263,
+          "h": 46,
+          "size": 32,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "largest PPL increase\non either corpus",
+          "x": 635,
+          "y": 383,
+          "w": 263,
+          "h": 54,
+          "size": 18,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "OPT-350M task gains vs CC",
+          "x": 635,
+          "y": 448,
+          "w": 263,
+          "h": 24,
+          "size": 15,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "PIQA +2.01 pp\nARC-Easy +2.48 pp",
+          "x": 635,
+          "y": 477,
+          "w": 263,
+          "h": 39,
+          "size": 15,
+          "bold": false,
+          "color": "#147D69"
+        },
+        {
+          "type": "table",
+          "values": [
+            [
+              "LC C4 PPL",
+              "125M",
+              "350M",
+              "1.3B"
+            ],
+            [
+              "3-seed mean",
+              "23.84",
+              "20.27",
+              "14.38"
+            ]
+          ],
+          "x": 64,
+          "y": 448,
+          "w": 513,
+          "h": 54,
+          "widths": [
+            180,
+            111,
+            111,
+            111
+          ],
+          "row_h": 27,
+          "size": 14.5,
+          "highlight_cols": [],
+          "highlight_rows": [
+            1
+          ]
+        },
+        {
+          "type": "text",
+          "text": "WikiText validation and a reused C4 development holdout. Tasks: full PIQA / ARC-Easy splits, seed 0.",
+          "x": 64,
+          "y": 521,
+          "w": 817,
+          "h": 15,
+          "size": 10.5,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "text",
+          "text": "3",
+          "x": 896,
+          "y": 520,
+          "w": 24,
+          "h": 15,
+          "size": 11,
+          "bold": false,
+          "color": "#566171",
+          "align": "right"
+        }
+      ],
+      "footnote": "WikiText validation and a reused C4 development holdout. Tasks: full PIQA / ARC-Easy splits, seed 0.",
+      "notes": "About 70 seconds. These are the supplied activation-normalized LC implementation, evaluated in its explicit packed FP16 format. The chart shows mean WikiText perplexity increase relative to dense across three calibration seeds. Ordinary CC increases perplexity by 23.95%, 32.48% and 14.34%; LC changes it by 1.62%, 3.67% and minus 0.72%. The corresponding mean WikiText PPL triples, dense / CC / LC, are 28.803 / 35.700 / 29.270 for 125M; 22.788 / 30.190 / 23.625 for 350M; and 15.126 / 17.295 / 15.017 for 1.3B. Every one of the nine model/seed runs passes the predeclared +10% gate on both WikiText and C4. The largest observed individual PPL increase is 4.015%. Slightly lower PPL than dense is not evidence of improved general intelligence. The C4 holdout is 64 calibration-disjoint documents from a pinned training shard, not the official C4 validation set. On full PIQA and ARC-Easy at seed 0, 350M gains 2.013 and 2.483 percentage points over CC, with paired 95% intervals [0.707,3.373] and [1.221,3.746]. These are secondary development measurements, not an equivalence test against dense.\n\nSources: validation/results/lc_branch_20261201/summary.json, main75; downstream/summary.json. All 34 supplemental fits and all 136 corpus/representation PPL measurements are included in the report. Error bars are omitted on this overview chart; all seed values and paired bootstrap intervals are in the report."
+    },
+    {
+      "background": "#F8F7F4",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Mechanism and ablation",
+          "x": 64,
+          "y": 49,
+          "w": 830,
+          "h": 22,
+          "size": 14,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "Simple shared directions retain most of the gain",
+          "x": 64,
+          "y": 78,
+          "w": 836,
+          "h": 61,
+          "size": 31,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Fixed c = 1 removes the scale multiplier",
+          "x": 64,
+          "y": 143,
+          "w": 835,
+          "h": 32,
+          "size": 17,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "text",
+          "text": "Matched reference LC ablation",
+          "x": 64,
+          "y": 192,
+          "w": 420,
+          "h": 28,
+          "size": 20,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "table",
+          "values": [
+            [
+              "Model",
+              "Learned c",
+              "Fixed c = 1"
+            ],
+            [
+              "125M",
+              "29.381",
+              "29.113"
+            ],
+            [
+              "350M",
+              "23.570",
+              "23.581"
+            ],
+            [
+              "1.3B",
+              "15.115",
+              "15.015"
+            ]
+          ],
+          "x": 64,
+          "y": 233,
+          "w": 405,
+          "h": 140,
+          "widths": [
+            115,
+            135,
+            155
+          ],
+          "row_h": 35,
+          "size": 17,
+          "highlight_cols": [
+            2
+          ],
+          "highlight_rows": []
+        },
+        {
+          "type": "text",
+          "text": "WikiText PPL, means of 3 seeds",
+          "x": 64,
+          "y": 384,
+          "w": 405,
+          "h": 25,
+          "size": 15,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "text",
+          "text": "All 9 fixed-c runs pass both gates",
+          "x": 64,
+          "y": 420,
+          "w": 425,
+          "h": 31,
+          "size": 19,
+          "bold": true,
+          "color": "#147D69"
+        },
+        {
+          "type": "text",
+          "text": "Same inverse-metric selection and joint fit.\nOnly c is fixed in this ablation.",
+          "x": 64,
+          "y": 464,
+          "w": 425,
+          "h": 38,
+          "size": 14,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "text",
+          "text": "How many c candidates?",
+          "x": 527,
+          "y": 192,
+          "w": 370,
+          "h": 28,
+          "size": 20,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "table",
+          "values": [
+            [
+              "Search",
+              "WT PPL",
+              "Search (s)"
+            ],
+            [
+              "11",
+              "29.339",
+              "0.41"
+            ],
+            [
+              "21",
+              "29.074",
+              "0.56"
+            ],
+            [
+              "41",
+              "29.226",
+              "0.97"
+            ],
+            [
+              "81",
+              "29.190",
+              "1.51"
+            ],
+            [
+              "Refined",
+              "29.218",
+              "1.78"
+            ],
+            [
+              "Alternating",
+              "29.252",
+              "1.53"
+            ]
+          ],
+          "x": 527,
+          "y": 232,
+          "w": 368,
+          "h": 175,
+          "widths": [
+            114,
+            112,
+            142
+          ],
+          "row_h": 25,
+          "size": 14.5,
+          "highlight_cols": [],
+          "highlight_rows": [
+            3
+          ]
+        },
+        {
+          "type": "text",
+          "text": "41-point proxy: 0.119% above\nlocal refinement",
+          "x": 527,
+          "y": 418,
+          "w": 368,
+          "h": 48,
+          "size": 17,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "Search takes 2.63% of fit time\nwith calibration moments cached",
+          "x": 527,
+          "y": 471,
+          "w": 368,
+          "h": 41,
+          "size": 15,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Right: imported LC, OPT-125M, 75% retention, seed 0. Local refinement does not certify a global optimum.",
+          "x": 64,
+          "y": 521,
+          "w": 817,
+          "h": 15,
+          "size": 10.5,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "text",
+          "text": "4",
+          "x": 896,
+          "y": 520,
+          "w": 24,
+          "h": 15,
+          "size": 11,
+          "bold": false,
+          "color": "#566171",
+          "align": "right"
+        }
+      ],
+      "footnote": "Right: imported LC, OPT-125M, 75% retention, seed 0. Local refinement does not certify a global optimum.",
+      "notes": "About 65 seconds. Two checks explain the gain. On the left, a matched ablation of our earlier inverse-metric reference fixes c to one while keeping the selector, groups, allocation and reconstruction protocol unchanged. Its perplexity remains very close to learned c, and all nine endpoints still pass both quality gates. This isolates the value of the mixed directions from the value of learning the scale. This ablation belongs to the earlier reference, not a claim that the imported branch itself used c=1. The right table tests the actual imported implementation: 11,21,41,81 grid points, local golden-section refinement and alternating direction fitting. The 41-point proxy is 0.118567% above local refinement, and search is 0.9686 seconds out of a 36.7961-second fit with moments cached, or 2.6323%. More search does not consistently improve held-out PPL, so we keep the predeclared 41-point setting. A stronger axis-only control also fails the dual gate on all three 125M and 350M seeds, supporting the effect of mixed directions.\n\nSources: paper/lc_20261201/table_fixed.tex; validation/results/lc_20261201/AXIS_CONTROL.md; validation/results/lc_branch_20261201/c_search.csv and summary.json."
+    },
+    {
+      "background": "#F8F7F4",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Implemented systolic array",
+          "x": 64,
+          "y": 49,
+          "w": 830,
+          "h": 22,
+          "size": 14,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "The array saves about 23% of compute cycles",
+          "x": 64,
+          "y": 78,
+          "w": 836,
+          "h": 61,
+          "size": 31,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "4 × 12 FP16/FP32 array, 128 tokens, 24 original input words per clock",
+          "x": 64,
+          "y": 143,
+          "w": 835,
+          "h": 32,
+          "size": 17,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "chart",
+          "x": 52,
+          "y": 203,
+          "w": 506,
+          "h": 234,
+          "title": "Array-run cycles (lower is better)",
+          "kind": "bar",
+          "categories": [
+            "Dense",
+            "LC, learned c",
+            "LC, c = 1"
+          ],
+          "series": [
+            {
+              "name": "Cycles",
+              "values": [
+                568,
+                438,
+                435
+              ],
+              "color": "#2164AD",
+              "point_colors": [
+                "#89939F",
+                "#2164AD",
+                "#147D69"
+              ]
+            }
+          ],
+          "minimum": 0,
+          "maximum": 650,
+          "major": 200,
+          "format": "0",
+          "legend": false
+        },
+        {
+          "type": "text",
+          "text": "Area and cycle tradeoff",
+          "x": 591,
+          "y": 198,
+          "w": 308,
+          "h": 28,
+          "size": 20,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "table",
+          "values": [
+            [
+              "vs dense",
+              "Learned c",
+              "c = 1"
+            ],
+            [
+              "Speedup",
+              "1.297×",
+              "1.306×"
+            ],
+            [
+              "Area ratio",
+              "1.275×",
+              "1.183×"
+            ],
+            [
+              "Area-time gain",
+              "1.65%",
+              "9.37%"
+            ]
+          ],
+          "x": 591,
+          "y": 241,
+          "w": 305,
+          "h": 132,
+          "widths": [
+            124,
+            91,
+            90
+          ],
+          "row_h": 33,
+          "size": 14.5,
+          "highlight_cols": [
+            2
+          ],
+          "highlight_rows": []
+        },
+        {
+          "type": "text",
+          "text": "Bandwidth determines the gain",
+          "x": 591,
+          "y": 393,
+          "w": 308,
+          "h": 28,
+          "size": 17,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "At 12 words/clock:\nLC takes 565 / 562 cycles\nversus 568 for dense.",
+          "x": 591,
+          "y": 427,
+          "w": 308,
+          "h": 68,
+          "size": 17,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Actual model operands: 56,784 outputs checked\nat RTL and again through the physical netlist",
+          "x": 64,
+          "y": 455,
+          "w": 502,
+          "h": 46,
+          "size": 15.5,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Clocked macro simulation + Nangate45 area estimates. External memory service, clock-tree synthesis and energy excluded.",
+          "x": 64,
+          "y": 521,
+          "w": 817,
+          "h": 15,
+          "size": 10.5,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "text",
+          "text": "5",
+          "x": 896,
+          "y": 520,
+          "w": 24,
+          "h": 15,
+          "size": 11,
+          "bold": false,
+          "color": "#566171",
+          "align": "right"
+        }
+      ],
+      "footnote": "Clocked macro simulation + Nangate45 area estimates. External memory service, clock-tree synthesis and energy excluded.",
+      "notes": "About 70 seconds. These are hardware simulation results, not GPU timing. We implemented a 4-by-12 weight-stationary FP16 multiply/FP32 accumulate systolic macro. At a common input cap of 24 original FP16 words per clock and 128 tokens, dense takes 568 array-run cycles, variable-c LC takes 438, and fixed-c LC takes 435. Those are 1.297x and 1.306x speedups. The same global-route compute-macro areas are 1.2754x and 1.1835x dense, so area-time improves by 1.65% and 9.37%, respectively. The fixed-scale result is a separate, quality-tested variant. Imported variable-c weights, selectors, scales and actual dense-model C4 activations pass 56,784 independent arithmetic-oracle output checks at RTL and again through the physical netlist. These cover six layer patches from two 125M seeds, four token counts and two issue intervals. At only 12 original words/clock, cycles become 565 and 562, versus 568 dense, and area-time is worse. The result therefore requires sufficient original-input bandwidth. Netlist replay is zero delay. This is not full-model silicon latency or energy, and it excludes external memory, bank conflicts and clock-tree synthesis.\n\nSources: validation/results/lc_20261201/bandwidth_area_time.csv and HARDWARE_REPORT.md; validation/results/lc_branch_20261201/array/result.json and array/postphysical.json."
+    },
+    {
+      "background": "#EAF0F6",
+      "elements": [
+        {
+          "type": "text",
+          "text": "Conclusion and contribution",
+          "x": 64,
+          "y": 49,
+          "w": 830,
+          "h": 22,
+          "size": 14,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "One-shot LC preserves quality on three OPT scales",
+          "x": 64,
+          "y": 78,
+          "w": 836,
+          "h": 61,
+          "size": 31,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "More expressive packing",
+          "x": 64,
+          "y": 175,
+          "w": 284,
+          "h": 27,
+          "size": 20,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "Four shared input streams retain much more quality\nthan selecting only one original input per cell.",
+          "x": 365,
+          "y": 175,
+          "w": 532,
+          "h": 59,
+          "size": 19,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "A low-cost implementation",
+          "x": 64,
+          "y": 248,
+          "w": 286,
+          "h": 27,
+          "size": 20,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "Fixed sum/difference streams retain the main gain\nwhile removing the scale multiplier.",
+          "x": 365,
+          "y": 248,
+          "w": 532,
+          "h": 59,
+          "size": 19,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "A measured operating boundary",
+          "x": 64,
+          "y": 321,
+          "w": 287,
+          "h": 49,
+          "size": 19,
+          "bold": true,
+          "color": "#2164AD"
+        },
+        {
+          "type": "text",
+          "text": "The implemented array benefits when its feeder\ncan supply the original inputs fast enough.",
+          "x": 365,
+          "y": 321,
+          "w": 532,
+          "h": 59,
+          "size": 19,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Closest prior work",
+          "x": 64,
+          "y": 393,
+          "w": 832,
+          "h": 25,
+          "size": 17,
+          "bold": true,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Kung et al., ASPLOS 2019\nCC for CNNs with retraining",
+          "x": 64,
+          "y": 428,
+          "w": 255,
+          "h": 43,
+          "size": 14.5,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "SparseGPT, ICML 2023\nOne-shot weight reconstruction",
+          "x": 350,
+          "y": 428,
+          "w": 258,
+          "h": 43,
+          "size": 14.5,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "LUT-GEMM, Park et al.\nShared input precomputation",
+          "x": 642,
+          "y": 428,
+          "w": 257,
+          "h": 43,
+          "size": 14.5,
+          "bold": false,
+          "color": "#17263B"
+        },
+        {
+          "type": "text",
+          "text": "Next: a second model family, fresh evaluation and memory-inclusive simulation",
+          "x": 64,
+          "y": 486,
+          "w": 836,
+          "h": 27,
+          "size": 16,
+          "bold": true,
+          "color": "#147D69"
+        },
+        {
+          "type": "text",
+          "text": "Team 5 · CS 2420 Computing at Scale",
+          "x": 64,
+          "y": 521,
+          "w": 817,
+          "h": 15,
+          "size": 10.5,
+          "bold": false,
+          "color": "#566171"
+        },
+        {
+          "type": "text",
+          "text": "6",
+          "x": 896,
+          "y": 520,
+          "w": 24,
+          "h": 15,
+          "size": 11,
+          "bold": false,
+          "color": "#566171",
+          "align": "right"
+        }
+      ],
+      "notes": "About 45 seconds. The conclusion is that a small input-direction dictionary can make one-shot column combining substantially more accurate on the tested OPT models. The fixed sum/difference form retains most of this improvement with lower circuit cost. The hardware study identifies the required input bandwidth rather than treating reduced tile counts as automatic system speedup. CC, least-squares reconstruction and shared precomputation all have prior art. Our contribution is the concrete four-stream CC execution format together with controlled quality experiments and an implemented cost boundary. We do not claim a new least-squares principle, universal Transformer superiority to CNNs, a monotonic scaling law or end-to-end accelerator speedup. The next confirmation should freeze the chosen format and test another model family on fresh evaluation data, then include memory and interconnect costs.\n\nReferences:\nKung, McDanel and Zhang (ASPLOS 2019), Packing Sparse Convolutional Neural Networks for Efficient Systolic Array Implementations: Column Combining Under Joint Optimization. https://www.eecs.harvard.edu/~htk/publication/2019-asplos-kung-mcdanel-zhang.pdf\nFrantar and Alistarh (ICML 2023), SparseGPT. https://proceedings.mlr.press/v202/frantar23a.html\nPark et al., LUT-GEMM. https://arxiv.org/abs/2206.09557v4\nAdditional boundaries discussed in the paper: GPTVQ, AQLM and RIA. The present study does not establish superiority over all of them."
+    }
+  ],
+  "source_pdf": "C:/Users/86138/Downloads/Team_5__Terry_Su__Simon_Kang__Kyle_Wang__Mark_Hu-3 (1).pdf",
+  "source_sha256": {
+    "validation/results/lc_branch_20261201/summary.json": "8938299a0af8117b12428d869b603c26fc0a669252de25672a639e6ff8a3c30a",
+    "validation/results/lc_branch_20261201/downstream/summary.json": "6414b888ec689b539301bd25eddc3f9fd7acfc0cb16c428e7405ba0d67a9fa9a",
+    "validation/results/lc_20261201/REPORT.md": "d2db0c3f7d3ba28d17cf19a74fc9a82cbaef395455db8e807fb8be0b64433008",
+    "validation/results/lc_20261201/bandwidth_area_time.csv": "6c082e62b06739e047db78417ebcc816b63e13daa5307bd9a25691cd989585c6",
+    "paper/lc_20261201/table_fixed.tex": "47230153145dbe7cf522303fd1a1850147bac80a9a0f8a8011dd676d7cdcd240"
+  }
+}

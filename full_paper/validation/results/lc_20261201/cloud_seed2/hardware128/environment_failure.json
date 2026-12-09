@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "jobs": [],
+  "tool_sha256": {
+    "yosys": "88c0a12bb814a1a8716b1ae10b482e35d3005ed558e1f5f626b3dc983ea3abd0",
+    "yosys-abc": "001a99fb8648794076dd238e42f3bd8c5112a4b8bd89660883325a7e0d006043"
+  },
+  "error": "CalledProcessError(1, ['chroot', '/opt/cc-research/lc-20261201-seed2/hwroot', '/usr/bin/yosys', '-s', '/mnt/d/CS2420/Project/validation/results/lc_20261201/column_cost/r128_f2/synth.ys'])",
+  "traceback": "Traceback (most recent call last):\n  File \"/opt/cc-research/lc-20261201-seed2/output/hardware_shard.py\", line 33, in main\n    for result in pool.map(job,(2,3)):\n  File \"/usr/lib/python3.10/concurrent/futures/_base.py\", line 621, in result_iterator\n    yield _result_or_cancel(fs.pop())\n  File \"/usr/lib/python3.10/concurrent/futures/_base.py\", line 319, in _result_or_cancel\n    return fut.result(timeout)\n  File \"/usr/lib/python3.10/concurrent/futures/_base.py\", line 458, in result\n    return self.__get_result()\n  File \"/usr/lib/python3.10/concurrent/futures/_base.py\", line 403, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.10/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/opt/cc-research/lc-20261201-seed2/output/hardware_shard.py\", line 15, in job\n    subprocess.run(['chroot',str(CHROOT),'/usr/bin/yosys','-s',f'/mnt/d/CS2420/Project/validation/results/lc_20261201/column_cost/r128_f{fmt}/synth.ys'],\n  File \"/usr/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['chroot', '/opt/cc-research/lc-20261201-seed2/hwroot', '/usr/bin/yosys', '-s', '/mnt/d/CS2420/Project/validation/results/lc_20261201/column_cost/r128_f2/synth.ys']' returned non-zero exit status 1.\n"
+}

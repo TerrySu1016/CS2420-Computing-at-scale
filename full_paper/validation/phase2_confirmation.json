@@ -1,0 +1,12 @@
+{
+  "declared_date":"2026-11-08",
+  "selected_recipe":"fc2-only, 50% columns in every contraction matrix, original RIA/Wanda full reallocation plus exact anchored row LS, eta=0.01. All other matrices dense.",
+  "selection_evidence":"Seed-0 development PPL: fixed 31.8247847, swap 32.0041574, covariance-pair 32.1781780, RIA 31.5426758. Mean-only recovery on the RIA masks gives 33.5818929 and affine LS 31.5407264, effectively unchanged from homogeneous LS. Select the existing RIA plus homogeneous LS without adding an intercept or changing damping.",
+  "new_pipeline_seeds":[1,2],
+  "seed0":"Reuse fc2_ria, no regrouping or recompression",
+  "evaluation":"Full WikiText-2 validation for seed robustness, followed by full WikiText-2 test for all three saved recipes. Test values will not select another recipe in this confirmation stage.",
+  "criteria":"Report all seeds. The <=10% PPL increase threshold remains unchanged on each split relative to its dense reference. A single positive seed does not establish robustness.",
+  "mechanism_controls":"For frozen seed-0 RIA supports, evaluate original masked weights without compensation on validation. Measure masked vs compensated local error on 16 fresh C4 documents (seed 17) with strict calibration-document disjointness. Also measure affine LS on the same held-out inputs as a control.",
+  "work":"Exactly 4320 vs 5184 block-linear tiles for a 128x128 array. Compute additional language-head accounting separately. No end-to-end speedup claim.",
+  "negative_findings":"Do not retry covariance grouping with more hyperparameters after it failed to improve the selected recipe in development. Affine LS adds no material PPL benefit in the seed-0 control."
+}

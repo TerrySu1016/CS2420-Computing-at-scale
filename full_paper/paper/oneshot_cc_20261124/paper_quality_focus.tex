@@ -1,0 +1,352 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.72in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,enumitem,xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{balance}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=*}
+\setlist[description]{style=nextline,leftmargin=1em,labelindent=0pt,labelwidth=0pt,labelsep=1em}
+\setlength{\emergencystretch}{1.5em}
+\graphicspath{{figures/}}
+\newcommand{\CC}{\mathrm{CC}}
+\newcommand{\PPL}{\operatorname{PPL}}
+\newcommand{\source}[1]{{\small\path{#1}}}
+\hypersetup{pdftitle={One-Shot Column Combining for Transformers: Quality Preservation and Systolic Compute Reduction},pdfauthor={Terry Su, Simon Kang, Kyle Wang, Mark Hu}}
+\title{One-Shot Column Combining for Transformers:\\Quality Preservation and Systolic Compute Reduction}
+\author{Terry Su \quad Simon Kang \quad Kyle Wang \quad Mark Hu\\
+\small Harvard University, CS2420, Team 5}
+\date{November 24, 2026 \quad\textnormal{Research manuscript}}
+\begin{document}
+\twocolumn[\maketitle
+\begin{abstract}
+Column combining (CC) offers a way to translate sparse weights into fewer systolic-array operations while retaining row-dependent input choices. We develop and evaluate a calibration-based, one-shot CC pipeline for pretrained Transformer feed-forward output projections, combining activation-aware grouping with a single constrained least-squares fit and zero gradient recovery steps. Across seven language-model checkpoints, the approach preserves quality at reduced target-projection work. In a two-seed OPT-1.3B confirmation, three-of-four retention increases C4 perplexity by just 0.37--0.41\%, compared with 5.86--6.74\% for compensated channel pruning at equal static linear work. On Qwen2.5-7B, the corresponding development penalties are 1.17\% for CC and 4.84\% for the nearly work-matched channel control; seven-of-eight retention reduces the CC penalty to 0.20\%. The observed Qwen C4 penalty decreases across the tested 0.5B--7B checkpoints. A 48-PE FP16/FP32 systolic macro executes saved CC weights correctly in all 72 paired RTL and netlist workloads and reduces array-run cycles by 25\%. For a 32-token workload, that reduction translates into 2.90\% fewer total cycles against indexed dense execution; input service and setup determine the total benefit. The study establishes a replicated quality/static-work advantage and a verified systolic realization of one-shot Transformer CC, while identifying the input-delivery conditions needed to exploit its compute savings.
+\end{abstract}\vspace{1em}]
+
+\section{Introduction}
+Pretrained Transformers are expensive to execute, yet their weights can often be compressed using a small calibration sample. The challenge is to preserve model quality while expressing the remaining computation in a form that regular hardware can exploit. Column combining (CC), introduced for convolutional neural networks, packs compatible weights into shared physical columns and equips processing elements with input selectors \cite{kung2019}. Its original joint optimization used retraining. Here we investigate a post-training operating point: calibrate the pretrained model, fit the retained weights once, and execute the packed result without gradient-based recovery.
+
+The key opportunity is the flexibility of row-dependent retention. Removing an entire FFN channel forces every output row to lose the same input. CC permits each row to retain a different subset while using the same number of physical lanes. This flexibility is useful only if it preserves quality after complete-model composition and can be realized with explicit input-selection hardware. Our study connects these two requirements.
+
+We address three questions. \textbf{RQ1:} How much quality does one-shot CC preserve relative to compensated channel removal at matched static work? \textbf{RQ2:} How does that tradeoff vary with checkpoint size, packing density, and architecture? \textbf{RQ3:} How much of the saved array computation survives input service and setup? We use full-model GPU evaluations for quality, analytical schedules for bandwidth sensitivity, and clocked RTL/netlist execution for a concrete systolic implementation.
+
+The principal contributions are:
+\begin{enumerate}
+\item \textbf{Replicated quality at reduced work.} Across seven language-model checkpoints, an established-component CC pipeline preserves useful FFN-output quality without gradient recovery. A fresh-C4 OPT-1.3B confirmation limits the PPL increase to 0.37--0.41\%, versus 5.86--6.74\% for a compensated channel baseline receiving both producer and consumer work credit.
+\item \textbf{Scale and method characterization.} A completed seven-strategy Qwen2.5-7B matrix extends the observed favorable size association and isolates grouping, compensation, and 3:4 versus 7:8 retention. A matched ConvNeXt/DeiT study also demonstrates transfer beyond the language-model checkpoints.
+\item \textbf{Verified systolic compute reduction.} A synthesized 48-PE macro executes actual saved CC weights in 72 paired workloads, using 25\% fewer array-run cycles. A complete macro counter breakdown and a bandwidth-sensitive linear-operator model identify where input service and setup constrain the total gain.
+\end{enumerate}
+Our contribution is the combined empirical evaluation and implementation of this one-shot operating point. The scores, least-squares identity, and sparse-routing construction are attributed to existing work. The main comparisons concern quality, static work, and declared execution boundaries; full-model hardware latency is outside the current implementation.
+
+\section{Related Work and Positioning}
+\paragraph{CC and structured sparse routing.}
+Kung et al. introduced CNN column combining with joint pruning and retraining, supported by bit-serial hardware designs \cite{kung2019}. We examine post-training Transformer quality and an FP16/FP32 systolic realization. Hubara et al.'s supplementary analysis relates retained positions to multiplexer fan-in \cite{hubara2021}; the two-choice lanes used here follow that established routing principle.
+
+\paragraph{Pruning and reconstruction.}
+SparseGPT establishes one-shot language-model pruning with second-order reconstruction \cite{sparsegpt}. Wanda scores weights using activation magnitudes \cite{wanda}; RIA combines relative importance with activations and channel permutation \cite{ria}. Pool and Yu study permutations for N:M sparsity \cite{pool2021}. Our harness adapts these components to separate grouping, support selection, and compensation at a common packing budget. ``RIA grouping'' and ``Wanda grouping'' denote these adaptations rather than full reproductions of the official pipelines. Fixed-support reconstruction and permutation are the foundation for the transfer and execution study.
+
+\paragraph{Structural and alternative compression.}
+SliceGPT changes the representation to remove matrix rows and columns \cite{slicegpt}. Our comparison uses compensated coupled-channel removal with explicit producer credit; it does not establish a ranking against a full SliceGPT reproduction. GPTVQ and AQLM provide related vector and additive representations \cite{gptvq,aqlm}. Separate directional-code experiments are documented in Appendix~\ref{app:negative}; they use a different representation and scope from the ordinary selector CC evaluated in the main paper.
+
+\section{One-Shot Compression Method}
+\subsection{Scope, objective, and terminology}
+Let a target projection have weights $W\in\mathbb{R}^{m\times d}$ and calibration inputs $X\in\mathbb{R}^{n\times d}$. We compress the FFN contraction, or output, projection in each Transformer block. Attention, embeddings, the vocabulary output head, and the FFN producers remain dense in the CC models. The total-model saving is consequently much smaller than the fractional reduction in this projection. Biases are unchanged.
+
+``One-shot'' means calibration-based post-training compression with zero gradient updates, no LoRA, and no recovery training. We propagate dense-model calibration activations and fit each final support once. The process does change surviving weight values, and it is not data-free. Zero-shot downstream evaluation is a separate statement about the number of task demonstrations.
+
+For a row $w$ of $W$, estimate $H=X^\top X/n$ in FP32 and set
+\begin{equation}
+ A=H+\lambda I,\qquad \lambda=0.01\operatorname{mean}(\operatorname{diag}H),\quad G=A^{-1}.
+\end{equation}
+Given deleted coordinates $D$, the fitted row solves
+\begin{equation}
+ \min_{\widehat w:\widehat w_D=0}\ (\widehat w-w)A(\widehat w-w)^\top.
+ \label{eq:objective}
+\end{equation}
+This is output reconstruction plus a ridge anchored at the original weights. Its solution is
+\begin{equation}
+ \widehat w=w-w_D(G_{DD})^{-1}G_{D,:}.
+ \label{eq:ls}
+\end{equation}
+We use Cholesky solves, explicitly zero the deleted entries, and cast to the checkpoint precision. The no-LS ablation preserves exactly the same mask and simply zeros the deleted values. The offline solve is not executed by the inference array.
+
+\subsection{Column grouping and row-dependent deletion}
+Groups partition the $d$ input columns. A group of width $q$ retains $q-1$ values in every output row; our notation counts \emph{retained} weights, so 3:4 means 75\% retention and 7:8 means 87.5\% retention. It must not be confused with conventions that count zeros.
+
+Grouping uses either the Wanda-style score
+\begin{equation}
+ S^{\mathrm{W}}_{ij}=|W_{ij}|\sqrt{H_{jj}},
+\end{equation}
+or the RIA-style score
+\begin{equation}
+ S^{\mathrm{R}}_{ij}=\left(\frac{|W_{ij}|}{\sum_r |W_{rj}|}+\frac{|W_{ij}|}{\sum_c |W_{ic}|}\right)H_{jj}^{1/4}.
+\end{equation}
+Denominators are floored at $10^{-20}$. For the implemented grouping surrogate,
+\begin{equation}
+ J(\mathcal G)=\sum_i\sum_{g\in\mathcal G}\min_{j\in g}S_{ij}.
+\end{equation}
+We sort columns by total score, initialize alternating ascending/descending bands, then make one pass over the $q$ slots. For each slot, a linear assignment matches its movable columns to the other fixed members of each group. The cost of a match is the sum, across rows, of the smaller of the fixed-group minimum and the movable-column score. A proposal is accepted only if the FP32-evaluated objective does not increase. This is a coordinate assignment heuristic, not a globally optimal partition search.
+
+After grouping, all grouped methods delete the minimum \emph{singleton OBS} score in each row and group:
+\begin{equation}
+ d_{i,g}=\arg\min_{j\in g}\frac{W_{ij}^2}{G_{jj}}.
+ \label{eq:delete}
+\end{equation}
+The singleton score is only a surrogate for joint reconstruction error. We then solve Eq.~\ref{eq:ls} for the entire deleted set of that row. Thus grouping score, support selection, and final compensation are distinct operations. Fixed grouping uses consecutive groups with the same deletion rule and LS objective.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{method.pdf}
+\caption{Conventional one-shot 3:4 CC. Each row deletes one of four inputs, then packs the three retained coefficients. Lane $j$ uses input $j$ or $j+1$ in group order. The figure is a schematic, not experimental weights. Calibration and LS are offline; GPU quality and array execution are evaluated separately.}
+\label{fig:method}
+\end{figure*}
+
+\subsection{Packing and input selection}
+For an ordered group $(g_0,\ldots,g_{q-1})$ with deleted position $t$, packed lane $j\in\{0,\ldots,q-2\}$ stores
+\begin{equation}
+ V_{ij}=\widehat W_{i,g_{j+\mathbf{1}[j\ge t]}},\qquad
+ b_{ij}=\mathbf{1}[j\ge t].
+\end{equation}
+It multiplies this value by either $x_{g_j}$ or $x_{g_{j+1}}$ according to the stored selector $b_{ij}$. Each retained lane therefore has two candidates even when $q=8$. Input-group width $q$, candidate fan-in two, and a possible shared-row selection granularity are different quantities. This manuscript does not claim a measured $q$-way selector or a successful new row-sharing algorithm.
+
+Mathematically the packed operator equals the masked compensated matrix. Shared candidate delivery can read each of the $q$ inputs once and forward overlapping pairs to $q-1$ lanes, instead of reading $2(q-1)$ candidates independently. It does not eliminate the need to supply the original inputs. Numerical equivalence in finite precision is verified only for the declared reference checks and hardware workloads.
+
+\subsection{Fair coupled-channel baseline}
+Removing an FFN channel eliminates its consumer column and its producer row. For a standard OPT FFN with hidden width $h$ and intermediate width $d$, deleting $r$ channels saves $2hr$ useful MACs per token. A gated Qwen FFN has two producers, giving $3hr$. CC deletes $d/q$ coefficients per output row and saves $hd/q$ MACs. We therefore choose
+\begin{equation}
+ r=\left\lfloor\frac{\lfloor d/q\rfloor}{p+1}\right\rfloor,
+ \quad p=1\ (\mathrm{OPT}),\quad p=2\ (\mathrm{Qwen}).
+\end{equation}
+Shared deleted channels minimize the summed singleton OBS score, and their consumer weights receive the same anchored LS fit. Producer savings are credited even where quality evaluation uses equivalent masked dense operators. This does not turn GPU wall time into a compact-kernel benchmark.
+
+For Qwen-7B, $d=18{,}944$, so the 3:4 control removes 1,578 channels and the 7:8 control removes 789. Their saved useful MACs are 0.0422\% below the corresponding CC saving because of integer rounding; they retain very slightly more computation. Tile padding is separately charged in the cycle model. Neither equal useful MACs nor equal tiles implies equal area or latency.
+
+\subsection{Vision variant}
+For the ConvNeXt/DeiT transfer experiment we use conventional adjacent-pair CC at mild budgets. Wanda scores select both the survivor within a pair and the pairs to merge; the pair penalty is the summed squared score of the discarded member. Unmerged columns remain singletons. This avoids a blanket 50\% pre-pruning stage, which biased early mild-budget experiments. The same LS objective is used, and channel pruning receives producer and consumer credit. This pair-based recipe is deliberately reported separately from the language-model 3:4 assignment recipe.
+
+\section{Experimental Protocol}
+\subsection{Language models and data roles}
+The development scale study uses OPT-125M, OPT-1.3B, OPT-2.7B \cite{opt}, and Qwen2.5-0.5B, 1.5B, 3B, and 7B \cite{qwen}. All are base checkpoints. OPT uses FP16; Qwen uses BF16 after a dense FP16 numerical failure in the earlier pilot. Each model uses 128 calibration sequences of 2,048 tokens, calibration seed 11, and dense-propagated covariances. Perplexity is evaluated on nonoverlapping WikiText validation windows \cite{wikitext} and 64 C4 development documents \cite{t5}, with 2,047 scored next-token targets per window. Calibration and development document identities are disjoint. These samples have nevertheless been used for iterative research and remain \emph{development} evidence.
+
+The Qwen-7B matrix completed all 28 layers for seven strategies and both evaluation corpora. Its actual parameter count is 7,615,616,512. Calibration documents, sampled offsets, token hashes, evaluation token hashes, and the data manifest match those of the smaller Qwen scale runs. Precision, grouping objective, deletion rule, and fit are also consistent. The newer worker changes solve batching and adds ablations; this is not a bitwise cross-worker replication. OPT-6.7B was planned but never ran because A100-80GB capacity was unavailable. No result is imputed for it.
+
+The stronger OPT-1.3B confirmation freezes RIA-style 3:4 CC and two coupled-channel controls before evaluating calibration seeds 23 and 37. The primary endpoint is 64 newly selected official-C4 validation documents, excluded from the earlier sample pools. WikiText test is secondary and was already used in earlier project phases. The broader project history precludes describing all evaluation data as untouched. We preserve this distinction instead of pooling confirmation and development PPL.
+
+The PIQA screen evaluates all 1,838 validation items for the first prespecified confirmation seed with zero demonstrations in lm-evaluation-harness 0.4.4 \cite{piqa,lmeval}. Raw multiple-choice accuracy is primary; character-normalized accuracy is secondary. The public task was previously used in the project. It is not an independent downstream confirmation.
+
+\subsection{Matched CNN/Transformer protocol}
+We compare ImageNet-1K pretrained ConvNeXt-Base \cite{convnext} and DeiT-Base \cite{deit} at a common 224-pixel preprocessing setting, FP32, and identical 8,000 evaluation images (eight per class). Two calibration draws use 1,000 images each, 32 sampled spatial/token positions per image and layer, and overlap in 504 images. Class labels select balanced samples and compute accuracy but are never used to fit compression. The targets are approximately 5\% and 10\% whole-model static MAC savings; accounting includes convolutions, linears, and attention QK/AV, but not memory or elementwise operations. We compress MLP contraction projections only. Both methods reset from the dense checkpoint, and both receive dense calibration covariances. Packed multiplication and physically narrowed channel MLPs are numerically checked. The evaluation subset was used previously, and common preprocessing differs from checkpoint-native benchmark recipes.
+
+\subsection{Statistics and provenance}
+We report paired differences against each checkpoint's own dense baseline. With per-window loss $\ell_i$, PPL is $\exp(\overline\ell)$; relative PPL difference is $100[\exp(\overline{\ell^{(a)}-\ell^{(b)}})-1]$. For the new Qwen-7B analysis we use 10,000 paired bootstrap resamples with fixed analysis seed 20261124. C4 resampling units are documents; WikiText windows are a descriptive approximation and are not independent documents. Vision intervals resample 1,000 paired class clusters over 10,000 draws. PIQA uses 50,000 paired item draws. Intervals are descriptive, unadjusted for the many exploratory comparisons, and conditional on the recorded calibration seeds. Two calibration seeds cannot identify a precise population distribution.
+
+Deterministic hardware counters receive no confidence intervals. Different weight patches validate functional coverage, not independent timing noise. The accompanying CPU replay recomputes saved PPL, verifies source and endpoint-record hashes, checks Qwen layer completion and common covariances, and regenerates all figures and tables. It does not rerun models or claim to redownload every remote tensor payload.
+
+\section{Model-Quality Results}
+\subsection{Replicated quality versus static work}
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{quality_work_advantage.pdf}
+\caption{The central quality/static-work result. CC preserves more quality than compensated coupled-channel pruning, whose accounting includes producer and consumer savings. Left: fresh-C4 OPT-1.3B confirmation, two separate calibration seeds at 3:4 CC retention. Right: Qwen-7B C4 development, seed 11, at two budgets with nearly matched work. Each bar is one full-model evaluation; these panels have different evidence roles and are not pooled. Absolute PPL and paired intervals appear in the tables and data exports.}
+\label{fig:qualitywork}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}\input{tables/replication.tex}
+\caption{OPT-1.3B C4 confirmation PPL. CC retains 75\% of FFN output weights; matched and wider channel controls retain 87.5\% and 93.75\% of FFN channels. All use LS.}
+\label{tab:rep}
+\end{table}
+Figure~\ref{fig:qualitywork} highlights the quality margin at matched static work; Table~\ref{tab:rep} gives the strongest confirmation. Dense C4 PPL is 13.7427. CC increases it by 0.410\% and 0.369\% for seeds 23 and 37. The equal-static-work coupled channel control increases it by 5.863\% and 6.744\%; even the wider channel control loses 2.827\% and 3.220\%. The paired CC-versus-matched-channel PPL changes are $-5.151\%$ and $-5.972\%$. The first seed's descriptive 95\% interval is $[-5.923,-4.478]\%$. This supports a quality/static-work advantage within this FFN scope, not a latency or equal-area advantage.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}\input{tables/piqa.tex}
+\caption{Full PIQA screen, OPT-1.3B seed 23. All rows evaluate the same 1,838 items; no task recovery training.}
+\label{tab:piqa}
+\end{table}
+Table~\ref{tab:piqa} shows identical raw aggregate accuracy for dense and CC: 1,317 correct, or 71.654\%. Seventeen items improve and seventeen regress. The paired difference interval is $[-0.598,0.598]$ percentage points (pp); normalized accuracy decreases by 0.544 pp. Equal aggregate accuracy on this task is useful evidence of feasibility, but is neither formal equivalence nor a guarantee that accuracy never drops.
+
+\subsection{Scale association and the completed 7B matrix}
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{scale_quality.pdf}
+\caption{C4 development PPL increase against each checkpoint's dense baseline, retaining three of four FFN-output weights. Error bars are descriptive paired 95\% intervals. Qwen-7B is the completed continuation with matching token identities; all sizes use one calibration seed. Lines describe observations, not a causal scaling law.}
+\label{fig:scale}
+\end{figure*}
+\begin{table*}[t]
+\centering\small\input{tables/scale.tex}
+\caption{RIA-style grouping plus LS at 3:4 retention. WT denotes WikiText validation; C4 denotes the development sample. PPL values from different families or data roles must not be pooled. The full data export also includes all Wanda-style results and intervals.}
+\label{tab:scale}
+\end{table*}
+Figure~\ref{fig:scale} and Table~\ref{tab:scale} show an encouraging within-family association. RIA-style C4 penalties decrease from 0.454\% to 0.329\% to 0.308\% across the three OPT checkpoints. Qwen penalties decrease from 2.100\% to 2.008\% to 1.742\% to 1.175\% from 0.5B through 7B. This is not a universal monotonicity result: OPT RIA WikiText changes are $-1.655\%$, $-2.577\%$, and $-2.239\%$. Negative development PPL changes do not establish general improvement through pruning. Checkpoints also differ in training and architecture, so model size is not causally isolated.
+
+\begin{table*}[t]
+\centering\small\input{tables/qwen7b.tex}
+\caption{Complete Qwen2.5-7B development matrix. Dense WT/C4 PPL: 8.2313/12.5233. All methods complete 28 layers, use the same dense-input covariances, and have zero gradient updates. Channel rows nearly match saved useful MACs, including both gated producers; they do not match selector or execution cost.}
+\label{tab:qwen}
+\end{table*}
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{qwen7b_ablations.pdf}
+\caption{Qwen-7B ablations with descriptive paired intervals against dense. Grouping and compensation improve quality, while 7:8 retains more computation. Results compare complete compressed models, not isolated-layer reconstruction.}
+\label{fig:qwen}
+\end{figure*}
+The completed 7B ablations (Table~\ref{tab:qwen}, Fig.~\ref{fig:qwen}) clarify the size of each contribution. At 3:4, RIA+LS gives C4 PPL 12.6704 versus 13.1290 for the work-matched channel control, a paired relative improvement of 3.492\% with descriptive interval $[2.691,4.558]\%$ in the favorable direction. At 7:8, CC reaches 12.5480 (+0.197\% versus dense), while the channel control reaches 12.7356 (+1.695\%). The lighter budget is not a free improvement: it saves half as many target-projection MACs.
+
+Removing LS at the identical RIA mask increases C4 PPL from 12.6704 to 12.7212. Fixed grouping with LS gives 12.7172. These effects are positive but modest: LS lowers PPL by 0.399\% relative to no LS, and learned grouping by 0.368\% relative to fixed grouping. RIA versus Wanda differs by only $-0.083\%$ on C4, with interval $[-0.187,0.022]\%$. We therefore do not frame a small grouping difference as a new algorithmic breakthrough. The seven-method run took 19,441.5 seconds (5.40 hours) and peaked at 24,743.4 MiB allocated on an A100-40GB. This includes shared preparation and model evaluation; cumulative per-layer timers must not be summed as independent method runtimes.
+
+\subsection{Quality-matched static-work frontier}
+The earlier OPT development frontier tests discrete channel-retention choices rather than assuming that equal parameter counts are fair. At an OPT-1.3B two-corpus PPL increase limit of 3\%, the best tested passing channel point requires 78,480 whole-linear tiles; CC uses 73,872, or 5.87\% fewer under flat packing. Group-aligned packing uses 5.38\% fewer. At a 10\% limit, the tested matched channel point has the same flat tile count, so there is no remaining static-work margin with which to pay for CC overhead. These are finite-grid development frontiers, not optima over all structural pruning methods. The exported tables preserve every tested threshold and the dense fallback at stricter limits.
+
+\subsection{Transformers versus CNNs}
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{vision_quality.pdf}
+\caption{Matched vision transfer. Means across two calibration draws, with class-cluster paired bootstrap intervals. Both architectures work without gradient recovery. ConvNeXt has smaller CC+LS losses under this protocol; the experiment does not identify architecture alone as the cause.}
+\label{fig:vision}
+\end{figure*}
+At approximately 5\%/10\% whole-model static MAC savings, CC+LS loses 0.175/0.613 pp on ConvNeXt and 0.850/1.413 pp on DeiT (Fig.~\ref{fig:vision}). Both pass the declared 2 pp feasibility criterion in both calibration draws. At 10\%, DeiT channel+LS loses 3.400 pp; CC preserves 1.988 pp more accuracy, with descriptive interval $[1.512,2.475]$ pp. On ConvNeXt the corresponding advantage is 0.256 pp and its interval crosses zero.
+
+The Transformer-minus-CNN CC+LS loss is $+0.675$ pp at 5\% and $+0.800$ pp at 10\%, with intervals $[0.244,1.100]$ and $[0.250,1.338]$ pp. Therefore these checkpoints do \emph{not} support the hypothesis that Transformers are easier. Dense subset accuracies are 73.900\% and 70.925\%, under the shared preprocessing. Training differences, native preprocessing, dense error rates, and projection structure remain confounded. The successful no-retraining result also applies to the CNN; the original CC paper's use of retraining does not prove that all CNN CC requires it.
+
+\section{Systolic Execution Evaluation}
+\subsection{Evidence levels and the 128-by-128 schedule}
+The analytical study charges all model linear layers, including the vocabulary head, padded physical tiles, weight/metadata transfers, installation, and pipeline fill/drain. It excludes attention QK/AV products, nonlinear operators, KV-cache traffic, host work, and a concrete DRAM/banked-SRAM subsystem. Hence ``whole-linear'' is not ``whole-model end-to-end.''
+
+For $R\times C$ arrays and $N$ token vectors, a tile's compute schedule is
+\begin{equation}
+ C_{\mathrm{run}}=(N-1)\mathrm{II}+R+C-1.
+\end{equation}
+The minimum integer initiation interval II is chosen by explicit staggered input and partial-sum calendars that satisfy the declared port budgets. Cold cycles sum weight/metadata transport, installation, and run cycles, with serialized phases. Group-aligned packing fits $\lfloor C/(q-1)\rfloor$ complete groups per tile. Shared feeding reads $q$ candidate inputs per group rather than $2(q-1)$, but still requires conflict-free source service. Dense pays no learned-index metadata in this analytical comparison.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{bandwidth_boundary.pdf}
+\caption{Conditional cold-cycle reduction for the model's linear operators, a 128-by-128 array, 2,048 tokens, 16-bit values, and shared candidate input delivery. Positive favors CC. These are schedule calculations, not a physical implementation of a 128-by-128 array. The sign changes with input bandwidth.}
+\label{fig:bw}
+\end{figure*}
+At 192 input words per clock, the six earlier models predict 4.70--7.44\% lower linear cold-cycle counts with 3:4 CC; Qwen-7B predicts 6.28\%. At 128 words per clock CC is slower (Fig.~\ref{fig:bw}). Qwen-7B's coupled channel comparator predicts a 6.54\% reduction at 192 words/clock, slightly better cycle cost but worse quality. At 7:8 the CC and channel reductions are 2.81\% and 3.27\%. The useful conclusion is a quality/cost tradeoff, not that CC dominates both dimensions. Physical selector area or a clock penalty from another circuit cannot be attached to these large-array schedules as if measured at this scale.
+
+\subsection{Integrated 48-PE macro and verification}
+We implement a buffered $4\times12$ systolic macro with 48 FP16-multiply/FP32-accumulate PEs using HardFloat round-to-nearest-even arithmetic \cite{hardfloat}. Dense execution processes 48 logical input positions in four tiles; CC processes 36 retained coefficients in three. Both execute the same compensated sparse matrix. Six actual OPT-1.3B weight patches come from seeds 23/37 and layers 0/11/23, each with four output rows and twelve learned four-input groups. Synthetic finite activations and nonzero initial partial sums exercise the saved weights; this is not a recorded full-model trace.
+
+The macro includes index configuration, original-index source requests, a one-FP16-word-per-accepted-clock source, 32-token activation banks, synchronous reads, candidate-sharing delays, connected PEs, and partial-sum storage/writeback. Both layouts consume $48N$ input words. Initial and final partial sums transfer four FP32 words per clock. A weight-configuration clock accepts twelve FP16 values and twelve selector bits; dense ignores the selector bits. Input filling and computation are serialized, without double buffering. Reset is excluded; installation and startup/drain are charged.
+
+The workload matrix is six weight patches, $N\in\{1,8,32\}$, II in $\{1,2\}$, and periodic source stalls on/off: 72 paired cases. RTL, mapped netlists, and post-physical netlists each pass all cases. Every stage checks 27,552 FP32 tile outputs and the same number of stored partial sums against an independent exact integer FMA oracle. Dense and CC final outputs agree bit for bit. All four deleted positions occur, and 57 of 72 distinct groups make row-dependent choices; the test is not merely uniform channel removal.
+
+\subsection{Compute reduction and integrated execution}
+CC reduces the array-run segment by 25\% across the paired workloads: three packed tiles replace four dense tiles at the same PE count. At 32 tokens and II=1 without source stalls, this is 196 versus 147 clocks, including startup/drain, or $1.333\times$ common-clock compute-segment speedup. The row-dependent selector mechanism therefore realizes the intended arithmetic saving on saved Transformer weights.
+
+For this same workload, including input transfers, installation, and control gives 1,864 versus 1,810 total clocks: a 2.90\% reduction against indexed dense execution. A counter-derived stronger control removes the dense implementation's avoidable 48-clock index installation, leaving 1,816 versus 1,810 clocks (0.33\% reduction); shorter tested workloads lose against this control. The latter is an optimistic sensitivity, not a separately implemented dense circuit. Input transfers account for 82.4\% of the indexed-dense total. These results distinguish the verified compute gain from total execution and identify input reuse, layout, and setup amortization as the next hardware targets. Appendix~\ref{app:hardware} retains every schedule, the full counter breakdown, and this baseline sensitivity.
+
+\subsection{Physical estimates and arithmetic limits}
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}\input{tables/physical.tex}
+\caption{Integrated cell-area and timing estimates after hold repair, Nangate45 typical corner, common 10 ns target. Both designs use the same die footprint.}
+\label{tab:physical}
+\end{table}
+Yosys and OpenROAD \cite{yosys,openroad} map and physically estimate both designs in the Nangate45 reference library \cite{nangate} at 1.10 V and $25^\circ$C. Both use a 1,286-$\mu$m square die, 10 ns clock target, 0.1 ns I/O delays, 5 fF output loads, and 0.05 ns clock uncertainty. One common mapped combinational FMA boundary is reused equally in both flattened designs. Clock-tree cells are included. Initial negative hold slacks are retained in the record; the same explicit 0.05 ns hold-margin repair is applied to both designs.
+
+Table~\ref{tab:physical} gives final positive setup and hold slacks. CC's cell-area sum is 3.325\% smaller, reflecting the complete implementation, including different bank-address/control structures. This is not proof that adding selectors intrinsically saves area, nor a reduction in die footprint. Parasitics are global-route estimates, not detailed-route extraction or signoff. Slack is not a measured maximum frequency. At the common target, 1,864/1,810 clocks correspond conditionally to 18.64/18.10 microseconds, not silicon measurements. Power is unmeasured; banks are synthesized logic/registers rather than characterized SRAM macros.
+
+The circuit evidence is FP16/FP32 on finite test vectors, whereas Qwen quality uses BF16 GPU arithmetic. No complete hardware-order model PPL has been evaluated. External DRAM, a full-model sequencer, attention QK/AV, nonlinearities, KV traffic, and host work are outside the macro. Consequently the quality and hardware results establish two connected but incomplete parts of a deployment argument.
+
+\section{Discussion}
+\paragraph{Why the quality margin matters.}
+The results show that per-row retention can preserve information that a single shared channel support discards. At the same static work, the OPT-1.3B confirmation separates sub-0.5\% CC PPL increases from roughly 6\% channel penalties. The complete Qwen-7B ablations reproduce this qualitative advantage and show a lighter 7:8 operating point with a 0.20\% C4 penalty. The method requires calibration and offline reconstruction, but no gradient recovery. These measurements provide a concrete reason to investigate selector-equipped execution for pretrained Transformers.
+
+\paragraph{Turning compute savings into deployment gains.}
+The array demonstrates fewer compute cycles with exact finite-workload arithmetic agreement. Realizing more of that margin at the total boundary requires input delivery, address setup, and the quality constraint to be co-designed. A group-contiguous FFN layout can absorb a known permutation transformation: $W_1'=PW_1$, $b_1'=Pb_1$, and $W_2'=W_2P^\top$ for elementwise activation; gated FFNs require both producers to be permuted consistently. Measuring such a layout against optimized contiguous dense execution, with concrete memory behavior, is the next implementation step. No unmeasured benefit from this transformation is included in our results.
+
+\paragraph{Scope and limitations.}
+The scale curve uses one calibration seed and reused development data; the fresh confirmation uses two seeds and one model. PIQA is a single reused task. The two vision checkpoints establish feasibility in both architectures and favor ConvNeXt in the matched loss comparison, rather than identifying a Transformer-specific advantage. Compression is limited to FFN outputs, and the channel baseline does not exhaust structural alternatives. The 48-PE circuit uses FP16/FP32, synthetic finite activations, and an explicit source interface; full-model hardware-order quality, external memory, energy, and end-to-end latency remain to be evaluated. Historical alternative methods and their failed gates are preserved in Appendix~\ref{app:negative} and the experiment report.
+
+\section{Conclusion}
+One-shot CC provides a strong quality/static-work tradeoff for the tested Transformer FFN projections. It preserves OPT-1.3B quality within a 0.37--0.41\% C4 PPL increase in the two-seed confirmation, extends to Qwen2.5-7B with a favorable observed scale association, and supports a lighter 7:8 quality-preserving operating point. A concrete 48-PE systolic realization correctly executes the saved weights with 25\% fewer array-run cycles. Together, these results establish the value of row-dependent packing without retraining and provide an implementation basis for exploiting that quality margin. Input delivery and setup remain the determining factors for the total hardware benefit.
+
+\begingroup\small\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\clearpage
+\appendix
+\section{Reproducibility and Evidence Map}
+The paper, figures, tables, data exports, and CPU audit live together in the source package. From the repository root run:
+\begin{quote}\small
+\texttt{python }\source{paper/oneshot_cc_20261124/build_evidence.py}
+\end{quote}
+The script requires NumPy and Matplotlib, reads frozen saved results, and performs no GPU work. From this manuscript directory, compile using \texttt{pdflatex paper}, \texttt{bibtex paper}, then two further \texttt{pdflatex paper} passes, or the included build script. The package includes generated figures and tables, so compiling the manuscript alone does not require access to model checkpoints or cloud credentials.
+
+\begin{description}
+\item[Scale quality.] \source{data/scale_quality.csv} contains both grouping controls, seven checkpoints, two corpora, original dense PPL, relative changes and descriptive intervals. Source records are listed by exact path and SHA256 in \source{data/source_manifest.json}.
+\item[7B matrix.] \source{data/qwen7b_ablations.csv}, \source{data/qwen7b_contrasts.csv}, and \source{data/qwen7b_layer_audit.csv} preserve all methods, paired contrasts, 196 layer records, covariance/mask/weight identities and completion evidence. \source{data/scale_protocol_identity.json} checks the scale continuation's common token identities.
+\item[Confirmation and downstream.] \source{data/opt13b_confirmation.csv}, \source{data/piqa.csv}, and \source{data/piqa_contrasts.csv} preserve primary and secondary endpoints. Their dataset roles differ from the scale study.
+\item[Vision.] \source{data/vision_quality.csv} and \source{data/vision_contrasts.csv} retain all 12 compressed configurations and 60 paired contrasts, including seed-specific and two-seed means.
+\item[Hardware.] \source{data/rtl_cycles.csv} stores 144 circuit records; \source{data/rtl_pairs.csv} stores 72 comparisons; \source{data/physical_estimates.csv} stores the final two physical estimates. The 1,080 earlier and 117 new analytical records are exported separately.
+\item[Audit.] \source{data/audit.json} records all CPU checks. The separate experiment report links protocols, source code, original records, and the hardware archive. Remote endpoint inventory proves object presence only; it is not a repeat of tensor-payload verification.
+\end{description}
+The raw Qwen-7B result SHA256 is\par
+\noindent\scriptsize\path{1644e413f67f9b896043f6ee7f39ea62c38a347d13fbe84429a1b001ad1a9292}\normalsize\par
+Its checkpoint revision is\par
+\noindent\small\path{d149729398750b98c0af14eb82c78cfe92750796}\normalsize\par
+The worker finished on November 24, 2026; the final result was collected that day. All seven methods have 28 remote endpoint objects. Four GCP GPU VMs were observed stopped during report assembly. OPT-6.7B remains an unrun capacity-limited experiment, not a failed numerical result. Wall time, GPU model and allocation are recorded, but no complete billing ledger is inferred.
+
+\section{Integrated Execution Details and Dense Controls}\label{app:hardware}
+\begin{table*}[t]
+\centering\small\input{tables/rtl.tex}
+\caption{Observed simulated cycles, II=1 and no source stalls. ``Run'' includes array startup/drain. Speedup is indexed-dense total divided by CC total. $^{*}$The last column subtracts 48 observed index-installation clocks from dense alone: a counter-derived stronger control, not a separately implemented circuit.}
+\label{tab:rtl}
+\end{table*}
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{rtl_boundary.pdf}
+\caption{The execution boundary in the integrated macro. Input service dominates the 32-token workload. The right panel distinguishes the measured indexed-dense comparison from the optimistic free-index dense sensitivity. Ratios below one favor dense. No statistical error bars are attached to deterministic counters.}
+\label{fig:rtl}
+\end{figure*}
+
+\subsection{Complete counters and interpretation}
+Table~\ref{tab:rtl} reports the key measured counters. The run segments use 25\% fewer cycles, or $4/3$ common-clock speedup. For 32 tokens at II=1 with no stalls, total cycles decrease from 1,864 to 1,810: a 2.897\% reduction, or $1.0298\times$ speedup. Input transfers alone require 1,536 clocks, 82.40\% of dense total. A one-quarter reduction in the compute segment cannot remove that cost.
+
+The counters satisfy
+\begin{align}
+ T_D &= 50N+140+4(N-1)\mathrm{II}+S,\\
+ T_C &= 50N+117+3(N-1)\mathrm{II}+S,
+\end{align}
+where $S$ is the observed source-stall count. The saving is $23+(N-1)\mathrm{II}$ clocks. These equations summarize the measured schedule; they are not a substitute for the simulations.
+
+The indexed dense circuit installs 48 learned logical indices, which allows the same group order and a strong functional check. A contiguous dense implementation could generate addresses without that installation. Subtracting those 48 clocks from dense alone gives totals 142, 520, and 1,816 for $N=1,8,32$. CC loses at the two shorter workloads and saves just six clocks at 32 tokens, or 0.330\% ($1.0033\times$). This post-run control is intentionally favorable to dense, but does not measure its area or frequency. It prevents interpreting the indexed comparison's large short-token percentage as a demonstrated gain over an optimized ordinary dense accelerator.
+
+
+\section{Full Vision Results}
+\begin{table*}[t]
+\centering\small\input{tables/vision.tex}
+\caption{All vision configurations. Mean accuracy and loss across calibration seeds 61/73; 95\% intervals bootstrap the mean paired class-cluster loss conditional on these two fitted models. Dense accuracies: ConvNeXt 73.900\%, DeiT 70.925\%.}
+\end{table*}
+The selected endpoints contain 208,000 image predictions across 26 dense and compressed models. The original audit records 384 packed-layer checks and 192 physically narrowed channel-layer checks. Within each model, CC and channel saved MACs match exactly in the recorded accounting; between-model target mismatch is below 0.05 pp. The common evaluation design is intentionally controlled, but it is not an official full-ImageNet accuracy claim.
+
+\section{Complete Method Procedure}
+\begin{enumerate}
+\item Load the pinned base checkpoint, verify calibration/evaluation file identities, and evaluate its dense baseline with a fixed tokenizer and context length.
+\item Capture dense calibration activations block by block, collecting one FP32 covariance for each FFN output projection. Finish dense propagation before exposing the mutable projection weight.
+\item For each requested grouping score and $q$, construct a complete column partition by the initialization and one coordinate-assignment pass described in Section 3.
+\item Choose one deletion per row/group using Eq.~\ref{eq:delete}. For the structural control, choose shared channels using the summed singleton score and the producer-aware removal count.
+\item Fit Eq.~\ref{eq:ls} once, or keep the same support without compensation for the no-LS ablation. Verify finite values, exact zero support, and retained count; save weights, masks, groups, covariance identities and file hashes.
+\item After all blocks are processed, install each complete candidate's saved weights and run all declared quality endpoints. Reset from the same source checkpoint as required; never use evaluation labels or PPL to select the row support.
+\item Pack retained values and static selectors; account separately for all non-target operators, tile rounding, group indices, selectors, source service and setup. Check reference arithmetic before using the representation in the RTL vector generator.
+\end{enumerate}
+The dense activation protocol controls the local comparison; it does not compensate for the distribution shift introduced by previously compressed blocks at deployment. That mismatch is reflected in complete-model evaluation. The covariance/inverse costs scale quadratically in $d$ in storage and cubically for factorization; row solves and coordinate assignments add substantial offline work. Avoiding gradient training does not mean that preprocessing is cheap.
+
+\section{Additional Method Screens and Research History}\label{app:negative}
+The machine-readable \source{data/sequential_negative_screen.csv} retains all 54 PPL outcomes: two models, nine methods, and three corpora (WikiText, C4 development, PTB validation). Methods are dense, INT8 round-to-nearest, axis CC, optimized shared 2:4, static directional codes, fixed forward/reverse sequential pairing, and learned forward/reverse sequential pairing. This screen uses its own calibration/evaluation protocol and all-linear compression scope. Its dense OPT C4 PPL is 25.6145, different from the FFN-only scale sample; raw PPL must not be combined across these campaigns.
+
+The OPT learned-forward improvement over static coding is approximately 0.0045 nats on WikiText and 0.0046 nats on C4, below the declared 0.03-nat requirement as well as the required excess-loss recovery. Qwen does not improve both primary development corpora versus fixed forward. Both promotion gates fail. A separate local residual-direction update screen reduces reconstruction NMSE by 4.20\%/3.68\% on OPT-125M/350M, below its 10\% per-model gate; shared re-pairing accepts no changes. Neither screen justifies a new main-method claim.
+
+Earlier exploratory branches include shared-row selection, mixed CC/channel allocation, equal-budget recovery controls, LS support selection, and more aggressive compression. Their stage-specific reports are indexed in \source{data/report_protocol_inventory.csv}. The reported favorable CC transfer is scoped to the final protocols and does not retroactively validate every earlier configuration.
+
+\subsection{Earlier campaigns and method selection}
+The research explored alternatives before settling on this conventional transfer study. OBS-based grouping, tile-restricted assignment, row-sharing/exception ideas, local re-pairing, and mixed allocation did not establish a stable new method that passes the project's stronger gates. These outcomes remain in the experiment ledger rather than being omitted in favor of successful settings.
+
+A later directional-code screen used scalar multiples of $(1,0)$, $(0,1)$, $(1,1)$, and $(1,-1)$, with static and sequential pairing variants. It differs from ordinary selector CC: the latter chooses an input, while these codes may add or subtract two inputs. Across nine methods on OPT-125M and Qwen-0.5B, the learned sequential candidate failed both frozen promotion gates. For OPT, learned-forward C4 PPL 28.4958 improves static coding's 28.6272 only slightly. For Qwen, learned-forward C4 23.4320 is worse than fixed-forward 23.4203. These data cannot justify a new state-of-the-art algorithm. Appendix~\ref{app:negative} retains the full nine-method screen in the accompanying export.
+
+An earlier 20-endpoint OPT-125M/350M main-confirmation campaign used a different recipe and cost join. All 144 recorded area-cycle ratios exceeded one; the selected CC comparisons cost roughly 0.91--1.16\% more at 125M and 3.28--3.56\% more at 350M. Those unfavorable results are not overwritten by the later FFN-only transfer results. The historical cross-scale physical/logical join was a sensitivity, not full-chip performance.
+
+
+\section{Data, Attribution, and Release Limits}
+All analysis uses existing pretrained checkpoints and dataset assets under their respective licenses. The source package contains experiment records and aggregate statistics, not a relicensed distribution of the base weights or datasets. Offline input texts, model tensors, and large physical artifacts may require access to the original repositories or the project's private cloud archive. The project is an empirical research artifact; the manuscript has not been peer reviewed. Authorship follows the existing Team 5 project roster. Citation and interpretation were checked against the primary records available during the study; the literature search is not exhaustive.
+\end{document}

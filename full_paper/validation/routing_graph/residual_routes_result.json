@@ -1,0 +1,1273 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-22T19:00:08.814366+00:00",
+  "launch_sha256": "736d656ea1e95535eede6650f4f24dbc1e219c82ee02bfdef7f38d1903dec1c4",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "records": [
+    {
+      "model": "opt-125m",
+      "block": 0,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.012258411385118961,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011828292083196836
+          },
+          "development": {
+            "error": 0.01292252354323864,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012666076136282802
+          },
+          "rounded_forward": {
+            "error": 211.72269821166992,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.001266607914032005
+          }
+        },
+        {
+          "method": "local_conditional",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.01225358061492443,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011823630813554908
+          },
+          "development": {
+            "error": 0.01292072981595993,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012664318005511839
+          },
+          "rounded_forward": {
+            "error": 211.69336891174316,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.001266432454699047
+          }
+        },
+        {
+          "method": "directions",
+          "seconds": 5.402815300010843,
+          "detail": {
+            "mode": "directions",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.01310123410075903,
+              0.01262636762112379,
+              0.01246593613177538
+            ],
+            "final_objective_after_cast": 0.012343794107437134,
+            "accepted_macro_updates": 767,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 64539,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 1.3590213256975403e-06,
+              "post_cast_tangent_gradient_norm": 0.00014366579125635326,
+              "sum_difference_fraction": 0.49847665429115295,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-125m-0-directions.pt",
+          "endpoint_sha256": "e0fd556ceb96aa1b269b35f07b3707322cb258ff35bc254ec8b83a0f7127cc8f",
+          "calibration": {
+            "error": 0.011500826105475426,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011097288718728894
+          },
+          "development": {
+            "error": 0.012270649895071983,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012027138916993665
+          },
+          "rounded_forward": {
+            "error": 201.0423984527588,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.0012027141874115998
+          }
+        },
+        {
+          "method": "routes",
+          "seconds": 8.244098800001666,
+          "detail": {
+            "mode": "routes",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.01310123410075903,
+              0.013101104646921158,
+              0.01310110092163086
+            ],
+            "final_objective_after_cast": 0.01310123410075903,
+            "accepted_macro_updates": 730,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 0,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 2.0626844161597546e-06,
+              "post_cast_tangent_gradient_norm": 0.0002874955243896693,
+              "sum_difference_fraction": 0.4984453022480011,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-125m-0-routes.pt",
+          "endpoint_sha256": "b4f51a8ad820ec088ed6bce592fedaa9b374b99a3dc3a136d5835f1dc15fcd0c",
+          "calibration": {
+            "error": 0.012258411385118961,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011828292083196836
+          },
+          "development": {
+            "error": 0.01292252354323864,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012666076136282802
+          },
+          "rounded_forward": {
+            "error": 211.72269821166992,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.001266607914032005
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 9.307002400018973,
+          "detail": {
+            "mode": "joint",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.01310123410075903,
+              0.01262636762112379,
+              0.01246593613177538
+            ],
+            "final_objective_after_cast": 0.012343794107437134,
+            "accepted_macro_updates": 767,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 64539,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 1.3590213256975403e-06,
+              "post_cast_tangent_gradient_norm": 0.00014366579125635326,
+              "sum_difference_fraction": 0.49847665429115295,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-125m-0-joint.pt",
+          "endpoint_sha256": "91efc99328e4479d3b4207ab75569a2730d150719e477ab0589ef4dc6ad63d39",
+          "calibration": {
+            "error": 0.011500826105475426,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011097288718728894
+          },
+          "development": {
+            "error": 0.012270649895071983,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012027138916993665
+          },
+          "rounded_forward": {
+            "error": 201.0423984527588,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.0012027141874115998
+          }
+        }
+      ],
+      "weight_sha256": "b3cebbee98eeffac2f9939ee5b8ac429d244fa8c5f7e146140da2d048792b922",
+      "calibration_h_sha256": "436687898b9ffe6f10e9c77dca3ad0e13aa454aca86ea074a8200aa675c091b6",
+      "development_h_sha256": "b2fa482f3282fcdd0720b2dab501a2ff83b7e0f194def3824683954d53bf2b9a",
+      "base_endpoint_sha256": "d761674297b719394472bbd27e55feaa677580daf72247d075bd379f2ef6ce1f",
+      "local_endpoint_sha256": "7b995a089d3c7e878f8dfb6bf169cb12a8ad2c08e1f974704cd009bfdd6b3a01"
+    },
+    {
+      "model": "opt-125m",
+      "block": 5,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.026989202946424484,
+            "energy": 0.7603532075881958,
+            "nmse": 0.035495612666688096
+          },
+          "development": {
+            "error": 0.028843367472290993,
+            "energy": 0.7675331830978394,
+            "nmse": 0.03757931006432364
+          },
+          "rounded_forward": {
+            "error": 472.5697708129883,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03757931784007476
+          }
+        },
+        {
+          "method": "local_conditional",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.026986028999090195,
+            "energy": 0.7603532075881958,
+            "nmse": 0.03549143836019131
+          },
+          "development": {
+            "error": 0.028835993260145187,
+            "energy": 0.7675331830978394,
+            "nmse": 0.03756970238571352
+          },
+          "rounded_forward": {
+            "error": 472.4489555358887,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03756971046360154
+          }
+        },
+        {
+          "method": "directions",
+          "seconds": 5.556713900004979,
+          "detail": {
+            "mode": "directions",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.029261846095323563,
+              0.02832088991999626,
+              0.028062861412763596
+            ],
+            "final_objective_after_cast": 0.02791805937886238,
+            "accepted_macro_updates": 767,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 74550,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 6.770277423129301e-07,
+              "post_cast_tangent_gradient_norm": 7.86279997555539e-05,
+              "sum_difference_fraction": 0.5178324580192566,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-125m-5-directions.pt",
+          "endpoint_sha256": "0b4ea6d923f70445c73ad5728347673890a200d4b00a5ccc1d94b353b2d24efc",
+          "calibration": {
+            "error": 0.02562657929956913,
+            "energy": 0.7603532075881958,
+            "nmse": 0.03370351968508875
+          },
+          "development": {
+            "error": 0.027588890865445137,
+            "energy": 0.7675331830978394,
+            "nmse": 0.035944883521639624
+          },
+          "rounded_forward": {
+            "error": 452.0163269042969,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03594488320405459
+          }
+        },
+        {
+          "method": "routes",
+          "seconds": 8.30716910000774,
+          "detail": {
+            "mode": "routes",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.029261846095323563,
+              0.02926180511713028,
+              0.029261797666549683
+            ],
+            "final_objective_after_cast": 0.029261846095323563,
+            "accepted_macro_updates": 678,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 0,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 7.0408344754469e-07,
+              "post_cast_tangent_gradient_norm": 8.13897349871695e-05,
+              "sum_difference_fraction": 0.517673909664154,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-125m-5-routes.pt",
+          "endpoint_sha256": "07b77653e986d9b6566a1a24ac2e995e84fa5ff8d40a70a5231ae738d6b8ca04",
+          "calibration": {
+            "error": 0.026989202946424484,
+            "energy": 0.7603532075881958,
+            "nmse": 0.035495612666688096
+          },
+          "development": {
+            "error": 0.028843367472290993,
+            "energy": 0.7675331830978394,
+            "nmse": 0.03757931006432364
+          },
+          "rounded_forward": {
+            "error": 472.5697708129883,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03757931784007476
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 9.583784200018272,
+          "detail": {
+            "mode": "joint",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.029261846095323563,
+              0.02832088991999626,
+              0.028062861412763596
+            ],
+            "final_objective_after_cast": 0.02791805937886238,
+            "accepted_macro_updates": 767,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 74550,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 6.770277423129301e-07,
+              "post_cast_tangent_gradient_norm": 7.86279997555539e-05,
+              "sum_difference_fraction": 0.5178324580192566,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-125m-5-joint.pt",
+          "endpoint_sha256": "72baea0ebe27df9843971dffc6038b1a8887672645c3d468014ffe61001d617c",
+          "calibration": {
+            "error": 0.02562657929956913,
+            "energy": 0.7603532075881958,
+            "nmse": 0.03370351968508875
+          },
+          "development": {
+            "error": 0.027588890865445137,
+            "energy": 0.7675331830978394,
+            "nmse": 0.035944883521639624
+          },
+          "rounded_forward": {
+            "error": 452.0163269042969,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03594488320405459
+          }
+        }
+      ],
+      "weight_sha256": "4ce2c32fbdb0994485a1ca5c5771e61743e7bcbfeb7822c6fc14b13770b9b2a6",
+      "calibration_h_sha256": "c6d2c987f756c1901d4d94f75b60087c5d02bf36710f737c0409b3c82627880a",
+      "development_h_sha256": "0ebab3adf2d74c805c60c2dd1729088cedfececc0fdc425d1397a82d49e60672",
+      "base_endpoint_sha256": "a0302a55db07ec6a6de10fc16f35b9fbb96fe45e364ca8525ca316a6aaad2b1b",
+      "local_endpoint_sha256": "fcc23e5048ba354ea78121120462f91036b8e47351c852952b29186f56859039"
+    },
+    {
+      "model": "opt-125m",
+      "block": 11,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.2119404375553131,
+            "energy": 76.69816589355469,
+            "nmse": 0.0027633051597277304
+          },
+          "development": {
+            "error": 0.22426199913024902,
+            "energy": 76.06278228759766,
+            "nmse": 0.0029483801720833953
+          },
+          "rounded_forward": {
+            "error": 3674.31005859375,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.0029483815323537244
+          }
+        },
+        {
+          "method": "local_conditional",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.21189746260643005,
+            "energy": 76.69816589355469,
+            "nmse": 0.002762744847125957
+          },
+          "development": {
+            "error": 0.22420527040958405,
+            "energy": 76.06278228759766,
+            "nmse": 0.0029476343576527522
+          },
+          "rounded_forward": {
+            "error": 3673.380889892578,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.002947635938270675
+          }
+        },
+        {
+          "method": "directions",
+          "seconds": 5.636326999985613,
+          "detail": {
+            "mode": "directions",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.22585420310497284,
+              0.22024878859519958,
+              0.21849240362644196
+            ],
+            "final_objective_after_cast": 0.21705368161201477,
+            "accepted_macro_updates": 767,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 52242,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 8.50906758387282e-07,
+              "post_cast_tangent_gradient_norm": 0.0008273866260424256,
+              "sum_difference_fraction": 0.5097249150276184,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-125m-11-directions.pt",
+          "endpoint_sha256": "965587579384d96c0e41311cd0cb6f4fe2e67341c76330205e2891466abb6122",
+          "calibration": {
+            "error": 0.20312972366809845,
+            "energy": 76.69816589355469,
+            "nmse": 0.002648430002224713
+          },
+          "development": {
+            "error": 0.21693402528762817,
+            "energy": 76.06278228759766,
+            "nmse": 0.0028520390493656732
+          },
+          "rounded_forward": {
+            "error": 3554.2484130859375,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.002852040305643338
+          }
+        },
+        {
+          "method": "routes",
+          "seconds": 8.037132900004508,
+          "detail": {
+            "mode": "routes",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.22585420310497284,
+              0.22585362195968628,
+              0.2258535623550415
+            ],
+            "final_objective_after_cast": 0.22585420310497284,
+            "accepted_macro_updates": 750,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 0,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 8.758818239584798e-07,
+              "post_cast_tangent_gradient_norm": 0.0007889865664765239,
+              "sum_difference_fraction": 0.5098410844802856,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-125m-11-routes.pt",
+          "endpoint_sha256": "e133c371cb1af74c65df0a555e02a846a37cb6a4556b2570127fe09ba3feda5f",
+          "calibration": {
+            "error": 0.2119404375553131,
+            "energy": 76.69816589355469,
+            "nmse": 0.0027633051597277304
+          },
+          "development": {
+            "error": 0.22426199913024902,
+            "energy": 76.06278228759766,
+            "nmse": 0.0029483801720833953
+          },
+          "rounded_forward": {
+            "error": 3674.31005859375,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.0029483815323537244
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 9.563788600004045,
+          "detail": {
+            "mode": "joint",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.22585420310497284,
+              0.22024878859519958,
+              0.21849240362644196
+            ],
+            "final_objective_after_cast": 0.21705368161201477,
+            "accepted_macro_updates": 767,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 52242,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 8.50906758387282e-07,
+              "post_cast_tangent_gradient_norm": 0.0008273866260424256,
+              "sum_difference_fraction": 0.5097249150276184,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-125m-11-joint.pt",
+          "endpoint_sha256": "ae33f8dd320e74fe3e0b46000832abae871a34525e55ab4e674c38f33d1b0c03",
+          "calibration": {
+            "error": 0.20312972366809845,
+            "energy": 76.69816589355469,
+            "nmse": 0.002648430002224713
+          },
+          "development": {
+            "error": 0.21693402528762817,
+            "energy": 76.06278228759766,
+            "nmse": 0.0028520390493656732
+          },
+          "rounded_forward": {
+            "error": 3554.2484130859375,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.002852040305643338
+          }
+        }
+      ],
+      "weight_sha256": "bfaa4bfe50021b9337122f7b700c40aab58868f6c41f26f25d45ed1ecca60128",
+      "calibration_h_sha256": "c6f46a1e2cc4e4a3c2f6664144aa395140ad3968d768a91143f96362db4d324b",
+      "development_h_sha256": "4a1aa888783e34f15cbfb5b8a13e67f5f0bff183190dded7d70e56aa9febb40c",
+      "base_endpoint_sha256": "56bfa9582fdbd755c792fe978acdf838874eb98c90d2c9bd83a2978051dc4a74",
+      "local_endpoint_sha256": "201ba32be1801fff1e79f71b5d55f3b2fe35c1d11c01464fdab23f333a208fd6"
+    },
+    {
+      "model": "opt-350m",
+      "block": 0,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.5739178657531738,
+            "energy": 19.21614646911621,
+            "nmse": 0.029866438969725934
+          },
+          "development": {
+            "error": 0.7197768688201904,
+            "energy": 21.448022842407227,
+            "nmse": 0.03355912449874126
+          },
+          "rounded_forward": {
+            "error": 11792.82373046875,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03355912254965718
+          }
+        },
+        {
+          "method": "local_conditional",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.5736851096153259,
+            "energy": 19.21614646911621,
+            "nmse": 0.02985432644038911
+          },
+          "development": {
+            "error": 0.7192692756652832,
+            "energy": 21.448022842407227,
+            "nmse": 0.03353545830075943
+          },
+          "rounded_forward": {
+            "error": 11784.505493164062,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03353545114139353
+          }
+        },
+        {
+          "method": "directions",
+          "seconds": 10.019575300015276,
+          "detail": {
+            "mode": "directions",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.5872340202331543,
+              0.5504882335662842,
+              0.537962794303894
+            ],
+            "final_objective_after_cast": 0.5320886969566345,
+            "accepted_macro_updates": 1023,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 156989,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 1.0044440159617807e-06,
+              "post_cast_tangent_gradient_norm": 0.0005041374242864549,
+              "sum_difference_fraction": 0.5047950744628906,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-350m-0-directions.pt",
+          "endpoint_sha256": "1ab2a39e60e90936b3e9d4e659b9fb4df2b9857c2808bf61b1df1d052cb3e990",
+          "calibration": {
+            "error": 0.5185194611549377,
+            "energy": 19.21614646911621,
+            "nmse": 0.026983529813757998
+          },
+          "development": {
+            "error": 0.6784504652023315,
+            "energy": 21.448022842407227,
+            "nmse": 0.031632308030784685
+          },
+          "rounded_forward": {
+            "error": 11115.733825683594,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03163231149819431
+          }
+        },
+        {
+          "method": "routes",
+          "seconds": 14.433682200004114,
+          "detail": {
+            "mode": "routes",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.5872340202331543,
+              0.5872333645820618,
+              0.5872333645820618
+            ],
+            "final_objective_after_cast": 0.5872340202331543,
+            "accepted_macro_updates": 881,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 0,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 1.159389512395137e-06,
+              "post_cast_tangent_gradient_norm": 0.0004810866666957736,
+              "sum_difference_fraction": 0.5046806335449219,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-350m-0-routes.pt",
+          "endpoint_sha256": "517ef787920eca1d710a33bfbc206a14096832efe68ea2f8d2229234e248696c",
+          "calibration": {
+            "error": 0.5739178657531738,
+            "energy": 19.21614646911621,
+            "nmse": 0.029866438969725934
+          },
+          "development": {
+            "error": 0.7197768688201904,
+            "energy": 21.448022842407227,
+            "nmse": 0.03355912449874126
+          },
+          "rounded_forward": {
+            "error": 11792.82373046875,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03355912254965718
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 15.82086249999702,
+          "detail": {
+            "mode": "joint",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              0.5872340202331543,
+              0.5504882335662842,
+              0.537962794303894
+            ],
+            "final_objective_after_cast": 0.5320886969566345,
+            "accepted_macro_updates": 1023,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 156989,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 1.0044440159617807e-06,
+              "post_cast_tangent_gradient_norm": 0.0005041374242864549,
+              "sum_difference_fraction": 0.5047950744628906,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-350m-0-joint.pt",
+          "endpoint_sha256": "7e8448782ff37816e57080db7bbbed6f5052310c8353ce4904affbd048262dfc",
+          "calibration": {
+            "error": 0.5185194611549377,
+            "energy": 19.21614646911621,
+            "nmse": 0.026983529813757998
+          },
+          "development": {
+            "error": 0.6784504652023315,
+            "energy": 21.448022842407227,
+            "nmse": 0.031632308030784685
+          },
+          "rounded_forward": {
+            "error": 11115.733825683594,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03163231149819431
+          }
+        }
+      ],
+      "weight_sha256": "6cf2bb43b3647c6864c74c5b5e70d6487c195b8eb89efe2c0e45cdf84d1cfca8",
+      "calibration_h_sha256": "35c95401b6b8706f60f70b18cfabde9e0971e463d3d9112a52939f7b519ab273",
+      "development_h_sha256": "4491f0d7efabde4423abc9c1308bdd90794adb4780f7089f60195fd8f5aed8d6",
+      "base_endpoint_sha256": "da7b40b039405e65e35121edb2f0533bf02e07567a5c90e208b3ed129ecdb24b",
+      "local_endpoint_sha256": "2928fadcbec3f1e70ecbcc5ac69a78cd68b95ee5c4bac6ecf5f9c76b6560dcee"
+    },
+    {
+      "model": "opt-350m",
+      "block": 11,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 2.106541395187378,
+            "energy": 55.8520393371582,
+            "nmse": 0.03771646335903624
+          },
+          "development": {
+            "error": 2.201726198196411,
+            "energy": 58.326412200927734,
+            "nmse": 0.03774835644976275
+          },
+          "rounded_forward": {
+            "error": 36073.091064453125,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.03774837423481531
+          }
+        },
+        {
+          "method": "local_conditional",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 2.1058263778686523,
+            "energy": 55.8520393371582,
+            "nmse": 0.03770366136778916
+          },
+          "development": {
+            "error": 2.201045513153076,
+            "energy": 58.326412200927734,
+            "nmse": 0.03773668617865144
+          },
+          "rounded_forward": {
+            "error": 36061.938720703125,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.03773670396112797
+          }
+        },
+        {
+          "method": "directions",
+          "seconds": 10.6981647000066,
+          "detail": {
+            "mode": "directions",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              2.1789956092834473,
+              2.131540060043335,
+              2.115905284881592
+            ],
+            "final_objective_after_cast": 2.10495924949646,
+            "accepted_macro_updates": 1023,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 86584,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 9.156031524071295e-07,
+              "post_cast_tangent_gradient_norm": 0.004651946481317282,
+              "sum_difference_fraction": 0.4997096061706543,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-350m-11-directions.pt",
+          "endpoint_sha256": "3c87d6a87297acbf68ff19add27a93d893ec0d9dfa44eaf9daff8ba38b20722b",
+          "calibration": {
+            "error": 2.032680034637451,
+            "energy": 55.8520393371582,
+            "nmse": 0.036394016382587394
+          },
+          "development": {
+            "error": 2.133822202682495,
+            "energy": 58.326412200927734,
+            "nmse": 0.03658414982446931
+          },
+          "rounded_forward": {
+            "error": 34960.55224609375,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.03658416760802106
+          }
+        },
+        {
+          "method": "routes",
+          "seconds": 13.816791899997042,
+          "detail": {
+            "mode": "routes",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              2.1789956092834473,
+              2.17899227142334,
+              2.1789917945861816
+            ],
+            "final_objective_after_cast": 2.1789956092834473,
+            "accepted_macro_updates": 958,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 0,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 9.719419722387102e-07,
+              "post_cast_tangent_gradient_norm": 0.004845644813030958,
+              "sum_difference_fraction": 0.49946022033691406,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-350m-11-routes.pt",
+          "endpoint_sha256": "cc071bfffea752e200b1943b64c68f633085adc8a3aa4f3ea0777bd4da05f759",
+          "calibration": {
+            "error": 2.106541395187378,
+            "energy": 55.8520393371582,
+            "nmse": 0.03771646335903624
+          },
+          "development": {
+            "error": 2.201726198196411,
+            "energy": 58.326412200927734,
+            "nmse": 0.03774835644976275
+          },
+          "rounded_forward": {
+            "error": 36073.091064453125,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.03774837423481531
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 15.954352599976119,
+          "detail": {
+            "mode": "joint",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              2.1789956092834473,
+              2.131540060043335,
+              2.115905284881592
+            ],
+            "final_objective_after_cast": 2.10495924949646,
+            "accepted_macro_updates": 1023,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 86584,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 9.156031524071295e-07,
+              "post_cast_tangent_gradient_norm": 0.004651946481317282,
+              "sum_difference_fraction": 0.4997096061706543,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-350m-11-joint.pt",
+          "endpoint_sha256": "42670d9bafa59ffd0a8fc4c6de457aea5e37eba02762bd8da31c730994824066",
+          "calibration": {
+            "error": 2.032680034637451,
+            "energy": 55.8520393371582,
+            "nmse": 0.036394016382587394
+          },
+          "development": {
+            "error": 2.133822202682495,
+            "energy": 58.326412200927734,
+            "nmse": 0.03658414982446931
+          },
+          "rounded_forward": {
+            "error": 34960.55224609375,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.03658416760802106
+          }
+        }
+      ],
+      "weight_sha256": "e5c733a096811c9c7d4f3f993150682b9c417079fb334c724b50fbf2740f50f9",
+      "calibration_h_sha256": "18cf0440452ef6e48589f70df6beab5d328366758d9e528e6e350f3a44ca21d6",
+      "development_h_sha256": "d93787c70047ee655a33d8613637088153db3d9d54935b7798f08691035092b4",
+      "base_endpoint_sha256": "d4168545869905ce5dadcf92b4ed4a7c9ae2783524ad409166015143ac998b8c",
+      "local_endpoint_sha256": "1212eeae47c5e570d07e8b0818310221fc85e7989ea9c5ab3a860b3f45b45d0c"
+    },
+    {
+      "model": "opt-350m",
+      "block": 23,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 1.418266773223877,
+            "energy": 60.218502044677734,
+            "nmse": 0.023552010180718654
+          },
+          "development": {
+            "error": 1.6164100170135498,
+            "energy": 56.054359436035156,
+            "nmse": 0.02883647290373678
+          },
+          "rounded_forward": {
+            "error": 26483.257568359375,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.028836483102741187
+          }
+        },
+        {
+          "method": "local_conditional",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 1.4180002212524414,
+            "energy": 60.218502044677734,
+            "nmse": 0.023547583767533586
+          },
+          "development": {
+            "error": 1.6162322759628296,
+            "energy": 56.054359436035156,
+            "nmse": 0.02883330203437874
+          },
+          "rounded_forward": {
+            "error": 26480.342529296875,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.02883330904175369
+          }
+        },
+        {
+          "method": "directions",
+          "seconds": 9.990786299982574,
+          "detail": {
+            "mode": "directions",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              1.5193283557891846,
+              1.4967581033706665,
+              1.489241361618042
+            ],
+            "final_objective_after_cast": 1.4808573722839355,
+            "accepted_macro_updates": 1023,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 61785,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 1.1570622291401378e-06,
+              "post_cast_tangent_gradient_norm": 0.010146484710276127,
+              "sum_difference_fraction": 0.5014266967773438,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-350m-23-directions.pt",
+          "endpoint_sha256": "4ed2c4d4502f93e69324fcd451b1038ab4ebdbd389b1d3ab526fea421d574f9d",
+          "calibration": {
+            "error": 1.3799411058425903,
+            "energy": 60.218502044677734,
+            "nmse": 0.022915566794052347
+          },
+          "development": {
+            "error": 1.5794854164123535,
+            "energy": 56.054359436035156,
+            "nmse": 0.02817774446632895
+          },
+          "rounded_forward": {
+            "error": 25878.283447265625,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.028177752734111678
+          }
+        },
+        {
+          "method": "routes",
+          "seconds": 14.018698700005189,
+          "detail": {
+            "mode": "routes",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              1.5193283557891846,
+              1.5193243026733398,
+              1.519323706626892
+            ],
+            "final_objective_after_cast": 1.5193283557891846,
+            "accepted_macro_updates": 1016,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 0,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 1.2095792953914497e-06,
+              "post_cast_tangent_gradient_norm": 0.009592156857252121,
+              "sum_difference_fraction": 0.501408576965332,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-350m-23-routes.pt",
+          "endpoint_sha256": "c8df0f642808196e3464bc9bd99f6b45e991f440f0ebefa151a5424fb9faf172",
+          "calibration": {
+            "error": 1.418266773223877,
+            "energy": 60.218502044677734,
+            "nmse": 0.023552010180718654
+          },
+          "development": {
+            "error": 1.6164100170135498,
+            "energy": 56.054359436035156,
+            "nmse": 0.02883647290373678
+          },
+          "rounded_forward": {
+            "error": 26483.257568359375,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.028836483102741187
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 16.025955699995393,
+          "detail": {
+            "mode": "joint",
+            "sweeps": 2,
+            "shortlist": 2,
+            "objective_history_fp32": [
+              1.5193283557891846,
+              1.4967581033706665,
+              1.489241361618042
+            ],
+            "final_objective_after_cast": 1.4808573722839355,
+            "accepted_macro_updates": 1023,
+            "accepted_route_changes": 0,
+            "changed_code_labels": 61785,
+            "fallback_to_original": false,
+            "fit": {
+              "max_solve_relative_residual": 1.1570622291401378e-06,
+              "post_cast_tangent_gradient_norm": 0.010146484710276127,
+              "sum_difference_fraction": 0.5014266967773438,
+              "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+            },
+            "inference_format_changed": false,
+            "recovery_gradient_updates": 0,
+            "objective": "Full-layer anchored quadratic, conditional eight-input updates"
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-residual-routes\\opt-350m-23-joint.pt",
+          "endpoint_sha256": "a756525019733f67cb37c10b75ffd1696478c3d33602065182037c2c6548e2f3",
+          "calibration": {
+            "error": 1.3799411058425903,
+            "energy": 60.218502044677734,
+            "nmse": 0.022915566794052347
+          },
+          "development": {
+            "error": 1.5794854164123535,
+            "energy": 56.054359436035156,
+            "nmse": 0.02817774446632895
+          },
+          "rounded_forward": {
+            "error": 25878.283447265625,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.028177752734111678
+          }
+        }
+      ],
+      "weight_sha256": "09a7eebb3cbf96c327bfc11b45ad79d2731e8a02fd24ff536e7f67936f26b91c",
+      "calibration_h_sha256": "c2ca3630e0b8141d8c3be43c0d9ae102116fcb7a5dd9e23e25f30f832d9e0732",
+      "development_h_sha256": "01d7dd020f463b838002735d7141aa496842265281523932e393c8e292b055bc",
+      "base_endpoint_sha256": "124d121c5996e06765abd6188eb29b723e37657a2e300a80b28190a79384f6eb",
+      "local_endpoint_sha256": "98349b8b087eed753a701c01bb19af19e08935b72c261236cee45cc89b3a1556"
+    }
+  ],
+  "new_ppl_evaluations": 0,
+  "torch_version": "2.3.1+cu121",
+  "development_only": true,
+  "development_token_sha256": "30795aff84afce37ad0e8b5dc1b8a88585f084a299a58a4ff7d5558076cae286",
+  "decision": {
+    "methods": {
+      "directions": {
+        "eligible": false,
+        "geomean_ratio": {
+          "opt-125m": 0.9579742060779639,
+          "opt-350m": 0.9632136279893312
+        },
+        "rows": [
+          {
+            "model": "opt-125m",
+            "block": 0,
+            "rounded_nmse_ratio": 0.9496868016521347
+          },
+          {
+            "model": "opt-125m",
+            "block": 5,
+            "rounded_nmse_ratio": 0.956751669376821
+          },
+          {
+            "model": "opt-125m",
+            "block": 11,
+            "rounded_nmse_ratio": 0.9675687111199285
+          },
+          {
+            "model": "opt-350m",
+            "block": 0,
+            "rounded_nmse_ratio": 0.9432499167768721
+          },
+          {
+            "model": "opt-350m",
+            "block": 11,
+            "rounded_nmse_ratio": 0.9694584785599154
+          },
+          {
+            "model": "opt-350m",
+            "block": 23,
+            "rounded_nmse_ratio": 0.9772639239328134
+          }
+        ]
+      },
+      "routes": {
+        "eligible": false,
+        "geomean_ratio": {
+          "opt-125m": 1.0002157364900193,
+          "opt-350m": 1.0003750362203758
+        },
+        "rows": [
+          {
+            "model": "opt-125m",
+            "block": 0,
+            "rounded_nmse_ratio": 1.0001385461437813
+          },
+          {
+            "model": "opt-125m",
+            "block": 5,
+            "rounded_nmse_ratio": 1.0002557213338796
+          },
+          {
+            "model": "opt-125m",
+            "block": 11,
+            "rounded_nmse_ratio": 1.000252946462407
+          },
+          {
+            "model": "opt-350m",
+            "block": 0,
+            "rounded_nmse_ratio": 1.0007058622281193
+          },
+          {
+            "model": "opt-350m",
+            "block": 11,
+            "rounded_nmse_ratio": 1.000309255246546
+          },
+          {
+            "model": "opt-350m",
+            "block": 23,
+            "rounded_nmse_ratio": 1.000110083132772
+          }
+        ]
+      },
+      "joint": {
+        "eligible": false,
+        "geomean_ratio": {
+          "opt-125m": 0.9579742060779639,
+          "opt-350m": 0.9632136279893312
+        },
+        "rows": [
+          {
+            "model": "opt-125m",
+            "block": 0,
+            "rounded_nmse_ratio": 0.9496868016521347
+          },
+          {
+            "model": "opt-125m",
+            "block": 5,
+            "rounded_nmse_ratio": 0.956751669376821
+          },
+          {
+            "model": "opt-125m",
+            "block": 11,
+            "rounded_nmse_ratio": 0.9675687111199285
+          },
+          {
+            "model": "opt-350m",
+            "block": 0,
+            "rounded_nmse_ratio": 0.9432499167768721
+          },
+          {
+            "model": "opt-350m",
+            "block": 11,
+            "rounded_nmse_ratio": 0.9694584785599154
+          },
+          {
+            "model": "opt-350m",
+            "block": 23,
+            "rounded_nmse_ratio": 0.9772639239328134
+          }
+        ]
+      }
+    },
+    "eligible_methods": [],
+    "selected_method": null,
+    "novelty_established": false,
+    "whole_model_quality_established": false
+  },
+  "finished_utc": "2026-11-22T19:03:30.516607+00:00",
+  "seconds": 201.70240429998375
+}

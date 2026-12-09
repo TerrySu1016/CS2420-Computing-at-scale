@@ -1,0 +1,1144 @@
+{
+  "status": "completed",
+  "started_utc": "2026-11-22T19:04:49.195714+00:00",
+  "launch_sha256": "0ae0488fd55d3429bfc969864191e8a08c6474250a503e67d64f7f45c37de876",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch_version": "2.3.1+cu121",
+  "records": [
+    {
+      "model": "opt-125m",
+      "block": 0,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.012258411385118961,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011828292083196836
+          },
+          "development": {
+            "error": 0.01292252354323864,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012666076136282802
+          },
+          "rounded_forward": {
+            "error": 211.72269821166992,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.001266607914032005
+          }
+        },
+        {
+          "method": "residual",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.011500826105475426,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011097288718728894
+          },
+          "development": {
+            "error": 0.012270649895071983,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012027138916993665
+          },
+          "rounded_forward": {
+            "error": 201.0423984527588,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.0012027141874115998
+          }
+        },
+        {
+          "method": "rms",
+          "seconds": 3.1806431000004523,
+          "detail": {
+            "mode": "rms",
+            "proxy_cost_sum": 0.010654344696376938,
+            "exponent_histogram": {
+              "-2": 34,
+              "-1": 213,
+              "0": 1007,
+              "1": 249,
+              "2": 33
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 1.609012088010786e-06
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-125m-0-rms.pt",
+          "endpoint_sha256": "af3ff404611c02d2c0db2b63534c3635c1261c009a6fba53efb7710ae44a9363",
+          "calibration": {
+            "error": 0.01249111257493496,
+            "energy": 10.363636016845703,
+            "nmse": 0.001205282832649769
+          },
+          "development": {
+            "error": 0.01315709576010704,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012895993268828199
+          },
+          "rounded_forward": {
+            "error": 215.56582832336426,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.0012895990201119974
+          }
+        },
+        {
+          "method": "fixed",
+          "seconds": 3.0776797000144143,
+          "detail": {
+            "mode": "fixed",
+            "proxy_cost_sum": 0.01037506227294216,
+            "exponent_histogram": {
+              "-2": 8,
+              "-1": 38,
+              "0": 1437,
+              "1": 47,
+              "2": 6
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 1.416282202626462e-06
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-125m-0-fixed.pt",
+          "endpoint_sha256": "a80881b0361e4345682d8bb93c25c9fd556d24b46de781c1906acb085b5e8bcf",
+          "calibration": {
+            "error": 0.012112518772482872,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011687518504890006
+          },
+          "development": {
+            "error": 0.012798352167010307,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012544368940316578
+          },
+          "rounded_forward": {
+            "error": 209.68829917907715,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.0012544373440518087
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 3.063201000011759,
+          "detail": {
+            "mode": "joint",
+            "proxy_cost_sum": 0.010179130316828378,
+            "exponent_histogram": {
+              "-2": 12,
+              "-1": 183,
+              "0": 1087,
+              "1": 241,
+              "2": 13
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 1.3094013411318883e-06
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-125m-0-joint.pt",
+          "endpoint_sha256": "de9069109c2018a0e30ef7e0dc9cea5fee4d19c37300ae75bf1988a371d5f9b0",
+          "calibration": {
+            "error": 0.011798551306128502,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011384567430726433
+          },
+          "development": {
+            "error": 0.012405581772327423,
+            "energy": 10.202467918395996,
+            "nmse": 0.00121593930719047
+          },
+          "rounded_forward": {
+            "error": 203.25304412841797,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.0012159391336812304
+          }
+        }
+      ],
+      "weight_sha256": "b3cebbee98eeffac2f9939ee5b8ac429d244fa8c5f7e146140da2d048792b922",
+      "calibration_h_sha256": "436687898b9ffe6f10e9c77dca3ad0e13aa454aca86ea074a8200aa675c091b6",
+      "development_h_sha256": "b2fa482f3282fcdd0720b2dab501a2ff83b7e0f194def3824683954d53bf2b9a",
+      "base_endpoint_sha256": "d761674297b719394472bbd27e55feaa677580daf72247d075bd379f2ef6ce1f",
+      "residual_endpoint_sha256": "e0fd556ceb96aa1b269b35f07b3707322cb258ff35bc254ec8b83a0f7127cc8f"
+    },
+    {
+      "model": "opt-125m",
+      "block": 5,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.026989202946424484,
+            "energy": 0.7603532075881958,
+            "nmse": 0.035495612666688096
+          },
+          "development": {
+            "error": 0.028843367472290993,
+            "energy": 0.7675331830978394,
+            "nmse": 0.03757931006432364
+          },
+          "rounded_forward": {
+            "error": 472.5697708129883,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03757931784007476
+          }
+        },
+        {
+          "method": "residual",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.02562657929956913,
+            "energy": 0.7603532075881958,
+            "nmse": 0.03370351968508875
+          },
+          "development": {
+            "error": 0.027588890865445137,
+            "energy": 0.7675331830978394,
+            "nmse": 0.035944883521639624
+          },
+          "rounded_forward": {
+            "error": 452.0163269042969,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03594488320405459
+          }
+        },
+        {
+          "method": "rms",
+          "seconds": 3.121184200019343,
+          "detail": {
+            "mode": "rms",
+            "proxy_cost_sum": 0.02606752293650061,
+            "exponent_histogram": {
+              "-2": 158,
+              "-1": 257,
+              "0": 689,
+              "1": 238,
+              "2": 194
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 7.309203624572547e-07
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-125m-5-rms.pt",
+          "endpoint_sha256": "8d3ee15fbd3ac0f9bd662801a10ef00cdf2323a210a08636e08a62d7cd6a6ed2",
+          "calibration": {
+            "error": 0.026844549924135208,
+            "energy": 0.7603532075881958,
+            "nmse": 0.03530536815815487
+          },
+          "development": {
+            "error": 0.02867242507636547,
+            "energy": 0.7675331830978394,
+            "nmse": 0.03735659344478208
+          },
+          "rounded_forward": {
+            "error": 469.7690086364746,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.037356597855585275
+          }
+        },
+        {
+          "method": "fixed",
+          "seconds": 3.0669389000104275,
+          "detail": {
+            "mode": "fixed",
+            "proxy_cost_sum": 0.0250168099446455,
+            "exponent_histogram": {
+              "-2": 23,
+              "-1": 138,
+              "0": 1223,
+              "1": 135,
+              "2": 17
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 7.292777581824339e-07
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-125m-5-fixed.pt",
+          "endpoint_sha256": "516573ffe5d769651b0124281a9fdd2abcde0140a650c3a6d9f6e8a2fd913b69",
+          "calibration": {
+            "error": 0.026167098432779312,
+            "energy": 0.7603532075881958,
+            "nmse": 0.03441439869212902
+          },
+          "development": {
+            "error": 0.02792176976799965,
+            "energy": 0.7675331830978394,
+            "nmse": 0.03637858321031104
+          },
+          "rounded_forward": {
+            "error": 457.4703826904297,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03637859629482631
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 3.0749289999948815,
+          "detail": {
+            "mode": "joint",
+            "proxy_cost_sum": 0.023820722388336435,
+            "exponent_histogram": {
+              "-2": 37,
+              "-1": 351,
+              "0": 726,
+              "1": 380,
+              "2": 42
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 7.039434422040358e-07
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-125m-5-joint.pt",
+          "endpoint_sha256": "52d34bba914d681bd6d20e09b65792df52b4cdd1e5c0efcf2d883bd20381d530",
+          "calibration": {
+            "error": 0.024437692016363144,
+            "energy": 0.7603532075881958,
+            "nmse": 0.03213992098998088
+          },
+          "development": {
+            "error": 0.026226066052913666,
+            "energy": 0.7675331830978394,
+            "nmse": 0.034169292781665396
+          },
+          "rounded_forward": {
+            "error": 429.6878128051758,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.034169292846711316
+          }
+        }
+      ],
+      "weight_sha256": "4ce2c32fbdb0994485a1ca5c5771e61743e7bcbfeb7822c6fc14b13770b9b2a6",
+      "calibration_h_sha256": "c6d2c987f756c1901d4d94f75b60087c5d02bf36710f737c0409b3c82627880a",
+      "development_h_sha256": "0ebab3adf2d74c805c60c2dd1729088cedfececc0fdc425d1397a82d49e60672",
+      "base_endpoint_sha256": "a0302a55db07ec6a6de10fc16f35b9fbb96fe45e364ca8525ca316a6aaad2b1b",
+      "residual_endpoint_sha256": "0b4ea6d923f70445c73ad5728347673890a200d4b00a5ccc1d94b353b2d24efc"
+    },
+    {
+      "model": "opt-125m",
+      "block": 11,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.2119404375553131,
+            "energy": 76.69816589355469,
+            "nmse": 0.0027633051597277304
+          },
+          "development": {
+            "error": 0.22426199913024902,
+            "energy": 76.06278228759766,
+            "nmse": 0.0029483801720833953
+          },
+          "rounded_forward": {
+            "error": 3674.31005859375,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.0029483815323537244
+          }
+        },
+        {
+          "method": "residual",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.20312972366809845,
+            "energy": 76.69816589355469,
+            "nmse": 0.002648430002224713
+          },
+          "development": {
+            "error": 0.21693402528762817,
+            "energy": 76.06278228759766,
+            "nmse": 0.0028520390493656732
+          },
+          "rounded_forward": {
+            "error": 3554.2484130859375,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.002852040305643338
+          }
+        },
+        {
+          "method": "rms",
+          "seconds": 3.0285940999747254,
+          "detail": {
+            "mode": "rms",
+            "proxy_cost_sum": 0.20380610891152173,
+            "exponent_histogram": {
+              "-2": 56,
+              "-1": 236,
+              "0": 967,
+              "1": 224,
+              "2": 53
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 9.163875347439898e-07
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-125m-11-rms.pt",
+          "endpoint_sha256": "b3018dd1e8ec6019ed82696abc997f324b9fbd3d41aabed1964b9ca4db8c09bb",
+          "calibration": {
+            "error": 0.22803738713264465,
+            "energy": 76.69816589355469,
+            "nmse": 0.0029731791428901397
+          },
+          "development": {
+            "error": 0.24276477098464966,
+            "energy": 76.06278228759766,
+            "nmse": 0.003191636746428002
+          },
+          "rounded_forward": {
+            "error": 3977.4574279785156,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.003191636481234585
+          }
+        },
+        {
+          "method": "fixed",
+          "seconds": 3.049069100001361,
+          "detail": {
+            "mode": "fixed",
+            "proxy_cost_sum": 0.18833411089144647,
+            "exponent_histogram": {
+              "-2": 3,
+              "-1": 74,
+              "0": 1383,
+              "1": 75,
+              "2": 1
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 8.958766670730256e-07
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-125m-11-fixed.pt",
+          "endpoint_sha256": "034fed10f41db67bf08b173ccb4664a570f92d2e38eef78d3dd4fe1f411b4727",
+          "calibration": {
+            "error": 0.20941409468650818,
+            "energy": 76.69816589355469,
+            "nmse": 0.002730366394642903
+          },
+          "development": {
+            "error": 0.22176477313041687,
+            "energy": 76.06278228759766,
+            "nmse": 0.0029155490564611716
+          },
+          "rounded_forward": {
+            "error": 3633.3965759277344,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.002915551271762455
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 3.0584450000023935,
+          "detail": {
+            "mode": "joint",
+            "proxy_cost_sum": 0.18359912862069905,
+            "exponent_histogram": {
+              "-2": 4,
+              "-1": 208,
+              "0": 1099,
+              "1": 221,
+              "2": 4
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 9.105804679165885e-07
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-125m-11-joint.pt",
+          "endpoint_sha256": "ccc2a19db7c9f8adbe0952185eddb9328fe9f196ab9223880ab56a151e48560b",
+          "calibration": {
+            "error": 0.2025756686925888,
+            "energy": 76.69816589355469,
+            "nmse": 0.0026412061661778563
+          },
+          "development": {
+            "error": 0.21447674930095673,
+            "energy": 76.06278228759766,
+            "nmse": 0.0028197331579327203
+          },
+          "rounded_forward": {
+            "error": 3513.9878845214844,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.0028197339958846933
+          }
+        }
+      ],
+      "weight_sha256": "bfaa4bfe50021b9337122f7b700c40aab58868f6c41f26f25d45ed1ecca60128",
+      "calibration_h_sha256": "c6f46a1e2cc4e4a3c2f6664144aa395140ad3968d768a91143f96362db4d324b",
+      "development_h_sha256": "4a1aa888783e34f15cbfb5b8a13e67f5f0bff183190dded7d70e56aa9febb40c",
+      "base_endpoint_sha256": "56bfa9582fdbd755c792fe978acdf838874eb98c90d2c9bd83a2978051dc4a74",
+      "residual_endpoint_sha256": "965587579384d96c0e41311cd0cb6f4fe2e67341c76330205e2891466abb6122"
+    },
+    {
+      "model": "opt-350m",
+      "block": 0,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.5739178657531738,
+            "energy": 19.21614646911621,
+            "nmse": 0.029866438969725934
+          },
+          "development": {
+            "error": 0.7197768688201904,
+            "energy": 21.448022842407227,
+            "nmse": 0.03355912449874126
+          },
+          "rounded_forward": {
+            "error": 11792.82373046875,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03355912254965718
+          }
+        },
+        {
+          "method": "residual",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 0.5185194611549377,
+            "energy": 19.21614646911621,
+            "nmse": 0.026983529813757998
+          },
+          "development": {
+            "error": 0.6784504652023315,
+            "energy": 21.448022842407227,
+            "nmse": 0.031632308030784685
+          },
+          "rounded_forward": {
+            "error": 11115.733825683594,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03163231149819431
+          }
+        },
+        {
+          "method": "rms",
+          "seconds": 6.790151099994546,
+          "detail": {
+            "mode": "rms",
+            "proxy_cost_sum": 0.460498945787549,
+            "exponent_histogram": {
+              "-2": 6,
+              "-1": 32,
+              "0": 1974,
+              "1": 28,
+              "2": 8
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 1.1760059805965284e-06
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-350m-0-rms.pt",
+          "endpoint_sha256": "d6ad5cae92e1bbd8fc71dc7d5a672973b2f409cb1a01c1630fc2c8efb0c225cb",
+          "calibration": {
+            "error": 0.5826560258865356,
+            "energy": 19.21614646911621,
+            "nmse": 0.03032116906597107
+          },
+          "development": {
+            "error": 0.7199437022209167,
+            "energy": 21.448022842407227,
+            "nmse": 0.03356690299664534
+          },
+          "rounded_forward": {
+            "error": 11795.563781738281,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.033566919979555916
+          }
+        },
+        {
+          "method": "fixed",
+          "seconds": 6.759806399990339,
+          "detail": {
+            "mode": "fixed",
+            "proxy_cost_sum": 0.4525166058447212,
+            "exponent_histogram": {
+              "-2": 3,
+              "-1": 10,
+              "0": 2028,
+              "1": 6,
+              "2": 1
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 1.1418101166782435e-06
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-350m-0-fixed.pt",
+          "endpoint_sha256": "ff273ca7ff90c0ce0650ffd1608812ba4af13572a5b531801754f3f4cccb0ca0",
+          "calibration": {
+            "error": 0.5710402727127075,
+            "energy": 19.21614646911621,
+            "nmse": 0.029716690265161723
+          },
+          "development": {
+            "error": 0.7183680534362793,
+            "energy": 21.448022842407227,
+            "nmse": 0.03349343940532903
+          },
+          "rounded_forward": {
+            "error": 11769.741638183594,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03349343728365098
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 6.750920799997402,
+          "detail": {
+            "mode": "joint",
+            "proxy_cost_sum": 0.45223984657786787,
+            "exponent_histogram": {
+              "-2": 6,
+              "-1": 13,
+              "0": 2022,
+              "1": 7,
+              "2": 0
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 1.1177035048604012e-06
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-350m-0-joint.pt",
+          "endpoint_sha256": "b761390fad96a0fa435f5e14f467bd6b71eec63559c04c626a756273cfa74b3f",
+          "calibration": {
+            "error": 0.5705535411834717,
+            "energy": 19.21614646911621,
+            "nmse": 0.029691360965657367
+          },
+          "development": {
+            "error": 0.7177844047546387,
+            "energy": 21.448022842407227,
+            "nmse": 0.03346622716828839
+          },
+          "rounded_forward": {
+            "error": 11760.178466796875,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.033466223136482724
+          }
+        }
+      ],
+      "weight_sha256": "6cf2bb43b3647c6864c74c5b5e70d6487c195b8eb89efe2c0e45cdf84d1cfca8",
+      "calibration_h_sha256": "35c95401b6b8706f60f70b18cfabde9e0971e463d3d9112a52939f7b519ab273",
+      "development_h_sha256": "4491f0d7efabde4423abc9c1308bdd90794adb4780f7089f60195fd8f5aed8d6",
+      "base_endpoint_sha256": "da7b40b039405e65e35121edb2f0533bf02e07567a5c90e208b3ed129ecdb24b",
+      "residual_endpoint_sha256": "1ab2a39e60e90936b3e9d4e659b9fb4df2b9857c2808bf61b1df1d052cb3e990"
+    },
+    {
+      "model": "opt-350m",
+      "block": 11,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 2.106541395187378,
+            "energy": 55.8520393371582,
+            "nmse": 0.03771646335903624
+          },
+          "development": {
+            "error": 2.201726198196411,
+            "energy": 58.326412200927734,
+            "nmse": 0.03774835644976275
+          },
+          "rounded_forward": {
+            "error": 36073.091064453125,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.03774837423481531
+          }
+        },
+        {
+          "method": "residual",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 2.032680034637451,
+            "energy": 55.8520393371582,
+            "nmse": 0.036394016382587394
+          },
+          "development": {
+            "error": 2.133822202682495,
+            "energy": 58.326412200927734,
+            "nmse": 0.03658414982446931
+          },
+          "rounded_forward": {
+            "error": 34960.55224609375,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.03658416760802106
+          }
+        },
+        {
+          "method": "rms",
+          "seconds": 6.78542080000625,
+          "detail": {
+            "mode": "rms",
+            "proxy_cost_sum": 1.9786234628409147,
+            "exponent_histogram": {
+              "-2": 8,
+              "-1": 176,
+              "0": 1661,
+              "1": 198,
+              "2": 5
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 1.002501221591956e-06
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-350m-11-rms.pt",
+          "endpoint_sha256": "0ad53cb51b7bc62348ec587a4e2cda0d0fe5ec15cc9ccfff981e478b208bbfef",
+          "calibration": {
+            "error": 2.22310733795166,
+            "energy": 55.8520393371582,
+            "nmse": 0.0398035123575628
+          },
+          "development": {
+            "error": 2.3353657722473145,
+            "energy": 58.326412200927734,
+            "nmse": 0.04003959242687943
+          },
+          "rounded_forward": {
+            "error": 38262.6396484375,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.04003960841837543
+          }
+        },
+        {
+          "method": "fixed",
+          "seconds": 6.8106622000050265,
+          "detail": {
+            "mode": "fixed",
+            "proxy_cost_sum": 1.879542232491076,
+            "exponent_histogram": {
+              "-2": 0,
+              "-1": 38,
+              "0": 1967,
+              "1": 43,
+              "2": 0
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 9.758597343534348e-07
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-350m-11-fixed.pt",
+          "endpoint_sha256": "54091559305025eaaa340409c7f236db1c1487110b65169ec9cd6d50d010bf00",
+          "calibration": {
+            "error": 2.0955958366394043,
+            "energy": 55.8520393371582,
+            "nmse": 0.03752048916224999
+          },
+          "development": {
+            "error": 2.1895549297332764,
+            "energy": 58.326412200927734,
+            "nmse": 0.03753968137437484
+          },
+          "rounded_forward": {
+            "error": 35873.675537109375,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.0375396975804927
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 6.891422200016677,
+          "detail": {
+            "mode": "joint",
+            "proxy_cost_sum": 1.863457621075213,
+            "exponent_histogram": {
+              "-2": 0,
+              "-1": 118,
+              "0": 1798,
+              "1": 132,
+              "2": 0
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 9.655298072175356e-07
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-350m-11-joint.pt",
+          "endpoint_sha256": "2769e238332be0742f2095584d1bd439c6dfcdb086610ccd8ec76f86dcb3908f",
+          "calibration": {
+            "error": 2.077650547027588,
+            "energy": 55.8520393371582,
+            "nmse": 0.03719918863634641
+          },
+          "development": {
+            "error": 2.169740676879883,
+            "energy": 58.326412200927734,
+            "nmse": 0.03719996816202885
+          },
+          "rounded_forward": {
+            "error": 35549.0419921875,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.037199987614385546
+          }
+        }
+      ],
+      "weight_sha256": "e5c733a096811c9c7d4f3f993150682b9c417079fb334c724b50fbf2740f50f9",
+      "calibration_h_sha256": "18cf0440452ef6e48589f70df6beab5d328366758d9e528e6e350f3a44ca21d6",
+      "development_h_sha256": "d93787c70047ee655a33d8613637088153db3d9d54935b7798f08691035092b4",
+      "base_endpoint_sha256": "d4168545869905ce5dadcf92b4ed4a7c9ae2783524ad409166015143ac998b8c",
+      "residual_endpoint_sha256": "3c87d6a87297acbf68ff19add27a93d893ec0d9dfa44eaf9daff8ba38b20722b"
+    },
+    {
+      "model": "opt-350m",
+      "block": 23,
+      "fits": [
+        {
+          "method": "base",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 1.418266773223877,
+            "energy": 60.218502044677734,
+            "nmse": 0.023552010180718654
+          },
+          "development": {
+            "error": 1.6164100170135498,
+            "energy": 56.054359436035156,
+            "nmse": 0.02883647290373678
+          },
+          "rounded_forward": {
+            "error": 26483.257568359375,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.028836483102741187
+          }
+        },
+        {
+          "method": "residual",
+          "reused_without_refit": true,
+          "calibration": {
+            "error": 1.3799411058425903,
+            "energy": 60.218502044677734,
+            "nmse": 0.022915566794052347
+          },
+          "development": {
+            "error": 1.5794854164123535,
+            "energy": 56.054359436035156,
+            "nmse": 0.02817774446632895
+          },
+          "rounded_forward": {
+            "error": 25878.283447265625,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.028177752734111678
+          }
+        },
+        {
+          "method": "rms",
+          "seconds": 6.954969799990067,
+          "detail": {
+            "mode": "rms",
+            "proxy_cost_sum": 1.3516775872558355,
+            "exponent_histogram": {
+              "-2": 40,
+              "-1": 265,
+              "0": 1451,
+              "1": 266,
+              "2": 26
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 1.2833033906645142e-06
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-350m-23-rms.pt",
+          "endpoint_sha256": "6c498b98e13e538f625a12bf7ec7461c2458eefa409b59bc8fbbe9b490788ecc",
+          "calibration": {
+            "error": 1.5565855503082275,
+            "energy": 60.218502044677734,
+            "nmse": 0.02584895833432314
+          },
+          "development": {
+            "error": 1.768958330154419,
+            "energy": 56.054359436035156,
+            "nmse": 0.03155790821538181
+          },
+          "rounded_forward": {
+            "error": 28982.604248046875,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.03155791448672654
+          }
+        },
+        {
+          "method": "fixed",
+          "seconds": 6.9558095000102185,
+          "detail": {
+            "mode": "fixed",
+            "proxy_cost_sum": 1.233525057323277,
+            "exponent_histogram": {
+              "-2": 2,
+              "-1": 51,
+              "0": 1939,
+              "1": 54,
+              "2": 2
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 1.2287034678593045e-06
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-350m-23-fixed.pt",
+          "endpoint_sha256": "b41d25aa4193e0876572b60e1c373d3dbc855d6386697a5e7e02a16144d51a33",
+          "calibration": {
+            "error": 1.4048433303833008,
+            "energy": 60.218502044677734,
+            "nmse": 0.02332909791314652
+          },
+          "development": {
+            "error": 1.5960253477096558,
+            "energy": 56.054359436035156,
+            "nmse": 0.028472813957153766
+          },
+          "rounded_forward": {
+            "error": 26149.275390625,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.02847282423638026
+          }
+        },
+        {
+          "method": "joint",
+          "seconds": 6.940332400001353,
+          "detail": {
+            "mode": "joint",
+            "proxy_cost_sum": 1.2179194316267967,
+            "exponent_histogram": {
+              "-2": 2,
+              "-1": 187,
+              "0": 1680,
+              "1": 175,
+              "2": 4
+            },
+            "additional_shared_exponent_bits_per_pair": 3,
+            "additional_shared_fp16_scale_units_per_eight": 4,
+            "shared_preadds_per_eight": 8,
+            "same_coefficient_and_row_selector_counts": true,
+            "equal_physical_cost_to_original": false
+          },
+          "fit_detail": {
+            "max_solve_relative_residual": 1.262231421605975e-06
+          },
+          "endpoint": "C:\\Users\\86138\\AppData\\Local\\cc-research-cache\\20261122-shared-shift\\opt-350m-23-joint.pt",
+          "endpoint_sha256": "cc9aea27bc752b380839738db4a2020e469d6a73eb158d7e7889d88a4275059b",
+          "calibration": {
+            "error": 1.3884639739990234,
+            "energy": 60.218502044677734,
+            "nmse": 0.02305709917807129
+          },
+          "development": {
+            "error": 1.5686479806900024,
+            "energy": 56.054359436035156,
+            "nmse": 0.027984406502406304
+          },
+          "rounded_forward": {
+            "error": 25700.728515625,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.027984420785696826
+          }
+        }
+      ],
+      "weight_sha256": "09a7eebb3cbf96c327bfc11b45ad79d2731e8a02fd24ff536e7f67936f26b91c",
+      "calibration_h_sha256": "c2ca3630e0b8141d8c3be43c0d9ae102116fcb7a5dd9e23e25f30f832d9e0732",
+      "development_h_sha256": "01d7dd020f463b838002735d7141aa496842265281523932e393c8e292b055bc",
+      "base_endpoint_sha256": "124d121c5996e06765abd6188eb29b723e37657a2e300a80b28190a79384f6eb",
+      "residual_endpoint_sha256": "4ed2c4d4502f93e69324fcd451b1038ab4ebdbd389b1d3ab526fea421d574f9d"
+    }
+  ],
+  "new_ppl_evaluations": 0,
+  "development_only": true,
+  "development_token_sha256": "30795aff84afce37ad0e8b5dc1b8a88585f084a299a58a4ff7d5558076cae286",
+  "decision": {
+    "methods": {
+      "fixed": {
+        "eligible": false,
+        "geomean_ratio": {
+          "opt-125m": 1.0256994951254106,
+          "opt-350m": 1.0316131242317905
+        },
+        "rows": [
+          {
+            "model": "opt-125m",
+            "block": 0,
+            "rounded_nmse_ratio": 1.043005360027825
+          },
+          {
+            "model": "opt-125m",
+            "block": 5,
+            "rounded_nmse_ratio": 1.01206605925827
+          },
+          {
+            "model": "opt-125m",
+            "block": 11,
+            "rounded_nmse_ratio": 1.0222686074924845
+          },
+          {
+            "model": "opt-350m",
+            "block": 0,
+            "rounded_nmse_ratio": 1.0588362246484235
+          },
+          {
+            "model": "opt-350m",
+            "block": 11,
+            "rounded_nmse_ratio": 1.0261186746876303
+          },
+          {
+            "model": "opt-350m",
+            "block": 23,
+            "rounded_nmse_ratio": 1.0104717897503364
+          }
+        ]
+      },
+      "joint": {
+        "eligible": false,
+        "geomean_ratio": {
+          "opt-125m": 0.9831058172090559,
+          "opt-350m": 1.0223002174819023
+        },
+        "rows": [
+          {
+            "model": "opt-125m",
+            "block": 0,
+            "rounded_nmse_ratio": 1.0109959177401011
+          },
+          {
+            "model": "opt-125m",
+            "block": 5,
+            "rounded_nmse_ratio": 0.950602416837371
+          },
+          {
+            "model": "opt-125m",
+            "block": 11,
+            "rounded_nmse_ratio": 0.9886725619919465
+          },
+          {
+            "model": "opt-350m",
+            "block": 0,
+            "rounded_nmse_ratio": 1.0579758971579774
+          },
+          {
+            "model": "opt-350m",
+            "block": 11,
+            "rounded_nmse_ratio": 1.016832964821358
+          },
+          {
+            "model": "opt-350m",
+            "block": 23,
+            "rounded_nmse_ratio": 0.9931388443131306
+          }
+        ]
+      }
+    },
+    "eligible_methods": [],
+    "selected_method": null,
+    "novelty_established": false,
+    "whole_model_quality_established": false
+  },
+  "finished_utc": "2026-11-22T19:06:30.533665+00:00",
+  "seconds": 101.33796760000405
+}

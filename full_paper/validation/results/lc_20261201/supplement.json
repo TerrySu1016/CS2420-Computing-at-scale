@@ -1,0 +1,701 @@
+{
+  "fixed_scale": [
+    {
+      "model": "125m",
+      "points": 41,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 29.380962258975387,
+      "c4_mean": 23.81250862982347,
+      "both_gates": 3,
+      "sources": [
+        "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s0_g41.json",
+        "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s1_g41.json",
+        "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s2_g41.json"
+      ]
+    },
+    {
+      "model": "125m",
+      "points": 1,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 29.113011195447758,
+      "c4_mean": 23.92602763086441,
+      "both_gates": 3,
+      "sources": [
+        "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s0_g1.json",
+        "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s1_g1.json",
+        "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s2_g1.json"
+      ]
+    },
+    {
+      "model": "350m",
+      "points": 41,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 23.569568850055845,
+      "c4_mean": 20.22474610038248,
+      "both_gates": 3,
+      "sources": [
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s0_g41.json",
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s1_g41.json",
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s2_g41.json"
+      ]
+    },
+    {
+      "model": "350m",
+      "points": 1,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 23.580776858490918,
+      "c4_mean": 20.260675789321635,
+      "both_gates": 3,
+      "sources": [
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s0_g1.json",
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s1_g1.json",
+        "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s2_g1.json"
+      ]
+    },
+    {
+      "model": "1.3b",
+      "points": 41,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 15.11525746039419,
+      "c4_mean": 14.361396803650125,
+      "both_gates": 3,
+      "sources": [
+        "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s0_g41.json",
+        "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s1_g41.json",
+        "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s2_g41.json"
+      ]
+    },
+    {
+      "model": "1.3b",
+      "points": 1,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "wt_mean": 15.01503799609607,
+      "c4_mean": 14.408493181286865,
+      "both_gates": 3,
+      "sources": [
+        "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s0_g1.json",
+        "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s1_g1.json",
+        "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s2_g1.json"
+      ]
+    }
+  ],
+  "matched_quality_frontier": [
+    {
+      "model": "125m",
+      "seed": 0,
+      "cc_rho": 0.85,
+      "lc_rho": 0.75,
+      "whole_linear_work_ratio": 1.0826128722382324,
+      "ideal_area_overhead_break_even_pct": 8.261287223823244,
+      "cc_source": "validation\\results\\phase4_curves.jsonl",
+      "lc_source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s0_g41.json",
+      "scope": "Best observed endpoint passing both +10% gates, no interpolation; conditional tile work, not latency."
+    },
+    {
+      "model": "125m",
+      "seed": 1,
+      "cc_rho": 0.85,
+      "lc_rho": 0.75,
+      "whole_linear_work_ratio": 1.0826128722382324,
+      "ideal_area_overhead_break_even_pct": 8.261287223823244,
+      "cc_source": "validation\\results\\phase4_curves.jsonl",
+      "lc_source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s1_g41.json",
+      "scope": "Best observed endpoint passing both +10% gates, no interpolation; conditional tile work, not latency."
+    },
+    {
+      "model": "125m",
+      "seed": 2,
+      "cc_rho": 0.85,
+      "lc_rho": 0.75,
+      "whole_linear_work_ratio": 1.0826128722382324,
+      "ideal_area_overhead_break_even_pct": 8.261287223823244,
+      "cc_source": "validation\\results\\phase4_curves.jsonl",
+      "lc_source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s2_g41.json",
+      "scope": "Best observed endpoint passing both +10% gates, no interpolation; conditional tile work, not latency."
+    },
+    {
+      "model": "350m",
+      "seed": 0,
+      "cc_rho": 0.875,
+      "lc_rho": 0.75,
+      "whole_linear_work_ratio": 1.1490297542043983,
+      "ideal_area_overhead_break_even_pct": 14.902975420439834,
+      "cc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_cc_r0.875_s0_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s0_g41.json",
+      "scope": "Best observed endpoint passing both +10% gates, no interpolation; conditional tile work, not latency."
+    },
+    {
+      "model": "350m",
+      "seed": 1,
+      "cc_rho": 0.875,
+      "lc_rho": 0.75,
+      "whole_linear_work_ratio": 1.1490297542043983,
+      "ideal_area_overhead_break_even_pct": 14.902975420439834,
+      "cc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_cc_r0.875_s1_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s1_g41.json",
+      "scope": "Best observed endpoint passing both +10% gates, no interpolation; conditional tile work, not latency."
+    },
+    {
+      "model": "350m",
+      "seed": 2,
+      "cc_rho": 0.9,
+      "lc_rho": 0.75,
+      "whole_linear_work_ratio": 1.178007761966365,
+      "ideal_area_overhead_break_even_pct": 17.80077619663649,
+      "cc_source": "validation\\results\\lc_20261201\\opt350m_cc_r0.9_s2_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s2_g41.json",
+      "scope": "Best observed endpoint passing both +10% gates, no interpolation; conditional tile work, not latency."
+    },
+    {
+      "model": "1.3b",
+      "seed": 0,
+      "cc_rho": 0.875,
+      "lc_rho": 0.75,
+      "whole_linear_work_ratio": 1.1496492595479346,
+      "ideal_area_overhead_break_even_pct": 14.964925954793461,
+      "cc_source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_cc_r0.875_s0_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s0_g41.json",
+      "scope": "Best observed endpoint passing both +10% gates, no interpolation; conditional tile work, not latency."
+    },
+    {
+      "model": "1.3b",
+      "seed": 1,
+      "cc_rho": 0.875,
+      "lc_rho": 0.75,
+      "whole_linear_work_ratio": 1.1496492595479346,
+      "ideal_area_overhead_break_even_pct": 14.964925954793461,
+      "cc_source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_cc_r0.875_s1_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s1_g41.json",
+      "scope": "Best observed endpoint passing both +10% gates, no interpolation; conditional tile work, not latency."
+    },
+    {
+      "model": "1.3b",
+      "seed": 2,
+      "cc_rho": 0.875,
+      "lc_rho": 0.75,
+      "whole_linear_work_ratio": 1.1496492595479346,
+      "ideal_area_overhead_break_even_pct": 14.964925954793461,
+      "cc_source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_cc_r0.875_s2_g41.json",
+      "lc_source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s2_g41.json",
+      "scope": "Best observed endpoint passing both +10% gates, no interpolation; conditional tile work, not latency."
+    }
+  ],
+  "mechanism_diagnostics": [
+    {
+      "model": "1.3b",
+      "seed": 0,
+      "points": 1,
+      "paired_cells": 301989888,
+      "mixed_direction_fraction": 0.4698253075281779,
+      "summed_calibration_objective_ratio": 0.2928870846298184,
+      "fallback_rows": 0,
+      "max_constraint_residual": 7.04767899151193e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s0_g1.json"
+    },
+    {
+      "model": "1.3b",
+      "seed": 0,
+      "points": 41,
+      "paired_cells": 301989888,
+      "mixed_direction_fraction": 0.4878002603848775,
+      "summed_calibration_objective_ratio": 0.2828413599880086,
+      "fallback_rows": 0,
+      "max_constraint_residual": 5.653203970723553e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s0_g41.json"
+    },
+    {
+      "model": "1.3b",
+      "seed": 1,
+      "points": 1,
+      "paired_cells": 301989888,
+      "mixed_direction_fraction": 0.47243377897474503,
+      "summed_calibration_objective_ratio": 0.2930590617529995,
+      "fallback_rows": 0,
+      "max_constraint_residual": 8.144958883349318e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s1_g1.json"
+    },
+    {
+      "model": "1.3b",
+      "seed": 1,
+      "points": 41,
+      "paired_cells": 301989888,
+      "mixed_direction_fraction": 0.48875824279255337,
+      "summed_calibration_objective_ratio": 0.2831900073319581,
+      "fallback_rows": 0,
+      "max_constraint_residual": 5.636378773488104e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s1_g41.json"
+    },
+    {
+      "model": "1.3b",
+      "seed": 2,
+      "points": 1,
+      "paired_cells": 301989888,
+      "mixed_direction_fraction": 0.47232034140163,
+      "summed_calibration_objective_ratio": 0.2842419421822722,
+      "fallback_rows": 0,
+      "max_constraint_residual": 6.833166480646469e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s2_g1.json"
+    },
+    {
+      "model": "1.3b",
+      "seed": 2,
+      "points": 41,
+      "paired_cells": 301989888,
+      "mixed_direction_fraction": 0.48887572023603654,
+      "summed_calibration_objective_ratio": 0.27281794276755417,
+      "fallback_rows": 0,
+      "max_constraint_residual": 5.954362677584868e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\followup13\\opt1.3b_lc_r0.75_s2_g41.json"
+    },
+    {
+      "model": "125m",
+      "seed": 0,
+      "points": 1,
+      "paired_cells": 21233664,
+      "mixed_direction_fraction": 0.4776503951461227,
+      "summed_calibration_objective_ratio": 0.30777534634927084,
+      "fallback_rows": 0,
+      "max_constraint_residual": 5.044321733294055e-05,
+      "source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s0_g1.json"
+    },
+    {
+      "model": "125m",
+      "seed": 0,
+      "points": 41,
+      "paired_cells": 21233664,
+      "mixed_direction_fraction": 0.48744385330765333,
+      "summed_calibration_objective_ratio": 0.30167550453067643,
+      "fallback_rows": 0,
+      "max_constraint_residual": 5.712277561542578e-05,
+      "source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s0_g41.json"
+    },
+    {
+      "model": "125m",
+      "seed": 1,
+      "points": 1,
+      "paired_cells": 21233664,
+      "mixed_direction_fraction": 0.48002695154260705,
+      "summed_calibration_objective_ratio": 0.30638050696248215,
+      "fallback_rows": 0,
+      "max_constraint_residual": 0.00020914062042720616,
+      "source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s1_g1.json"
+    },
+    {
+      "model": "125m",
+      "seed": 1,
+      "points": 41,
+      "paired_cells": 21233664,
+      "mixed_direction_fraction": 0.48810078185281636,
+      "summed_calibration_objective_ratio": 0.30111842894143026,
+      "fallback_rows": 0,
+      "max_constraint_residual": 0.0002001820830628276,
+      "source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s1_g41.json"
+    },
+    {
+      "model": "125m",
+      "seed": 2,
+      "points": 1,
+      "paired_cells": 21233664,
+      "mixed_direction_fraction": 0.47920010413652586,
+      "summed_calibration_objective_ratio": 0.30691129922201377,
+      "fallback_rows": 0,
+      "max_constraint_residual": 0.00013380097516346723,
+      "source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s2_g1.json"
+    },
+    {
+      "model": "125m",
+      "seed": 2,
+      "points": 41,
+      "paired_cells": 21233664,
+      "mixed_direction_fraction": 0.4876730177137587,
+      "summed_calibration_objective_ratio": 0.3010629863145103,
+      "fallback_rows": 0,
+      "max_constraint_residual": 9.114618296734989e-05,
+      "source": "validation\\results\\lc_20261201\\opt125m_lc_r0.75_s2_g41.json"
+    },
+    {
+      "model": "350m",
+      "seed": 0,
+      "points": 1,
+      "paired_cells": 75497472,
+      "mixed_direction_fraction": 0.4821967151429918,
+      "summed_calibration_objective_ratio": 0.28556519625341475,
+      "fallback_rows": 0,
+      "max_constraint_residual": 5.069212420494296e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s0_g1.json"
+    },
+    {
+      "model": "350m",
+      "seed": 0,
+      "points": 41,
+      "paired_cells": 75497472,
+      "mixed_direction_fraction": 0.4811679787105984,
+      "summed_calibration_objective_ratio": 0.2820117996643042,
+      "fallback_rows": 0,
+      "max_constraint_residual": 4.46111107521574e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s0_g41.json"
+    },
+    {
+      "model": "350m",
+      "seed": 1,
+      "points": 1,
+      "paired_cells": 75497472,
+      "mixed_direction_fraction": 0.48335691293080646,
+      "summed_calibration_objective_ratio": 0.286709262932102,
+      "fallback_rows": 0,
+      "max_constraint_residual": 4.836132120544789e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s1_g1.json"
+    },
+    {
+      "model": "350m",
+      "seed": 1,
+      "points": 41,
+      "paired_cells": 75497472,
+      "mixed_direction_fraction": 0.48172565301259357,
+      "summed_calibration_objective_ratio": 0.2834794961324846,
+      "fallback_rows": 0,
+      "max_constraint_residual": 4.2328101699240506e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s1_g41.json"
+    },
+    {
+      "model": "350m",
+      "seed": 2,
+      "points": 1,
+      "paired_cells": 75497472,
+      "mixed_direction_fraction": 0.48328232765197754,
+      "summed_calibration_objective_ratio": 0.2876210632174343,
+      "fallback_rows": 0,
+      "max_constraint_residual": 4.9842524276755285e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s2_g1.json"
+    },
+    {
+      "model": "350m",
+      "seed": 2,
+      "points": 41,
+      "paired_cells": 75497472,
+      "mixed_direction_fraction": 0.48150886429680717,
+      "summed_calibration_objective_ratio": 0.2846219601997432,
+      "fallback_rows": 0,
+      "max_constraint_residual": 4.370334863779135e-06,
+      "source": "validation\\results\\lc_20261201\\cloud350\\research\\opt350m_lc_r0.75_s2_g41.json"
+    }
+  ],
+  "storage": [
+    {
+      "model": "1.3b",
+      "method": "cc",
+      "points": 41,
+      "dense_linear_weight_bits": 20974665728,
+      "coefficient_bits": 16142827520,
+      "selector_bits": 301989888,
+      "scale_bits": 0,
+      "input_map_bits": 4155392,
+      "total_format_bits": 16448972800,
+      "saving_pct": 21.576949004524327,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "1.3b",
+      "method": "cc_axis",
+      "points": 41,
+      "dense_linear_weight_bits": 20974665728,
+      "coefficient_bits": 16142827520,
+      "selector_bits": 301989888,
+      "scale_bits": 0,
+      "input_map_bits": 4155392,
+      "total_format_bits": 16448972800,
+      "saving_pct": 21.576949004524327,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "1.3b",
+      "method": "lc",
+      "points": 1,
+      "dense_linear_weight_bits": 20974665728,
+      "coefficient_bits": 16142827520,
+      "selector_bits": 603979776,
+      "scale_bits": 0,
+      "input_map_bits": 4155392,
+      "total_format_bits": 16750962688,
+      "saving_pct": 20.137164972129185,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "1.3b",
+      "method": "lc",
+      "points": 41,
+      "dense_linear_weight_bits": 20974665728,
+      "coefficient_bits": 16142827520,
+      "selector_bits": 603979776,
+      "scale_bits": 2359296,
+      "input_map_bits": 4155392,
+      "total_format_bits": 16753321984,
+      "saving_pct": 20.1259166593761,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "125m",
+      "method": "cc",
+      "points": 41,
+      "dense_linear_weight_bits": 1976696832,
+      "coefficient_bits": 1636958208,
+      "selector_bits": 21233664,
+      "scale_bits": 0,
+      "input_map_bits": 718848,
+      "total_format_bits": 1658910720,
+      "saving_pct": 16.076623731848017,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "125m",
+      "method": "cc_axis",
+      "points": 41,
+      "dense_linear_weight_bits": 1976696832,
+      "coefficient_bits": 1636958208,
+      "selector_bits": 21233664,
+      "scale_bits": 0,
+      "input_map_bits": 718848,
+      "total_format_bits": 1658910720,
+      "saving_pct": 16.076623731848017,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "125m",
+      "method": "lc",
+      "points": 1,
+      "dense_linear_weight_bits": 1976696832,
+      "coefficient_bits": 1636958208,
+      "selector_bits": 42467328,
+      "scale_bits": 0,
+      "input_map_bits": 718848,
+      "total_format_bits": 1680144384,
+      "saving_pct": 15.002424408195747,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "125m",
+      "method": "lc",
+      "points": 41,
+      "dense_linear_weight_bits": 1976696832,
+      "coefficient_bits": 1636958208,
+      "selector_bits": 42467328,
+      "scale_bits": 442368,
+      "input_map_bits": 718848,
+      "total_format_bits": 1680586752,
+      "saving_pct": 14.980045255619656,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "350m",
+      "method": "cc",
+      "points": 41,
+      "dense_linear_weight_bits": 5260443648,
+      "coefficient_bits": 4052484096,
+      "selector_bits": 75497472,
+      "scale_bits": 0,
+      "input_map_bits": 1906688,
+      "total_format_bits": 4129888256,
+      "saving_pct": 21.491635832461252,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "350m",
+      "method": "cc_axis",
+      "points": 41,
+      "dense_linear_weight_bits": 5260443648,
+      "coefficient_bits": 4052484096,
+      "selector_bits": 75497472,
+      "scale_bits": 0,
+      "input_map_bits": 1906688,
+      "total_format_bits": 4129888256,
+      "saving_pct": 21.491635832461252,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "350m",
+      "method": "lc",
+      "points": 1,
+      "dense_linear_weight_bits": 5260443648,
+      "coefficient_bits": 4052484096,
+      "selector_bits": 150994944,
+      "scale_bits": 0,
+      "input_map_bits": 1906688,
+      "total_format_bits": 4205385728,
+      "saving_pct": 20.056443726017836,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    },
+    {
+      "model": "350m",
+      "method": "lc",
+      "points": 41,
+      "dense_linear_weight_bits": 5260443648,
+      "coefficient_bits": 4052484096,
+      "selector_bits": 150994944,
+      "scale_bits": 1179648,
+      "input_map_bits": 1906688,
+      "total_format_bits": 4206565376,
+      "saving_pct": 20.034018849354663,
+      "scope": "Ideal packed fields for decoder/head/projection linear weights, excluding padding, small headers, biases and non-linear parameters. Not serialized PyTorch checkpoint size."
+    }
+  ],
+  "array_cycles": [
+    {
+      "tokens": 1,
+      "issue_interval": 1,
+      "dense_run_cycles": 60,
+      "dense_trace_cycles": 80,
+      "lc_run_cycles": 57,
+      "lc_trace_cycles": 72,
+      "lc_fixed_run_cycles": 54,
+      "lc_fixed_trace_cycles": 69,
+      "lc_run_speedup": 1.0526315789473684,
+      "lc_trace_speedup": 1.1111111111111112,
+      "lc_fixed_run_speedup": 1.1111111111111112,
+      "lc_fixed_trace_speedup": 1.1594202898550725
+    },
+    {
+      "tokens": 8,
+      "issue_interval": 1,
+      "dense_run_cycles": 88,
+      "dense_trace_cycles": 108,
+      "lc_run_cycles": 78,
+      "lc_trace_cycles": 93,
+      "lc_fixed_run_cycles": 75,
+      "lc_fixed_trace_cycles": 90,
+      "lc_run_speedup": 1.1282051282051282,
+      "lc_trace_speedup": 1.1612903225806452,
+      "lc_fixed_run_speedup": 1.1733333333333333,
+      "lc_fixed_trace_speedup": 1.2
+    },
+    {
+      "tokens": 32,
+      "issue_interval": 1,
+      "dense_run_cycles": 184,
+      "dense_trace_cycles": 204,
+      "lc_run_cycles": 150,
+      "lc_trace_cycles": 165,
+      "lc_fixed_run_cycles": 147,
+      "lc_fixed_trace_cycles": 162,
+      "lc_run_speedup": 1.2266666666666666,
+      "lc_trace_speedup": 1.2363636363636363,
+      "lc_fixed_run_speedup": 1.251700680272109,
+      "lc_fixed_trace_speedup": 1.2592592592592593
+    },
+    {
+      "tokens": 128,
+      "issue_interval": 1,
+      "dense_run_cycles": 568,
+      "dense_trace_cycles": 588,
+      "lc_run_cycles": 438,
+      "lc_trace_cycles": 453,
+      "lc_fixed_run_cycles": 435,
+      "lc_fixed_trace_cycles": 450,
+      "lc_run_speedup": 1.2968036529680365,
+      "lc_trace_speedup": 1.2980132450331126,
+      "lc_fixed_run_speedup": 1.3057471264367817,
+      "lc_fixed_trace_speedup": 1.3066666666666666
+    },
+    {
+      "tokens": 1,
+      "issue_interval": 2,
+      "dense_run_cycles": 60,
+      "dense_trace_cycles": 80,
+      "lc_run_cycles": 57,
+      "lc_trace_cycles": 72,
+      "lc_fixed_run_cycles": 54,
+      "lc_fixed_trace_cycles": 69,
+      "lc_run_speedup": 1.0526315789473684,
+      "lc_trace_speedup": 1.1111111111111112,
+      "lc_fixed_run_speedup": 1.1111111111111112,
+      "lc_fixed_trace_speedup": 1.1594202898550725
+    },
+    {
+      "tokens": 8,
+      "issue_interval": 2,
+      "dense_run_cycles": 116,
+      "dense_trace_cycles": 136,
+      "lc_run_cycles": 99,
+      "lc_trace_cycles": 114,
+      "lc_fixed_run_cycles": 96,
+      "lc_fixed_trace_cycles": 111,
+      "lc_run_speedup": 1.1717171717171717,
+      "lc_trace_speedup": 1.1929824561403508,
+      "lc_fixed_run_speedup": 1.2083333333333333,
+      "lc_fixed_trace_speedup": 1.2252252252252251
+    },
+    {
+      "tokens": 32,
+      "issue_interval": 2,
+      "dense_run_cycles": 308,
+      "dense_trace_cycles": 328,
+      "lc_run_cycles": 243,
+      "lc_trace_cycles": 258,
+      "lc_fixed_run_cycles": 240,
+      "lc_fixed_trace_cycles": 255,
+      "lc_run_speedup": 1.2674897119341564,
+      "lc_trace_speedup": 1.2713178294573644,
+      "lc_fixed_run_speedup": 1.2833333333333334,
+      "lc_fixed_trace_speedup": 1.2862745098039217
+    },
+    {
+      "tokens": 128,
+      "issue_interval": 2,
+      "dense_run_cycles": 1076,
+      "dense_trace_cycles": 1096,
+      "lc_run_cycles": 819,
+      "lc_trace_cycles": 834,
+      "lc_fixed_run_cycles": 816,
+      "lc_fixed_trace_cycles": 831,
+      "lc_run_speedup": 1.3137973137973138,
+      "lc_trace_speedup": 1.314148681055156,
+      "lc_fixed_run_speedup": 1.3186274509803921,
+      "lc_fixed_trace_speedup": 1.3188929001203369
+    }
+  ],
+  "array_checked_outputs": 81120,
+  "integrated_physical_status": "completed",
+  "integrated_physical": [
+    {
+      "lc": 0,
+      "area_um2": 232609.28600015823,
+      "slack_ns": 2.794732,
+      "relative_area": 1.0
+    },
+    {
+      "lc": 1,
+      "area_um2": 296664.74600039044,
+      "slack_ns": 2.624829,
+      "relative_area": 1.2753779141912187
+    },
+    {
+      "lc": 2,
+      "area_um2": 275283.66600033315,
+      "slack_ns": 2.711515,
+      "relative_area": 1.1834594857926088
+    }
+  ]
+}

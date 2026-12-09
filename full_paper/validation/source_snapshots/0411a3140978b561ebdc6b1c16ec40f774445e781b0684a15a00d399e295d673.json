@@ -1,0 +1,58 @@
+{
+  "declared_utc": "2026-11-09T05:06:57.272711+00:00",
+  "purpose": "Strengthen structural baseline beyond the clean per-operator shared-support control. Explicit adaptive addendum after early uniform results; no CC recipe or holdout change.",
+  "observed_completed_configs_before_declaration": [
+    {
+      "recipe": "dense",
+      "rho": 1.0,
+      "dimension": 768,
+      "seed": 0
+    },
+    {
+      "recipe": "uniform_channel",
+      "rho": 0.875,
+      "dimension": 768,
+      "seed": 0
+    },
+    {
+      "recipe": "uniform_cc",
+      "rho": 0.875,
+      "dimension": 768,
+      "seed": 0
+    },
+    {
+      "recipe": "uniform_channel",
+      "rho": 0.75,
+      "dimension": 768,
+      "seed": 0
+    },
+    {
+      "recipe": "uniform_cc",
+      "rho": 0.75,
+      "dimension": 768,
+      "seed": 0
+    }
+  ],
+  "model": "OPT-125M",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "global_value_slot_budgets": [
+    0.875,
+    0.75
+  ],
+  "ffn_hidden_widths": [
+    2496,
+    1920
+  ],
+  "block_tiles": [
+    4608,
+    3888
+  ],
+  "method": "Select common FFN hidden channels by downstream column norm times activation RMS. Slice upstream rows/bias and corresponding downstream columns. Exact shared-support anchored LS eta .01 on the same pristine-dense calibration moments as phase 3. Attention stays dense.",
+  "evaluation": "Same full WikiText validation and frozen C4 holdout as phase 3, all six outcomes. No quality outcomes select widths or channel rules.",
+  "comparison": "75% matches aligned CC at 3888 block tiles; 87.5% matches global weight values but uses 4608 vs 4536 tiles. No selectors or runtime gathers. This comparator reduces activation width.",
+  "quality_gate": "Unchanged <=10% relative PPL increase, per split and every seed."
+}

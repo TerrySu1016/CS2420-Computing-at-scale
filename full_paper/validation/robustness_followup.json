@@ -1,0 +1,10 @@
+{
+  "phase": "adaptive development robustness check",
+  "trigger": "The first rho=0.875 swap+OBS result was 31.65762 PPL versus dense 28.80283, narrowly within the already stated 10% relative-PPL tolerance.",
+  "locked_configuration": {"grouping": "swap", "compensation": "obs", "rho": 0.875},
+  "additional_seeds": [1, 2],
+  "unchanged_seed_zero": "Reuse the completed seed-0 run, without rerunning it.",
+  "seed_scope": "Each seed changes C4 calibration sampling and swap proposals together; this measures pipeline variation rather than either source in isolation.",
+  "evaluation": "WikiText-2 validation; this remains a development robustness check, not final held-out confirmation.",
+  "decision": "Report every seed and its range. Do not relax the threshold or change the recipe after seeing these seeds. Three seeds do not establish broad-model generality."
+}

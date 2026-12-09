@@ -1,0 +1,13 @@
+{
+  "declared_date": "2026-11-08",
+  "trigger": "The prespecified family screen found fc1-only half-column fixed+LS PPL 40.3907067 but fc2-only PPL 31.8247847. Both remove exactly one sixth of all block-matrix tile work. The fc2 result narrowly misses the 10% quality gate (dense 28.8028298).",
+  "decision": "Test fc2-only grouping improvement before enlarging the model. Complete all six already-declared family runs.",
+  "locked_budget": {"fc2":0.5},
+  "new_runs": [
+    {"name":"fc2_swap","grouping":"swap","compensation":"exact_ls","seed":0},
+    {"name":"fc2_ria","grouping":"ria_wanda","compensation":"exact_ls","seed":0},
+    {"name":"fc2_cov","grouping":"pair_cov","compensation":"exact_ls","seed":0}
+  ],
+  "interpretation": "A learned grouping benefit at this scope is feasibility evidence, not algorithmic novelty unless it improves on the prior RIA comparator. Both search objectives and preprocessing times will be reported. Threshold unchanged.",
+  "confirmation": "If any recipe meets the existing 10% quality limit, freeze its configuration and run seeds 1 and 2 plus test evaluation. Include the strongest prior-method comparator in confirmation. Do not choose a different recipe for each seed."
+}

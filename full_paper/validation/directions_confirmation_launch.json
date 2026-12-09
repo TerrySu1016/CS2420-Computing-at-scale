@@ -1,0 +1,165 @@
+{
+  "created_utc": "2026-11-09T20:03:00.641333+00:00",
+  "development_screen_complete": true,
+  "selected_direction": "C: fixed-mask limited recovery, hybrid packing recipe",
+  "selection_reason": "A loses too much quality; B shows no robust larger-model quality or net cost advantage; D chooses pure graph at every screened cost. C retains the clearest quality advantage after matched recovery and the stronger area-budget graph control. One-pass hybrid has the best worst-dataset development ratio among the tested recovery candidates. It remains a candidate research direction, not a successful +10% deployment result.",
+  "development_quality_gate_both_within_10pct": false,
+  "promotion_rule": "Fresh superiority over BOTH area-budget graph allocators and fresh +10% tolerance must all pass, and the original two-development-dataset +10% gate must pass. Otherwise retain only any confirmed narrower finding; do not relabel as a usable 75% solution.",
+  "cost_assumptions": {
+    "packing_area_ratio": 1.0210592397160816,
+    "packing_full_tiles": 6246,
+    "graph_full_tiles": 6366,
+    "graph_block_tiles": 4008,
+    "physical_summary_sha256": "a334ca35fdba426ea9a47bb715cdeb5ac9a9354baf7f6da08bf648947ed37413"
+  },
+  "selected_graph_allocator": "kl",
+  "statistical_scope": "One fixed calibration/training pipeline. Paired document intervals only; no future-seed or model-family population claim. All primary criteria required.",
+  "confirmation_token_sha256": "aa4c777ce678e67a59f00613a3e80cfe851a45a78858b56715a41e0952ac8edc",
+  "plans": [
+    {
+      "id": "dense",
+      "model": "opt125",
+      "kind": "dense",
+      "seed": 0
+    },
+    {
+      "id": "hybrid_1m",
+      "model": "opt125",
+      "kind": "recovery",
+      "seed": 0,
+      "endpoint_path": ".cache\\proposalc\\directions_recovery\\hybrid\\endpoint.pt",
+      "endpoint_sha256": "41a757780569593cde817707b2b407e839ab55b8eb86e1dd883a082f088b7a29"
+    },
+    {
+      "id": "graph_area_1m",
+      "model": "opt125",
+      "kind": "recovery",
+      "seed": 0,
+      "endpoint_path": ".cache\\proposalc\\directions_recovery_kl\\graph\\endpoint.pt",
+      "endpoint_sha256": "43d6786c8fe0107c24eea942d8fd3652bf023d6052dd09e60b6f584b60529f0b"
+    },
+    {
+      "id": "graph_area_alternate_1m",
+      "model": "opt125",
+      "kind": "recovery",
+      "seed": 0,
+      "endpoint_path": ".cache\\proposalc\\directions_recovery_cost\\graph\\endpoint.pt",
+      "endpoint_sha256": "ac063e663ac3ca2e878318dbd388d88b083f56636f827d30e07872e4ad50cae3"
+    },
+    {
+      "id": "graph_tiles_1m",
+      "model": "opt125",
+      "kind": "recovery",
+      "seed": 0,
+      "endpoint_path": ".cache\\proposalc\\directions_recovery\\graph\\endpoint.pt",
+      "endpoint_sha256": "36dbd0ab4a6fdf56a4b791e665de4f0411e3786f6337fbc44221ec566a510470"
+    },
+    {
+      "id": "cc_1m",
+      "model": "opt125",
+      "kind": "recovery",
+      "seed": 0,
+      "endpoint_path": ".cache\\proposalc\\directions_recovery\\cc\\endpoint.pt",
+      "endpoint_sha256": "e240317517a665dab29877438de7063e55c24c6ce1fbebb0d1924e7dd81dc305"
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "hybrid vs area-budget graph, both 1M",
+      "candidate_ids": [
+        "hybrid_1m"
+      ],
+      "baseline_ids": [
+        "graph_area_1m"
+      ],
+      "primary": true,
+      "ratio_margin": 1.0
+    },
+    {
+      "label": "hybrid vs original dense, +10% fresh-C4 tolerance",
+      "candidate_ids": [
+        "hybrid_1m"
+      ],
+      "baseline_ids": [
+        "dense"
+      ],
+      "primary": true,
+      "ratio_margin": 1.1
+    },
+    {
+      "label": "hybrid vs equal-tile graph, both 1M",
+      "candidate_ids": [
+        "hybrid_1m"
+      ],
+      "baseline_ids": [
+        "graph_tiles_1m"
+      ],
+      "primary": false,
+      "ratio_margin": 1.0
+    },
+    {
+      "label": "pure CC vs area-budget graph, both 1M",
+      "candidate_ids": [
+        "cc_1m"
+      ],
+      "baseline_ids": [
+        "graph_area_1m"
+      ],
+      "primary": false,
+      "ratio_margin": 1.0
+    },
+    {
+      "label": "hybrid vs pure CC, both 1M",
+      "candidate_ids": [
+        "hybrid_1m"
+      ],
+      "baseline_ids": [
+        "cc_1m"
+      ],
+      "primary": false,
+      "ratio_margin": 1.0
+    },
+    {
+      "label": "hybrid vs alternate area-budget graph, both 1M",
+      "candidate_ids": [
+        "hybrid_1m"
+      ],
+      "baseline_ids": [
+        "graph_area_alternate_1m"
+      ],
+      "primary": true,
+      "ratio_margin": 1.0
+    }
+  ],
+  "source_sha256": {
+    "validation/run_directions_confirmation.py": "8e70cf8c68a246dd72a2ad8306a946ee881e280a763d5648be8c3ec102ebb6d4",
+    "validation/summarize_directions_confirmation.py": "0a2d9b7dcf922d57448a86a6bd7fff57b6e883048e711a4bea0c888104a75172",
+    "validation/freeze_directions_finalist.py": "5297937bbe7ef9911127ccc8b9cb542f93330b6caa906bc74c98d805a7d6ec0f",
+    "validation/run_opt.py": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3",
+    "validation/prepare_phase3.py": "3e2d9df8bdb75bacb7182bb9c7e7950a45a94e0ffd675d3f85247071854eaaa8",
+    "validation/run_phase3.py": "23dd5075bb6305caca617d442f9518221c6e6255c93b856967d9d2c8305d7fe4",
+    "validation/run_phase4_curves.py": "f91736b55af2df1f34415a88250625b5f6ab29a8ef898ec912e8493d97c4cfab",
+    "ccpack/moderate.py": "317246b3cf4606f0f2c89548d5051698e707dc1e8e865ee0e4ef64887b7e10a7",
+    "ccpack/dual_ls.py": "cf75ba4259f0781174a51debaa1c87ee8cdfa212d9d00167a306d4debeaa4f95",
+    "ccpack/shared_selection.py": "c80c97ea2193506bdf55fe6d14b563baa912c99dbdd924d043ae0b27fb5db216",
+    "ccpack/producer_compaction.py": "3c704ec6e520be2e256005ea203bda3791015990c01879ec6e0ac89acedf71c2"
+  },
+  "asset_sha256": {
+    "validation/directions_data.json": "af5c475db67721b1c9eef1b5478214e94dac885f7f23e66d58f17eef3e35b589",
+    "validation/results/directions_screen_summary.json": "be568bad6c933cdfa1affb38187e3d4ff35057fe67d9a5a0a0320860e796ce6c",
+    "validation/results/direction_c_cost_summary.json": "c2e5526ea67bca47e5a224d6f0da76bd51fef169a7940c5068bb4bd6345143e1",
+    "validation/results/predecode_control_summary.json": "a334ca35fdba426ea9a47bb715cdeb5ac9a9354baf7f6da08bf648947ed37413",
+    "validation/direction_c_launch_v2.json": "1f1fd7d44df0205bbfc288975b23bdb7bf5ff88f8d193ad34e9ae9c4535014b2",
+    "validation/direction_c4_launch.json": "620ed7ec9f8b58996ce5e689fecf16f67a820d82d87931fa59a7cae071836153",
+    "validation/direction_c_cost_launch.json": "c78d63486ee8e2b201abdf518716c295af572e735cb2119b3f3dfb69d9a3122a",
+    "validation/direction_c_kl_launch.json": "6845c4169e3f6af155fecbd71b64038f551d5e01aa996af8989c3a48b718232a",
+    ".cache/proposalc/opt-125m/config.json": "54162c9cd0377110df1859dfabebb106fc0988c8aadb88207ce1ee0d34985df6",
+    ".cache/proposalc/opt-125m/pytorch_model.bin": "2d74da6615135c58cf3cf9ad4cb11e7c613ff9e55fe658a47ab83b6c8d1174a9",
+    ".cache\\proposalc\\directions_recovery\\hybrid\\endpoint.pt": "41a757780569593cde817707b2b407e839ab55b8eb86e1dd883a082f088b7a29",
+    ".cache\\proposalc\\directions_recovery_kl\\graph\\endpoint.pt": "43d6786c8fe0107c24eea942d8fd3652bf023d6052dd09e60b6f584b60529f0b",
+    ".cache\\proposalc\\directions_recovery_cost\\graph\\endpoint.pt": "ac063e663ac3ca2e878318dbd388d88b083f56636f827d30e07872e4ad50cae3",
+    ".cache\\proposalc\\directions_recovery\\graph\\endpoint.pt": "36dbd0ab4a6fdf56a4b791e665de4f0411e3786f6337fbc44221ec566a510470",
+    ".cache\\proposalc\\directions_recovery\\cc\\endpoint.pt": "e240317517a665dab29877438de7063e55c24c6ce1fbebb0d1924e7dd81dc305",
+    ".cache\\proposalc\\directions\\confirmation_tokens.pt": "82114606b892de1a250686ad89ef5c81c48835a842d65ea87f478906b5d07174"
+  }
+}

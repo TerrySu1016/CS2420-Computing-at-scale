@@ -2,6 +2,15 @@
 
 This repository contains the research code, experimental records, hardware studies, reports, and discussion slides for Proposal C.
 
+**December 9 full-paper handoff:** the current manuscripts, final report, code,
+raw experiment records, and reproduction instructions are collected in
+[full_paper/](full_paper/). Large evidence files and locally retained fitted
+payloads/moment caches are available through the linked
+[data release](https://github.com/TerrySu1016/CS2420-Computing-at-scale/releases/tag/full-paper-2026-12-09).
+Start with that folder for the current LC work. Its README identifies the
+cloud-only fitted payloads that were not available locally; the earlier
+research history below remains useful background.
+
 The research asks when post-training column combining can retain model quality and save enough executable work to cover input-selection and routing costs on systolic arrays. Publication, Transformer superiority to CNNs, and end-to-end acceleration remain research objectives rather than established results.
 
 ## Latest results

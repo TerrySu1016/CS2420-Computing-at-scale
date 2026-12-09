@@ -1,0 +1,7 @@
+# Alpha ablation, declared before outcomes
+
+At the same OPT-125M seed-0 sensitivity allocation and the same 87.5% / 75% tile caps, compare maximum group size 2, 4 and 8. Fixed per-operator column counts isolate the partition/packing effect; they deliberately do not exploit a larger alpha to choose a different eligible operator budget. The alpha-2 control reuses the identical historical primal-LS result explicitly.
+
+Use the pinned RIA 1:alpha reallocation body for each full partition. Rank full groups by the sum of squared removed activation-weight scores. Keep the cheapest full groups; split the others into singletons. If exact budget requires one partial group, enumerate its subsets among the remaining groups and select the lowest proxy cost. This greedy extension is an implementation choice, not a globally optimal grouping or novelty claim. Keep the original primal anchored LS so solver changes do not confound the comparison.
+
+Run full WT validation and the same C4 development documents. Report all four new alpha-4/8 points alongside the two reused alpha-2 points. Hash partitions/masks; verify packed reference execution. Record group-size counts, compact selector-bit minimum and a uniform-alpha selector-storage upper allocation. Compare with the separate alpha-specific hardware frontend measurements; do not convert frontend area into a full-system penalty without a MAC and schedule model.

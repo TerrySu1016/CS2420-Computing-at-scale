@@ -1,0 +1,8 @@
+{
+  "declared_date":"2026-11-08",
+  "motivation":"A channel-deletion competitor can remove matching fc1 output rows as well as fc2 input columns. Comparing fc2 column ratios alone would undercount its deployment benefit.",
+  "design":"Retain 75% of FFN hidden channels (2304/3072) in every OPT-125M block. Select shared channels by fc2 column weight L2 norm times calibration activation RMS. Use exact shared-support anchored LS on fc2, eta=0.01. Physically slice matching fc1 rows and bias, and fc2 columns. Attention unchanged.",
+  "matched_cost":"fc1: 108 vs 144 tiles, fc2: 108 vs 144 tiles per block. Total all-block 4320 tiles, exactly matching the fc2-only 50% column-combining candidate. Channel deletion needs no per-cell selector and also reduces upstream activation dimension.",
+  "evaluation":"Same 128 C4 calibration samples, seed 0, full WikiText-2 validation. This control must be reported even if it beats column combining.",
+  "scope":"A strong common-data baseline, not a full optimized FLAP reproduction. If competitive, include fresh-seed comparisons before a column-combining advantage claim."
+}

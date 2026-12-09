@@ -1,0 +1,20 @@
+{
+  "status": "development screening, fixed before running these configurations",
+  "model": "facebook/opt-125m",
+  "calibration": "same pinned C4 train shard, seed 0, 128 x 2048 tokens as G1",
+  "evaluation": "WikiText-2 validation split, concatenated with two newlines, full 2048-token windows",
+  "seed": 0,
+  "rho": 0.5,
+  "group_capacity": 2,
+  "damping_eta": 0.01,
+  "swap_proposals_per_input_channel": 4,
+  "configurations": [
+    {"grouping": "fixed", "compensation": "none"},
+    {"grouping": "fixed", "compensation": "obs"},
+    {"grouping": "swap", "compensation": "obs"},
+    {"grouping": "channel", "compensation": "exact_ls"},
+    {"grouping": "ria_wanda", "compensation": "obs"},
+    {"grouping": "ria_score", "compensation": "obs"}
+  ],
+  "claims": "No confirmatory claim, no test-set tuning, no hardware speedup claim. Compare matched group counts; selectors and input delivery make deployment costs different. RIA uses official full LSA, fast=False."
+}

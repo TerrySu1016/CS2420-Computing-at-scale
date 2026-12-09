@@ -1,0 +1,92 @@
+Running timer as unit: lc-20261201-opt13-deadline.timer
+Will run service as unit: lc-20261201-opt13-deadline.service
+Tue Dec  1 04:02:06 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-80GB          On  |   00000000:00:05.0 Off |                    0 |
+| N/A   32C    P0             61W /  400W |       0MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Copying gs://fcsn-report-cc-research-20261121/inputs/lc-20261201/source.tar.gz to file:///opt/cc-research/lc-20261201-opt13/source.tar.gz
+  
+At file:///opt/cc-research/lc-20261201-opt13/output/**, worker process 1078 thread 130496470857536 listed 2...
+Copying file:///opt/cc-research/lc-20261201-opt13/output/bootstrap.log to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/bootstrap.log
+Copying file:///opt/cc-research/lc-20261201-opt13/output/nvidia-smi.txt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/nvidia-smi.txt
+  
+
+
+Average throughput: 217.4MiB/s
+/opt/cc-research/lc-20261201-opt13/source.tar.gz: OK
+.
+
+Average throughput: 20.6kiB/s
+JOB 1.3b 0 {'config': {'seed': 0, 'rho': 1.0, 'method': 'dense', 'points': 41, 'refined': False}, 'status': 'completed', 'started_unix': 1796097732.621692, 'exit_code': 0, 'finished_unix': 1796097777.4659328}
+At file:///opt/cc-research/lc-20261201-opt13/output/**, worker process 1520 thread 131447271094080 listed 11...
+At gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/**, worker process 1520 thread 131447271094080 listed 2...
+Copying file:///opt/cc-research/lc-20261201-opt13/output/PROTOCOL.md to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/PROTOCOL.md
+Copying file:///opt/cc-research/lc-20261201-opt13/output/assets.log to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/assets.log
+  
+Copying file:///opt/cc-research/lc-20261201-opt13/output/bootstrap.log to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/bootstrap.log
+Copying file:///opt/cc-research/lc-20261201-opt13/output/deployment_source.json to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/deployment_source.json
+Copying file:///opt/cc-research/lc-20261201-opt13/output/environment.txt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/environment.txt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/campaign.json to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/campaign.json
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/job_00.log to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/job_00.log
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/job_01.log to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/job_01.log
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/opt1.3b_cc_r0.9_s0_g41.json to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/opt1.3b_cc_r0.9_s0_g41.json
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/opt1.3b_dense_r1_s0_g41.json to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/opt1.3b_dense_r1_s0_g41.json
+.
+
+Average throughput: 1.6MiB/s
+At file:///opt/cc-research/lc-20261201-opt13/output/**, worker process 1745 thread 140280075069248 listed 12...
+At gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/**, worker process 1745 thread 140280075069248 listed 11...
+Copying file:///opt/cc-research/lc-20261201-opt13/output/bootstrap.log to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/bootstrap.log
+ERROR: Cannot check if the destination bucket is compatible for running parallel composite uploads as the user does not permission to perform GET operation on the bucket. The operation will be performed without parallel composite upload feature and hence might perform relatively slower.
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer0.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer0.pt
+  
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/job_01.log to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/job_01.log
+.............................
+
+Average throughput: 53.6MiB/s
+At file:///opt/cc-research/lc-20261201-opt13/output/**, worker process 1966 thread 135955952404288 listed 36...
+At gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/**, worker process 1966 thread 135955952404288 listed 12...
+Copying file:///opt/cc-research/lc-20261201-opt13/output/bootstrap.log to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/bootstrap.log
+ERROR: Cannot check if the destination bucket is compatible for running parallel composite uploads as the user does not permission to perform GET operation on the bucket. The operation will be performed without parallel composite upload feature and hence might perform relatively slower.
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer1.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer1.pt
+  
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer10.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer10.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer11.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer11.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer12.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer12.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer13.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer13.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer14.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer14.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer15.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer15.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer16.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer16.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer17.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer17.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer18.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer18.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer19.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer19.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer2.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer2.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer20.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer20.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer21.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer21.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer22.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer22.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer23.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer23.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer3.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer3.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer4.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer4.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer5.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer5.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer6.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer6.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer7.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer7.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer8.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer8.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer9.pt to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/layer9.pt
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/manifest.json to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/cache/preparation_1.3b_seed0/manifest.json
+Copying file:///opt/cc-research/lc-20261201-opt13/output/research/job_01.log to gs://fcsn-report-cc-research-20261121/runs/lc-20261201-opt13/output/research/job_01.log

@@ -1,0 +1,4424 @@
+{
+  "created_utc": "2026-11-09T14:32:59.168007+00:00",
+  "source_sha256": {
+    "validation\\FOLLOWUP_COMPACTION_PROTOCOL.md": "b3deb7a4a73c9e4e28c4c72e569e13f44c6ed516f70eb5209f871ed06053d69a",
+    "ccpack\\producer_compaction.py": "3c704ec6e520be2e256005ea203bda3791015990c01879ec6e0ac89acedf71c2",
+    "validation\\test_producer_compaction.py": "3a05d9915a99a0ad6550e32e84db0fb300b5211568d1138558243360635c2a07",
+    "validation\\run_compaction_followup.py": "02f12a8a2d563dd6dc1736adf7d5ae8c62b394ee0f584d04b2b02b3a31998f88",
+    "validation\\run_compaction_followup_suite.py": "909cf25ba91b80c0caa2651e77ace9717953e5dedb54383c090036aa1aeecdae",
+    "ccpack\\hybrid.py": "0de7ba0b074b72ad591f0c39f49efc5a673aec34102fce0f7b38ece041df2759",
+    "ccpack\\core.py": "b16a4febe1ae3edb9b96e4132a09c7dff67a168b31fd9dbf8079ed3d3a67bd08",
+    "ccpack\\torch_methods.py": "281f59ff1cfd1c27b4c1fab56e04cb08e05912a665048937acd51e52411f5b42",
+    "ccpack\\moderate.py": "317246b3cf4606f0f2c89548d5051698e707dc1e8e865ee0e4ef64887b7e10a7",
+    "ccpack\\frontier.py": "170e7294cbc15aeb38f9f526028f2d6f920d23d74ad9c650d05ea94b1ecca1b8",
+    "ccpack\\dual_ls.py": "cf75ba4259f0781174a51debaa1c87ee8cdfa212d9d00167a306d4debeaa4f95",
+    "validation\\run_opt.py": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3",
+    "validation\\run_opt350.py": "d21f9157c54a79d3115528f7dc330c2bd635cea3d558fb0ec2de8d88a6afe303",
+    "validation\\run_phase3.py": "23dd5075bb6305caca617d442f9518221c6e6255c93b856967d9d2c8305d7fe4",
+    "validation\\run_phase4_curves.py": "f91736b55af2df1f34415a88250625b5f6ab29a8ef898ec912e8493d97c4cfab"
+  },
+  "plans": [
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "graph",
+        "rho": 0.875,
+        "seed": 0
+      },
+      "allocation": {
+        "rho": 0.875,
+        "proxy": 0.02459293505017056,
+        "choices": [
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.001237622826946925,
+            "width": 2816,
+            "block": 0
+          },
+          {
+            "kind": "graph",
+            "saved_units": 10,
+            "proxy": 0.00280899154418665,
+            "width": 2432,
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 18,
+            "proxy": 0.00533836952132652,
+            "width": 1920,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0008463916247305663,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 14,
+            "proxy": 0.0037709328197887125,
+            "width": 2176,
+            "block": 4
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0023231139047742567,
+            "width": 2560,
+            "block": 5
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0015011903173351613,
+            "width": 2688,
+            "block": 6
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0015661335556163226,
+            "width": 2688,
+            "block": 7
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.001882523093527273,
+            "width": 2688,
+            "block": 8
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0009080908502221708,
+            "width": 2816,
+            "block": 9
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0010878627343648343,
+            "width": 2816,
+            "block": 10
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0013217122573511663,
+            "width": 2816,
+            "block": 11
+          }
+        ],
+        "saved_units": 108,
+        "mode": "graph",
+        "tiles": 4536,
+        "selector_architecture_required": false,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed0.json": "d74cb8bd10b8b9aac8840e6a0bf3a185325c21db6d8642737cd601595f145b5d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed0.json": "15920b82357068bb3376ee6e083d00e6c3268dfc1291e0b1e699aa6207209f71",
+        ".cache\\proposalc\\phase3\\cache_seed0.json": "dae2fb6365a065a5bf3ce2674e93efcb1dd61b7fbde3f2165f10bd0b97531a34"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "cc",
+        "rho": 0.875,
+        "seed": 0
+      },
+      "allocation": {
+        "rho": 0.875,
+        "proxy": 0.020808002220557904,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0014082195607017488,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 2
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.00251644593899845,
+            "fc2_units": 8,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.00355396171329995,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 2
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.0010309222848293117,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 12,
+            "proxy": 0.0024199507839268797,
+            "fc2_units": 9,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.001671358711342867,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.0017373192678423802,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0013892770867095312,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.001390730194269831,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0014724808058132794,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0013027100515501972,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 4,
+            "proxy": 0.0009146258212734768,
+            "fc2_units": 2,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 108,
+        "mode": "cc",
+        "tiles": 4536,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed0.json": "d74cb8bd10b8b9aac8840e6a0bf3a185325c21db6d8642737cd601595f145b5d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed0.json": "15920b82357068bb3376ee6e083d00e6c3268dfc1291e0b1e699aa6207209f71",
+        ".cache\\proposalc\\phase3\\cache_seed0.json": "dae2fb6365a065a5bf3ce2674e93efcb1dd61b7fbde3f2165f10bd0b97531a34"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "hybrid",
+        "rho": 0.875,
+        "seed": 0
+      },
+      "allocation": {
+        "rho": 0.875,
+        "proxy": 0.017564973247985727,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 4,
+            "proxy": 0.0006272851031532228,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 13,
+            "proxy": 0.0021270567887983214,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 15,
+            "proxy": 0.0031644604489206654,
+            "fc2_units": 11,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0008463916247305663,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 11,
+            "proxy": 0.0020385509310247244,
+            "fc2_units": 8,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.001671358711342867,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.0013708634177560636,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0010052824365919914,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0010239071070303495,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 0
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0014724808058132794,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0013027100515501972,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 4,
+            "proxy": 0.0009146258212734768,
+            "fc2_units": 2,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 108,
+        "mode": "hybrid",
+        "tiles": 4536,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed0.json": "d74cb8bd10b8b9aac8840e6a0bf3a185325c21db6d8642737cd601595f145b5d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed0.json": "15920b82357068bb3376ee6e083d00e6c3268dfc1291e0b1e699aa6207209f71",
+        ".cache\\proposalc\\phase3\\cache_seed0.json": "dae2fb6365a065a5bf3ce2674e93efcb1dd61b7fbde3f2165f10bd0b97531a34"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "graph",
+        "rho": 0.85,
+        "seed": 0
+      },
+      "allocation": {
+        "rho": 0.85,
+        "proxy": 0.03857583869753139,
+        "choices": [
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.001237622826946925,
+            "width": 2816,
+            "block": 0
+          },
+          {
+            "kind": "graph",
+            "saved_units": 14,
+            "proxy": 0.005505623426605834,
+            "width": 2176,
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 22,
+            "proxy": 0.007974601383709985,
+            "width": 1664,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0008463916247305663,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 18,
+            "proxy": 0.006233582824548687,
+            "width": 1920,
+            "block": 4
+          },
+          {
+            "kind": "graph",
+            "saved_units": 10,
+            "proxy": 0.003629865476209777,
+            "width": 2432,
+            "block": 5
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.00266878278637362,
+            "width": 2560,
+            "block": 6
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0027842374322067957,
+            "width": 2560,
+            "block": 7
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.001882523093527273,
+            "width": 2688,
+            "block": 8
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0020432044129998846,
+            "width": 2688,
+            "block": 9
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0024476911523208774,
+            "width": 2688,
+            "block": 10
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0013217122573511663,
+            "width": 2816,
+            "block": 11
+          }
+        ],
+        "saved_units": 130,
+        "mode": "graph",
+        "tiles": 4404,
+        "selector_architecture_required": false,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed0.json": "d74cb8bd10b8b9aac8840e6a0bf3a185325c21db6d8642737cd601595f145b5d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed0.json": "15920b82357068bb3376ee6e083d00e6c3268dfc1291e0b1e699aa6207209f71",
+        ".cache\\proposalc\\phase3\\cache_seed0.json": "dae2fb6365a065a5bf3ce2674e93efcb1dd61b7fbde3f2165f10bd0b97531a34"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "cc",
+        "rho": 0.85,
+        "seed": 0
+      },
+      "allocation": {
+        "rho": 0.85,
+        "proxy": 0.030691314953081607,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.0019036339440617629,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 2
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 17,
+            "proxy": 0.003855277689358131,
+            "fc2_units": 10,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.00355396171329995,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 2
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.0024837683460482373,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.003317362202520185,
+            "fc2_units": 11,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 11,
+            "proxy": 0.0030097426992188392,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 9,
+            "proxy": 0.0021852097512812113,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.002297221130784434,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.002215813933710678,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.002335181333113415,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.001756992150937858,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.001777150058746904,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 130,
+        "mode": "cc",
+        "tiles": 4404,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed0.json": "d74cb8bd10b8b9aac8840e6a0bf3a185325c21db6d8642737cd601595f145b5d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed0.json": "15920b82357068bb3376ee6e083d00e6c3268dfc1291e0b1e699aa6207209f71",
+        ".cache\\proposalc\\phase3\\cache_seed0.json": "dae2fb6365a065a5bf3ce2674e93efcb1dd61b7fbde3f2165f10bd0b97531a34"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "hybrid",
+        "rho": 0.85,
+        "seed": 0
+      },
+      "allocation": {
+        "rho": 0.85,
+        "proxy": 0.02664883783649426,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0014082195607017488,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 2
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.003362051432437967,
+            "fc2_units": 9,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.00355396171329995,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0008463916247305663,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 13,
+            "proxy": 0.0028462212077587003,
+            "fc2_units": 10,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 10,
+            "proxy": 0.0025337507335789324,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 9,
+            "proxy": 0.0021852097512812113,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.00182789433619633,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.002215813933710678,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.002335181333113415,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.001756992150937858,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.001777150058746904,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 130,
+        "mode": "hybrid",
+        "tiles": 4404,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed0.json": "d74cb8bd10b8b9aac8840e6a0bf3a185325c21db6d8642737cd601595f145b5d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed0.json": "15920b82357068bb3376ee6e083d00e6c3268dfc1291e0b1e699aa6207209f71",
+        ".cache\\proposalc\\phase3\\cache_seed0.json": "dae2fb6365a065a5bf3ce2674e93efcb1dd61b7fbde3f2165f10bd0b97531a34"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "graph",
+        "rho": 0.75,
+        "seed": 0
+      },
+      "allocation": {
+        "rho": 0.75,
+        "proxy": 0.13307055909533794,
+        "choices": [
+          {
+            "kind": "graph",
+            "saved_units": 10,
+            "proxy": 0.007735142668418282,
+            "width": 2432,
+            "block": 0
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.016179791294515102,
+            "width": 1536,
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.00949043470458048,
+            "width": 1536,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0008463916247305663,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.011081925021419888,
+            "width": 1536,
+            "block": 4
+          },
+          {
+            "kind": "graph",
+            "saved_units": 22,
+            "proxy": 0.017568548904855315,
+            "width": 1664,
+            "block": 5
+          },
+          {
+            "kind": "graph",
+            "saved_units": 18,
+            "proxy": 0.013510712856016452,
+            "width": 1920,
+            "block": 6
+          },
+          {
+            "kind": "graph",
+            "saved_units": 18,
+            "proxy": 0.014095202000546904,
+            "width": 1920,
+            "block": 7
+          },
+          {
+            "kind": "graph",
+            "saved_units": 16,
+            "proxy": 0.013386830887305051,
+            "width": 2048,
+            "block": 8
+          },
+          {
+            "kind": "graph",
+            "saved_units": 14,
+            "proxy": 0.011124112915221597,
+            "width": 2176,
+            "block": 9
+          },
+          {
+            "kind": "graph",
+            "saved_units": 12,
+            "proxy": 0.00979076460928351,
+            "width": 2304,
+            "block": 10
+          },
+          {
+            "kind": "graph",
+            "saved_units": 10,
+            "proxy": 0.008260701608444792,
+            "width": 2432,
+            "block": 11
+          }
+        ],
+        "saved_units": 216,
+        "mode": "graph",
+        "tiles": 3888,
+        "selector_architecture_required": false,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed0.json": "d74cb8bd10b8b9aac8840e6a0bf3a185325c21db6d8642737cd601595f145b5d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed0.json": "15920b82357068bb3376ee6e083d00e6c3268dfc1291e0b1e699aa6207209f71",
+        ".cache\\proposalc\\phase3\\cache_seed0.json": "dae2fb6365a065a5bf3ce2674e93efcb1dd61b7fbde3f2165f10bd0b97531a34"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "cc",
+        "rho": 0.75,
+        "seed": 0
+      },
+      "allocation": {
+        "rho": 0.75,
+        "proxy": 0.09991352806673628,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.008988332014021532,
+            "fc2_units": 11,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 3
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 21,
+            "proxy": 0.006266651459222065,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.0061472297953917435,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 2
+          },
+          {
+            "kind": "cc",
+            "saved_units": 21,
+            "proxy": 0.004053111916605172,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 21,
+            "proxy": 0.00865491505841482,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.009062533891515494,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.009670360930252267,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.008395738449995714,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 18,
+            "proxy": 0.010928888334317153,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 17,
+            "proxy": 0.010297657315587593,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 17,
+            "proxy": 0.010385503039074998,
+            "fc2_units": 9,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 2
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 12,
+            "proxy": 0.007062605862337749,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 216,
+        "mode": "cc",
+        "tiles": 3888,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed0.json": "d74cb8bd10b8b9aac8840e6a0bf3a185325c21db6d8642737cd601595f145b5d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed0.json": "15920b82357068bb3376ee6e083d00e6c3268dfc1291e0b1e699aa6207209f71",
+        ".cache\\proposalc\\phase3\\cache_seed0.json": "dae2fb6365a065a5bf3ce2674e93efcb1dd61b7fbde3f2165f10bd0b97531a34"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "hybrid",
+        "rho": 0.75,
+        "seed": 0
+      },
+      "allocation": {
+        "rho": 0.75,
+        "proxy": 0.09011899263832131,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 15,
+            "proxy": 0.007832365119514835,
+            "fc2_units": 10,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 3
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 21,
+            "proxy": 0.006266651459222065,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.00949043470458048,
+            "width": 1536,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0008463916247305663,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.011081925021419888,
+            "width": 1536,
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.009062533891515494,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.009670360930252267,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.008395738449995714,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 15,
+            "proxy": 0.007540952636046572,
+            "fc2_units": 11,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.007021082849847661,
+            "fc2_units": 10,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.007027968603751432,
+            "fc2_units": 8,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 11,
+            "proxy": 0.005882587347444342,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 216,
+        "mode": "hybrid",
+        "tiles": 3888,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed0.json": "d74cb8bd10b8b9aac8840e6a0bf3a185325c21db6d8642737cd601595f145b5d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed0.json": "15920b82357068bb3376ee6e083d00e6c3268dfc1291e0b1e699aa6207209f71",
+        ".cache\\proposalc\\phase3\\cache_seed0.json": "dae2fb6365a065a5bf3ce2674e93efcb1dd61b7fbde3f2165f10bd0b97531a34"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "graph",
+        "rho": 0.875,
+        "seed": 1
+      },
+      "allocation": {
+        "rho": 0.875,
+        "proxy": 0.01907774490733201,
+        "choices": [
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0008973290986355537,
+            "width": 2816,
+            "block": 0
+          },
+          {
+            "kind": "graph",
+            "saved_units": 12,
+            "proxy": 0.002928360056861849,
+            "width": 2304,
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 18,
+            "proxy": 0.004033058706027673,
+            "width": 1920,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.00035781634983556135,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 12,
+            "proxy": 0.002526917538965511,
+            "width": 2304,
+            "block": 4
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0018570829031813358,
+            "width": 2560,
+            "block": 5
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0011880089609388263,
+            "width": 2688,
+            "block": 6
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.001244152288266986,
+            "width": 2688,
+            "block": 7
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0014147778921116837,
+            "width": 2688,
+            "block": 8
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0007473156054297002,
+            "width": 2816,
+            "block": 9
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0008535366387092374,
+            "width": 2816,
+            "block": 10
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0010293888683680931,
+            "width": 2816,
+            "block": 11
+          }
+        ],
+        "saved_units": 108,
+        "mode": "graph",
+        "tiles": 4536,
+        "selector_architecture_required": false,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed1.json": "fbae4042f9d40166adb223771810b2d6a8c9cd27b22ecb71021227d64e202a1d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed1.json": "c6c6d9adce027ede582e39d60bba673dd26548fd20bf060fc2975bddd195097c",
+        ".cache\\proposalc\\phase3\\cache_seed1.json": "c486fb20e4baa0eaeec42baf454f5db250aa70318e8f501c32123fb9e4e7b543"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "cc",
+        "rho": 0.875,
+        "seed": 1
+      },
+      "allocation": {
+        "rho": 0.875,
+        "proxy": 0.01654438963708947,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 4,
+            "proxy": 0.0005325094993314545,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.002393091529695127,
+            "fc2_units": 9,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.0026698682954844166,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 2
+          },
+          {
+            "kind": "cc",
+            "saved_units": 15,
+            "proxy": 0.0005103654280311202,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 12,
+            "proxy": 0.002110501071838314,
+            "fc2_units": 9,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.001391386447211186,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.001403534743081145,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.001699366097003893,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0008251453445865311,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 0
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0009333239120616719,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 0
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0010583388637525877,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0010169584050120227,
+            "fc2_units": 2,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 108,
+        "mode": "cc",
+        "tiles": 4536,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed1.json": "fbae4042f9d40166adb223771810b2d6a8c9cd27b22ecb71021227d64e202a1d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed1.json": "c6c6d9adce027ede582e39d60bba673dd26548fd20bf060fc2975bddd195097c",
+        ".cache\\proposalc\\phase3\\cache_seed1.json": "c486fb20e4baa0eaeec42baf454f5db250aa70318e8f501c32123fb9e4e7b543"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "hybrid",
+        "rho": 0.875,
+        "seed": 1
+      },
+      "allocation": {
+        "rho": 0.875,
+        "proxy": 0.0137052887552092,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 4,
+            "proxy": 0.0005325094993314545,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.0017960678715974049,
+            "fc2_units": 8,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.0020677224277308747,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.00035781634983556135,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 11,
+            "proxy": 0.0018074689609405693,
+            "fc2_units": 8,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.001391386447211186,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.001403534743081145,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0008064623885105417,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 0
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0008251453445865311,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 0
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 4,
+            "proxy": 0.0006418774536193219,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 0
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0010583388637525877,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0010169584050120227,
+            "fc2_units": 2,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 108,
+        "mode": "hybrid",
+        "tiles": 4536,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed1.json": "fbae4042f9d40166adb223771810b2d6a8c9cd27b22ecb71021227d64e202a1d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed1.json": "c6c6d9adce027ede582e39d60bba673dd26548fd20bf060fc2975bddd195097c",
+        ".cache\\proposalc\\phase3\\cache_seed1.json": "c486fb20e4baa0eaeec42baf454f5db250aa70318e8f501c32123fb9e4e7b543"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "graph",
+        "rho": 0.85,
+        "seed": 1
+      },
+      "allocation": {
+        "rho": 0.85,
+        "proxy": 0.030129960712979076,
+        "choices": [
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0008973290986355537,
+            "width": 2816,
+            "block": 0
+          },
+          {
+            "kind": "graph",
+            "saved_units": 14,
+            "proxy": 0.0039858234107286285,
+            "width": 2176,
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 22,
+            "proxy": 0.006024692634930226,
+            "width": 1664,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.00035781634983556135,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 16,
+            "proxy": 0.004492297847049798,
+            "width": 2048,
+            "block": 4
+          },
+          {
+            "kind": "graph",
+            "saved_units": 10,
+            "proxy": 0.0029016920362208375,
+            "width": 2432,
+            "block": 5
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0021120159305579134,
+            "width": 2560,
+            "block": 6
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0022118262902524194,
+            "width": 2560,
+            "block": 7
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0025151606970874375,
+            "width": 2560,
+            "block": 8
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0016814601122168255,
+            "width": 2688,
+            "block": 9
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0019204574370957842,
+            "width": 2688,
+            "block": 10
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0010293888683680931,
+            "width": 2816,
+            "block": 11
+          }
+        ],
+        "saved_units": 130,
+        "mode": "graph",
+        "tiles": 4404,
+        "selector_architecture_required": false,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed1.json": "fbae4042f9d40166adb223771810b2d6a8c9cd27b22ecb71021227d64e202a1d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed1.json": "c6c6d9adce027ede582e39d60bba673dd26548fd20bf060fc2975bddd195097c",
+        ".cache\\proposalc\\phase3\\cache_seed1.json": "c486fb20e4baa0eaeec42baf454f5db250aa70318e8f501c32123fb9e4e7b543"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "cc",
+        "rho": 0.85,
+        "seed": 1
+      },
+      "allocation": {
+        "rho": 0.85,
+        "proxy": 0.024222154222364005,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0012139368905233247,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 2
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.0035103641932217825,
+            "fc2_units": 11,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.0026698682954844166,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 2
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.0008194169708853459,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.002823517803362418,
+            "fc2_units": 11,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 10,
+            "proxy": 0.002066879894805634,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 10,
+            "proxy": 0.0021418830708584457,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 9,
+            "proxy": 0.0020617400098120694,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 9,
+            "proxy": 0.0022028109032147317,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.0019566959823106994,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.0014083931011351066,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.001346647106750029,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 130,
+        "mode": "cc",
+        "tiles": 4404,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed1.json": "fbae4042f9d40166adb223771810b2d6a8c9cd27b22ecb71021227d64e202a1d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed1.json": "c6c6d9adce027ede582e39d60bba673dd26548fd20bf060fc2975bddd195097c",
+        ".cache\\proposalc\\phase3\\cache_seed1.json": "c486fb20e4baa0eaeec42baf454f5db250aa70318e8f501c32123fb9e4e7b543"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "hybrid",
+        "rho": 0.85,
+        "seed": 1
+      },
+      "allocation": {
+        "rho": 0.85,
+        "proxy": 0.0207033696203455,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0012139368905233247,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 2
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 17,
+            "proxy": 0.002733716667044233,
+            "fc2_units": 10,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.0026698682954844166,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.00035781634983556135,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 13,
+            "proxy": 0.0024491840193122637,
+            "fc2_units": 10,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 9,
+            "proxy": 0.0017009876106919744,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 9,
+            "proxy": 0.0017419443933124076,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.001699366097003893,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.0017995299820817577,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.0015819791071705349,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.0014083931011351066,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.001346647106750029,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 130,
+        "mode": "hybrid",
+        "tiles": 4404,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed1.json": "fbae4042f9d40166adb223771810b2d6a8c9cd27b22ecb71021227d64e202a1d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed1.json": "c6c6d9adce027ede582e39d60bba673dd26548fd20bf060fc2975bddd195097c",
+        ".cache\\proposalc\\phase3\\cache_seed1.json": "c486fb20e4baa0eaeec42baf454f5db250aa70318e8f501c32123fb9e4e7b543"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "graph",
+        "rho": 0.75,
+        "seed": 1
+      },
+      "allocation": {
+        "rho": 0.75,
+        "proxy": 0.10422152557237487,
+        "choices": [
+          {
+            "kind": "graph",
+            "saved_units": 10,
+            "proxy": 0.005608306866472212,
+            "width": 2432,
+            "block": 0
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.011713440227447396,
+            "width": 1536,
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.007169882144049196,
+            "width": 1536,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.00035781634983556135,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.010107670155862045,
+            "width": 1536,
+            "block": 4
+          },
+          {
+            "kind": "graph",
+            "saved_units": 22,
+            "proxy": 0.014044189455308852,
+            "width": 1664,
+            "block": 5
+          },
+          {
+            "kind": "graph",
+            "saved_units": 18,
+            "proxy": 0.010692080648449436,
+            "width": 1920,
+            "block": 6
+          },
+          {
+            "kind": "graph",
+            "saved_units": 18,
+            "proxy": 0.011197370594402872,
+            "width": 1920,
+            "block": 7
+          },
+          {
+            "kind": "graph",
+            "saved_units": 16,
+            "proxy": 0.01006064278834975,
+            "width": 2048,
+            "block": 8
+          },
+          {
+            "kind": "graph",
+            "saved_units": 14,
+            "proxy": 0.00915461616651383,
+            "width": 2176,
+            "block": 9
+          },
+          {
+            "kind": "graph",
+            "saved_units": 12,
+            "proxy": 0.007681829748383137,
+            "width": 2304,
+            "block": 10
+          },
+          {
+            "kind": "graph",
+            "saved_units": 10,
+            "proxy": 0.006433680427300584,
+            "width": 2432,
+            "block": 11
+          }
+        ],
+        "saved_units": 216,
+        "mode": "graph",
+        "tiles": 3888,
+        "selector_architecture_required": false,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed1.json": "fbae4042f9d40166adb223771810b2d6a8c9cd27b22ecb71021227d64e202a1d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed1.json": "c6c6d9adce027ede582e39d60bba673dd26548fd20bf060fc2975bddd195097c",
+        ".cache\\proposalc\\phase3\\cache_seed1.json": "c486fb20e4baa0eaeec42baf454f5db250aa70318e8f501c32123fb9e4e7b543"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "cc",
+        "rho": 0.75,
+        "seed": 1
+      },
+      "allocation": {
+        "rho": 0.75,
+        "proxy": 0.08156331250601583,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 15,
+            "proxy": 0.006827381591214061,
+            "fc2_units": 10,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 3
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 21,
+            "proxy": 0.004409789549742799,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.004791837638315918,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 2
+          },
+          {
+            "kind": "cc",
+            "saved_units": 21,
+            "proxy": 0.0037569830623749027,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.006092779559070595,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.007646635955681159,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.007807525251521154,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 18,
+            "proxy": 0.008246960039248278,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 17,
+            "proxy": 0.007814524609844052,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 17,
+            "proxy": 0.008658461397479271,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 18,
+            "proxy": 0.009266654800004695,
+            "fc2_units": 10,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 2
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 13,
+            "proxy": 0.006243779051518933,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 216,
+        "mode": "cc",
+        "tiles": 3888,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed1.json": "fbae4042f9d40166adb223771810b2d6a8c9cd27b22ecb71021227d64e202a1d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed1.json": "c6c6d9adce027ede582e39d60bba673dd26548fd20bf060fc2975bddd195097c",
+        ".cache\\proposalc\\phase3\\cache_seed1.json": "c486fb20e4baa0eaeec42baf454f5db250aa70318e8f501c32123fb9e4e7b543"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "hybrid",
+        "rho": 0.75,
+        "seed": 1
+      },
+      "allocation": {
+        "rho": 0.75,
+        "proxy": 0.07284983358425572,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.005957085539751692,
+            "fc2_units": 9,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 3
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 21,
+            "proxy": 0.004409789549742799,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.007169882144049196,
+            "width": 1536,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.00035781634983556135,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.010107670155862045,
+            "width": 1536,
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.007646635955681159,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.007807525251521154,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.006457712154297386,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 15,
+            "proxy": 0.006034737308057964,
+            "fc2_units": 11,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.005880818343916209,
+            "fc2_units": 10,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.005633572404540426,
+            "fc2_units": 8,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 12,
+            "proxy": 0.005386588427000116,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 216,
+        "mode": "hybrid",
+        "tiles": 3888,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed1.json": "fbae4042f9d40166adb223771810b2d6a8c9cd27b22ecb71021227d64e202a1d",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed1.json": "c6c6d9adce027ede582e39d60bba673dd26548fd20bf060fc2975bddd195097c",
+        ".cache\\proposalc\\phase3\\cache_seed1.json": "c486fb20e4baa0eaeec42baf454f5db250aa70318e8f501c32123fb9e4e7b543"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "graph",
+        "rho": 0.875,
+        "seed": 2
+      },
+      "allocation": {
+        "rho": 0.875,
+        "proxy": 0.02782860363955614,
+        "choices": [
+          {
+            "kind": "graph",
+            "saved_units": 2,
+            "proxy": 0.0004783402595565702,
+            "width": 2944,
+            "block": 0
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0028281605524995562,
+            "width": 2560,
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 20,
+            "proxy": 0.006616922419305712,
+            "width": 1792,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0005649858992979018,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 14,
+            "proxy": 0.004576296223143407,
+            "width": 2176,
+            "block": 4
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0025552621669673,
+            "width": 2560,
+            "block": 5
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0018573802739789442,
+            "width": 2688,
+            "block": 6
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.001661926371458978,
+            "width": 2688,
+            "block": 7
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.002069970362641838,
+            "width": 2688,
+            "block": 8
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0021899945899283646,
+            "width": 2688,
+            "block": 9
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.001080234008335442,
+            "width": 2816,
+            "block": 10
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0013491305124421259,
+            "width": 2816,
+            "block": 11
+          }
+        ],
+        "saved_units": 108,
+        "mode": "graph",
+        "tiles": 4536,
+        "selector_architecture_required": false,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed2.json": "73c9343dbbbfb6072c9cad5733b3ac2821891a6f36f86b58a47af51fb2384390",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed2.json": "4d2f19d0abdd2eb35d269452b85532b26191301aca6159f0eaa8253cb4686cbc",
+        ".cache\\proposalc\\phase3\\cache_seed2.json": "899a58eb9ec15dff194889e88b6f5c2bb26794e37dac3e80b3e7d607be4381c4"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "cc",
+        "rho": 0.875,
+        "seed": 2
+      },
+      "allocation": {
+        "rho": 0.875,
+        "proxy": 0.02164913527166582,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 3,
+            "proxy": 0.0005346722123375132,
+            "fc2_units": 2,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 13,
+            "proxy": 0.0024638402505930395,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.00337622289041374,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 2
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.0010622651018868203,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 12,
+            "proxy": 0.002463503736272992,
+            "fc2_units": 9,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.0018279480963281337,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.0018861584339788496,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.002109636457062983,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0014992363256332198,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.0019774595779526384,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0012001310899454952,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0012480610992603967,
+            "fc2_units": 2,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 108,
+        "mode": "cc",
+        "tiles": 4536,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed2.json": "73c9343dbbbfb6072c9cad5733b3ac2821891a6f36f86b58a47af51fb2384390",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed2.json": "4d2f19d0abdd2eb35d269452b85532b26191301aca6159f0eaa8253cb4686cbc",
+        ".cache\\proposalc\\phase3\\cache_seed2.json": "899a58eb9ec15dff194889e88b6f5c2bb26794e37dac3e80b3e7d607be4381c4"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "hybrid",
+        "rho": 0.875,
+        "seed": 2
+      },
+      "allocation": {
+        "rho": 0.875,
+        "proxy": 0.01799775045733115,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 3,
+            "proxy": 0.0005346722123375132,
+            "fc2_units": 2,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 12,
+            "proxy": 0.0020486291760362088,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 15,
+            "proxy": 0.002992738052658283,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0005649858992979018,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 12,
+            "proxy": 0.002463503736272992,
+            "fc2_units": 9,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.0014293745554106434,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.0014955502741290751,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.0017110718553610307,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0011190324455559503,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 0
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.001190000061065659,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 0
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0012001310899454952,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0012480610992603967,
+            "fc2_units": 2,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 108,
+        "mode": "hybrid",
+        "tiles": 4536,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed2.json": "73c9343dbbbfb6072c9cad5733b3ac2821891a6f36f86b58a47af51fb2384390",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed2.json": "4d2f19d0abdd2eb35d269452b85532b26191301aca6159f0eaa8253cb4686cbc",
+        ".cache\\proposalc\\phase3\\cache_seed2.json": "899a58eb9ec15dff194889e88b6f5c2bb26794e37dac3e80b3e7d607be4381c4"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "graph",
+        "rho": 0.85,
+        "seed": 2
+      },
+      "allocation": {
+        "rho": 0.85,
+        "proxy": 0.04388935513868253,
+        "choices": [
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0019133610382262808,
+            "width": 2816,
+            "block": 0
+          },
+          {
+            "kind": "graph",
+            "saved_units": 10,
+            "proxy": 0.0044190008632805575,
+            "width": 2432,
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.009528368283800224,
+            "width": 1536,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0005649858992979018,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 18,
+            "proxy": 0.007564897838257468,
+            "width": 1920,
+            "block": 4
+          },
+          {
+            "kind": "graph",
+            "saved_units": 10,
+            "proxy": 0.003992597135886407,
+            "width": 2432,
+            "block": 5
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0033020093759625673,
+            "width": 2560,
+            "block": 6
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0029545357714826272,
+            "width": 2560,
+            "block": 7
+          },
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.0036799473113632675,
+            "width": 2560,
+            "block": 8
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0021899945899283646,
+            "width": 2688,
+            "block": 9
+          },
+          {
+            "kind": "graph",
+            "saved_units": 6,
+            "proxy": 0.0024305265187547446,
+            "width": 2688,
+            "block": 10
+          },
+          {
+            "kind": "graph",
+            "saved_units": 4,
+            "proxy": 0.0013491305124421259,
+            "width": 2816,
+            "block": 11
+          }
+        ],
+        "saved_units": 130,
+        "mode": "graph",
+        "tiles": 4404,
+        "selector_architecture_required": false,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed2.json": "73c9343dbbbfb6072c9cad5733b3ac2821891a6f36f86b58a47af51fb2384390",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed2.json": "4d2f19d0abdd2eb35d269452b85532b26191301aca6159f0eaa8253cb4686cbc",
+        ".cache\\proposalc\\phase3\\cache_seed2.json": "899a58eb9ec15dff194889e88b6f5c2bb26794e37dac3e80b3e7d607be4381c4"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "cc",
+        "rho": 0.85,
+        "seed": 2
+      },
+      "allocation": {
+        "rho": 0.85,
+        "proxy": 0.03235504835590325,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 5,
+            "proxy": 0.0014984539007512343,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 2
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 17,
+            "proxy": 0.0045291086078521805,
+            "fc2_units": 9,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.00337622289041374,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 2
+          },
+          {
+            "kind": "cc",
+            "saved_units": 18,
+            "proxy": 0.0021426955696938303,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 15,
+            "proxy": 0.003841041386348284,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 11,
+            "proxy": 0.00323775423396362,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 9,
+            "proxy": 0.0023635684071285734,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 9,
+            "proxy": 0.002596770970254258,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.0024080092217003794,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.002459336122834493,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.002205821858735269,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0016962651862273879,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 130,
+        "mode": "cc",
+        "tiles": 4404,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed2.json": "73c9343dbbbfb6072c9cad5733b3ac2821891a6f36f86b58a47af51fb2384390",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed2.json": "4d2f19d0abdd2eb35d269452b85532b26191301aca6159f0eaa8253cb4686cbc",
+        ".cache\\proposalc\\phase3\\cache_seed2.json": "899a58eb9ec15dff194889e88b6f5c2bb26794e37dac3e80b3e7d607be4381c4"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "hybrid",
+        "rho": 0.85,
+        "seed": 2
+      },
+      "allocation": {
+        "rho": 0.85,
+        "proxy": 0.02760677187877601,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 4,
+            "proxy": 0.000991982889908098,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 0,
+              "self_attn.k_proj": 0,
+              "self_attn.out_proj": 1
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 15,
+            "proxy": 0.0034308442822939354,
+            "fc2_units": 8,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.00337622289041374,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0005649858992979018,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 14,
+            "proxy": 0.0033381308156858755,
+            "fc2_units": 11,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 10,
+            "proxy": 0.0027390017295458972,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 9,
+            "proxy": 0.0023635684071285734,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 9,
+            "proxy": 0.002596770970254258,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.0024080092217003794,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 8,
+            "proxy": 0.002459336122834493,
+            "fc2_units": 5,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 7,
+            "proxy": 0.0016416534634854708,
+            "fc2_units": 4,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 6,
+            "proxy": 0.0016962651862273879,
+            "fc2_units": 3,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 1
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 130,
+        "mode": "hybrid",
+        "tiles": 4404,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed2.json": "73c9343dbbbfb6072c9cad5733b3ac2821891a6f36f86b58a47af51fb2384390",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed2.json": "4d2f19d0abdd2eb35d269452b85532b26191301aca6159f0eaa8253cb4686cbc",
+        ".cache\\proposalc\\phase3\\cache_seed2.json": "899a58eb9ec15dff194889e88b6f5c2bb26794e37dac3e80b3e7d607be4381c4"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "graph",
+        "rho": 0.75,
+        "seed": 2
+      },
+      "allocation": {
+        "rho": 0.75,
+        "proxy": 0.1553359666444442,
+        "choices": [
+          {
+            "kind": "graph",
+            "saved_units": 8,
+            "proxy": 0.007653444152905123,
+            "width": 2560,
+            "block": 0
+          },
+          {
+            "kind": "graph",
+            "saved_units": 20,
+            "proxy": 0.01767600345312223,
+            "width": 1792,
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.009528368283800224,
+            "width": 1536,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0005649858992979018,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.013448707268013275,
+            "width": 1536,
+            "block": 4
+          },
+          {
+            "kind": "graph",
+            "saved_units": 22,
+            "proxy": 0.019324170137690205,
+            "width": 1664,
+            "block": 5
+          },
+          {
+            "kind": "graph",
+            "saved_units": 18,
+            "proxy": 0.016716422465810496,
+            "width": 1920,
+            "block": 6
+          },
+          {
+            "kind": "graph",
+            "saved_units": 20,
+            "proxy": 0.018465848571766422,
+            "width": 1792,
+            "block": 7
+          },
+          {
+            "kind": "graph",
+            "saved_units": 16,
+            "proxy": 0.01471978924545307,
+            "width": 2048,
+            "block": 8
+          },
+          {
+            "kind": "graph",
+            "saved_units": 16,
+            "proxy": 0.015573294861712814,
+            "width": 2048,
+            "block": 9
+          },
+          {
+            "kind": "graph",
+            "saved_units": 14,
+            "proxy": 0.013232866602109167,
+            "width": 2176,
+            "block": 10
+          },
+          {
+            "kind": "graph",
+            "saved_units": 10,
+            "proxy": 0.008432065702763288,
+            "width": 2432,
+            "block": 11
+          }
+        ],
+        "saved_units": 216,
+        "mode": "graph",
+        "tiles": 3888,
+        "selector_architecture_required": false,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed2.json": "73c9343dbbbfb6072c9cad5733b3ac2821891a6f36f86b58a47af51fb2384390",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed2.json": "4d2f19d0abdd2eb35d269452b85532b26191301aca6159f0eaa8253cb4686cbc",
+        ".cache\\proposalc\\phase3\\cache_seed2.json": "899a58eb9ec15dff194889e88b6f5c2bb26794e37dac3e80b3e7d607be4381c4"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "cc",
+        "rho": 0.75,
+        "seed": 2
+      },
+      "allocation": {
+        "rho": 0.75,
+        "proxy": 0.10666661581358279,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 12,
+            "proxy": 0.007448182014810836,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 3
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 21,
+            "proxy": 0.007354475904263386,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.005619196573985436,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 2
+          },
+          {
+            "kind": "cc",
+            "saved_units": 21,
+            "proxy": 0.004604657972268474,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 20,
+            "proxy": 0.008123158357387573,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 3
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.009814931590423286,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.010538055121021874,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 18,
+            "proxy": 0.010387083881017032,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 17,
+            "proxy": 0.010633699969407603,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 18,
+            "proxy": 0.012193185377427035,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.011999597680546533,
+            "fc2_units": 10,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 13,
+            "proxy": 0.007950391371023728,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 216,
+        "mode": "cc",
+        "tiles": 3888,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed2.json": "73c9343dbbbfb6072c9cad5733b3ac2821891a6f36f86b58a47af51fb2384390",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed2.json": "4d2f19d0abdd2eb35d269452b85532b26191301aca6159f0eaa8253cb4686cbc",
+        ".cache\\proposalc\\phase3\\cache_seed2.json": "899a58eb9ec15dff194889e88b6f5c2bb26794e37dac3e80b3e7d607be4381c4"
+      }
+    },
+    {
+      "config": {
+        "model": "opt125",
+        "mode": "hybrid",
+        "rho": 0.75,
+        "seed": 2
+      },
+      "allocation": {
+        "rho": 0.75,
+        "proxy": 0.09688579418863867,
+        "choices": [
+          {
+            "kind": "cc",
+            "saved_units": 11,
+            "proxy": 0.006259174253127315,
+            "fc2_units": 6,
+            "attention_units": {
+              "self_attn.q_proj": 1,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 3
+            },
+            "block": 0
+          },
+          {
+            "kind": "cc",
+            "saved_units": 21,
+            "proxy": 0.007354475904263386,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 3
+            },
+            "block": 1
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.009528368283800224,
+            "width": 1536,
+            "block": 2
+          },
+          {
+            "kind": "graph",
+            "saved_units": 24,
+            "proxy": 0.0005649858992979018,
+            "width": 1536,
+            "block": 3
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.006881353472800951,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 4
+          },
+          {
+            "kind": "cc",
+            "saved_units": 18,
+            "proxy": 0.008619210967670814,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 5
+          },
+          {
+            "kind": "cc",
+            "saved_units": 19,
+            "proxy": 0.010538055121021874,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 6
+          },
+          {
+            "kind": "cc",
+            "saved_units": 18,
+            "proxy": 0.010387083881017032,
+            "fc2_units": 12,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 7
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.00942604390280797,
+            "fc2_units": 11,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 1,
+              "self_attn.out_proj": 2
+            },
+            "block": 8
+          },
+          {
+            "kind": "cc",
+            "saved_units": 16,
+            "proxy": 0.009765240311429915,
+            "fc2_units": 11,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 1
+            },
+            "block": 9
+          },
+          {
+            "kind": "cc",
+            "saved_units": 17,
+            "proxy": 0.009611410820377558,
+            "fc2_units": 9,
+            "attention_units": {
+              "self_attn.q_proj": 3,
+              "self_attn.k_proj": 3,
+              "self_attn.out_proj": 2
+            },
+            "block": 10
+          },
+          {
+            "kind": "cc",
+            "saved_units": 13,
+            "proxy": 0.007950391371023728,
+            "fc2_units": 7,
+            "attention_units": {
+              "self_attn.q_proj": 2,
+              "self_attn.k_proj": 2,
+              "self_attn.out_proj": 2
+            },
+            "block": 11
+          }
+        ],
+        "saved_units": 216,
+        "mode": "hybrid",
+        "tiles": 3888,
+        "selector_architecture_required": true,
+        "cost_scope": "Equal tile work; globally provisioned selector area/clock and traffic remain external costs."
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase3\\sensitivity_seed2.json": "73c9343dbbbfb6072c9cad5733b3ac2821891a6f36f86b58a47af51fb2384390",
+        ".cache\\proposalc\\phase4\\graph_sensitivity_seed2.json": "4d2f19d0abdd2eb35d269452b85532b26191301aca6159f0eaa8253cb4686cbc",
+        ".cache\\proposalc\\phase3\\cache_seed2.json": "899a58eb9ec15dff194889e88b6f5c2bb26794e37dac3e80b3e7d607be4381c4"
+      }
+    },
+    {
+      "config": {
+        "model": "opt350",
+        "mode": "cc",
+        "rho": 0.9,
+        "seed": 0
+      },
+      "allocation": {
+        "0.self_attn.k_proj": 1024,
+        "0.self_attn.v_proj": 1024,
+        "0.self_attn.q_proj": 1024,
+        "0.self_attn.out_proj": 1024,
+        "0.fc1": 1024,
+        "0.fc2": 2048,
+        "1.self_attn.k_proj": 1024,
+        "1.self_attn.v_proj": 1024,
+        "1.self_attn.q_proj": 1024,
+        "1.self_attn.out_proj": 1024,
+        "1.fc1": 1024,
+        "1.fc2": 2048,
+        "2.self_attn.k_proj": 1024,
+        "2.self_attn.v_proj": 1024,
+        "2.self_attn.q_proj": 1024,
+        "2.self_attn.out_proj": 1024,
+        "2.fc1": 1024,
+        "2.fc2": 2048,
+        "3.self_attn.k_proj": 1024,
+        "3.self_attn.v_proj": 1024,
+        "3.self_attn.q_proj": 1024,
+        "3.self_attn.out_proj": 1024,
+        "3.fc1": 1024,
+        "3.fc2": 2176,
+        "4.self_attn.k_proj": 1024,
+        "4.self_attn.v_proj": 1024,
+        "4.self_attn.q_proj": 1024,
+        "4.self_attn.out_proj": 1024,
+        "4.fc1": 1024,
+        "4.fc2": 2304,
+        "5.self_attn.k_proj": 1024,
+        "5.self_attn.v_proj": 1024,
+        "5.self_attn.q_proj": 1024,
+        "5.self_attn.out_proj": 1024,
+        "5.fc1": 1024,
+        "5.fc2": 2560,
+        "6.self_attn.k_proj": 1024,
+        "6.self_attn.v_proj": 1024,
+        "6.self_attn.q_proj": 1024,
+        "6.self_attn.out_proj": 1024,
+        "6.fc1": 1024,
+        "6.fc2": 2560,
+        "7.self_attn.k_proj": 1024,
+        "7.self_attn.v_proj": 1024,
+        "7.self_attn.q_proj": 1024,
+        "7.self_attn.out_proj": 1024,
+        "7.fc1": 1024,
+        "7.fc2": 2688,
+        "8.self_attn.k_proj": 1024,
+        "8.self_attn.v_proj": 1024,
+        "8.self_attn.q_proj": 1024,
+        "8.self_attn.out_proj": 1024,
+        "8.fc1": 1024,
+        "8.fc2": 2944,
+        "9.self_attn.k_proj": 1024,
+        "9.self_attn.v_proj": 1024,
+        "9.self_attn.q_proj": 1024,
+        "9.self_attn.out_proj": 1024,
+        "9.fc1": 1024,
+        "9.fc2": 2944,
+        "10.self_attn.k_proj": 1024,
+        "10.self_attn.v_proj": 1024,
+        "10.self_attn.q_proj": 1024,
+        "10.self_attn.out_proj": 1024,
+        "10.fc1": 1024,
+        "10.fc2": 3072,
+        "11.self_attn.k_proj": 1024,
+        "11.self_attn.v_proj": 1024,
+        "11.self_attn.q_proj": 1024,
+        "11.self_attn.out_proj": 1024,
+        "11.fc1": 1024,
+        "11.fc2": 3200,
+        "12.self_attn.k_proj": 1024,
+        "12.self_attn.v_proj": 1024,
+        "12.self_attn.q_proj": 1024,
+        "12.self_attn.out_proj": 1024,
+        "12.fc1": 1024,
+        "12.fc2": 2816,
+        "13.self_attn.k_proj": 1024,
+        "13.self_attn.v_proj": 1024,
+        "13.self_attn.q_proj": 1024,
+        "13.self_attn.out_proj": 1024,
+        "13.fc1": 1024,
+        "13.fc2": 2944,
+        "14.self_attn.k_proj": 1024,
+        "14.self_attn.v_proj": 1024,
+        "14.self_attn.q_proj": 1024,
+        "14.self_attn.out_proj": 1024,
+        "14.fc1": 1024,
+        "14.fc2": 2944,
+        "15.self_attn.k_proj": 1024,
+        "15.self_attn.v_proj": 1024,
+        "15.self_attn.q_proj": 1024,
+        "15.self_attn.out_proj": 1024,
+        "15.fc1": 1024,
+        "15.fc2": 2944,
+        "16.self_attn.k_proj": 1024,
+        "16.self_attn.v_proj": 1024,
+        "16.self_attn.q_proj": 1024,
+        "16.self_attn.out_proj": 1024,
+        "16.fc1": 1024,
+        "16.fc2": 3072,
+        "17.self_attn.k_proj": 1024,
+        "17.self_attn.v_proj": 1024,
+        "17.self_attn.q_proj": 1024,
+        "17.self_attn.out_proj": 1024,
+        "17.fc1": 1024,
+        "17.fc2": 3072,
+        "18.self_attn.k_proj": 1024,
+        "18.self_attn.v_proj": 1024,
+        "18.self_attn.q_proj": 1024,
+        "18.self_attn.out_proj": 1024,
+        "18.fc1": 1024,
+        "18.fc2": 3200,
+        "19.self_attn.k_proj": 1024,
+        "19.self_attn.v_proj": 1024,
+        "19.self_attn.q_proj": 1024,
+        "19.self_attn.out_proj": 1024,
+        "19.fc1": 1024,
+        "19.fc2": 3072,
+        "20.self_attn.k_proj": 1024,
+        "20.self_attn.v_proj": 1024,
+        "20.self_attn.q_proj": 1024,
+        "20.self_attn.out_proj": 1024,
+        "20.fc1": 1024,
+        "20.fc2": 3328,
+        "21.self_attn.k_proj": 1024,
+        "21.self_attn.v_proj": 1024,
+        "21.self_attn.q_proj": 1024,
+        "21.self_attn.out_proj": 1024,
+        "21.fc1": 1024,
+        "21.fc2": 3328,
+        "22.self_attn.k_proj": 1024,
+        "22.self_attn.v_proj": 1024,
+        "22.self_attn.q_proj": 1024,
+        "22.self_attn.out_proj": 1024,
+        "22.fc1": 1024,
+        "22.fc2": 3456,
+        "23.self_attn.k_proj": 1024,
+        "23.self_attn.v_proj": 1024,
+        "23.self_attn.q_proj": 1024,
+        "23.self_attn.out_proj": 1024,
+        "23.fc1": 1024,
+        "23.fc2": 3840
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase4_opt350\\seed0\\sensitivity.json": "5c5c7753f1e1794330468c47c354f63115943de89a7d92eef375eb67e004fcf0",
+        ".cache\\proposalc\\phase4_opt350\\seed0\\manifest.json": "0f411398ec185f1f15015f00e4dc0d50ee1569393f5d862ae0eb6e283b1c4568"
+      }
+    },
+    {
+      "config": {
+        "model": "opt350",
+        "mode": "cc",
+        "rho": 0.9,
+        "seed": 1
+      },
+      "allocation": {
+        "0.self_attn.k_proj": 1024,
+        "0.self_attn.v_proj": 1024,
+        "0.self_attn.q_proj": 1024,
+        "0.self_attn.out_proj": 1024,
+        "0.fc1": 1024,
+        "0.fc2": 2304,
+        "1.self_attn.k_proj": 1024,
+        "1.self_attn.v_proj": 1024,
+        "1.self_attn.q_proj": 1024,
+        "1.self_attn.out_proj": 1024,
+        "1.fc1": 1024,
+        "1.fc2": 2176,
+        "2.self_attn.k_proj": 1024,
+        "2.self_attn.v_proj": 1024,
+        "2.self_attn.q_proj": 1024,
+        "2.self_attn.out_proj": 1024,
+        "2.fc1": 1024,
+        "2.fc2": 2048,
+        "3.self_attn.k_proj": 1024,
+        "3.self_attn.v_proj": 1024,
+        "3.self_attn.q_proj": 1024,
+        "3.self_attn.out_proj": 1024,
+        "3.fc1": 1024,
+        "3.fc2": 2304,
+        "4.self_attn.k_proj": 1024,
+        "4.self_attn.v_proj": 1024,
+        "4.self_attn.q_proj": 1024,
+        "4.self_attn.out_proj": 1024,
+        "4.fc1": 1024,
+        "4.fc2": 2304,
+        "5.self_attn.k_proj": 1024,
+        "5.self_attn.v_proj": 1024,
+        "5.self_attn.q_proj": 1024,
+        "5.self_attn.out_proj": 1024,
+        "5.fc1": 1024,
+        "5.fc2": 2560,
+        "6.self_attn.k_proj": 1024,
+        "6.self_attn.v_proj": 1024,
+        "6.self_attn.q_proj": 1024,
+        "6.self_attn.out_proj": 1024,
+        "6.fc1": 1024,
+        "6.fc2": 2688,
+        "7.self_attn.k_proj": 1024,
+        "7.self_attn.v_proj": 1024,
+        "7.self_attn.q_proj": 1024,
+        "7.self_attn.out_proj": 1024,
+        "7.fc1": 1024,
+        "7.fc2": 2688,
+        "8.self_attn.k_proj": 1024,
+        "8.self_attn.v_proj": 1024,
+        "8.self_attn.q_proj": 1024,
+        "8.self_attn.out_proj": 1024,
+        "8.fc1": 1024,
+        "8.fc2": 2816,
+        "9.self_attn.k_proj": 1024,
+        "9.self_attn.v_proj": 1024,
+        "9.self_attn.q_proj": 1024,
+        "9.self_attn.out_proj": 1024,
+        "9.fc1": 1024,
+        "9.fc2": 3072,
+        "10.self_attn.k_proj": 1024,
+        "10.self_attn.v_proj": 1024,
+        "10.self_attn.q_proj": 1024,
+        "10.self_attn.out_proj": 1024,
+        "10.fc1": 1024,
+        "10.fc2": 2944,
+        "11.self_attn.k_proj": 1024,
+        "11.self_attn.v_proj": 1024,
+        "11.self_attn.q_proj": 1024,
+        "11.self_attn.out_proj": 1024,
+        "11.fc1": 1024,
+        "11.fc2": 3072,
+        "12.self_attn.k_proj": 1024,
+        "12.self_attn.v_proj": 1024,
+        "12.self_attn.q_proj": 1024,
+        "12.self_attn.out_proj": 1024,
+        "12.fc1": 1024,
+        "12.fc2": 2816,
+        "13.self_attn.k_proj": 1024,
+        "13.self_attn.v_proj": 1024,
+        "13.self_attn.q_proj": 1024,
+        "13.self_attn.out_proj": 1024,
+        "13.fc1": 1024,
+        "13.fc2": 2944,
+        "14.self_attn.k_proj": 1024,
+        "14.self_attn.v_proj": 1024,
+        "14.self_attn.q_proj": 1024,
+        "14.self_attn.out_proj": 1024,
+        "14.fc1": 1024,
+        "14.fc2": 2944,
+        "15.self_attn.k_proj": 1024,
+        "15.self_attn.v_proj": 1024,
+        "15.self_attn.q_proj": 1024,
+        "15.self_attn.out_proj": 1024,
+        "15.fc1": 1024,
+        "15.fc2": 2944,
+        "16.self_attn.k_proj": 1024,
+        "16.self_attn.v_proj": 1024,
+        "16.self_attn.q_proj": 1024,
+        "16.self_attn.out_proj": 1024,
+        "16.fc1": 1024,
+        "16.fc2": 2944,
+        "17.self_attn.k_proj": 1024,
+        "17.self_attn.v_proj": 1024,
+        "17.self_attn.q_proj": 1024,
+        "17.self_attn.out_proj": 1024,
+        "17.fc1": 1024,
+        "17.fc2": 3072,
+        "18.self_attn.k_proj": 1024,
+        "18.self_attn.v_proj": 1024,
+        "18.self_attn.q_proj": 1024,
+        "18.self_attn.out_proj": 1024,
+        "18.fc1": 1024,
+        "18.fc2": 3200,
+        "19.self_attn.k_proj": 1024,
+        "19.self_attn.v_proj": 1024,
+        "19.self_attn.q_proj": 1024,
+        "19.self_attn.out_proj": 1024,
+        "19.fc1": 1024,
+        "19.fc2": 3200,
+        "20.self_attn.k_proj": 1024,
+        "20.self_attn.v_proj": 1024,
+        "20.self_attn.q_proj": 1024,
+        "20.self_attn.out_proj": 1024,
+        "20.fc1": 1024,
+        "20.fc2": 3200,
+        "21.self_attn.k_proj": 1024,
+        "21.self_attn.v_proj": 1024,
+        "21.self_attn.q_proj": 1024,
+        "21.self_attn.out_proj": 1024,
+        "21.fc1": 1024,
+        "21.fc2": 3200,
+        "22.self_attn.k_proj": 1024,
+        "22.self_attn.v_proj": 1024,
+        "22.self_attn.q_proj": 1024,
+        "22.self_attn.out_proj": 1024,
+        "22.fc1": 1024,
+        "22.fc2": 3328,
+        "23.self_attn.k_proj": 1024,
+        "23.self_attn.v_proj": 1024,
+        "23.self_attn.q_proj": 1024,
+        "23.self_attn.out_proj": 1024,
+        "23.fc1": 1024,
+        "23.fc2": 3840
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase4_opt350\\seed1\\sensitivity.json": "39295b17572963d6bdaf1d54732e8ffdefc3d44f28eb1886d80f25c880dba9fd",
+        ".cache\\proposalc\\phase4_opt350\\seed1\\manifest.json": "db625fe0c484796e7a3865f402fca75583bf036bd9f42dbd14e68d2c9a4c08e6"
+      }
+    },
+    {
+      "config": {
+        "model": "opt350",
+        "mode": "cc",
+        "rho": 0.9,
+        "seed": 2
+      },
+      "allocation": {
+        "0.self_attn.k_proj": 1024,
+        "0.self_attn.v_proj": 1024,
+        "0.self_attn.q_proj": 1024,
+        "0.self_attn.out_proj": 1024,
+        "0.fc1": 1024,
+        "0.fc2": 2560,
+        "1.self_attn.k_proj": 1024,
+        "1.self_attn.v_proj": 1024,
+        "1.self_attn.q_proj": 1024,
+        "1.self_attn.out_proj": 1024,
+        "1.fc1": 1024,
+        "1.fc2": 2304,
+        "2.self_attn.k_proj": 1024,
+        "2.self_attn.v_proj": 1024,
+        "2.self_attn.q_proj": 1024,
+        "2.self_attn.out_proj": 1024,
+        "2.fc1": 1024,
+        "2.fc2": 2048,
+        "3.self_attn.k_proj": 1024,
+        "3.self_attn.v_proj": 1024,
+        "3.self_attn.q_proj": 1024,
+        "3.self_attn.out_proj": 1024,
+        "3.fc1": 1024,
+        "3.fc2": 2048,
+        "4.self_attn.k_proj": 1024,
+        "4.self_attn.v_proj": 1024,
+        "4.self_attn.q_proj": 1024,
+        "4.self_attn.out_proj": 1024,
+        "4.fc1": 1024,
+        "4.fc2": 2176,
+        "5.self_attn.k_proj": 1024,
+        "5.self_attn.v_proj": 1024,
+        "5.self_attn.q_proj": 1024,
+        "5.self_attn.out_proj": 1024,
+        "5.fc1": 1024,
+        "5.fc2": 2432,
+        "6.self_attn.k_proj": 1024,
+        "6.self_attn.v_proj": 1024,
+        "6.self_attn.q_proj": 1024,
+        "6.self_attn.out_proj": 1024,
+        "6.fc1": 1024,
+        "6.fc2": 2688,
+        "7.self_attn.k_proj": 1024,
+        "7.self_attn.v_proj": 1024,
+        "7.self_attn.q_proj": 1024,
+        "7.self_attn.out_proj": 1024,
+        "7.fc1": 1024,
+        "7.fc2": 2816,
+        "8.self_attn.k_proj": 1024,
+        "8.self_attn.v_proj": 1024,
+        "8.self_attn.q_proj": 1024,
+        "8.self_attn.out_proj": 1024,
+        "8.fc1": 1024,
+        "8.fc2": 3072,
+        "9.self_attn.k_proj": 1024,
+        "9.self_attn.v_proj": 1024,
+        "9.self_attn.q_proj": 1024,
+        "9.self_attn.out_proj": 1024,
+        "9.fc1": 1024,
+        "9.fc2": 3072,
+        "10.self_attn.k_proj": 1024,
+        "10.self_attn.v_proj": 1024,
+        "10.self_attn.q_proj": 1024,
+        "10.self_attn.out_proj": 1024,
+        "10.fc1": 1024,
+        "10.fc2": 3072,
+        "11.self_attn.k_proj": 1024,
+        "11.self_attn.v_proj": 1024,
+        "11.self_attn.q_proj": 1024,
+        "11.self_attn.out_proj": 1024,
+        "11.fc1": 1024,
+        "11.fc2": 3200,
+        "12.self_attn.k_proj": 1024,
+        "12.self_attn.v_proj": 1024,
+        "12.self_attn.q_proj": 1024,
+        "12.self_attn.out_proj": 1024,
+        "12.fc1": 1024,
+        "12.fc2": 3072,
+        "13.self_attn.k_proj": 1024,
+        "13.self_attn.v_proj": 1024,
+        "13.self_attn.q_proj": 1024,
+        "13.self_attn.out_proj": 1024,
+        "13.fc1": 1024,
+        "13.fc2": 3072,
+        "14.self_attn.k_proj": 1024,
+        "14.self_attn.v_proj": 1024,
+        "14.self_attn.q_proj": 1024,
+        "14.self_attn.out_proj": 1024,
+        "14.fc1": 1024,
+        "14.fc2": 2944,
+        "15.self_attn.k_proj": 1024,
+        "15.self_attn.v_proj": 1024,
+        "15.self_attn.q_proj": 1024,
+        "15.self_attn.out_proj": 1024,
+        "15.fc1": 1024,
+        "15.fc2": 2944,
+        "16.self_attn.k_proj": 1024,
+        "16.self_attn.v_proj": 1024,
+        "16.self_attn.q_proj": 1024,
+        "16.self_attn.out_proj": 1024,
+        "16.fc1": 1024,
+        "16.fc2": 2944,
+        "17.self_attn.k_proj": 1024,
+        "17.self_attn.v_proj": 1024,
+        "17.self_attn.q_proj": 1024,
+        "17.self_attn.out_proj": 1024,
+        "17.fc1": 1024,
+        "17.fc2": 2944,
+        "18.self_attn.k_proj": 1024,
+        "18.self_attn.v_proj": 1024,
+        "18.self_attn.q_proj": 1024,
+        "18.self_attn.out_proj": 1024,
+        "18.fc1": 1024,
+        "18.fc2": 3200,
+        "19.self_attn.k_proj": 1024,
+        "19.self_attn.v_proj": 1024,
+        "19.self_attn.q_proj": 1024,
+        "19.self_attn.out_proj": 1024,
+        "19.fc1": 1024,
+        "19.fc2": 2944,
+        "20.self_attn.k_proj": 1024,
+        "20.self_attn.v_proj": 1024,
+        "20.self_attn.q_proj": 1024,
+        "20.self_attn.out_proj": 1024,
+        "20.fc1": 1024,
+        "20.fc2": 3072,
+        "21.self_attn.k_proj": 1024,
+        "21.self_attn.v_proj": 1024,
+        "21.self_attn.q_proj": 1024,
+        "21.self_attn.out_proj": 1024,
+        "21.fc1": 1024,
+        "21.fc2": 3072,
+        "22.self_attn.k_proj": 1024,
+        "22.self_attn.v_proj": 1024,
+        "22.self_attn.q_proj": 1024,
+        "22.self_attn.out_proj": 1024,
+        "22.fc1": 1024,
+        "22.fc2": 3200,
+        "23.self_attn.k_proj": 1024,
+        "23.self_attn.v_proj": 1024,
+        "23.self_attn.q_proj": 1024,
+        "23.self_attn.out_proj": 1024,
+        "23.fc1": 1024,
+        "23.fc2": 3712
+      },
+      "asset_sha256": {
+        ".cache\\proposalc\\phase4_opt350\\seed2\\sensitivity.json": "b3a187808029a2b0e3ef71085d7eaac43be96a715f4536864dbe293b1a52f460",
+        ".cache\\proposalc\\phase4_opt350\\seed2\\manifest.json": "de340b0e97c5613fc97d1b245baf48e70d715aad2a8bf822cc7804684eabed30"
+      }
+    }
+  ],
+  "unit_test_report_sha256": "0e4c1491ba4e74e5bea57e5800ddd6e316be959c309e44de0275cd3fab7f5d8f",
+  "development_only": true
+}

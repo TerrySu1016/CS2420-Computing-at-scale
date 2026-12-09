@@ -1,0 +1,228 @@
+"""Resume-safe LC jobs; raw losses, physical endpoints and immutable hashes."""
+import argparse,gc,hashlib,json,math,os,sys,time,traceback
+from pathlib import Path
+from datetime import datetime,timezone
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
+import torch
+import pandas as pd
+from transformers import AutoTokenizer,OPTForCausalLM
+from ccpack.linear_combination import compress,LCLinear,decode
+from ccpack.moderate import partial_pairs,allocate_units
+from ccpack.frontier import cc_counts,tile_cap
+from ccpack.dual_ls import row_ls_dual
+from ccpack.torch_methods import ria_groups
+from validation.run_opt import evaluate,digest_tensor
+from validation.run_phase3 import mean_kl
+
+FAMILIES=['self_attn.k_proj','self_attn.v_proj','self_attn.q_proj','self_attn.out_proj','fc1','fc2']
+ACTIVE=['fc2','self_attn.q_proj','self_attn.k_proj','self_attn.out_proj']
+CACHE=ROOT/'.cache/proposalc'
+
+def sha(p):
+    h=hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for b in iter(lambda:f.read(2**20),b''):h.update(b)
+    return h.hexdigest()
+
+def save(p,obj):
+    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
+    t=p.with_suffix('.tmp');t.write_text(json.dumps(obj,indent=2,allow_nan=False)+'\n',encoding='utf-8');t.replace(p)
+
+def resolve_old(p):return ROOT/str(p).replace('\\','/')
+
+def sources():
+    names=['validation/lc_20261201/run.py','validation/lc_20261201/PROTOCOL.md',
+           'ccpack/linear_combination.py','ccpack/moderate.py','ccpack/frontier.py',
+           'ccpack/dual_ls.py','ccpack/torch_methods.py','validation/run_opt.py']
+    return {n:sha(ROOT/n) for n in names}
+
+def allocate(model,rho,values):
+    layers=model.config.num_hidden_layers;hidden=model.config.hidden_size
+    dense=layers*12*(hidden//128)**2
+    quantum=2*(hidden//128);cap=quantum*math.floor(dense*rho/quantum+1e-9)
+    counts={f'{i}.{n}':4*hidden if n=='fc2' else hidden for i in range(layers) for n in FAMILIES}
+    units=(dense-cap)//(hidden//128)
+    for keys,limit in [([f'{i}.fc2' for i in range(layers)],2*hidden//128),
+                       ([f'{i}.{n}' for i in range(layers) for n in ACTIVE[1:]],hidden//256)]:
+        use=min(units,len(keys)*limit)
+        selected=allocate_units([values[k] for k in keys],limit,use)[0]
+        for k,u in zip(keys,selected):counts[k]-=128*u
+        units-=use
+    assert units==0
+    return counts,cap,dense
+
+
+@torch.no_grad()
+def prepare(model,tokens,size,seed,work,use_existing=True):
+    """Reuse pinned local moments; otherwise collect identical dense inputs."""
+    if use_existing and size=='125m' and (CACHE/f'phase3/cache_seed{seed}.json').exists():
+        meta=json.loads((CACHE/f'phase3/cache_seed{seed}.json').read_text())
+        hp=resolve_old(meta['moment_path']);assert sha(hp)==meta['moment_sha256']
+        assert meta['calibration_sha256']==digest_tensor(tokens)
+        moments=torch.load(hp,map_location='cpu',weights_only=True)['h']
+        values=json.loads((CACHE/f'phase3/sensitivity_seed{seed}.json').read_text())['values']
+        return meta['pairs'],values,lambda i:{n:moments[f'{i}.{n}'] for n in ACTIVE},{'kind':'verified_historical','moment_sha256':meta['moment_sha256']}
+    if use_existing and size=='350m' and (CACHE/f'phase4_opt350/seed{seed}/manifest.json').exists():
+        d=CACHE/f'phase4_opt350/seed{seed}';meta=json.loads((d/'manifest.json').read_text())
+        assert meta['calibration_sha256']==digest_tensor(tokens)
+        for layer in meta['layers']:assert sha(resolve_old(layer['moment_path']))==layer['moment_sha256']
+        pairs={f'{i}.{n}':r['pairs'][n] for i,r in enumerate(meta['layers']) for n in ACTIVE}
+        values=json.loads((d/'sensitivity.json').read_text())['cc']
+        return pairs,values,lambda i:torch.load(resolve_old(meta['layers'][i]['moment_path']),map_location='cpu',weights_only=True)['h'],{'kind':'verified_historical','manifest_sha256':sha(d/'manifest.json')}
+    d=work/f'preparation_{size}_seed{seed}';d.mkdir(parents=True,exist_ok=True)
+    meta_path=d/'manifest.json';meta=json.loads(meta_path.read_text()) if meta_path.exists() else {'calibration_sha256':digest_tensor(tokens),'pairs':{},'sensitivity':{},'moments':{}}
+    assert meta['calibration_sha256']==digest_tensor(tokens)
+    if len(meta['moments'])!=len(model.model.decoder.layers):
+        print('Preparing dense moments',size,seed,flush=True);started=time.perf_counter()
+        modules={f'{i}.{n}':b.get_submodule(n) for i,b in enumerate(model.model.decoder.layers) for n in ACTIVE}
+        moments={k:torch.zeros((m.in_features,m.in_features),device='cuda') for k,m in modules.items()}
+        def hook(key):
+            def collect(module,args,out):
+                x=args[0].reshape(-1,args[0].shape[-1]).float();moments[key].addmm_(x.T,x)
+            return collect
+        handles=[m.register_forward_hook(hook(k)) for k,m in modules.items()]
+        try:
+            for j,ids in enumerate(tokens):
+                model.model(ids[None].to('cuda'),use_cache=False)
+                if (j+1)%16==0:print('Calibration',j+1,flush=True)
+        finally:
+            for handle in handles:handle.remove()
+        for i in range(len(model.model.decoder.layers)):
+            hp=d/f'layer{i}.pt';torch.save({n:(moments[f'{i}.{n}']/tokens.numel()).cpu() for n in ACTIVE},hp)
+            meta['moments'][str(i)]=dict(file=hp.name,sha256=sha(hp))
+        meta['calibration_seconds']=time.perf_counter()-started;save(meta_path,meta)
+        del moments;gc.collect();torch.cuda.empty_cache()
+    def load(i):
+        hp=d/meta['moments'][str(i)]['file'];assert sha(hp)==meta['moments'][str(i)]['sha256']
+        return torch.load(hp,map_location='cpu',weights_only=True)
+    # Optional old pair/sensitivity metadata keeps identical selection despite
+    # recomputing moments on a different GPU. It is recorded, not hash-equated.
+    template=ROOT/f'validation/lc_20261201/assets/{size}_seed{seed}.json'
+    if template.exists():
+        t=json.loads(template.read_text());assert t['calibration_sha256']==digest_tensor(tokens)
+        meta['pairs']=t['pairs'];meta['sensitivity']=t['sensitivity'];meta['template_sha256']=sha(template)
+    inputs=tokens[:4]
+    if len(meta['sensitivity'])<len(model.model.decoder.layers)*4:
+        teacher=[model(ids[None].to('cuda'),use_cache=False).logits[0,:-1].cpu() for ids in inputs]
+    for i,b in enumerate(model.model.decoder.layers):
+        moments=load(i)
+        for n in ACTIVE:
+            key=f'{i}.{n}';module=b.get_submodule(n)
+            if key in meta['pairs'] and key in meta['sensitivity']:continue
+            w=module.weight.detach().clone();h=moments[n].to('cuda')
+            score=w.float().abs()*h.diag().clamp_min(0).sqrt()
+            if key not in meta['pairs']:
+                meta['pairs'][key],_=ria_groups(score,2,name=key,fast=False,lsa=True)
+            if key not in meta['sensitivity']:
+                _,keep=partial_pairs(score,meta['pairs'][key],w.shape[1]//2)
+                updated=row_ls_dual(w,h,keep,batch_rows=8)
+                try:module.weight.copy_(updated);meta['sensitivity'][key]=max(0.,mean_kl(model,teacher,inputs))
+                finally:module.weight.copy_(w)
+            save(meta_path,meta);print('Prepared',key,flush=True)
+    meta['status']='completed';save(meta_path,meta)
+    return meta['pairs'],meta['sensitivity'],load,{'kind':'new_dense_moments','manifest_sha256':sha(meta_path),'preparation':meta}
+
+
+def load_model(size):
+    location=os.environ.get('LC_MODEL_'+size.upper().replace('.','_'),str(CACHE/f'opt-{size}'))
+    model=OPTForCausalLM.from_pretrained(location,torch_dtype=torch.float16,local_files_only=True,attn_implementation='eager').eval().to('cuda')
+    model.config.use_cache=False
+    return model,location
+
+
+@torch.no_grad()
+def job(args):
+    torch.set_num_threads(4);torch.manual_seed(args.seed)
+    torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+    out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True)
+    config={'model':args.model,'seed':args.seed,'rho':args.rho,'method':args.method,'points':args.points,'refined':args.refined}
+    key=f"opt{args.model}_{args.method}_r{args.rho:g}_s{args.seed}_g{args.points}"+('_refined' if args.refined else '')
+    resultpath=out/f'{key}.json'
+    if resultpath.exists() and json.loads(resultpath.read_text()).get('status')=='completed':
+        print('Already complete',key,flush=True);return
+    start=time.perf_counter()
+    record=dict(config=config,started_utc=datetime.now(timezone.utc).isoformat(),status='running',
+                source_sha256=sources(),no_gradient_retraining=True,development_only=True,
+                gpu=torch.cuda.get_device_name(),torch=torch.__version__,precision='FP16 stream scale/pre-add and coefficients; FP32 LS; TF32 disabled')
+    save(resultpath,record)
+    try:
+        model,location=load_model(args.model)
+        tokenizer=AutoTokenizer.from_pretrained(location,use_fast=False,local_files_only=True)
+        tokens=torch.load(CACHE/f'tokens/c4_seed{args.seed}_n128_t2048.pt',weights_only=True)
+        c4=torch.load(CACHE/'tokens/c4_seed38_n64_t2048.pt',weights_only=True)
+        wt=tokenizer('\n\n'.join(pd.read_parquet(CACHE/'wikitext2/validation.parquet')['text']),return_tensors='pt').input_ids
+        record.update(calibration_sha256=digest_tensor(tokens),heldout_sha256=digest_tensor(c4),validation_sha256=digest_tensor(wt))
+        shapes={f'{i}.{n}':list(b.get_submodule(n).weight.shape) for i,b in enumerate(model.model.decoder.layers) for n in FAMILIES}
+        unchanged={n:list(p.shape) for n,p in model.named_parameters() if p.ndim==2 and (n=='lm_head.weight' or 'project_in.weight' in n or 'project_out.weight' in n)}
+        # tied lm_head is omitted from named_parameters; count it explicitly
+        unchanged['lm_head.weight']=list(model.lm_head.weight.shape)
+        counts={k:s[1] for k,s in shapes.items()}
+        details=[];endpoints={};torch.cuda.reset_peak_memory_stats()
+        if args.method!='dense':
+            pairs,values,load,provenance=prepare(model,tokens,args.model,args.seed,out/'cache',not args.fresh_moments)
+            record['preparation']=provenance
+            counts,cap,dense=allocate(model,args.rho,values)
+            record['allocation']=counts;save(resultpath,record)
+            begun=time.perf_counter()
+            for i,b in enumerate(model.model.decoder.layers):
+                moments=load(i)
+                for n in ACTIVE:
+                    keymod=f'{i}.{n}';module=b.get_submodule(n);w=module.weight.detach()
+                    if counts[keymod]==w.shape[1]:continue
+                    h=moments[n].to('cuda');score=w.float().abs()*h.diag().clamp_min(0).sqrt()
+                    groups,keep=partial_pairs(score,pairs[keymod],counts[keymod])
+                    endpoint,info=compress(w,h,groups,keep,points=args.points,refined=args.refined,method=args.method,batch_rows=args.batch_rows)
+                    info.update(key=keymod,mask_sha256=digest_tensor(keep),effective_weight_sha256=digest_tensor(decode(endpoint)),
+                                coefficient_sha256=digest_tensor(endpoint['coefficients']))
+                    if args.method=='cc':
+                        # Existing dense zero-weight execution, with the same fitted support.
+                        module.weight.copy_(decode(endpoint).to(w.dtype))
+                    else:
+                        parent,_,leaf=n.rpartition('.');owner=b.get_submodule(parent) if parent else b
+                        setattr(owner,leaf,LCLinear(endpoint,module.bias).eval())
+                    endpoints[keymod]={k:v.cpu() if torch.is_tensor(v) else v for k,v in endpoint.items()}
+                    if module.bias is not None:endpoints[keymod]['bias']=module.bias.detach().cpu()
+                    details.append(info);print('Compressed',keymod,'mixed',info['mixed_cells'],'fallback',info['fallback_rows'],flush=True)
+                record['layers']=details;save(resultpath,record)
+            torch.cuda.synchronize();record['compression_seconds']=time.perf_counter()-begun
+            record['search_seconds']=sum(r.get('search_seconds',0) for r in details)
+            ep=out/'endpoints'/f'{key}.pt';ep.parent.mkdir(exist_ok=True)
+            torch.save(endpoints,ep);record['endpoint_sha256']=sha(ep);record['endpoint_file']=str(ep.relative_to(out))
+        dense=sum(math.ceil(m/128)*math.ceil(n/128) for m,n in shapes.values())
+        tiles=sum(math.ceil(shapes[k][0]/128)*math.ceil(n/128) for k,n in counts.items())
+        head=sum(math.ceil(m/128)*math.ceil(n/128) for m,n in unchanged.values())
+        record['hardware']=dict(tiles=tiles,dense_tiles=dense,unchanged_linear_tiles=head,
+                                whole_linear_tile_ratio=(tiles+head)/(dense+head),scope='All six decoder-block linear families; unchanged head and embedding projections included separately.',
+                                block_shapes=shapes,unchanged_shapes=unchanged)
+        save(resultpath,record)
+        record['validation']=evaluate(model,wt,2048)
+        record['c4_heldout']=evaluate(model,c4.reshape(1,-1),2048)
+        record.update(status='completed',peak_allocated_MiB=torch.cuda.max_memory_allocated()/2**20)
+        print('RESULT',config,record['validation']['ppl'],record['c4_heldout']['ppl'],flush=True)
+    except Exception as e:
+        record.update(status='failed',error=repr(e),traceback=traceback.format_exc());traceback.print_exc()
+        raise
+    finally:
+        record.update(finished_utc=datetime.now(timezone.utc).isoformat(),total_seconds=time.perf_counter()-start)
+        save(resultpath,record)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--model',choices=['125m','350m','1.3b'],required=True)
+    p.add_argument('--seed',type=int,default=0);p.add_argument('--rho',type=float,default=.75)
+    p.add_argument('--method',choices=['lc','cc','dense'],default='lc');p.add_argument('--points',type=int,default=41)
+    p.add_argument('--refined',action='store_true');p.add_argument('--fresh-moments',action='store_true')
+    p.add_argument('--batch-rows',type=int,default=8)
+    p.add_argument('--output',default=str(ROOT/'validation/results/lc_20261201'))
+    job(p.parse_args())
+
+# Orchestration-only final-job barrier; installed before this job is launched.
+if __name__ == '__main__' and '--model' in sys.argv:
+    _model = sys.argv[sys.argv.index('--model')+1]
+    _rho = float(sys.argv[sys.argv.index('--rho')+1])
+    _method = sys.argv[sys.argv.index('--method')+1]
+    if _model == '350m' and _rho == .8 and _method == 'lc':
+        _until=time.monotonic()+10000
+        while not Path('/opt/cc-research/lc-20261201-opt350/followup/done.json').exists() and time.monotonic() < _until:
+            time.sleep(15)
+        if not Path('/opt/cc-research/lc-20261201-opt350/followup/done.json').exists():raise TimeoutError('Bounded follow-up barrier expired')

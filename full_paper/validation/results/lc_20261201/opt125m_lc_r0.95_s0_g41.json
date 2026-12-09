@@ -1,0 +1,929 @@
+{
+  "config": {
+    "model": "125m",
+    "seed": 0,
+    "rho": 0.95,
+    "method": "lc",
+    "points": 41,
+    "refined": false
+  },
+  "started_utc": "2026-12-01T04:16:42.832839+00:00",
+  "status": "completed",
+  "source_sha256": {
+    "validation/lc_20261201/run.py": "937bc07422acdf3f6fc78c260d2b034793fc53b90966e22d7d49c6e1fa63165c",
+    "validation/lc_20261201/PROTOCOL.md": "a32efcef3ee337f22ceab78f8af36417baad63ac721843d8e5e26eb4046019ff",
+    "ccpack/linear_combination.py": "4771d23599002f1e4ba2c2d1a9c6d330cfd13cf2e7f70cc8285e379a211313a2",
+    "ccpack/moderate.py": "317246b3cf4606f0f2c89548d5051698e707dc1e8e865ee0e4ef64887b7e10a7",
+    "ccpack/frontier.py": "170e7294cbc15aeb38f9f526028f2d6f920d23d74ad9c650d05ea94b1ecca1b8",
+    "ccpack/dual_ls.py": "cf75ba4259f0781174a51debaa1c87ee8cdfa212d9d00167a306d4debeaa4f95",
+    "ccpack/torch_methods.py": "281f59ff1cfd1c27b4c1fab56e04cb08e05912a665048937acd51e52411f5b42",
+    "ccpack/pair_lsa.py": "5d0df8a785ffb2c26e6ccf158465a678ed3dba17e165e1b97b35b000473dfea0",
+    "validation/run_opt.py": "7c3a6c6106def8ce9455a14659f5377609bdf76a1d3ba4597c74e9331f4c90f3"
+  },
+  "no_gradient_retraining": true,
+  "development_only": true,
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch": "2.3.1+cu121",
+  "precision": "FP16 stream scale/pre-add and coefficients; FP32 LS; TF32 disabled",
+  "calibration_sha256": "7013d868a2a189b79d7a055d75ee1b9d31cea987db61a03dd83b26ac9b4ad8e8",
+  "heldout_sha256": "bdc88d5325cf8ebc9aa6fa9d53afbd05175d98ebdc9c69fee1ae5bf77f26b73d",
+  "validation_sha256": "201e09ba963f5e8e3b1727e537083e4df6d9499b5bfe47683b17cfea18295511",
+  "preparation": {
+    "kind": "verified_historical",
+    "moment_sha256": "c1d774942146629efabc2952117c2058e38ac6ed835431fa584fda9a2b32f99b"
+  },
+  "allocation": {
+    "0.self_attn.k_proj": 768,
+    "0.self_attn.v_proj": 768,
+    "0.self_attn.q_proj": 768,
+    "0.self_attn.out_proj": 768,
+    "0.fc1": 768,
+    "0.fc2": 2816,
+    "1.self_attn.k_proj": 768,
+    "1.self_attn.v_proj": 768,
+    "1.self_attn.q_proj": 768,
+    "1.self_attn.out_proj": 768,
+    "1.fc1": 768,
+    "1.fc2": 2560,
+    "2.self_attn.k_proj": 768,
+    "2.self_attn.v_proj": 768,
+    "2.self_attn.q_proj": 768,
+    "2.self_attn.out_proj": 768,
+    "2.fc1": 768,
+    "2.fc2": 2304,
+    "3.self_attn.k_proj": 768,
+    "3.self_attn.v_proj": 768,
+    "3.self_attn.q_proj": 768,
+    "3.self_attn.out_proj": 768,
+    "3.fc1": 768,
+    "3.fc2": 1536,
+    "4.self_attn.k_proj": 768,
+    "4.self_attn.v_proj": 768,
+    "4.self_attn.q_proj": 768,
+    "4.self_attn.out_proj": 768,
+    "4.fc1": 768,
+    "4.fc2": 2432,
+    "5.self_attn.k_proj": 768,
+    "5.self_attn.v_proj": 768,
+    "5.self_attn.q_proj": 768,
+    "5.self_attn.out_proj": 768,
+    "5.fc1": 768,
+    "5.fc2": 2688,
+    "6.self_attn.k_proj": 768,
+    "6.self_attn.v_proj": 768,
+    "6.self_attn.q_proj": 768,
+    "6.self_attn.out_proj": 768,
+    "6.fc1": 768,
+    "6.fc2": 2688,
+    "7.self_attn.k_proj": 768,
+    "7.self_attn.v_proj": 768,
+    "7.self_attn.q_proj": 768,
+    "7.self_attn.out_proj": 768,
+    "7.fc1": 768,
+    "7.fc2": 2816,
+    "8.self_attn.k_proj": 768,
+    "8.self_attn.v_proj": 768,
+    "8.self_attn.q_proj": 768,
+    "8.self_attn.out_proj": 768,
+    "8.fc1": 768,
+    "8.fc2": 2816,
+    "9.self_attn.k_proj": 768,
+    "9.self_attn.v_proj": 768,
+    "9.self_attn.q_proj": 768,
+    "9.self_attn.out_proj": 768,
+    "9.fc1": 768,
+    "9.fc2": 2816,
+    "10.self_attn.k_proj": 768,
+    "10.self_attn.v_proj": 768,
+    "10.self_attn.q_proj": 768,
+    "10.self_attn.out_proj": 768,
+    "10.fc1": 768,
+    "10.fc2": 2816,
+    "11.self_attn.k_proj": 768,
+    "11.self_attn.v_proj": 768,
+    "11.self_attn.q_proj": 768,
+    "11.self_attn.out_proj": 768,
+    "11.fc1": 768,
+    "11.fc2": 2944
+  },
+  "layers": [
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.04970969998976216,
+      "isolated_proxy_sum": 0.001424474292434752,
+      "c_min": 0.25,
+      "c_max": 4.0,
+      "c_boundary_pairs": 11,
+      "combined_pairs": 256,
+      "singleton_columns": 2560,
+      "packed_columns": 2816,
+      "fit_seconds": 0.9477156000211835,
+      "cc_objective_sum": 0.005323418416082859,
+      "selected_objective_sum": 0.0014822063967585564,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 3.8068662888690596e-07,
+      "mixed_cells": 94593,
+      "total_paired_cells": 196608,
+      "key": "0.fc2",
+      "mask_sha256": "b461dc59c0909388e47159bf117e9117b84325759725ccd4ee444c255cd34784",
+      "effective_weight_sha256": "a4abf74eb0d7c418868cb23d33290c65004ad024f2738450cb9e1029300919ba",
+      "coefficient_sha256": "af30192d9e76500c2001751b7a6a93592cf08f50a6331562d5f7aef27c1cc431"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.04938310000579804,
+      "isolated_proxy_sum": 0.0005413991748355329,
+      "c_min": 0.25,
+      "c_max": 4.0,
+      "c_boundary_pairs": 28,
+      "combined_pairs": 512,
+      "singleton_columns": 2048,
+      "packed_columns": 2560,
+      "fit_seconds": 1.0210331999696791,
+      "cc_objective_sum": 0.001716076978482306,
+      "selected_objective_sum": 0.0005489478353410959,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 1.0751597301350557e-06,
+      "mixed_cells": 214332,
+      "total_paired_cells": 393216,
+      "key": "1.fc2",
+      "mask_sha256": "c237551fd73ebb3cf51e9c288aa917e738b5ea20935bf544bb078a175e7897d9",
+      "effective_weight_sha256": "deec1fb9870472f8cd836674dff15558cb44841097456231a96639cda731bfcc",
+      "coefficient_sha256": "2c2cff2fa3005a3eccaa5fef62c7fd569ad0e5eb665e6a59465e373b86ef3e02"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.03952589997788891,
+      "isolated_proxy_sum": 0.0005994687671773136,
+      "c_min": 0.25,
+      "c_max": 4.0,
+      "c_boundary_pairs": 79,
+      "combined_pairs": 768,
+      "singleton_columns": 1536,
+      "packed_columns": 2304,
+      "fit_seconds": 1.566585800028406,
+      "cc_objective_sum": 0.0018962932517752051,
+      "selected_objective_sum": 0.0006043852772563696,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 3.8052218087614165e-07,
+      "mixed_cells": 326336,
+      "total_paired_cells": 589824,
+      "key": "2.fc2",
+      "mask_sha256": "392e5d83638834eb712bd63c8a438b0dab36f826dd840c8dbb70563218f89a75",
+      "effective_weight_sha256": "6c45f55b3f5bc2c6576d9e84cf4cfc6d3b7391a96dc60b990de9ac6c63d1c039",
+      "coefficient_sha256": "148c003e5f0943eb271b8fb648d8230a1e47dc99042db6d087c129ef71ecbba3"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.04383019998203963,
+      "isolated_proxy_sum": 0.0004497094778344035,
+      "c_min": 0.25,
+      "c_max": 4.0,
+      "c_boundary_pairs": 528,
+      "combined_pairs": 1536,
+      "singleton_columns": 0,
+      "packed_columns": 1536,
+      "fit_seconds": 4.26360130001558,
+      "cc_objective_sum": 0.0014900630339980125,
+      "selected_objective_sum": 0.0004605190479196608,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 2.595235491753556e-05,
+      "mixed_cells": 657417,
+      "total_paired_cells": 1179648,
+      "key": "3.fc2",
+      "mask_sha256": "d638862af6588e1bd8de71358e74e9fd187017783cb355f106395cac816a890a",
+      "effective_weight_sha256": "3d0b13e43efa425a97911144a213d4095006501229385ab0edd57203b3d37cc9",
+      "coefficient_sha256": "057692a96129a55172214b54771ddc39d9fdd6c8dfaba863264440018ce9e517"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.06306479999329895,
+      "isolated_proxy_sum": 0.0018646351527422667,
+      "c_min": 0.25,
+      "c_max": 4.0,
+      "c_boundary_pairs": 48,
+      "combined_pairs": 640,
+      "singleton_columns": 1792,
+      "packed_columns": 2432,
+      "fit_seconds": 1.3158955999533646,
+      "cc_objective_sum": 0.006160364951938391,
+      "selected_objective_sum": 0.0018880143761634827,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 1.9276751572760986e-07,
+      "mixed_cells": 269714,
+      "total_paired_cells": 491520,
+      "key": "4.fc2",
+      "mask_sha256": "7a70088281fcda3ad15b1944b471b7e804429650bf19a14c00ab4b57b95f801c",
+      "effective_weight_sha256": "4754ce4e192dda84317409b77e0b0dda39d24ee2dedc31362640082e98e9920f",
+      "coefficient_sha256": "35c8fda6b551bf9b05bb0b5fcb52e8ceba4377d7b2a113673afd1b27090991bf"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.05570989998523146,
+      "isolated_proxy_sum": 0.0037166685797274113,
+      "c_min": 0.25,
+      "c_max": 4.0,
+      "c_boundary_pairs": 31,
+      "combined_pairs": 384,
+      "singleton_columns": 2304,
+      "packed_columns": 2688,
+      "fit_seconds": 0.8713994999998249,
+      "cc_objective_sum": 0.013549581170082092,
+      "selected_objective_sum": 0.003789152018725872,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 2.0049496640694997e-07,
+      "mixed_cells": 152604,
+      "total_paired_cells": 294912,
+      "key": "5.fc2",
+      "mask_sha256": "2296a29519db267841e02c30d1632e489be6d65eff6dfc52b7498c1e3f854102",
+      "effective_weight_sha256": "411525001d14b21eb7fa83b0022c694e06cd6be907142b2369b0a3a63731fb43",
+      "coefficient_sha256": "b7ffc21559a91a8fa5c11a3344ceff9e96c8cc47436ad181a825afff7d0998eb"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.041536000033374876,
+      "isolated_proxy_sum": 0.006159895099699497,
+      "c_min": 0.25,
+      "c_max": 4.0,
+      "c_boundary_pairs": 13,
+      "combined_pairs": 384,
+      "singleton_columns": 2304,
+      "packed_columns": 2688,
+      "fit_seconds": 0.880260800011456,
+      "cc_objective_sum": 0.023232661187648773,
+      "selected_objective_sum": 0.006309681572020054,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 2.1185435628012783e-07,
+      "mixed_cells": 147644,
+      "total_paired_cells": 294912,
+      "key": "6.fc2",
+      "mask_sha256": "3f94e7b92fdda58f5f74be1b8d2a7190c3d3838f386faaa81a3753d8b805f3f1",
+      "effective_weight_sha256": "e69f5c34b40eda9a0b5880b3bf1f8f85902873c8107c3265d6c63c00ac7c26fb",
+      "coefficient_sha256": "1728b3fb70d2ecf26b43caaf45098a90596fe2ce1afb25ba74f3b1c9233acb25"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.04680409998400137,
+      "isolated_proxy_sum": 0.00512207904830575,
+      "c_min": 0.25,
+      "c_max": 2.828125,
+      "c_boundary_pairs": 9,
+      "combined_pairs": 256,
+      "singleton_columns": 2560,
+      "packed_columns": 2816,
+      "fit_seconds": 0.7897588000050746,
+      "cc_objective_sum": 0.01945183426141739,
+      "selected_objective_sum": 0.005217270459979773,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 2.0105612463794387e-07,
+      "mixed_cells": 99732,
+      "total_paired_cells": 196608,
+      "key": "7.fc2",
+      "mask_sha256": "af4264d9fd1f2fe20acdd044b69ad4a9f8a5d9e35e2ccc39512d9549c1022bba",
+      "effective_weight_sha256": "a94f5e13f20b713fa01e83e44ab26992060397b3dbf64940144b6d20538f3233",
+      "coefficient_sha256": "9e34c70d35bc82a9606d3a2eaba6d6d6e6445db0af257bab4afa73884af8a319"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.04898750002030283,
+      "isolated_proxy_sum": 0.008769942447543144,
+      "c_min": 0.25,
+      "c_max": 2.296875,
+      "c_boundary_pairs": 2,
+      "combined_pairs": 256,
+      "singleton_columns": 2560,
+      "packed_columns": 2816,
+      "fit_seconds": 0.8113561000209302,
+      "cc_objective_sum": 0.03258221223950386,
+      "selected_objective_sum": 0.008942597545683384,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 2.0259636812625104e-07,
+      "mixed_cells": 98958,
+      "total_paired_cells": 196608,
+      "key": "8.fc2",
+      "mask_sha256": "d86cf6a735ddeba82b8ec1a3599b1d55782debc34363f5983e24d423657a820c",
+      "effective_weight_sha256": "ce521593c11e57fd0c3b6aa3d218992d414534c744291218aa3b280bcfbdb7f9",
+      "coefficient_sha256": "07ef905dfc9c5315ca64da0a1d1716d946f8311d4b734be5e8ebcaa31f952613"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.04970760003197938,
+      "isolated_proxy_sum": 0.014706974849104881,
+      "c_min": 0.25,
+      "c_max": 2.462890625,
+      "c_boundary_pairs": 1,
+      "combined_pairs": 256,
+      "singleton_columns": 2560,
+      "packed_columns": 2816,
+      "fit_seconds": 0.7734635000233538,
+      "cc_objective_sum": 0.054515205323696136,
+      "selected_objective_sum": 0.015040382742881775,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 3.4715705510279804e-07,
+      "mixed_cells": 97935,
+      "total_paired_cells": 196608,
+      "key": "9.fc2",
+      "mask_sha256": "3c31e3ee02a851f91b31274d260a592bbc6a2b2833c97f843478fd5e81128b05",
+      "effective_weight_sha256": "31461716eceac0ddb39b2781f0de2c4a8ec570f1dfe117b4290bf9eb513e1a49",
+      "coefficient_sha256": "75a5e12482da7501eedb4d6e19b44c613c559dee1add4e7069ccf329ed1b3e9f"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.04624269995838404,
+      "isolated_proxy_sum": 0.02272631600499153,
+      "c_min": 0.25,
+      "c_max": 2.0,
+      "c_boundary_pairs": 1,
+      "combined_pairs": 256,
+      "singleton_columns": 2560,
+      "packed_columns": 2816,
+      "fit_seconds": 0.8767625999753363,
+      "cc_objective_sum": 0.08756274729967117,
+      "selected_objective_sum": 0.023342493921518326,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 2.7286492354505754e-07,
+      "mixed_cells": 98334,
+      "total_paired_cells": 196608,
+      "key": "10.fc2",
+      "mask_sha256": "0bfce7f9e8d6ae2e01a574c2735acbd0599dabd4f95806b37a0a8192d7802292",
+      "effective_weight_sha256": "509c29ca42b59b897b4f73f5c9c509c5994f7fc44c22fc98bbaae2b2824d2bb3",
+      "coefficient_sha256": "4af0aac73475a34bdc6033e6722a9559e0b06ab91229f2b5a28d108e413f7e45"
+    },
+    {
+      "points": 41,
+      "refined": false,
+      "candidate_evaluations": 41,
+      "search_seconds": 0.0663106000283733,
+      "isolated_proxy_sum": 0.01249492447823286,
+      "c_min": 0.25,
+      "c_max": 1.515625,
+      "c_boundary_pairs": 3,
+      "combined_pairs": 128,
+      "singleton_columns": 2816,
+      "packed_columns": 2944,
+      "fit_seconds": 0.6998776999535039,
+      "cc_objective_sum": 0.05002080649137497,
+      "selected_objective_sum": 0.01268923468887806,
+      "fallback_rows": 0,
+      "output_rows": 768,
+      "max_solve_relative_residual": 1.8628335851644806e-07,
+      "mixed_cells": 49897,
+      "total_paired_cells": 98304,
+      "key": "11.fc2",
+      "mask_sha256": "e51f3bec03ac1ff597558d3ba1a94bbd5f2c7e3401753e418040bcf2656639e6",
+      "effective_weight_sha256": "8479fd96de7c62b70fa87ba03a9ecf0266ce5c11ac0dfbf263ee733b13ef6116",
+      "coefficient_sha256": "9eddc299ccc7b371a04927558c2d6c552b1fbb1f826b423326646ad6896a3ca6"
+    }
+  ],
+  "compression_seconds": 15.853420100000221,
+  "search_seconds": 0.600812099990435,
+  "endpoint_sha256": "e62edde5120bf9030d8eb29c1cbc60abeebcec3dd256f2858fff702e28994637",
+  "endpoint_file": "endpoints\\opt125m_lc_r0.95_s0_g41.pt",
+  "hardware": {
+    "tiles": 4920,
+    "dense_tiles": 5184,
+    "unchanged_linear_tiles": 2358,
+    "whole_linear_tile_ratio": 0.9649960222752586,
+    "scope": "All six decoder-block linear families; unchanged head and embedding projections included separately.",
+    "block_shapes": {
+      "0.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "0.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "0.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "0.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "0.fc1": [
+        3072,
+        768
+      ],
+      "0.fc2": [
+        768,
+        3072
+      ],
+      "1.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "1.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "1.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "1.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "1.fc1": [
+        3072,
+        768
+      ],
+      "1.fc2": [
+        768,
+        3072
+      ],
+      "2.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "2.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "2.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "2.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "2.fc1": [
+        3072,
+        768
+      ],
+      "2.fc2": [
+        768,
+        3072
+      ],
+      "3.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "3.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "3.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "3.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "3.fc1": [
+        3072,
+        768
+      ],
+      "3.fc2": [
+        768,
+        3072
+      ],
+      "4.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "4.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "4.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "4.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "4.fc1": [
+        3072,
+        768
+      ],
+      "4.fc2": [
+        768,
+        3072
+      ],
+      "5.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "5.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "5.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "5.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "5.fc1": [
+        3072,
+        768
+      ],
+      "5.fc2": [
+        768,
+        3072
+      ],
+      "6.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "6.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "6.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "6.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "6.fc1": [
+        3072,
+        768
+      ],
+      "6.fc2": [
+        768,
+        3072
+      ],
+      "7.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "7.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "7.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "7.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "7.fc1": [
+        3072,
+        768
+      ],
+      "7.fc2": [
+        768,
+        3072
+      ],
+      "8.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "8.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "8.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "8.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "8.fc1": [
+        3072,
+        768
+      ],
+      "8.fc2": [
+        768,
+        3072
+      ],
+      "9.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "9.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "9.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "9.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "9.fc1": [
+        3072,
+        768
+      ],
+      "9.fc2": [
+        768,
+        3072
+      ],
+      "10.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "10.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "10.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "10.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "10.fc1": [
+        3072,
+        768
+      ],
+      "10.fc2": [
+        768,
+        3072
+      ],
+      "11.self_attn.k_proj": [
+        768,
+        768
+      ],
+      "11.self_attn.v_proj": [
+        768,
+        768
+      ],
+      "11.self_attn.q_proj": [
+        768,
+        768
+      ],
+      "11.self_attn.out_proj": [
+        768,
+        768
+      ],
+      "11.fc1": [
+        3072,
+        768
+      ],
+      "11.fc2": [
+        768,
+        3072
+      ]
+    },
+    "unchanged_shapes": {
+      "lm_head.weight": [
+        50272,
+        768
+      ]
+    }
+  },
+  "validation": {
+    "ppl": 28.439895334842028,
+    "official_fp16_ce_ppl": 28.439650725824993,
+    "nll_nats": 3.3477929247187754,
+    "windows": 122,
+    "scored_tokens": 249734,
+    "dropped_tail_tokens": 1193,
+    "window_nll": [
+      3.1565298016151684,
+      3.262002129640938,
+      3.147239099902296,
+      3.1041875782394968,
+      3.3453360195560577,
+      3.095942852726551,
+      2.6240415661638985,
+      3.3844679332559844,
+      3.212006614099902,
+      3.135697819980459,
+      3.5507466624175623,
+      3.911266392128725,
+      3.598474186690889,
+      3.373668020273571,
+      2.4839682977375426,
+      3.124120044195774,
+      3.2357754392861504,
+      3.523876404494382,
+      3.2488531234733755,
+      3.4095346276563263,
+      3.289405751938813,
+      3.135417302760137,
+      3.281604701621275,
+      3.315025609123107,
+      3.1763201006808743,
+      3.0222214483085,
+      3.287907990351734,
+      3.285689852909746,
+      3.3017580510350513,
+      3.1610624446598683,
+      3.1207063690766974,
+      3.5218529116542503,
+      3.4430359214704445,
+      3.3871669573613823,
+      3.18194284890999,
+      3.3448839956338543,
+      3.3846403940980703,
+      3.2156213742672204,
+      3.390969206079018,
+      3.358942297416952,
+      3.669032616328774,
+      3.5880327918905714,
+      3.4780445182736934,
+      3.2650959292562285,
+      3.6981193419485834,
+      3.3160069423241327,
+      3.281527654799707,
+      3.4336104474535905,
+      3.0766587250396924,
+      3.3613655750030533,
+      3.5308960139838788,
+      3.246215164341109,
+      3.3108419428584512,
+      3.346038266747069,
+      3.1914825812164143,
+      3.5208856520212506,
+      3.106850106482047,
+      3.1659528902815097,
+      3.1186268204995113,
+      3.4174563767098194,
+      3.376673800454934,
+      3.366621217788227,
+      3.440497669989619,
+      3.452385064270884,
+      3.5746631408005616,
+      3.4311470959788717,
+      3.5646458613214462,
+      3.607268019891915,
+      3.877745061370298,
+      3.413201865534929,
+      3.355169627045677,
+      3.4195538154158527,
+      3.5036918069888863,
+      3.3826154700476305,
+      3.599621778822667,
+      3.557277036516854,
+      3.036442908066683,
+      2.9266297191774546,
+      3.2178323556576696,
+      3.4324275521342207,
+      3.3078724200048852,
+      3.4354507453743284,
+      3.2279805908799464,
+      3.3520164322026136,
+      3.594789058683439,
+      3.5104633400250367,
+      2.999881925149609,
+      3.520652841811187,
+      3.420023968001954,
+      3.6903879438660234,
+      3.508979174935882,
+      3.5015423676416706,
+      3.1541093864496825,
+      3.3946531414112115,
+      3.440761728291402,
+      3.49894424386297,
+      3.4265145067476794,
+      3.3162278257816316,
+      3.3763470074346604,
+      3.3435334101734244,
+      2.754733728092941,
+      3.3664900235100146,
+      3.3421138880831704,
+      3.5121540764686126,
+      3.1290672611596237,
+      3.3616494317140937,
+      3.670004169592697,
+      3.4896387529769175,
+      3.428626734626893,
+      3.3853944033952126,
+      3.3997372774945043,
+      3.545627938751832,
+      3.6246829869168296,
+      3.368804529112726,
+      3.7196063408341473,
+      3.258075604161578,
+      3.1146602211315337,
+      3.3188667390541036,
+      3.0124033455972152,
+      3.5648030559202493,
+      3.599011844696507,
+      3.2506910360436003
+    ],
+    "evaluation_seconds": 14.393034400010947
+  },
+  "c4_heldout": {
+    "ppl": 23.300714894965544,
+    "official_fp16_ce_ppl": 23.30318596433122,
+    "nll_nats": 3.1484840422883287,
+    "windows": 64,
+    "scored_tokens": 131008,
+    "dropped_tail_tokens": 0,
+    "window_nll": [
+      3.245509100589277,
+      3.0757835399364923,
+      3.232231524029067,
+      3.148435830254641,
+      1.50294256839277,
+      3.2393076663257205,
+      3.151314471253664,
+      5.083979604298974,
+      3.3040334368893505,
+      3.2548000408372006,
+      3.210424172569614,
+      3.4087393517953104,
+      3.078605171058256,
+      3.2184072251312896,
+      3.6015159856649976,
+      2.7493099180966047,
+      3.238713952583048,
+      3.4159414405990476,
+      3.743050996885686,
+      3.4248538257205667,
+      4.118204136388617,
+      3.825960532944553,
+      3.5309475375549586,
+      3.448574228291402,
+      3.2076042111932095,
+      3.534532003770762,
+      3.477047441759282,
+      2.579476778135686,
+      3.0340570804836346,
+      2.8468266250915977,
+      3.3342391304347827,
+      2.894983273922203,
+      2.698682046134587,
+      3.3240813538104543,
+      3.1155716635625303,
+      3.493981283585735,
+      3.067730358069736,
+      2.925698716872252,
+      3.230755469131656,
+      3.682936108863581,
+      3.1851668886632876,
+      1.943839903860833,
+      3.126313373992428,
+      3.383955798500855,
+      2.537925403410479,
+      3.194561830193576,
+      3.444919632770518,
+      3.1753304187530533,
+      2.9272022033005616,
+      2.8330574277906693,
+      3.577043243542379,
+      1.9887442465345628,
+      2.580961420294944,
+      3.006332390006717,
+      3.028409524609184,
+      3.7531336349688567,
+      3.1487967337872496,
+      3.1292552267800438,
+      3.1386744988855644,
+      2.837349627503664,
+      2.9387804561553494,
+      1.4016722738306058,
+      3.2084211937438933,
+      3.3133415516609674
+    ],
+    "evaluation_seconds": 7.5787391000194475
+  },
+  "peak_allocated_MiB": 1304.21337890625,
+  "finished_utc": "2026-12-01T04:17:25.085179+00:00",
+  "total_seconds": 42.25235759996576
+}

@@ -1,0 +1,56 @@
+{
+  "status": "completed",
+  "started_unix": 1796114133.549894,
+  "parent": {
+    "pid": 1507,
+    "state": "S",
+    "parent": 1,
+    "start_ticks": 1815,
+    "exit_code": 0,
+    "command": "/usr/bin/python3 -u /opt/lc-physical/worker.py "
+  },
+  "children": [
+    {
+      "pid": 1529,
+      "state": "R",
+      "parent": 1507,
+      "start_ticks": 2155,
+      "exit_code": 0,
+      "command": "/usr/bin/openroad -exit /mnt/d/CS2420/Project/validation/results/lc_20261201/column_cost/r128_f2/physical.tcl "
+    },
+    {
+      "pid": 1530,
+      "state": "R",
+      "parent": 1507,
+      "start_ticks": 2155,
+      "exit_code": 0,
+      "command": "/usr/bin/openroad -exit /mnt/d/CS2420/Project/validation/results/lc_20261201/column_cost/r128_f3/physical.tcl "
+    }
+  ],
+  "probe": {
+    "returncode": 0,
+    "elapsed": 3.2101955840007577,
+    "status": "passed",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "scope": "Only the Python timeout monitor is paused. Exact OpenROAD child processes continue; no design or estimator setting changes.",
+  "finished_unix": 1796116587.1518474,
+  "completed_children": [
+    {
+      "pid": 1529,
+      "state": "Z",
+      "parent": 1507,
+      "start_ticks": 2155,
+      "exit_code": 0,
+      "command": ""
+    },
+    {
+      "pid": 1530,
+      "state": "Z",
+      "parent": 1507,
+      "start_ticks": 2155,
+      "exit_code": 0,
+      "command": ""
+    }
+  ]
+}

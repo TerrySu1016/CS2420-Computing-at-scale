@@ -1,0 +1,7 @@
+\paragraph{OPT-125M, 75\% block retention.} Across 3 completed calibration seeds, LC has mean WikiText PPL 29.38, compared with 35.70 for matched CC (17.7\% lower). Mean C4 PPL is 23.81 versus 27.00. LC passes both gates in 3/3 completed seeds; CC does so in 0/3. This budget saves 17.18\% of whole-linear tile work after the unchanged head and embedding projections are charged.
+
+\paragraph{OPT-350M, 75\% block retention.} Across 3 completed calibration seeds, LC has mean WikiText PPL 23.57, compared with 30.19 for matched CC (21.9\% lower). Mean C4 PPL is 20.22 versus 23.97. LC passes both gates in 3/3 completed seeds; CC does so in 0/3. This budget saves 22.96\% of whole-linear tile work after the unchanged head and embedding projections are charged.
+
+\paragraph{OPT-1.3B, 75\% block retention.} Across 3 completed calibration seeds, LC has mean WikiText PPL 15.12, compared with 17.29 for matched CC (12.6\% lower). Mean C4 PPL is 14.36 versus 15.92. LC passes both gates in 3/3 completed seeds; CC does so in 0/3. This budget saves 23.04\% of whole-linear tile work after the unchanged head and embedding projections are charged.
+
+These are paired representation comparisons at equal tile counts, not comparisons against an uncompensated baseline. Figure~\ref{fig:frontier} shows the resulting quality--work frontier. Table~\ref{tab:main} includes every completed main seed and clearly identifies partial seed counts.

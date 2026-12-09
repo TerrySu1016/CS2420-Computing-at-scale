@@ -1,0 +1,648 @@
+{
+  "started_utc": "2026-11-22T05:08:27.256316+00:00",
+  "status": "completed",
+  "launch_sha256": "cbdf8e64e3a61f7119f2f6134a3ce0d608e67f68ec2ce404209f94fc3309b213",
+  "development_only": true,
+  "gradient_updates": 0,
+  "new_ppl_evaluations": 0,
+  "hardware_cost_measured": false,
+  "records": [
+    {
+      "model": "opt-125m",
+      "block": 0,
+      "shape": [
+        768,
+        3072
+      ],
+      "fits": [
+        {
+          "method": "axis_two",
+          "selection_seconds": 0.20788060000631958,
+          "ls_seconds": 3.1416088999831118,
+          "diagnostics": {
+            "max_solve_relative_residual": 0.00010375539568485692,
+            "post_cast_tangent_gradient_norm": 8.802216325420886e-05,
+            "sum_difference_fraction": 0.0,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 0.03559453703928739,
+          "effective_weight_sha256": "74d1a08ef7ce44964b0160f96cffbc0716e43668f580eaa75ba8038f751cf2d1",
+          "coefficient_sha256": "5033fc05aedae9ffad464b208ae1de833d03c059ae108058533955a06ef1af94",
+          "code_sha256": "62111e3a7f6a889ddb8a3ef5fd30dd13ce36cb790f39eee99512886eb6986002",
+          "calibration": {
+            "error": 0.04175594821572304,
+            "energy": 10.363636016845703,
+            "nmse": 0.0040290828573919715
+          },
+          "development": {
+            "error": 0.04402624070644379,
+            "energy": 10.202467918395996,
+            "nmse": 0.004315254020751233
+          },
+          "rounded_forward": {
+            "error": 721.3258666992188,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.004315253201826363
+          }
+        },
+        {
+          "method": "sum_difference_four",
+          "selection_seconds": 0.057008400006452575,
+          "ls_seconds": 3.0490532999974675,
+          "diagnostics": {
+            "max_solve_relative_residual": 2.0626844161597546e-06,
+            "post_cast_tangent_gradient_norm": 0.0002874955243896693,
+            "sum_difference_fraction": 0.4984453022480011,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 0.010463045124197379,
+          "effective_weight_sha256": "7ed9b36ab7026931b0a43eb0a6f96cd1ed56986a1afbb767a789fefd8cf0a065",
+          "coefficient_sha256": "1d50b20f0e3293de3b3e4e5a403471687279a9758f1d9649f80ddc80b2f2244d",
+          "code_sha256": "66a0587e97357f70c55d6af4f4bcc25cf7c11b85e59ad057e8bd43549fecb08f",
+          "calibration": {
+            "error": 0.012258411385118961,
+            "energy": 10.363636016845703,
+            "nmse": 0.0011828292083196836
+          },
+          "development": {
+            "error": 0.01292252354323864,
+            "energy": 10.202467918395996,
+            "nmse": 0.0012666076136282802
+          },
+          "rounded_forward": {
+            "error": 211.72269821166992,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.001266607914032005
+          }
+        },
+        {
+          "method": "partition_reused",
+          "calibration": {
+            "error": 0.030566923320293427,
+            "energy": 10.363636016845703,
+            "nmse": 0.002949440068196918
+          },
+          "development": {
+            "error": 0.03216000646352768,
+            "energy": 10.202467918395996,
+            "nmse": 0.0031521791316334556
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 526.9095001220703,
+            "energy": 167157.251953125,
+            "input_rows": 16384,
+            "nmse": 0.003152178526300664
+          }
+        }
+      ],
+      "parent_endpoint_sha256": "ad9069f0afd83ae01c3ff1ec3fe4a07b2ee25514c6bab101ae08b056653749bf",
+      "calibration_h_sha256": "436687898b9ffe6f10e9c77dca3ad0e13aa454aca86ea074a8200aa675c091b6",
+      "development_h_sha256": "b2fa482f3282fcdd0720b2dab501a2ff83b7e0f194def3824683954d53bf2b9a",
+      "endpoint": ".cache\\proposalc\\collision_codes_screen\\opt-125m_block0.pt",
+      "endpoint_sha256": "d761674297b719394472bbd27e55feaa677580daf72247d075bd379f2ef6ce1f"
+    },
+    {
+      "model": "opt-125m",
+      "block": 5,
+      "shape": [
+        768,
+        3072
+      ],
+      "fits": [
+        {
+          "method": "axis_two",
+          "selection_seconds": 0.06892199997673742,
+          "ls_seconds": 3.1186880000168458,
+          "diagnostics": {
+            "max_solve_relative_residual": 6.797153560000879e-07,
+            "post_cast_tangent_gradient_norm": 7.403095514746383e-05,
+            "sum_difference_fraction": 0.0,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 0.08183198678307235,
+          "effective_weight_sha256": "2b641a2b11dfc23ed7ad6f1dad2d280298487e66d92de258b90e0bdc10c2e118",
+          "coefficient_sha256": "982faf94f725ea262fac8e317609ee38bef7c50e21409ba1226301044a9fd1af",
+          "code_sha256": "805fb63fa36f5207dad8f518b8b00e14c8ec7875d6bcbccf26730512d4f52883",
+          "calibration": {
+            "error": 0.08270518481731415,
+            "energy": 0.7603532075881958,
+            "nmse": 0.10877206013196296
+          },
+          "development": {
+            "error": 0.08900124579668045,
+            "energy": 0.7675331830978394,
+            "nmse": 0.11595752178096415
+          },
+          "rounded_forward": {
+            "error": 1458.1963729858398,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.11595753338053547
+          }
+        },
+        {
+          "method": "sum_difference_four",
+          "selection_seconds": 0.0847737000149209,
+          "ls_seconds": 3.169407700013835,
+          "diagnostics": {
+            "max_solve_relative_residual": 7.0408344754469e-07,
+            "post_cast_tangent_gradient_norm": 8.13897349871695e-05,
+            "sum_difference_fraction": 0.517673909664154,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 0.02592149644624442,
+          "effective_weight_sha256": "feb37eea62a2ebe83e37a6af4b63ff3bbdbd9e9525be8af2ddb8676a14d104a7",
+          "coefficient_sha256": "b45b5ef260f1ca413a3f1a08eda436de0b0d2b9b205403805b3a146787d7cc20",
+          "code_sha256": "e6eeb9b8b9febf8d509436b88c448f1c62fd00988322105f878a02ebbb0569a7",
+          "calibration": {
+            "error": 0.026989202946424484,
+            "energy": 0.7603532075881958,
+            "nmse": 0.035495612666688096
+          },
+          "development": {
+            "error": 0.028843367472290993,
+            "energy": 0.7675331830978394,
+            "nmse": 0.03757931006432364
+          },
+          "rounded_forward": {
+            "error": 472.5697708129883,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.03757931784007476
+          }
+        },
+        {
+          "method": "partition_reused",
+          "calibration": {
+            "error": 0.06157205253839493,
+            "energy": 0.7603532075881958,
+            "nmse": 0.08097822423041859
+          },
+          "development": {
+            "error": 0.06615002453327179,
+            "energy": 0.7675331830978394,
+            "nmse": 0.08618523080172741
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 1083.8019714355469,
+            "energy": 12575.262084960938,
+            "input_rows": 16384,
+            "nmse": 0.08618523925093316
+          }
+        }
+      ],
+      "parent_endpoint_sha256": "fb592791d278a9ea55654b7da543812744f71c615cd9cef331c980681b9a89fa",
+      "calibration_h_sha256": "c6d2c987f756c1901d4d94f75b60087c5d02bf36710f737c0409b3c82627880a",
+      "development_h_sha256": "0ebab3adf2d74c805c60c2dd1729088cedfececc0fdc425d1397a82d49e60672",
+      "endpoint": ".cache\\proposalc\\collision_codes_screen\\opt-125m_block5.pt",
+      "endpoint_sha256": "a0302a55db07ec6a6de10fc16f35b9fbb96fe45e364ca8525ca316a6aaad2b1b"
+    },
+    {
+      "model": "opt-125m",
+      "block": 11,
+      "shape": [
+        768,
+        3072
+      ],
+      "fits": [
+        {
+          "method": "axis_two",
+          "selection_seconds": 0.060224799992283806,
+          "ls_seconds": 3.1170334999915212,
+          "diagnostics": {
+            "max_solve_relative_residual": 8.692654773767572e-07,
+            "post_cast_tangent_gradient_norm": 0.0007762974128127098,
+            "sum_difference_fraction": 0.0,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 0.6315936800092459,
+          "effective_weight_sha256": "28c141e46a342cd402ec4969848f98ae167e6dc17eab25cd225ed25f38a2e04a",
+          "coefficient_sha256": "0095d964ae490ca61066409638c113451eb7bb7133c0a70b7b2ca49bb4cc26c2",
+          "code_sha256": "fde04f3e46482c70de5ef037bab5722059879083e0d05e390b23ee230d486540",
+          "calibration": {
+            "error": 0.6844029426574707,
+            "energy": 76.69816589355469,
+            "nmse": 0.008923328670040392
+          },
+          "development": {
+            "error": 0.724925696849823,
+            "energy": 76.06278228759766,
+            "nmse": 0.009530622928160032
+          },
+          "rounded_forward": {
+            "error": 11877.181518554688,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.009530622644056894
+          }
+        },
+        {
+          "method": "sum_difference_four",
+          "selection_seconds": 0.06348809998598881,
+          "ls_seconds": 3.0875112999929115,
+          "diagnostics": {
+            "max_solve_relative_residual": 8.758818239584798e-07,
+            "post_cast_tangent_gradient_norm": 0.0007889865664765239,
+            "sum_difference_fraction": 0.5098410844802856,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 0.19052675599232316,
+          "effective_weight_sha256": "565c85d2b48022fd54253e67db5f3fafb07b2213a36734ec55ce486a28cd59b8",
+          "coefficient_sha256": "1f424f6e8da94e3c0d569121b274ccd0e6fe396842f8454ac91d6391f9140283",
+          "code_sha256": "1523a9b3df6d1c8ef347df1835b52e6e8da3c596a9434ac77b65694df04eb395",
+          "calibration": {
+            "error": 0.2119404375553131,
+            "energy": 76.69816589355469,
+            "nmse": 0.0027633051597277304
+          },
+          "development": {
+            "error": 0.22426199913024902,
+            "energy": 76.06278228759766,
+            "nmse": 0.0029483801720833953
+          },
+          "rounded_forward": {
+            "error": 3674.31005859375,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.0029483815323537244
+          }
+        },
+        {
+          "method": "partition_reused",
+          "calibration": {
+            "error": 0.5114188194274902,
+            "energy": 76.69816589355469,
+            "nmse": 0.006667940666759376
+          },
+          "development": {
+            "error": 0.5454802513122559,
+            "energy": 76.06278228759766,
+            "nmse": 0.007171447518837326
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 8937.147583007812,
+            "energy": 1246212.546875,
+            "input_rows": 16384,
+            "nmse": 0.0071714472827436905
+          }
+        }
+      ],
+      "parent_endpoint_sha256": "0f2cbfc9eae8b7f7ef4eefa79e459ff84aa54e168a3edcc330197853ecf6ab11",
+      "calibration_h_sha256": "c6f46a1e2cc4e4a3c2f6664144aa395140ad3968d768a91143f96362db4d324b",
+      "development_h_sha256": "4a1aa888783e34f15cbfb5b8a13e67f5f0bff183190dded7d70e56aa9febb40c",
+      "endpoint": ".cache\\proposalc\\collision_codes_screen\\opt-125m_block11.pt",
+      "endpoint_sha256": "56bfa9582fdbd755c792fe978acdf838874eb98c90d2c9bd83a2978051dc4a74"
+    },
+    {
+      "model": "opt-350m",
+      "block": 0,
+      "shape": [
+        1024,
+        4096
+      ],
+      "fits": [
+        {
+          "method": "axis_two",
+          "selection_seconds": 0.11523709999164566,
+          "ls_seconds": 6.712871299998369,
+          "diagnostics": {
+            "max_solve_relative_residual": 1.166187416856701e-06,
+            "post_cast_tangent_gradient_norm": 0.0004261840949766338,
+            "sum_difference_fraction": 0.0,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 1.6989605501294136,
+          "effective_weight_sha256": "ff3adb7f60dca58cc0e5652cffccf20dfc82eccab760d65f033862d891b1e2fa",
+          "coefficient_sha256": "27219a8b4fc2374f0ed6d3b46a3e6f4d4d5d0e1157e0e3b293e008785d9adffa",
+          "code_sha256": "f0d84b12ec7403d8f94fea187d9aa85a34548623057cb7e89ae11b342401dc34",
+          "calibration": {
+            "error": 2.136415719985962,
+            "energy": 19.21614646911621,
+            "nmse": 0.11117815548604215
+          },
+          "development": {
+            "error": 2.735602378845215,
+            "energy": 21.448022842407227,
+            "nmse": 0.12754566698037811
+          },
+          "rounded_forward": {
+            "error": 44820.109130859375,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.1275456641589038
+          }
+        },
+        {
+          "method": "sum_difference_four",
+          "selection_seconds": 0.12807859998429194,
+          "ls_seconds": 6.871094100002665,
+          "diagnostics": {
+            "max_solve_relative_residual": 1.159389512395137e-06,
+            "post_cast_tangent_gradient_norm": 0.0004810866666957736,
+            "sum_difference_fraction": 0.5046806335449219,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 0.4536271980032325,
+          "effective_weight_sha256": "04b9c1ff8506fd1c52bd8402de6493875563b9128f39abae9c493bbdbe0e0eaa",
+          "coefficient_sha256": "b89feafb6ec3f8b428837b0a0f93a73cb4f2162dbcd5e17aece0fd183cd4cc8e",
+          "code_sha256": "5ad0256c4410e944b17a251feb6be093a5b16b347fcd344e48195cae8331b650",
+          "calibration": {
+            "error": 0.5739178657531738,
+            "energy": 19.21614646911621,
+            "nmse": 0.029866438969725934
+          },
+          "development": {
+            "error": 0.7197768688201904,
+            "energy": 21.448022842407227,
+            "nmse": 0.03355912449874126
+          },
+          "rounded_forward": {
+            "error": 11792.82373046875,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.03355912254965718
+          }
+        },
+        {
+          "method": "partition_reused",
+          "calibration": {
+            "error": 1.5788217782974243,
+            "energy": 19.21614646911621,
+            "nmse": 0.08216120650593883
+          },
+          "development": {
+            "error": 2.0203239917755127,
+            "energy": 21.448022842407227,
+            "nmse": 0.09419628124327198
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 33100.99169921875,
+            "energy": 351404.412109375,
+            "input_rows": 16384,
+            "nmse": 0.09419628939922368
+          }
+        }
+      ],
+      "parent_endpoint_sha256": "00e7a928980fffd817e4b589ffeee94d5acdfad9e571ad233705c064f0a0e6c7",
+      "calibration_h_sha256": "35c95401b6b8706f60f70b18cfabde9e0971e463d3d9112a52939f7b519ab273",
+      "development_h_sha256": "4491f0d7efabde4423abc9c1308bdd90794adb4780f7089f60195fd8f5aed8d6",
+      "endpoint": ".cache\\proposalc\\collision_codes_screen\\opt-350m_block0.pt",
+      "endpoint_sha256": "da7b40b039405e65e35121edb2f0533bf02e07567a5c90e208b3ed129ecdb24b"
+    },
+    {
+      "model": "opt-350m",
+      "block": 11,
+      "shape": [
+        1024,
+        4096
+      ],
+      "fits": [
+        {
+          "method": "axis_two",
+          "selection_seconds": 0.10668989998521283,
+          "ls_seconds": 7.0578372000018135,
+          "diagnostics": {
+            "max_solve_relative_residual": 9.307217396781198e-07,
+            "post_cast_tangent_gradient_norm": 0.004165157675743103,
+            "sum_difference_fraction": 0.0,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 6.561523497104645,
+          "effective_weight_sha256": "f2def75c46011ed51fe236fffc2f135399739804f1acd130b3278ebecfef3bbd",
+          "coefficient_sha256": "a1fdfb1842bb7e547e7c7f054e437ca52bd089afe73097493ed1c91159a57f59",
+          "code_sha256": "90111f5b9157d37d202504e3ad068538664445cd224a4baa09c60a39fff18d71",
+          "calibration": {
+            "error": 7.172245502471924,
+            "energy": 55.8520393371582,
+            "nmse": 0.12841510511685558
+          },
+          "development": {
+            "error": 7.4890360832214355,
+            "energy": 58.326412200927734,
+            "nmse": 0.1283987099604648
+          },
+          "rounded_forward": {
+            "error": 122700.353515625,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.1283987239955747
+          }
+        },
+        {
+          "method": "sum_difference_four",
+          "selection_seconds": 0.12459019999369048,
+          "ls_seconds": 7.022896200011019,
+          "diagnostics": {
+            "max_solve_relative_residual": 9.719419722387102e-07,
+            "post_cast_tangent_gradient_norm": 0.004845644813030958,
+            "sum_difference_fraction": 0.49946022033691406,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 1.8886432610452175,
+          "effective_weight_sha256": "a20aacfb6c4e432f789f5724aadb3ef4e99b653b06f31f05214390ed0256df3e",
+          "coefficient_sha256": "e4a96ba339bd77283fcaba1a22f6a46b47a951df01caf86971f48c3958d6e786",
+          "code_sha256": "aec3310ca23e0a52ba19483a49e275c99dbb2ce14c5c91c1c75fee3c38a203a2",
+          "calibration": {
+            "error": 2.106541395187378,
+            "energy": 55.8520393371582,
+            "nmse": 0.03771646335903624
+          },
+          "development": {
+            "error": 2.201726198196411,
+            "energy": 58.326412200927734,
+            "nmse": 0.03774835644976275
+          },
+          "rounded_forward": {
+            "error": 36073.091064453125,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.03774837423481531
+          }
+        },
+        {
+          "method": "partition_reused",
+          "calibration": {
+            "error": 5.317767143249512,
+            "energy": 55.8520393371582,
+            "nmse": 0.09521169157580996
+          },
+          "development": {
+            "error": 5.558109760284424,
+            "energy": 58.326412200927734,
+            "nmse": 0.09529318794952413
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 91064.0625,
+            "energy": 955619.7265625,
+            "input_rows": 16384,
+            "nmse": 0.0952932008086212
+          }
+        }
+      ],
+      "parent_endpoint_sha256": "e91a72fdd814b941891cc11a3fbfcf625f338753e2a85b3791d5dad9fbf5bd6d",
+      "calibration_h_sha256": "18cf0440452ef6e48589f70df6beab5d328366758d9e528e6e350f3a44ca21d6",
+      "development_h_sha256": "d93787c70047ee655a33d8613637088153db3d9d54935b7798f08691035092b4",
+      "endpoint": ".cache\\proposalc\\collision_codes_screen\\opt-350m_block11.pt",
+      "endpoint_sha256": "d4168545869905ce5dadcf92b4ed4a7c9ae2783524ad409166015143ac998b8c"
+    },
+    {
+      "model": "opt-350m",
+      "block": 23,
+      "shape": [
+        1024,
+        4096
+      ],
+      "fits": [
+        {
+          "method": "axis_two",
+          "selection_seconds": 0.10758460001670755,
+          "ls_seconds": 6.83244269998977,
+          "diagnostics": {
+            "max_solve_relative_residual": 1.398138238073443e-06,
+            "post_cast_tangent_gradient_norm": 0.008508050814270973,
+            "sum_difference_fraction": 0.0,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 4.325709700584412,
+          "effective_weight_sha256": "88caded34a1db8e81519b56626069144de17655c3cc41b185117ab23d3ed64eb",
+          "coefficient_sha256": "57219925b59968c51098a0bcd39f999a1d9de77f66a29ec15500e71ab4a8266d",
+          "code_sha256": "b364ea76ed6384ba980bea23e2c86401aaae014f1f5d29ce38658430c46c8257",
+          "calibration": {
+            "error": 4.895910739898682,
+            "energy": 60.218502044677734,
+            "nmse": 0.08130243320011968
+          },
+          "development": {
+            "error": 5.580150127410889,
+            "energy": 56.054359436035156,
+            "nmse": 0.09954890544737237
+          },
+          "rounded_forward": {
+            "error": 91425.11328125,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.09954888395039262
+          }
+        },
+        {
+          "method": "sum_difference_four",
+          "selection_seconds": 0.10424270000657998,
+          "ls_seconds": 7.002187699981732,
+          "diagnostics": {
+            "max_solve_relative_residual": 1.2095792953914497e-06,
+            "post_cast_tangent_gradient_norm": 0.009592156857252121,
+            "sum_difference_fraction": 0.501408576965332,
+            "precision": "FP32 constrained solve; coefficient cast to source weight dtype"
+          },
+          "proxy_cost_sum": 1.2463001161813736,
+          "effective_weight_sha256": "c69648232e0f7c765d5bd029e687423301af3d098d22816aa234c71601efd127",
+          "coefficient_sha256": "bfda1050095ef4a53445f739fd692fc946d0c1b93f8e5894e53064de5a2aac90",
+          "code_sha256": "badb83f5e69e7781c02794a1ba1b475fe897aaea0a32422c1deaee47f72ee00e",
+          "calibration": {
+            "error": 1.418266773223877,
+            "energy": 60.218502044677734,
+            "nmse": 0.023552010180718654
+          },
+          "development": {
+            "error": 1.6164100170135498,
+            "energy": 56.054359436035156,
+            "nmse": 0.02883647290373678
+          },
+          "rounded_forward": {
+            "error": 26483.257568359375,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.028836483102741187
+          }
+        },
+        {
+          "method": "partition_reused",
+          "calibration": {
+            "error": 3.6467883586883545,
+            "energy": 60.218502044677734,
+            "nmse": 0.06055926724950255
+          },
+          "development": {
+            "error": 4.14506721496582,
+            "energy": 56.054359436035156,
+            "nmse": 0.07394727647714619
+          },
+          "reused_without_refit": true,
+          "rounded_forward": {
+            "error": 67912.724609375,
+            "energy": 918394.15625,
+            "input_rows": 16384,
+            "nmse": 0.07394725254641993
+          }
+        }
+      ],
+      "parent_endpoint_sha256": "a2b9a9c10ca466172d9b8cc529b07fa5789a6e6b62f57aa7be5f23f73c7f9f8e",
+      "calibration_h_sha256": "c2ca3630e0b8141d8c3be43c0d9ae102116fcb7a5dd9e23e25f30f832d9e0732",
+      "development_h_sha256": "01d7dd020f463b838002735d7141aa496842265281523932e393c8e292b055bc",
+      "endpoint": ".cache\\proposalc\\collision_codes_screen\\opt-350m_block23.pt",
+      "endpoint_sha256": "124d121c5996e06765abd6188eb29b723e37657a2e300a80b28190a79384f6eb"
+    }
+  ],
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "decision": {
+    "promote_to_whole_model_pilot": true,
+    "geomean_ratios": {
+      "development": {
+        "opt-125m": 0.41607785816013254,
+        "opt-350m": 0.38037415788332213
+      },
+      "rounded_forward": {
+        "opt-125m": 0.4160780013424827,
+        "opt-350m": 0.3803742680453183
+      }
+    },
+    "rows": [
+      {
+        "model": "opt-125m",
+        "block": 0,
+        "development_ratio": 0.4018196811587689,
+        "rounded_forward_ratio": 0.4018198536230978
+      },
+      {
+        "model": "opt-125m",
+        "block": 5,
+        "development_ratio": 0.43602958087768373,
+        "rounded_forward_ratio": 0.43602962835272135
+      },
+      {
+        "model": "opt-125m",
+        "block": 11,
+        "development_ratio": 0.4111276230271295,
+        "rounded_forward_ratio": 0.4111278262406353
+      },
+      {
+        "model": "opt-350m",
+        "block": 0,
+        "development_ratio": 0.3562680400521463,
+        "rounded_forward_ratio": 0.35626798851307784
+      },
+      {
+        "model": "opt-350m",
+        "block": 11,
+        "development_ratio": 0.39612859284084073,
+        "rounded_forward_ratio": 0.39612872602134486
+      },
+      {
+        "model": "opt-350m",
+        "block": 23,
+        "development_ratio": 0.3899599049148057,
+        "rounded_forward_ratio": 0.38996016903588493
+      }
+    ],
+    "scope": "Development layer reconstruction, matched MAC coefficients; unequal frontend cost; novelty unverified"
+  },
+  "finished_utc": "2026-11-22T05:09:41.031313+00:00",
+  "elapsed_seconds": 73.77496999999858
+}
