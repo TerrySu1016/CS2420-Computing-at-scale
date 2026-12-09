@@ -2,6 +2,10 @@
 
 This repository contains the research code, experimental records, hardware studies, reports, and discussion slides for Proposal C.
 
+**Submitting the final project?** See the English
+[Final Project Submission Guide](full_paper/FINAL_PROJECT_SUBMISSION.md) for
+the report PDF, code and data links, presentation files, and a submission checklist.
+
 **December 9 full-paper handoff:** the current manuscripts, final report, code,
 raw experiment records, and reproduction instructions are collected in
 [full_paper/](full_paper/). Large evidence files and locally retained fitted

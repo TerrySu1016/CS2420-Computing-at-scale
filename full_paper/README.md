@@ -7,6 +7,10 @@ and the separate December 4 group-size follow-up. Earlier papers and source
 files are retained as background; the handoff does not claim to contain every
 historical model checkpoint from the entire project.
 
+**For the course final project:** use the
+[English submission guide](FINAL_PROJECT_SUBMISSION.md) to identify the report,
+code, evidence downloads, and presentation materials to hand in.
+
 **Start with the [full branch paper](output/pdf/OneShot_LC_Transformer_Paper_Branch_2026-12-01.pdf),
 its [LaTeX source](paper/lc_branch_20261201/paper.tex), and the
 [reference reproduction guide](paper/lc_20261201/REPRODUCE.md).** The shorter
