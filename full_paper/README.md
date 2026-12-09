@@ -8,7 +8,7 @@ files are retained as background; the handoff does not claim to contain every
 historical model checkpoint from the entire project.
 
 **For the course final project:** use the
-[English submission guide](FINAL_PROJECT_SUBMISSION.md) to identify the report,
+[English submission guide in the repository README](../README.md#final-project-submission-guide) to identify the report,
 code, evidence downloads, and presentation materials to hand in.
 
 **Start with the [full branch paper](output/pdf/OneShot_LC_Transformer_Paper_Branch_2026-12-01.pdf),
