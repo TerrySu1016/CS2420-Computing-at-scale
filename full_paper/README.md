@@ -1,4 +1,10 @@
-# Full paper, code, and data handoff — December 9, 2026
+# CS2420 Team 5: full paper, code, and data handoff
+
+**Project:** One-Shot Linear-Combination Column Combining for Transformer
+Systolic Arrays. **Authors:** Terry Su, Simon Kang, Kyle Wang, and Mark Hu.
+This is our course-project research package. Start with the
+[current staff reproduction guide](../STAFF_REPRODUCE.md) for tested commands
+and expected outputs. The scientific data were frozen on December 9, 2026.
 
 This folder assembles the local LC research materials that were not all present
 in the Git repository or either December 1 ZIP. It includes the reference LC
@@ -23,7 +29,7 @@ Source, PDFs, figures, and small measurement records are in Git. Large raw
 records, frozen token tensors, hardware netlists, and locally retained fitted
 payloads/moments are in the
 [GitHub release](https://github.com/TerrySu1016/CS2420-Computing-at-scale/releases/tag/full-paper-2026-12-09).
-This is a private repository; downloads require repository access.
+The repository and release are public; downloads require no login or credentials.
 
 The restored paper evidence occupies about 2.0 GB; restoring all retained local
 data occupies about 11.6 GB. Release downloads total about 268 MB for the default
@@ -38,7 +44,7 @@ python handoff.py restore
 python handoff.py verify
 ```
 
-Automatic downloads use the GitHub CLI (`gh`) with your existing login. To
+Automatic downloads use the Python standard library without authentication. To
 download manually, save the `evidence-*.zip` release assets into one directory,
 then run:
 
@@ -49,7 +55,7 @@ python handoff.py restore --assets-dir /path/to/downloaded/assets
 The default restore gets everything needed to inspect and replay the paper's
 saved evidence. To also restore all locally retained fitted payloads and
 calibration moment caches, download the `fitted-payloads-*.zip` and
-`moment-cache-*.zip` assets, or let the CLI do it:
+`moment-cache-*.zip` assets, or let the restore script do it:
 
 ```bash
 python handoff.py restore --all-local-data
@@ -66,7 +72,9 @@ launched by restoring data.
 ## Read and reproduce
 
 Run the following commands from this folder after restoring the evidence.
-The [course report guide](README_FINAL_REPORT.md) describes the Python and
+The [current staff guide](../STAFF_REPRODUCE.md) takes precedence for public
+downloads and reviewer setup. The frozen [course report guide](README_FINAL_REPORT.md)
+describes the Python and
 LaTeX environments; the [reference guide](paper/lc_20261201/REPRODUCE.md) and
 [branch guide](validation/lc_branch_20261201/REPRODUCE.md) document the model
 fits, frozen inputs, task evaluation, and hardware tools.
@@ -111,8 +119,14 @@ The two December 1 payload indexes list 104 fitted endpoint objects. **29 are
 present locally and included with verified hashes; 75 were absent from the
 available local files.** Their recorded private GCS locations and expected
 hashes are preserved in the [availability inventory](LOCAL_PAYLOAD_AVAILABILITY.json).
-Those cloud objects were not downloaded or revalidated for this handoff. Their
-absence does not remove the raw losses, task outcomes, or hardware measurements
+Those cloud objects were not downloaded or revalidated for the December 9 handoff.
+A subsequent December 12 metadata check found all 104 indexed GCS objects,
+including the 75 absent from the handoff, with matching recorded sizes and
+checksums. This was a metadata check, not a new full-payload SHA-256 audit.
+The research VMs, persistent disks, and old disk snapshot have since been
+deleted; the separate GCS result bucket is retained. Historical references
+to stopped VMs describe the original experiment, not current availability.
+The omitted payloads do not remove the raw losses, task outcomes, or hardware measurements
 used to replay the paper's saved results, but this is not a complete offline
 archive of all fitted model states.
 

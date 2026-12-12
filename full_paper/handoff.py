@@ -5,9 +5,10 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import shutil
-import subprocess
 import sys
 import tempfile
+from urllib.parse import quote
+from urllib.request import urlopen
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
@@ -59,8 +60,20 @@ def main():
             if not archive.exists():
                 if args.assets_dir:
                     raise FileNotFoundError(archive)
-                subprocess.run(["gh", "release", "download", manifest["release_tag"], "--repo", manifest["repository"],
-                    "--pattern", asset["name"], "--dir", str(downloads)], check=True)
+                # The project is public: reviewers need no account, token, or CLI.
+                url = (f"https://github.com/{manifest['repository']}/releases/download/"
+                       f"{quote(manifest['release_tag'], safe='')}/{quote(asset['name'], safe='')}")
+                fd, name = tempfile.mkstemp(prefix=asset["name"] + ".", suffix=".partial", dir=downloads)
+                partial = Path(name)
+                try:
+                    print(f"Downloading {asset['name']} from the public GitHub release", flush=True)
+                    with os.fdopen(fd, "wb") as writer, urlopen(url, timeout=60) as source:
+                        shutil.copyfileobj(source, writer, 4 * 1024**2)
+                    if not matches(partial, asset):
+                        raise ValueError(f"Release asset checksum failed: {asset['name']}")
+                    os.replace(partial, archive)
+                finally:
+                    partial.unlink(missing_ok=True)
             if not matches(archive, asset):
                 raise ValueError(f"Release asset checksum failed: {asset['name']}")
             expected = {r["path"]: r for r in required}

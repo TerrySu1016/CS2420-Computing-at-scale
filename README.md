@@ -1,6 +1,16 @@
-# Proposal C: Column Combining for Transformers
+# CS2420 Team 5 Project: One-Shot Linear-Combination Column Combining
 
-This repository contains the research code, experimental records, hardware studies, reports, and discussion slides for Proposal C.
+**Our CS2420 final project. Team 5: Terry Su, Simon Kang, Kyle Wang, and Mark Hu.**
+We study post-training column combining for Transformer systolic arrays. This
+repository contains our project implementation, experiments, measured records,
+course report, and presentation. Third-party baselines and hardware IP retain
+their original licenses and attribution.
+
+**Course staff: start with [STAFF_REPRODUCE.md](STAFF_REPRODUCE.md).** It gives
+the tested CPU evidence-replay path, unit-test commands, expected results, and
+the separate CUDA/hardware requirements for new experiments. The repository
+and data release are public; no GitHub login, API key, GCP account, or paid cloud
+instance is required for the default reviewer checks.
 
 **December 9 full-paper handoff:** the current manuscripts, final report, code,
 raw experiment records, and reproduction instructions are collected in
@@ -36,8 +46,8 @@ single ZIP are mandatory.
 | Experimental data and results | [Reference results](full_paper/validation/results/lc_20261201/), [branch results](full_paper/validation/results/lc_branch_20261201/), and the [data release](https://github.com/TerrySu1016/CS2420-Computing-at-scale/releases/tag/full-paper-2026-12-09) | Provide the release link together with the code. The two `evidence-*.zip` assets complete the default stored-evidence package. |
 | Reproduction instructions and inventory | [Handoff README](full_paper/README.md), [course report guide](full_paper/README_FINAL_REPORT.md), and [SHA-256 manifest](full_paper/HANDOFF_MANIFEST.json) | Include these with the code so a reader can locate the data, check file integrity, and regenerate the report figures. Use the current handoff commands below to restore and verify this release. |
 
-The repository is **private**. The instructor and TAs need repository access
-to open both the source files and release downloads. If the submission portal
+The repository and release downloads are **public**. The instructor and TAs
+can access them without an account or credentials. If the submission portal
 requires an archive instead of links, restore the default evidence first and
 package the restored project folder according to the portal's size limit.
 A normal GitHub **Code > Download ZIP** contains the Git files only; it does
@@ -87,8 +97,8 @@ Public pretrained weights are obtained separately using the
 
 ### 4. How a reviewer can restore and check the evidence
 
-With Python 3.11 or 3.12 and an authenticated GitHub CLI (`gh`) that has access
-to this repository, run from the repository root:
+With Python 3.11 or 3.12, run from the repository root. The restore command
+uses the Python standard library to download the public release without authentication:
 
 ```bash
 cd full_paper
@@ -134,8 +144,8 @@ historical guides apply to those older packages.
 > Larger supporting data are hosted in the
 > [GitHub Release](https://github.com/TerrySu1016/CS2420-Computing-at-scale/releases/tag/full-paper-2026-12-09).
 > The two evidence archives are sufficient to restore the default stored-evidence
-> package; the fitted-payload and moment-cache archives are optional. Repository
-> access is required because the project is private.
+> package; the fitted-payload and moment-cache archives are optional. The repository
+> and data downloads are public; no account or cloud credentials are required.
 
 ## Latest results
 
